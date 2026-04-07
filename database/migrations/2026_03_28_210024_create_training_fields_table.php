@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('training_fields', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('club_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->enum('type', ['artificial', 'natural', 'indoor'])->default('artificial');
+            $table->enum('status', ['active', 'inactive', 'maintenance'])->default('active');
+            $table->string('address')->nullable();
+            $table->unsignedInteger('capacity')->nullable();
+            $table->string('dimensions')->nullable();
+            $table->boolean('has_lighting')->default(false);
+            $table->unsignedTinyInteger('locker_rooms')->default(0);
+            $table->string('availability')->nullable();
+            $table->text('notes')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('training_fields');
+    }
+};

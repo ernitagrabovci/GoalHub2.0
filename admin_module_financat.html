@@ -1,0 +1,555 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:680px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.btn-sm:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.sdelta{font-size:10px;margin-top:2px;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus{outline:none;border-color:#1a9e5c;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.info-row:last-child{border-bottom:none;}
+.utbl{width:100%;border-collapse:collapse;}
+.utbl th{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left;font-weight:500;background:var(--color-background-secondary);}
+.utbl td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:var(--color-background-secondary);}
+.utbl td.name{color:var(--color-text-primary);font-weight:500;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:380px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+.fsel{padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button><button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button><button class="ntab">Ekipet</button>
+  <button class="ntab">Lojtarët</button><button class="ntab active">Financat</button>
+  <button class="ntab">Raportet</button><button class="ntab">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Financat</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('pasqyra',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="7" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+    Pasqyra financiare
+  </button>
+  <button class="sitem" onclick="showPage('kuotat',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5.5h11M4 2V5.5" stroke="currentColor" stroke-width="1.2"/></svg>
+    Kuotat e anëtarësisë
+  </button>
+  <button class="sitem" onclick="showPage('shpenzimet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 10.5h9M6.5 2.5v8M4 5l2.5-2.5L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Shpenzimet
+  </button>
+  <button class="sitem" onclick="showPage('faturat',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="1" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.5h5M4 6.5h5M4 8.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Faturat
+  </button>
+  <button class="sitem" onclick="showPage('raportet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 11V7M5 11V4M8 11V6M11 11V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Raportet financiare
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Komunikimet</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Raportet</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Cilësimet</button>
+</div>
+
+<div class="content">
+
+<!-- ═══ 1. PASQYRA FINANCIARE ════════════════════════════════════════ -->
+<div class="page active" id="page-pasqyra">
+  <div class="phead">
+    <div><div class="ptitle">Pasqyra financiare</div><div class="psub">FC Prishtina · Mars 2025</div></div>
+    <select class="fsel" onchange="changePeriod(this.value)">
+      <option>Mars 2025</option><option>Shkurt 2025</option><option>Janar 2025</option><option>Sezoni 2024/25</option>
+    </select>
+  </div>
+
+  <div class="four">
+    <div class="scard"><div class="slabel">Të ardhura</div><div class="sval" style="color:#1a9e5c;" id="p-income">2,840€</div><div class="sdelta" style="color:#1a9e5c;">+12% vs shkurt</div></div>
+    <div class="scard"><div class="slabel">Shpenzime</div><div class="sval" style="color:#e24b4a;" id="p-expense">1,340€</div><div class="sdelta" style="color:var(--color-text-tertiary);">-5% vs shkurt</div></div>
+    <div class="scard"><div class="slabel">Bilanci</div><div class="sval" id="p-balance" style="color:#1a9e5c;">+1,500€</div><div class="sdelta" style="color:#1a9e5c;">Fitim</div></div>
+    <div class="scard"><div class="slabel">Kuota të vonuara</div><div class="sval" style="color:#e24b4a;">4</div><div class="sdelta" style="color:#e24b4a;">lojtarë</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Të ardhura vs Shpenzime</span><span style="font-size:11px;color:var(--color-text-tertiary);">6 muajt e fundit</span></div>
+      <div style="padding:12px 14px;">
+        <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;">
+          <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Të ardhura</span>
+          <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Shpenzime</span>
+        </div>
+        <div style="position:relative;height:180px;">
+          <canvas id="chart-main"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Shpërndarja e shpenzimeve</span></div>
+        <div style="padding:12px 14px;">
+          <div style="display:flex;gap:10px;margin-bottom:8px;font-size:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#185fa5;display:inline-block;"></span>Paga 42%</span>
+            <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#f5a623;display:inline-block;"></span>Pajisje 24%</span>
+            <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Udhëtim 18%</span>
+            <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#888780;display:inline-block;"></span>Tjetër 16%</span>
+          </div>
+          <div style="position:relative;height:120px;">
+            <canvas id="chart-pie"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Kuotat e vonuara</span><button class="btn-sm" onclick="sendReminders()">Dërgo kujtesa</button></div>
+        <div class="cardb" style="display:flex;flex-direction:column;gap:6px;" id="overdue-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2. KUOTAT ════════════════════════════════════════════════════ -->
+<div class="page" id="page-kuotat">
+  <div class="phead">
+    <div><div class="ptitle">Kuotat e anëtarësisë</div><div class="psub">Menaxhimi i pagesave të lojtarëve</div></div>
+    <div style="display:flex;gap:8px;">
+      <select class="fsel" onchange="filterKuotat(this.value)">
+        <option value="">Të gjitha ekipet</option><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option>
+      </select>
+      <select class="fsel" onchange="filterKuotatStatus(this.value)">
+        <option value="">Të gjitha statuset</option><option>Paguar</option><option>Vonuar</option><option>Papaguar</option>
+      </select>
+    </div>
+  </div>
+  <div class="three">
+    <div class="scard"><div class="slabel">Kuota të mbledhura</div><div class="sval" style="color:#1a9e5c;">2,100€</div><div class="sdelta">70% e totalit</div></div>
+    <div class="scard"><div class="slabel">Kuota të vonuara</div><div class="sval" style="color:#e24b4a;">480€</div><div class="sdelta" style="color:#e24b4a;">4 lojtarë</div></div>
+    <div class="scard"><div class="slabel">Kuota të papaguara</div><div class="sval" style="color:#f5a623;">420€</div><div class="sdelta">3 lojtarë</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Lista e kuotave — Mars 2025</span><button class="btn" onclick="openModal('modal-kuota')">+ Shto kuotë</button></div>
+    <table class="utbl"><thead><tr><th>Lojtari</th><th>Ekipi</th><th>Shuma</th><th>Afati</th><th>Statusi</th><th>Data pageses</th><th></th></tr></thead>
+    <tbody id="kuotat-tbody"></tbody></table>
+  </div>
+</div>
+
+<!-- ═══ 3. SHPENZIMET ════════════════════════════════════════════════ -->
+<div class="page" id="page-shpenzimet">
+  <div class="phead">
+    <div><div class="ptitle">Shpenzimet</div><div class="psub">Menaxhimi i shpenzimeve të klubit</div></div>
+    <button class="btn" onclick="openModal('modal-shpenzim')">+ Shto shpenzim</button>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Gjithsej Mars</div><div class="sval" style="color:#e24b4a;">1,340€</div></div>
+    <div class="scard"><div class="slabel">Paga stafi</div><div class="sval">563€</div><div class="sdelta">42%</div></div>
+    <div class="scard"><div class="slabel">Pajisje</div><div class="sval">322€</div><div class="sdelta">24%</div></div>
+    <div class="scard"><div class="slabel">Të tjera</div><div class="sval">455€</div><div class="sdelta">34%</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh">
+      <span class="cht">Historia e shpenzimeve</span>
+      <select class="fsel" onchange="filterShpenzime(this.value)">
+        <option value="">Të gjitha kategoritë</option>
+        <option>Paga</option><option>Pajisjet</option><option>Udhëtimi</option><option>Mirëmbajtja</option><option>Tjetër</option>
+      </select>
+    </div>
+    <table class="utbl"><thead><tr><th>Përshkrimi</th><th>Kategoria</th><th>Shuma</th><th>Data</th><th>Aprovuar nga</th><th>Statusi</th></tr></thead>
+    <tbody id="shpenz-tbody"></tbody></table>
+  </div>
+</div>
+
+<!-- ═══ 4. FATURAT ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-faturat">
+  <div class="phead">
+    <div><div class="ptitle">Faturat</div><div class="psub">Faturat zyrtare të klubit</div></div>
+    <button class="btn" onclick="openModal('modal-fature')">+ Krijo faturë</button>
+  </div>
+  <div class="three">
+    <div class="scard"><div class="slabel">Faturat aktive</div><div class="sval">12</div></div>
+    <div class="scard"><div class="slabel">Të paguara</div><div class="sval" style="color:#1a9e5c;">8</div></div>
+    <div class="scard"><div class="slabel">Të vonuara</div><div class="sval" style="color:#e24b4a;">4</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Lista e faturave</span>
+      <select class="fsel" onchange="filterFatura(this.value)">
+        <option value="">Të gjitha</option><option>E paguar</option><option>E papaguar</option><option>E vonuar</option>
+      </select>
+    </div>
+    <table class="utbl"><thead><tr><th>Nr. Faturës</th><th>Klienti</th><th>Shuma</th><th>Data</th><th>Afati</th><th>Statusi</th><th></th></tr></thead>
+    <tbody id="faturat-tbody"></tbody></table>
+  </div>
+</div>
+
+<!-- ═══ 5. RAPORTET FINANCIARE ══════════════════════════════════════ -->
+<div class="page" id="page-raportet">
+  <div class="phead">
+    <div><div class="ptitle">Raportet financiare</div><div class="psub">Analizë e plotë financiare</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Raporti mujor</span></div>
+      <div class="cardb">
+        <div class="field"><label>Muaji</label>
+          <select><option>Mars 2025</option><option>Shkurt 2025</option><option>Janar 2025</option></select>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;"><span style="color:var(--color-text-secondary);">Të ardhura</span><span style="font-weight:500;color:#1a9e5c;">2,840€</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;"><span style="color:var(--color-text-secondary);">Shpenzime</span><span style="font-weight:500;color:#e24b4a;">1,340€</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px;"><span style="color:var(--color-text-secondary);">Bilanci neto</span><span style="font-weight:500;color:#1a9e5c;">+1,500€</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" style="flex:1;" onclick="exportReport('PDF','Mujor')">Eksporto PDF</button>
+          <button class="btn-o" style="flex:1;" onclick="exportReport('Excel','Mujor')">Eksporto Excel</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Raporti i sezonit</span></div>
+      <div class="cardb">
+        <div class="field"><label>Sezoni</label>
+          <select><option>Sezoni 2024/25</option><option>Sezoni 2023/24</option></select>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;"><span style="color:var(--color-text-secondary);">Të ardhura totale</span><span style="font-weight:500;color:#1a9e5c;">18,240€</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;"><span style="color:var(--color-text-secondary);">Shpenzime totale</span><span style="font-weight:500;color:#e24b4a;">12,780€</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;"><span style="color:var(--color-text-secondary);">Kuota të mbledhura</span><span style="font-weight:500;">14,400€</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px;"><span style="color:var(--color-text-secondary);">Bilanci neto</span><span style="font-weight:500;color:#1a9e5c;">+5,460€</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" style="flex:1;" onclick="exportReport('PDF','Sezonit')">Eksporto PDF</button>
+          <button class="btn-o" style="flex:1;" onclick="exportReport('Excel','Sezonit')">Eksporto Excel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Trendet mujore — Sezoni 2024/25</span></div>
+    <div style="padding:12px 14px;">
+      <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;">
+        <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Të ardhura</span>
+        <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Shpenzime</span>
+      </div>
+      <div style="position:relative;height:200px;">
+        <canvas id="chart-trend"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL: Shto kuotë -->
+<div class="modal-bg" id="modal-kuota">
+  <div class="modal">
+    <h3>Shto kuotë të re</h3>
+    <div class="field"><label>Lojtari *</label>
+      <select id="kq-player"><option>Ardit Llapashtica</option><option>Mergim Berisha</option><option>Dren Hyseni</option><option>Fatmir Krasniqi</option></select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Shuma (€) *</label><input type="number" id="kq-amount" placeholder="30" value="30"></div>
+      <div class="field"><label>Afati i pagesës</label><input type="date" id="kq-due"></div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Muaji</label>
+      <select><option>Mars 2025</option><option>Prill 2025</option><option>Maj 2025</option></select>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-kuota')">Anulo</button>
+      <button class="btn" onclick="addKuota()">Shto kuotën</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Shto shpenzim -->
+<div class="modal-bg" id="modal-shpenzim">
+  <div class="modal">
+    <h3>Shto shpenzim të ri</h3>
+    <div class="field"><label>Përshkrimi *</label><input type="text" id="sh-desc" placeholder="p.sh. Blerje topaësh"></div>
+    <div class="field-row">
+      <div class="field"><label>Shuma (€) *</label><input type="number" id="sh-amount" placeholder="150"></div>
+      <div class="field"><label>Data</label><input type="date" id="sh-date"></div>
+    </div>
+    <div class="field"><label>Kategoria *</label>
+      <select id="sh-cat"><option>Paga</option><option>Pajisjet</option><option>Udhëtimi</option><option>Mirëmbajtja</option><option>Tjetër</option></select>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Shënime</label>
+      <textarea id="sh-note" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:50px;" placeholder="Opsional..."></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-shpenzim')">Anulo</button>
+      <button class="btn" onclick="addShpenzim()">Shto shpenzimin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Krijo faturë -->
+<div class="modal-bg" id="modal-fature">
+  <div class="modal">
+    <h3>Krijo faturë të re</h3>
+    <div class="field"><label>Klienti / Destinatari *</label><input type="text" id="ft-client" placeholder="p.sh. Bashkia e Prishtinës"></div>
+    <div class="field-row">
+      <div class="field"><label>Shuma (€) *</label><input type="number" id="ft-amount" placeholder="500"></div>
+      <div class="field"><label>Afati i pagesës</label><input type="date" id="ft-due"></div>
+    </div>
+    <div class="field"><label>Përshkrimi i shërbimit</label>
+      <textarea id="ft-desc" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:50px;" placeholder="Shërbime sportive..."></textarea>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Dërgo automatikisht me email</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:400;cursor:pointer;margin-top:4px;">
+        <input type="checkbox" checked> Dërgo faturën me email pas krijimit
+      </label>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-fature')">Anulo</button>
+      <button class="btn" onclick="addFature()">Krijo faturën</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var kuotat=[
+  {player:'Ardit Llapashtica',team:'Ekipi i Parë',amount:30,due:'31 Mars',status:'Paguar',paid:'15 Mars'},
+  {player:'Mergim Berisha',team:'Ekipi i Parë',amount:30,due:'31 Mars',status:'Vonuar',paid:'—'},
+  {player:'Dren Hyseni',team:'Ekipi i Parë',amount:30,due:'31 Mars',status:'Paguar',paid:'10 Mars'},
+  {player:'Fatmir Krasniqi',team:'Ekipi i Parë',amount:30,due:'31 Mars',status:'Paguar',paid:'08 Mars'},
+  {player:'Endrit Shabani',team:'Ekipi i Parë',amount:30,due:'31 Mars',status:'Vonuar',paid:'—'},
+  {player:'Besnik Morina',team:'U-21',amount:20,due:'31 Mars',status:'Papaguar',paid:'—'},
+  {player:'Agon Geci',team:'U-17',amount:15,due:'31 Mars',status:'Paguar',paid:'20 Mars'},
+  {player:'Liridon Haxhiu',team:'U-21',amount:20,due:'31 Mars',status:'Vonuar',paid:'—'},
+];
+
+var shpenzimet=[
+  {desc:'Paga trajnerit kryesor',cat:'Paga',amount:400,date:'01 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+  {desc:'Blerje topash futbolli (x10)',cat:'Pajisjet',amount:180,date:'05 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+  {desc:'Udhëtimi vs Flamurtari',cat:'Udhëtimi',amount:220,date:'14 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+  {desc:'Paga asistent trajner',cat:'Paga',amount:163,date:'01 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+  {desc:'Mirëmbajtja e fushës A',cat:'Mirëmbajtja',amount:150,date:'10 Mars 2025',aprovuar:'Pending',status:'Pending'},
+  {desc:'Fanellat e reja U-17',cat:'Pajisjet',amount:142,date:'12 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+  {desc:'Mjekësi dhe bandazhe',cat:'Tjetër',amount:85,date:'08 Mars 2025',aprovuar:'Administratori',status:'Aprovuar'},
+];
+
+var faturat=[
+  {nr:'F-2025-001',client:'Bashkia e Prishtinës',amount:500,date:'01 Mars 2025',due:'31 Mars 2025',status:'E paguar'},
+  {nr:'F-2025-002',client:'Sponsori ABC',amount:1200,date:'05 Mars 2025',due:'05 Prill 2025',status:'E papaguar'},
+  {nr:'F-2025-003',client:'FFK — Federata',amount:300,date:'10 Mars 2025',due:'10 Prill 2025',status:'E paguar'},
+  {nr:'F-2025-004',client:'Shkolla sportive',amount:400,date:'15 Shkurt 2025',due:'15 Mars 2025',status:'E vonuar'},
+  {nr:'F-2025-005',client:'Sponsori XYZ',amount:800,date:'01 Shkurt 2025',due:'01 Mars 2025',status:'E vonuar'},
+];
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id==='kuotat')renderKuotat(kuotat);
+  if(id==='shpenzimet')renderShpenzime(shpenzimet);
+  if(id==='faturat')renderFaturat(faturat);
+}
+
+function renderKuotat(list){
+  var tbody=document.getElementById('kuotat-tbody');tbody.innerHTML='';
+  list.forEach(function(k){
+    var sc=k.status==='Paguar'?'pill-g':k.status==='Vonuar'?'pill-r':'pill-y';
+    tbody.innerHTML+='<tr><td class="name">'+k.player+'</td><td>'+k.team+'</td>'+
+      '<td style="font-weight:500;">'+k.amount+'€</td>'+
+      '<td>'+k.due+'</td>'+
+      '<td><span class="pill '+sc+'">'+k.status+'</span></td>'+
+      '<td>'+k.paid+'</td>'+
+      '<td><button class="btn-sm" onclick="markPaid(this,\''+k.player+'\')">Shëno paguar</button></td></tr>';
+  });
+}
+
+function filterKuotat(team){renderKuotat(team?kuotat.filter(k=>k.team===team):kuotat);}
+function filterKuotatStatus(st){renderKuotat(st?kuotat.filter(k=>k.status===st):kuotat);}
+
+function markPaid(btn,name){
+  var k=kuotat.find(x=>x.player===name);
+  if(k){k.status='Paguar';k.paid='Sot';}
+  renderKuotat(kuotat);
+  toast(name+' u shënua si e paguar!');
+}
+
+function renderShpenzime(list){
+  var tbody=document.getElementById('shpenz-tbody');tbody.innerHTML='';
+  list.forEach(function(s){
+    var sc=s.status==='Aprovuar'?'pill-g':'pill-y';
+    var catColor=s.cat==='Paga'?'pill-b':s.cat==='Pajisjet'?'pill-y':s.cat==='Udhëtimi'?'pill-p':'pill-gr';
+    tbody.innerHTML+='<tr><td class="name">'+s.desc+'</td>'+
+      '<td><span class="pill '+catColor+'">'+s.cat+'</span></td>'+
+      '<td style="color:#e24b4a;font-weight:500;">'+s.amount+'€</td>'+
+      '<td>'+s.date+'</td><td>'+s.aprovuar+'</td>'+
+      '<td><span class="pill '+sc+'">'+s.status+'</span></td></tr>';
+  });
+}
+
+function filterShpenzime(cat){renderShpenzime(cat?shpenzimet.filter(s=>s.cat===cat):shpenzimet);}
+
+function renderFaturat(list){
+  var tbody=document.getElementById('faturat-tbody');tbody.innerHTML='';
+  list.forEach(function(f){
+    var sc=f.status==='E paguar'?'pill-g':f.status==='E vonuar'?'pill-r':'pill-y';
+    tbody.innerHTML+='<tr><td class="name">'+f.nr+'</td>'+
+      '<td>'+f.client+'</td>'+
+      '<td style="font-weight:500;">'+f.amount+'€</td>'+
+      '<td>'+f.date+'</td><td>'+f.due+'</td>'+
+      '<td><span class="pill '+sc+'">'+f.status+'</span></td>'+
+      '<td style="display:flex;gap:4px;"><button class="btn-sm" onclick="toast(\'Duke shkarkuar faturën...\')">PDF</button>'+
+      '<button class="btn-sm" onclick="toast(\'Fatura u dërgua me email!\')">Email</button></td></tr>';
+  });
+}
+
+function filterFatura(st){renderFaturat(st?faturat.filter(f=>f.status===st):faturat);}
+
+function addKuota(){
+  var player=document.getElementById('kq-player').value;
+  var amount=document.getElementById('kq-amount').value||30;
+  kuotat.unshift({player,team:'Ekipi i Parë',amount:parseInt(amount),due:'30 Prill',status:'Papaguar',paid:'—'});
+  closeModal('modal-kuota');renderKuotat(kuotat);
+  toast('Kuota për '+player+' u shtua!');
+}
+
+function addShpenzim(){
+  var desc=document.getElementById('sh-desc').value.trim();
+  var amount=document.getElementById('sh-amount').value;
+  var cat=document.getElementById('sh-cat').value;
+  if(!desc||!amount){toast('Plotëso fushat e detyrueshme!');return;}
+  shpenzimet.unshift({desc,cat,amount:parseInt(amount),date:'Sot',aprovuar:'Pending',status:'Pending'});
+  closeModal('modal-shpenzim');renderShpenzime(shpenzimet);
+  toast('Shpenzimi u shtua dhe pret aprovimin!');
+}
+
+function addFature(){
+  var client=document.getElementById('ft-client').value.trim();
+  var amount=document.getElementById('ft-amount').value;
+  if(!client||!amount){toast('Plotëso fushat e detyrueshme!');return;}
+  var nr='F-2025-00'+(faturat.length+1);
+  faturat.unshift({nr,client,amount:parseInt(amount),date:'Sot',due:'30 Prill 2025',status:'E papaguar'});
+  closeModal('modal-fature');renderFaturat(faturat);
+  toast('Fatura '+nr+' u krijua dhe u dërgua me email!');
+}
+
+function sendReminders(){toast('Kujtesa u dërgua tek 4 lojtarët me pagesa të vonuara!');}
+function exportReport(type,period){toast('Raporti i '+period+' u eksportua si '+type+'!');}
+function changePeriod(p){toast('Duke ngarkuar të dhënat për: '+p);}
+
+function renderOverdue(){
+  var ol=document.getElementById('overdue-list');
+  var late=kuotat.filter(k=>k.status==='Vonuar').slice(0,3);
+  ol.innerHTML=late.map(function(k){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">'+
+      '<span style="color:var(--color-text-primary);font-weight:500;">'+k.player+'</span>'+
+      '<span style="color:#e24b4a;font-weight:500;">'+k.amount+'€</span>'+
+      '</div>';
+  }).join('');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+
+renderKuotat(kuotat);
+renderShpenzime(shpenzimet);
+renderFaturat(faturat);
+renderOverdue();
+
+new Chart(document.getElementById('chart-main'),{
+  type:'bar',
+  data:{
+    labels:['Tet','Nen','Dhj','Jan','Shk','Mar'],
+    datasets:[
+      {label:'Të ardhura',data:[2100,2300,1800,2400,2540,2840],backgroundColor:'#1a9e5c44',borderColor:'#1a9e5c',borderWidth:1.5},
+      {label:'Shpenzime',data:[1500,1600,1200,1700,1410,1340],backgroundColor:'#e24b4a33',borderColor:'#e24b4a',borderWidth:1.5}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888',callback:v=>v+'€'},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+new Chart(document.getElementById('chart-pie'),{
+  type:'doughnut',
+  data:{
+    labels:['Paga','Pajisje','Udhëtim','Tjetër'],
+    datasets:[{data:[42,24,18,16],backgroundColor:['#185fa5','#f5a623','#1a9e5c','#888780'],borderWidth:0}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}
+});
+
+new Chart(document.getElementById('chart-trend'),{
+  type:'line',
+  data:{
+    labels:['Sht','Tet','Nen','Dhj','Jan','Shk','Mar'],
+    datasets:[
+      {label:'Të ardhura',data:[1800,2100,2300,1800,2400,2540,2840],borderColor:'#1a9e5c',backgroundColor:'rgba(26,158,92,0.08)',tension:0.4,pointRadius:3,fill:true},
+      {label:'Shpenzime',data:[1200,1500,1600,1200,1700,1410,1340],borderColor:'#e24b4a',backgroundColor:'rgba(226,75,74,0.06)',tension:0.4,pointRadius:3,fill:true}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888',callback:v=>v+'€'},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+</script>

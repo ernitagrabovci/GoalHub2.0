@@ -1,0 +1,125 @@
+<?php
+namespace App\Http\Controllers\Trainer;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Trainer\StoreTrainingRequest;
+use App\Http\Requests\Trainer\UpdateTrainingRequest;
+use App\Models\Team;
+use App\Models\Training;
+use App\Services\AttendanceService;
+
+class TrainingController extends Controller
+{
+    public function __construct(private AttendanceService $attendanceService) {}
+
+    private function trainerTeam(): Team
+    {
+        $user = auth()->user();
+        if ($user->role === 'assistant_trainer') {
+            return Team::findOrFail($user->team_id);
+        }
+        return Team::where('trainer_id', $user->id)->firstOrFail();
+    }
+
+    public function index()
+    {
+        $team      = $this->trainerTeam();
+        $trainings = Training::where('team_id', $team->id)
+            ->withCount(['attendances', 'attendances as present_count' => fn($q) => $q->where('status', 'present')])
+            ->orderByDesc('scheduled_at')
+            ->paginate(20);
+        return view('trainer.trainings.index', compact('trainings', 'team'));
+    }
+
+    public function create()
+    {
+        $team = $this->trainerTeam();
+        return view('trainer.trainings.create', compact('team'));
+    }
+
+    public function store(StoreTrainingRequest $request)
+    {
+        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të shtojë stërvitje.');
+        $team     = $this->trainerTeam();
+        $training = Training::create([
+            ...$request->validated(),
+            'team_id'    => $team->id,
+            'trainer_id' => auth()->id(),
+        ]);
+        $this->attendanceService->initializeForTraining($training);
+        return redirect()->route('trainer.trainings.show', $training)->with('success', 'Stërvitja u shtua.');
+    }
+
+    public function show(Training $training)
+    {
+        $this->authorizeTeam($training->team_id);
+        $training->load(['attendances.player.user', 'team']);
+        return view('trainer.trainings.show', compact('training'));
+    }
+
+    public function edit(Training $training)
+    {
+        $this->authorizeTeam($training->team_id);
+        return view('trainer.trainings.edit', compact('training'));
+    }
+
+    public function update(UpdateTrainingRequest $request, Training $training)
+    {
+        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të editojë stërvitje.');
+        $this->authorizeTeam($training->team_id);
+        $data = $request->validated();
+        if ($training->attendance_finalized) {
+            unset($data['scheduled_at']);
+        }
+        $training->update($data);
+        return redirect()->route('trainer.trainings.show', $training)->with('success', 'Stërvitja u përditësua.');
+    }
+
+    public function destroy(Training $training)
+    {
+        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të fshijë stërvitje.');
+        $this->authorizeTeam($training->team_id);
+        $training->delete();
+        return redirect()->route('trainer.trainings.index')->with('success', 'Stërvitja u fshi.');
+    }
+
+    public function attendance(Training $training)
+    {
+        $this->authorizeTeam($training->team_id);
+        $training->load(['attendances.player.user', 'team']);
+        return view('trainer.trainings.attendance', compact('training'));
+    }
+
+    public function saveAttendance(\Illuminate\Http\Request $request, Training $training)
+    {
+        $this->authorizeTeam($training->team_id);
+        foreach ($request->attendance ?? [] as $playerId => $data) {
+            $this->attendanceService->confirmAttendance(
+                $training->id, $playerId,
+                $data['status'] ?? 'unconfirmed',
+                $data['reason'] ?? null
+            );
+        }
+        $training->update(['attendance_finalized' => true]);
+        return redirect()->route('trainer.trainings.show', $training)->with('success', 'Prezenca u ruajt me sukses.');
+    }
+
+    public function updateAttendance(\Illuminate\Http\Request $request, Training $training)
+    {
+        $this->authorizeTeam($training->team_id);
+        foreach ($request->attendance ?? [] as $playerId => $data) {
+            $this->attendanceService->confirmAttendance(
+                $training->id, $playerId,
+                $data['status'] ?? 'unconfirmed',
+                $data['reason'] ?? null
+            );
+        }
+        return redirect()->route('trainer.trainings.show', $training)->with('success', 'Prezenca u përditësua.');
+    }
+
+    private function authorizeTeam(int $teamId): void
+    {
+        $team = $this->trainerTeam();
+        abort_if($team->id !== $teamId, 403);
+    }
+}

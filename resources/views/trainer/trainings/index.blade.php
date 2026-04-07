@@ -1,0 +1,70 @@
+@extends('layouts.trainer')
+@section('title', 'Stërvitjet')
+@section('content')
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h1 class="text-2xl font-bold" style="color:#1a1a1a">Stërvitjet</h1>
+        <p class="text-sm" style="color:#6b6b6b">{{ $team->name }}</p>
+    </div>
+    @if(auth()->user()->role !== 'assistant_trainer')
+    <a href="{{ route('trainer.trainings.create') }}" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">+ Shto Stërvitje</a>
+    @endif
+</div>
+
+@if(session('success'))
+<div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
+@endif
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+        <thead><tr style="background:#f8f8f8;border-bottom:1px solid #eee">
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Data & Ora</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Lloji</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Fusha</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Kohëzgjatja</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Prezenca</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Veprimet</th>
+        </tr></thead>
+        <tbody>
+            @php
+                $typeLabels = ['tactical'=>'Taktike','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'Rregullt'];
+                $typeColors = ['tactical'=>'#185fa5','physical'=>'#f5a623','recovery'=>'#1a9e5c','regular'=>'#6b6b6b'];
+            @endphp
+            @forelse($trainings as $t)
+            <tr class="border-b hover:bg-gray-50">
+                <td class="px-4 py-3">
+                    <div class="font-medium" style="color:#1a1a1a">{{ $t->scheduled_at->format('d M Y') }}</div>
+                    <div class="text-xs" style="color:#6b6b6b">{{ $t->scheduled_at->format('H:i') }}</div>
+                </td>
+                <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded-full text-xs text-white" style="background:{{ $typeColors[$t->type] ?? '#6b6b6b' }}">
+                        {{ $typeLabels[$t->type] ?? $t->type }}
+                    </span>
+                </td>
+                <td class="px-4 py-3" style="color:#6b6b6b">{{ $t->field ?? '—' }}</td>
+                <td class="px-4 py-3" style="color:#6b6b6b">{{ $t->duration_minutes }} min</td>
+                <td class="px-4 py-3">
+                    <span class="text-sm font-medium" style="color:#1a9e5c">{{ $t->present_count }}</span>
+                    <span style="color:#6b6b6b">/{{ $t->attendances_count }}</span>
+                </td>
+                <td class="px-4 py-3">
+                    <div class="flex gap-2">
+                        <a href="{{ route('trainer.trainings.show', $t) }}"
+                           class="text-xs px-3 py-1 rounded"
+                           style="background:#e8f7f0;color:#1a9e5c">Shiko</a>
+                        @if(!$t->attendance_finalized && now()->gte($t->scheduled_at))
+                        <a href="{{ route('trainer.trainings.show', $t) }}"
+                           class="text-xs px-3 py-1 rounded font-medium"
+                           style="background:#fff8e6;color:#f5a623">Regjistro</a>
+                        @endif
+                    </div>
+                </td>
+            </tr>
+            @empty
+            <tr><td colspan="6" class="px-4 py-8 text-center text-sm" style="color:#6b6b6b">Nuk ka stërvitje.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+    <div class="px-4 py-4">{{ $trainings->links() }}</div>
+</div>
+@endsection

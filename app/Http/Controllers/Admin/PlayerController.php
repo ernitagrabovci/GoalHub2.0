@@ -1,0 +1,282 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StorePlayerRequest;
+use App\Http\Requests\Admin\UpdatePlayerRequest;
+use App\Models\Injury;
+use App\Models\MatchPlayerStat;
+use App\Models\MembershipFee;
+use App\Models\Notification;
+use App\Models\Player;
+use App\Models\PlayerRating;
+use App\Models\Team;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+class PlayerController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Player::with(['user', 'team'])
+            ->when($request->team_id,      fn($q) => $q->where('team_id', $request->team_id))
+            ->when($request->position,     fn($q) => $q->where('position', $request->position))
+            ->when($request->health_status,fn($q) => $q->where('health_status', $request->health_status))
+            ->when($request->search,       fn($q) => $q->whereHas('user',
+                fn($u) => $u->where('name', 'like', '%'.$request->search.'%')
+                    ->orWhere('email', 'like', '%'.$request->search.'%')
+            ));
+
+        $players = $query->orderBy('created_at', 'desc')->paginate(20)->withQueryString();
+        $teams   = Team::orderBy('name')->get();
+        $stats   = $this->buildStats();
+
+        return view('admin.players.index', compact('players', 'teams', 'stats'));
+    }
+
+    public function create()
+    {
+        $teams = Team::orderBy('name')->get();
+        $stats = $this->buildStats();
+        return view('admin.players.create', compact('teams', 'stats'));
+    }
+
+    public function store(StorePlayerRequest $request)
+    {
+        $player = null;
+
+        DB::transaction(function () use ($request, &$player) {
+            $user = User::create([
+                'name'     => $request->name,
+                'email'    => $request->email,
+                'password' => Hash::make($request->password),
+                'role'     => 'player',
+            ]);
+
+            $player = Player::create([
+                'user_id'        => $user->id,
+                'team_id'        => $request->team_id,
+                'jersey_number'  => $request->jersey_number,
+                'position'       => $request->position,
+                'date_of_birth'  => $request->date_of_birth,
+                'nationality'    => $request->nationality ?? 'Kosovar',
+                'contract_start' => $request->contract_start,
+                'contract_end'   => $request->contract_end,
+                'ffk_license'    => $request->ffk_license,
+                'contract_type'  => $request->contract_type,
+                'monthly_amount' => $request->monthly_amount,
+            ]);
+
+            // Auto-create fee for current month
+            if ($request->monthly_amount > 0) {
+                MembershipFee::create([
+                    'player_id'  => $player->id,
+                    'month'      => now()->startOfMonth(),
+                    'amount'     => $request->monthly_amount,
+                    'discount'   => 0,
+                    'due_date'   => now()->startOfMonth()->addDays(25),
+                    'status'     => 'unpaid',
+                ]);
+            }
+        });
+
+        // Njofto Financierin dhe Trajnerin
+        $recipients = User::whereIn('role', ['financier', 'trainer'])->get();
+        foreach ($recipients as $recipient) {
+            Notification::create([
+                'user_id' => $recipient->id,
+                'type'    => 'player_registered',
+                'source'  => 'admin',
+                'title'   => "Lojtar i ri u regjistrua: {$request->name}",
+                'body'    => $recipient->role === 'financier'
+                    ? "Lojtari {$request->name} u shtua. Cakto kuotën mujore te Financat."
+                    : "Lojtari {$request->name} u shtua në ekip.",
+            ]);
+        }
+
+        return redirect()->route('admin.players.index')->with('success', 'Lojtari u shtua me sukses.');
+    }
+
+    public function show(Player $player)
+    {
+        $player->load(['user', 'team', 'injuries' => fn($q) => $q->latest(),
+            'ratings' => fn($q) => $q->latest(), 'fees']);
+        $stats = $this->buildStats();
+
+        // Attendance rate
+        $totalTrainings  = $player->team
+            ? \App\Models\Training::where('team_id', $player->team_id)->count()
+            : 0;
+        $attended = $player->attendances()->where('status', 'present')->count();
+        $attendancePct = $totalTrainings > 0 ? round($attended / $totalTrainings * 100) : 0;
+
+        // Match stats
+        $matchStats = MatchPlayerStat::where('player_id', $player->id)
+            ->selectRaw('SUM(goals) as goals, SUM(assists) as assists,
+                         SUM(minutes_played) as minutes, SUM(yellow_cards) as yellow,
+                         SUM(red_cards) as red, COUNT(*) as matches')
+            ->first();
+
+        return view('admin.players.show', compact('player', 'stats', 'attendancePct', 'matchStats'));
+    }
+
+    public function edit(Player $player)
+    {
+        $player->load('user');
+        $teams = Team::orderBy('name')->get();
+        $stats = $this->buildStats();
+        return view('admin.players.edit', compact('player', 'teams', 'stats'));
+    }
+
+    public function update(UpdatePlayerRequest $request, Player $player)
+    {
+        DB::transaction(function () use ($request, $player) {
+            $player->user->update([
+                'name'  => $request->name,
+                'email' => $request->email,
+            ]);
+            $player->update([
+                'team_id'        => $request->team_id,
+                'jersey_number'  => $request->jersey_number,
+                'position'       => $request->position,
+                'date_of_birth'  => $request->date_of_birth,
+                'nationality'    => $request->nationality,
+                'contract_start' => $request->contract_start,
+                'contract_end'   => $request->contract_end,
+                'ffk_license'    => $request->ffk_license,
+                'health_status'  => $request->health_status ?? $player->health_status,
+            ]);
+        });
+
+        return redirect()->route('admin.players.show', $player)->with('success', 'Lojtari u përditësua.');
+    }
+
+    public function destroy(Player $player)
+    {
+        $player->user->delete();
+        return redirect()->route('admin.players.index')->with('success', 'Lojtari u fshi.');
+    }
+
+    public function updateHealth(Request $request, Player $player)
+    {
+        $request->validate(['health_status' => ['required', 'in:active,injured,rehabilitation,suspended']]);
+        $player->update(['health_status' => $request->health_status]);
+        return back()->with('success', 'Statusi u përditësua.');
+    }
+
+    public function medical()
+    {
+        $stats = $this->buildStats();
+        $injured = Player::with(['user', 'team', 'injuries' => fn($q) => $q->latest()->limit(1)])
+            ->whereIn('health_status', ['injured', 'rehabilitation', 'suspended'])
+            ->get();
+        $recentInjuries = Injury::with(['player.user', 'player.team'])
+            ->latest('injury_date')->limit(20)->get();
+        $teams = Team::orderBy('name')->get();
+        return view('admin.players.medical', compact('stats', 'injured', 'recentInjuries', 'teams'));
+    }
+
+    public function storeInjury(Request $request, Player $player)
+    {
+        $request->validate([
+            'injury_type'      => ['required', 'string', 'max:200'],
+            'occurred_during'  => ['required', 'in:training,match,other'],
+            'injury_date'      => ['required', 'date'],
+            'expected_return'  => ['nullable', 'date', 'after:injury_date'],
+            'status'           => ['required', 'in:injured,rehabilitation,recovered'],
+            'description'      => ['nullable', 'string'],
+        ]);
+
+        Injury::create([
+            'player_id'       => $player->id,
+            'injury_type'     => $request->injury_type,
+            'occurred_during' => $request->occurred_during,
+            'injury_date'     => $request->injury_date,
+            'expected_return' => $request->expected_return,
+            'status'          => $request->status,
+            'description'     => $request->description,
+            'notify_admin'    => true,
+        ]);
+
+        if ($request->status !== 'recovered') {
+            $player->update(['health_status' => $request->status]);
+        }
+
+        return back()->with('success', "Lëndimi i {$player->user->name} u regjistrua.");
+    }
+
+    public function statistics()
+    {
+        $stats   = $this->buildStats();
+        $teams   = Team::orderBy('name')->get();
+        $players = Player::with(['user', 'team'])
+            ->when(request('team_id'), fn($q) => $q->where('team_id', request('team_id')))
+            ->get()
+            ->map(function ($p) {
+                $ms = MatchPlayerStat::where('player_id', $p->id)
+                    ->selectRaw('COUNT(*) as matches, SUM(goals) as goals, SUM(assists) as assists,
+                                 SUM(minutes_played) as minutes, SUM(yellow_cards) as yellow,
+                                 SUM(red_cards) as red')
+                    ->first();
+                $p->ms = $ms;
+                return $p;
+            })
+            ->sortByDesc(fn($p) => $p->ms->goals ?? 0);
+
+        return view('admin.players.statistics', compact('stats', 'teams', 'players'));
+    }
+
+    public function ratings()
+    {
+        $stats   = $this->buildStats();
+        $teams   = Team::orderBy('name')->get();
+        $players = Player::with(['user', 'team',
+            'ratings' => fn($q) => $q->latest('rated_at')->limit(1)])
+            ->when(request('team_id'), fn($q) => $q->where('team_id', request('team_id')))
+            ->get();
+        $allPlayers = Player::with('user')->orderBy('user_id')->get();
+
+        return view('admin.players.ratings', compact('stats', 'teams', 'players', 'allPlayers'));
+    }
+
+    public function storeRating(Request $request, Player $player)
+    {
+        $request->validate([
+            'technique'   => ['required', 'numeric', 'min:1', 'max:10'],
+            'physical'    => ['required', 'numeric', 'min:1', 'max:10'],
+            'tactics'     => ['required', 'numeric', 'min:1', 'max:10'],
+            'consistency' => ['required', 'numeric', 'min:1', 'max:10'],
+            'teamwork'    => ['required', 'numeric', 'min:1', 'max:10'],
+            'comment'     => ['nullable', 'string'],
+            'rated_at'    => ['required', 'date'],
+        ]);
+
+        PlayerRating::create([
+            'player_id'   => $player->id,
+            'trainer_id'  => auth()->id(),
+            'technique'   => $request->technique,
+            'physical'    => $request->physical,
+            'tactics'     => $request->tactics,
+            'consistency' => $request->consistency,
+            'teamwork'    => $request->teamwork,
+            'comment'     => $request->comment,
+            'rated_at'    => $request->rated_at,
+        ]);
+
+        return back()->with('success', "Vlerësimi i {$player->user->name} u ruajt.");
+    }
+
+    private function buildStats(): array
+    {
+        return [
+            'total'          => Player::count(),
+            'active'         => Player::where('health_status', 'active')->count(),
+            'injured'        => Player::where('health_status', 'injured')->count(),
+            'rehabilitation' => Player::where('health_status', 'rehabilitation')->count(),
+            'suspended'      => Player::where('health_status', 'suspended')->count(),
+        ];
+    }
+}

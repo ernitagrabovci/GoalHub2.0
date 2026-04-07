@@ -1,0 +1,573 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:680px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.sbadge{margin-left:auto;background:#e24b4a;color:#fff;font-size:9px;border-radius:20px;padding:1px 5px;font-weight:500;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.btn-sm:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#1a9e5c;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.notif-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:opacity .15s;}
+.notif-row:hover{opacity:.8;}
+.notif-row:last-child{border-bottom:none;}
+.notif-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.notif-text{font-size:12px;color:var(--color-text-secondary);flex:1;line-height:1.5;}
+.notif-time{font-size:10px;color:var(--color-text-tertiary);white-space:nowrap;}
+.chat-area{display:flex;flex-direction:column;gap:6px;padding:4px 0;min-height:180px;}
+.msg{padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;max-width:78%;line-height:1.5;}
+.msg.me{background:#1a9e5c18;color:#0d6b3e;align-self:flex-end;}
+.msg.other{background:var(--color-background-secondary);color:var(--color-text-primary);align-self:flex-start;}
+.msg .who{font-size:10px;font-weight:500;margin-bottom:2px;color:var(--color-text-tertiary);}
+.msg .time{font-size:9.5px;color:var(--color-text-tertiary);margin-top:3px;text-align:right;}
+.msg-input{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary);}
+.msg-input input{flex:1;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.msg-input input:focus{outline:none;border-color:#1a9e5c;}
+.kanal-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);cursor:pointer;transition:all .15s;border:0.5px solid transparent;}
+.kanal-item:hover{background:var(--color-background-secondary);}
+.kanal-item.active{background:#1a9e5c08;border-color:#1a9e5c44;}
+.email-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.email-row:last-child{border-bottom:none;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:380px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+.unread{font-weight:500;color:var(--color-text-primary);}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button><button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button><button class="ntab">Ekipet</button>
+  <button class="ntab">Lojtarët</button><button class="ntab">Financat</button>
+  <button class="ntab active">Komunikimet</button><button class="ntab">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Komunikimet</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('njoftimet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5a4 4 0 014 4v2l1 1.5H2l1-1.5v-2a4 4 0 014-4zM5 9.5a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Njoftimet <span class="sbadge">5</span>
+  </button>
+  <button class="sitem" onclick="showPage('mesazhet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 2h9a1 1 0 011 1v5a1 1 0 01-1 1H5l-3 2V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2"/></svg>
+    Mesazhet direkte <span class="sbadge" style="background:#3b8bd418;color:#0c447c;">3</span>
+  </button>
+  <button class="sitem" onclick="showPage('kanalet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Kanalet e ekipit
+  </button>
+  <button class="sitem" onclick="showPage('emailet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 4.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2"/></svg>
+    Emailet automatike
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Raportet</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Cilësimet</button>
+</div>
+
+<div class="content">
+
+<!-- ═══ 1. NJOFTIMET ══════════════════════════════════════════════════ -->
+<div class="page active" id="page-njoftimet">
+  <div class="phead">
+    <div><div class="ptitle">Njoftimet</div><div class="psub">Dërgo njoftime tek lojtarët, prindërit dhe stafi</div></div>
+    <button class="btn" onclick="openModal('modal-notif')">+ Njoftim i ri</button>
+  </div>
+
+  <div class="three">
+    <div class="scard"><div class="slabel">Dërguar sot</div><div class="sval">8</div></div>
+    <div class="scard"><div class="slabel">Të palexuara</div><div class="sval" style="color:#e24b4a;">5</div></div>
+    <div class="scard"><div class="slabel">Gjithsej këtë muaj</div><div class="sval">47</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Njoftimet e fundit</span><button class="btn-sm" onclick="markAllRead()">Shëno të gjitha si të lexuara</button></div>
+      <div class="cardb" id="notif-list"></div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Historia e njoftimeve</span>
+        <select style="font-size:11px;padding:4px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);" onchange="filterNotifs(this.value)">
+          <option value="">Të gjitha</option>
+          <option value="klubi">Gjithë klubi</option>
+          <option value="ekipi">Ekip specifik</option>
+          <option value="roli">Rol specifik</option>
+        </select>
+      </div>
+      <div class="cardb" id="notif-history"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2. MESAZHET DIREKTE ══════════════════════════════════════════ -->
+<div class="page" id="page-mesazhet">
+  <div class="phead">
+    <div><div class="ptitle">Mesazhet direkte</div><div class="psub">Biseda private mes përdoruesve</div></div>
+    <button class="btn" onclick="openModal('modal-msg-new')">+ Mesazh i ri</button>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Bisedat</span></div>
+      <div class="cardb" style="padding:8px;">
+        <div id="conv-list"></div>
+      </div>
+    </div>
+    <div class="card" id="chat-card">
+      <div class="cardh" id="chat-header"><span class="cht">Zgjidh një bisedë</span></div>
+      <div style="padding:12px 14px;">
+        <div class="chat-area" id="chat-area">
+          <div style="text-align:center;color:var(--color-text-tertiary);font-size:12px;padding:20px 0;">Zgjidh një bisedë nga lista</div>
+        </div>
+        <div class="msg-input" id="msg-input-area" style="display:none;">
+          <input type="text" id="chat-input" placeholder="Shkruaj mesazh..." onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="btn" onclick="sendMsg()">Dërgo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3. KANALET E EKIPIT ══════════════════════════════════════════ -->
+<div class="page" id="page-kanalet">
+  <div class="phead">
+    <div><div class="ptitle">Kanalet e ekipit</div><div class="psub">Komunikimi i brendshëm i secilit ekip</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Kanalet aktive</span></div>
+      <div class="cardb" style="padding:8px;" id="kanal-list"></div>
+    </div>
+    <div class="card">
+      <div class="cardh" id="kanal-header"><span class="cht">Zgjidh një kanal</span></div>
+      <div style="padding:12px 14px;">
+        <div class="chat-area" id="kanal-area">
+          <div style="text-align:center;color:var(--color-text-tertiary);font-size:12px;padding:20px 0;">Zgjidh kanalin nga lista</div>
+        </div>
+        <div class="msg-input" id="kanal-input-area" style="display:none;">
+          <input type="text" id="kanal-input" placeholder="Shkruaj tek ekipi..." onkeydown="if(event.key==='Enter')sendKanal()">
+          <button class="btn" onclick="sendKanal()">Dërgo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4. EMAILET AUTOMATIKE ════════════════════════════════════════ -->
+<div class="page" id="page-emailet">
+  <div class="phead">
+    <div><div class="ptitle">Emailet automatike</div><div class="psub">Historia dhe cilësimet e emaileve të sistemit</div></div>
+  </div>
+  <div class="three">
+    <div class="scard"><div class="slabel">Dërguar sot</div><div class="sval">12</div></div>
+    <div class="scard"><div class="slabel">Këtë muaj</div><div class="sval">148</div></div>
+    <div class="scard"><div class="slabel">Shkalla e hapjes</div><div class="sval">74<span style="font-size:14px;">%</span></div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Llojet e emaileve automatike</span></div>
+      <div class="cardb" id="email-types"></div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Emailet e dërguara së fundmi</span></div>
+      <div class="cardb" id="email-history"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL: Njoftim i ri -->
+<div class="modal-bg" id="modal-notif">
+  <div class="modal">
+    <h3>Krijo njoftim të ri</h3>
+    <div class="field"><label>Dërgo tek *</label>
+      <select id="notif-to">
+        <option value="klubi">Gjithë klubi (të gjitha rolet)</option>
+        <option value="ekipi">Ekip specifik</option>
+        <option value="roli">Rol specifik</option>
+        <option value="trajneret">Trajnerët</option>
+        <option value="prinderit">Prindërit</option>
+        <option value="lojtaret">Të gjithë lojtarët</option>
+      </select>
+    </div>
+    <div class="field" id="notif-team-field" style="display:none;"><label>Zgjidh ekipin</label>
+      <select><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option><option>U-13</option></select>
+    </div>
+    <div class="field"><label>Titulli *</label><input type="text" id="notif-title" placeholder="p.sh. Ndeshja e shtunës — informacion i rëndësishëm"></div>
+    <div class="field" style="margin-bottom:0;"><label>Mesazhi *</label>
+      <textarea id="notif-msg" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:80px;" placeholder="Shkruaj mesazhin e njoftimit..."></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-notif')">Anulo</button>
+      <button class="btn" onclick="sendNotif()">Dërgo njoftimin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Mesazh i ri -->
+<div class="modal-bg" id="modal-msg-new">
+  <div class="modal">
+    <h3>Mesazh i ri</h3>
+    <div class="field"><label>Dërgo tek *</label>
+      <select id="msg-to">
+        <option>Rexhep Hyseni (Trajner)</option>
+        <option>Ardit Llapashtica (Lojtar)</option>
+        <option>Besnik Gashi (Prind)</option>
+        <option>Fatmir Krasniqi (Financier)</option>
+        <option>Mergim Berisha (Lojtar)</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Mesazhi *</label>
+      <textarea id="msg-new-text" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:80px;" placeholder="Shkruaj mesazhin..."></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-msg-new')">Anulo</button>
+      <button class="btn" onclick="startConv()">Fillo bisedën</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var notifications = [
+  {id:1, title:'Ndeshja e shtunës — transporti', msg:'Autobusi niset nga stadiumi në orën 13:00. Të gjithë lojtarët duhet të jenë prezent.', to:'Ekipi i Parë', time:'Sot 09:30', read:false, dot:'#1a9e5c', type:'ekipi'},
+  {id:2, title:'Kuota e marsit — kujtesë', msg:'Kuota e muajit Mars ende nuk është paguar. Ju lutemi kryeni pagesën deri më 31 Mars.', to:'Lojtarët me vonesa', time:'Sot 08:00', read:false, dot:'#e24b4a', type:'roli'},
+  {id:3, title:'Stërvitja e sotme — ndryshim ore', msg:'Stërvitja e sotme fillon në orën 18:00 (jo 17:00). Fusha A.', to:'Gjithë klubi', time:'Dje 19:45', read:false, dot:'#f5a623', type:'klubi'},
+  {id:4, title:'Lëndimi i M. Berisha', msg:'Mergim Berisha u lëndua gjatë stërvitjes. Pret ekzaminimin mjekësor.', to:'Stafi teknik', time:'Dje 17:00', read:true, dot:'#e24b4a', type:'roli'},
+  {id:5, title:'Mirë se vini në GoalHub!', msg:'Platforma është aktivizuar me sukses për FC Prishtina. Filloni duke eksploruar modulet.', to:'Gjithë klubi', time:'2 ditë', read:true, dot:'#1a9e5c', type:'klubi'},
+  {id:6, title:'Sezoni 2024/25 u aktivizua', msg:'Sezoni i ri sportiv ka filluar zyrtarisht. Të gjitha ekipet janë aktive.', to:'Gjithë klubi', time:'1 javë', read:true, dot:'#3b8bd4', type:'klubi'},
+];
+
+var conversations = [
+  {id:1, name:'Rexhep Hyseni', role:'Trajner', ini:'RH', bg:'#1a9e5c22', tc:'#1a9e5c', last:'Mirë, do të jem prezent.', time:'Sot 10:15', unread:0,
+    msgs:[
+      {who:'RH', name:'Rexhep Hyseni', text:'Mirëmëngjes! A e keni parë programin e javës?', me:false, time:'09:45'},
+      {who:'AG', name:'Ti (Admin)', text:'Po, e pashë. Stërvitja e të enjtes zhvendoset në 18:00.', me:true, time:'09:52'},
+      {who:'RH', name:'Rexhep Hyseni', text:'Mirë, do të jem prezent.', me:false, time:'10:15'},
+    ]
+  },
+  {id:2, name:'Besnik Gashi', role:'Prind', ini:'BG', bg:'#3b8bd422', tc:'#185fa5', last:'Faleminderit për informacionin!', time:'Dje 16:30', unread:2,
+    msgs:[
+      {who:'BG', name:'Besnik Gashi', text:'Përshëndetje! Kur është ndeshja e ardhshme e U-17?', me:false, time:'16:00'},
+      {who:'AG', name:'Ti (Admin)', text:'Ndeshja është të shtunën, 22 Mars, ora 14:00 në stadiumin tonë.', me:true, time:'16:15'},
+      {who:'BG', name:'Besnik Gashi', text:'Faleminderit për informacionin!', me:false, time:'16:30'},
+    ]
+  },
+  {id:3, name:'Fatmir Krasniqi', role:'Financier', ini:'FK', bg:'#eeedfe', tc:'#3c3489', last:'Raporti u dërgua.', time:'Dje 11:00', unread:1,
+    msgs:[
+      {who:'AG', name:'Ti (Admin)', text:'Fatmir, a mund të dërgosh raportin financiar të shkurtit?', me:true, time:'10:30'},
+      {who:'FK', name:'Fatmir Krasniqi', text:'Raporti u dërgua.', me:false, time:'11:00'},
+    ]
+  },
+];
+
+var activeConvId = null;
+
+var kanalet = [
+  {id:1, name:'Ekipi i Parë', members:26, color:'#1a9e5c', msgs:[
+    {who:'RH', name:'Trajner Rexha', text:'Ndeshja ndaj Dritës — shllodhje sot, taktikë nesër 17:00!', me:false, time:'Sot 09:00'},
+    {who:'AL', name:'A. Llapashtica', text:'Gati trajner!', me:false, time:'Sot 09:05'},
+    {who:'DH', name:'D. Hyseni', text:'Unë gjithashtu.', me:false, time:'Sot 09:10'},
+    {who:'AG', name:'Ti (Admin)', text:'Mirë, transporti niset nga stadiumi në 13:00 të shtunës.', me:true, time:'Sot 09:30'},
+  ]},
+  {id:2, name:'U-21', members:20, color:'#185fa5', msgs:[
+    {who:'AB', name:'Trajner Berisha', text:'Stërvitja nesër fillon në 10:00. Praninë e detyrueshme!', me:false, time:'Dje 18:00'},
+    {who:'BM', name:'B. Morina', text:'Prezent!', me:false, time:'Dje 18:15'},
+  ]},
+  {id:3, name:'U-17', members:18, color:'#ba7517', msgs:[
+    {who:'BM2', name:'Trajner Morina', text:'Kuvendi i prindërve të premten në 19:00. Ju lutemi konfirmoni praninë.', me:false, time:'2 ditë'},
+  ]},
+  {id:4, name:'Stafi teknik', members:8, color:'#534ab7', msgs:[
+    {who:'AG', name:'Ti (Admin)', text:'Mbledhja e stafit të mërkurën në 12:00. Salla e konferencave.', me:true, time:'3 ditë'},
+    {who:'RH', name:'Trajner Rexha', text:'Konfirmuar.', me:false, time:'3 ditë'},
+  ]},
+];
+
+var activeKanalId = null;
+
+var emailTypes = [
+  {name:'Ftesa e regjistrimit', desc:'Dërgohet automatikisht pas krijimit të llogarisë.', status:'Aktive', count:24},
+  {name:'Kujtesa e pagesës', desc:'Dërgohet 3 ditë para afatit të kuotës.', status:'Aktive', count:18},
+  {name:'Njoftimi i ndeshjes', desc:'24 orë para çdo ndeshje — data, ora, vendi.', status:'Aktive', count:36},
+  {name:'Njoftimi i stërvitjes', desc:'12 orë para çdo stërvitjeje.', status:'Aktive', count:48},
+  {name:'Aprovimi i llogarisë', desc:'Pas aprovimit të kërkesës së regjistrimit.', status:'Aktive', count:12},
+  {name:'Refuzimi i llogarisë', desc:'Pas refuzimit të kërkesës me arsyen e refuzimit.', status:'Aktive', count:3},
+];
+
+var emailHistory = [
+  {to:'Ardit Llapashtica', type:'Njoftim ndeshje', time:'Sot 08:00', status:'Hapur'},
+  {to:'Besnik Gashi (Prind)', type:'Kujtesë pagese', time:'Sot 08:00', status:'Hapur'},
+  {to:'Mergim Berisha', type:'Kujtesë pagese', time:'Sot 08:00', status:'Pa hapur'},
+  {to:'Agon Geci', type:'Ftesë regjistrimi', time:'Dje 14:30', status:'Hapur'},
+  {to:'Gjithë klubi (94)', type:'Njoftim stërvitje', time:'Dje 10:00', status:'Hapur'},
+];
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s => s.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id === 'njoftimet') { renderNotifs(); renderNotifHistory(notifications); }
+  if(id === 'mesazhet') renderConversations();
+  if(id === 'kanalet') renderKanalet();
+  if(id === 'emailet') { renderEmailTypes(); renderEmailHistory(); }
+}
+
+function renderNotifs() {
+  var list = document.getElementById('notif-list');
+  var unread = notifications.filter(n => !n.read);
+  list.innerHTML = '';
+  unread.slice(0, 5).forEach(function(n) {
+    list.innerHTML += '<div class="notif-row" onclick="markRead(' + n.id + ')">' +
+      '<div class="notif-dot" style="background:' + n.dot + ';"></div>' +
+      '<div class="notif-text"><div class="unread">' + n.title + '</div>' +
+      '<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:1px;">' + n.to + ' · ' + n.time + '</div></div>' +
+      '<span class="pill pill-r" style="font-size:9px;">Palexuar</span></div>';
+  });
+  if(!unread.length) list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--color-text-tertiary);font-size:12px;">Të gjitha njoftimet janë lexuar</div>';
+}
+
+function renderNotifHistory(list) {
+  var h = document.getElementById('notif-history');
+  h.innerHTML = '';
+  list.forEach(function(n) {
+    var sc = n.read ? 'pill-gr' : 'pill-b';
+    h.innerHTML += '<div class="notif-row">' +
+      '<div class="notif-dot" style="background:' + n.dot + ';opacity:' + (n.read ? '.4' : '1') + ';"></div>' +
+      '<div class="notif-text" style="' + (n.read ? 'opacity:.7;' : '') + '">' +
+      '<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + n.title + '</div>' +
+      '<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:1px;">' + n.to + ' · ' + n.time + '</div></div>' +
+      '<span class="pill ' + sc + '">' + (n.read ? 'Lexuar' : 'Palexuar') + '</span></div>';
+  });
+}
+
+function filterNotifs(type) {
+  renderNotifHistory(type ? notifications.filter(n => n.type === type) : notifications);
+}
+
+function markRead(id) {
+  var n = notifications.find(x => x.id === id);
+  if(n) n.read = true;
+  renderNotifs();
+  renderNotifHistory(notifications);
+  toast('Njoftimi u shënua si i lexuar.');
+}
+
+function markAllRead() {
+  notifications.forEach(n => n.read = true);
+  renderNotifs();
+  renderNotifHistory(notifications);
+  toast('Të gjitha njoftimet u shënuan si të lexuara.');
+}
+
+function sendNotif() {
+  var title = document.getElementById('notif-title').value.trim();
+  var msg = document.getElementById('notif-msg').value.trim();
+  var to = document.getElementById('notif-to');
+  var toText = to.options[to.selectedIndex].text;
+  if(!title || !msg) { toast('Plotëso titullin dhe mesazhin!'); return; }
+  notifications.unshift({id: notifications.length+1, title, msg, to: toText, time: 'Tani', read: false, dot: '#1a9e5c', type: document.getElementById('notif-to').value});
+  closeModal('modal-notif');
+  document.getElementById('notif-title').value = '';
+  document.getElementById('notif-msg').value = '';
+  renderNotifs();
+  renderNotifHistory(notifications);
+  toast('Njoftimi u dërgua tek: ' + toText);
+}
+
+function renderConversations() {
+  var list = document.getElementById('conv-list');
+  list.innerHTML = '';
+  conversations.forEach(function(c) {
+    list.innerHTML += '<div class="kanal-item' + (c.id === activeConvId ? ' active' : '') + '" onclick="openConv(' + c.id + ')">' +
+      '<div style="width:32px;height:32px;border-radius:50%;background:' + c.bg + ';color:' + c.tc + ';font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + c.ini + '</div>' +
+      '<div style="flex:1;min-width:0;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+      '<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + c.name + '</span>' +
+      '<span style="font-size:10px;color:var(--color-text-tertiary);">' + c.time + '</span></div>' +
+      '<div style="font-size:11px;color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.last + '</div></div>' +
+      (c.unread > 0 ? '<span style="background:#e24b4a;color:#fff;font-size:9px;font-weight:500;border-radius:20px;padding:1px 6px;flex-shrink:0;">' + c.unread + '</span>' : '') +
+      '</div>';
+  });
+}
+
+function openConv(id) {
+  activeConvId = id;
+  var c = conversations.find(x => x.id === id);
+  c.unread = 0;
+  document.getElementById('chat-header').innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><div style="width:26px;height:26px;border-radius:50%;background:' + c.bg + ';color:' + c.tc + ';font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;">' + c.ini + '</div><span class="cht">' + c.name + '</span><span style="font-size:10px;color:var(--color-text-tertiary);">' + c.role + '</span></div>';
+  var area = document.getElementById('chat-area');
+  area.innerHTML = '';
+  c.msgs.forEach(function(m) {
+    area.innerHTML += '<div class="msg ' + (m.me ? 'me' : 'other') + '">' +
+      (!m.me ? '<div class="who">' + m.name + '</div>' : '') +
+      m.text + '<div class="time">' + m.time + '</div></div>';
+  });
+  document.getElementById('msg-input-area').style.display = 'flex';
+  renderConversations();
+}
+
+function sendMsg() {
+  var inp = document.getElementById('chat-input');
+  var txt = inp.value.trim();
+  if(!txt || !activeConvId) return;
+  var c = conversations.find(x => x.id === activeConvId);
+  var now = 'Tani';
+  c.msgs.push({who:'AG', name:'Ti (Admin)', text:txt, me:true, time:now});
+  c.last = txt;
+  c.time = now;
+  inp.value = '';
+  openConv(activeConvId);
+}
+
+function startConv() {
+  var to = document.getElementById('msg-to');
+  var name = to.options[to.selectedIndex].text.split(' (')[0];
+  var msg = document.getElementById('msg-new-text').value.trim();
+  if(!msg) { toast('Shkruaj mesazhin!'); return; }
+  closeModal('modal-msg-new');
+  document.getElementById('msg-new-text').value = '';
+  toast('Biseda me ' + name + ' filloi!');
+  showPage('mesazhet', document.querySelectorAll('.sitem')[1]);
+}
+
+function renderKanalet() {
+  var list = document.getElementById('kanal-list');
+  list.innerHTML = '';
+  kanalet.forEach(function(k) {
+    list.innerHTML += '<div class="kanal-item' + (k.id === activeKanalId ? ' active' : '') + '" onclick="openKanal(' + k.id + ')" style="border-left:3px solid ' + k.color + ';border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;">' +
+      '<div style="flex:1;">' +
+      '<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + k.name + '</div>' +
+      '<div style="font-size:10px;color:var(--color-text-tertiary);">' + k.members + ' anëtarë</div></div>' +
+      '<span style="font-size:10px;color:var(--color-text-tertiary);">' + k.msgs[k.msgs.length-1].time + '</span>' +
+      '</div>';
+  });
+  if(kanalet.length) openKanal(kanalet[0].id);
+}
+
+function openKanal(id) {
+  activeKanalId = id;
+  var k = kanalet.find(x => x.id === id);
+  document.getElementById('kanal-header').innerHTML = '<span class="cht" style="border-left:3px solid ' + k.color + ';padding-left:8px;">' + k.name + '</span><span style="font-size:11px;color:var(--color-text-tertiary);">' + k.members + ' anëtarë</span>';
+  var area = document.getElementById('kanal-area');
+  area.innerHTML = '';
+  k.msgs.forEach(function(m) {
+    area.innerHTML += '<div class="msg ' + (m.me ? 'me' : 'other') + '">' +
+      (!m.me ? '<div class="who">' + m.name + '</div>' : '') +
+      m.text + '<div class="time">' + m.time + '</div></div>';
+  });
+  document.getElementById('kanal-input-area').style.display = 'flex';
+  renderKanalet();
+}
+
+function sendKanal() {
+  var inp = document.getElementById('kanal-input');
+  var txt = inp.value.trim();
+  if(!txt || !activeKanalId) return;
+  var k = kanalet.find(x => x.id === activeKanalId);
+  k.msgs.push({who:'AG', name:'Ti (Admin)', text:txt, me:true, time:'Tani'});
+  inp.value = '';
+  openKanal(activeKanalId);
+}
+
+function renderEmailTypes() {
+  var c = document.getElementById('email-types');
+  c.innerHTML = emailTypes.map(function(e) {
+    return '<div class="email-row">' +
+      '<div style="flex:1;">' +
+      '<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + e.name + '</div>' +
+      '<div style="font-size:11px;color:var(--color-text-tertiary);">' + e.desc + '</div></div>' +
+      '<span class="pill pill-g" style="margin-right:8px;">' + e.status + '</span>' +
+      '<span style="font-size:11px;color:var(--color-text-secondary);font-weight:500;">' + e.count + '</span>' +
+      '</div>';
+  }).join('');
+}
+
+function renderEmailHistory() {
+  var c = document.getElementById('email-history');
+  c.innerHTML = emailHistory.map(function(e) {
+    var sc = e.status === 'Hapur' ? 'pill-g' : 'pill-gr';
+    return '<div class="email-row">' +
+      '<div style="flex:1;">' +
+      '<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + e.to + '</div>' +
+      '<div style="font-size:11px;color:var(--color-text-tertiary);">' + e.type + ' · ' + e.time + '</div></div>' +
+      '<span class="pill ' + sc + '">' + e.status + '</span></div>';
+  }).join('');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); }));
+function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); }
+
+document.getElementById('notif-to').addEventListener('change', function() {
+  document.getElementById('notif-team-field').style.display = this.value === 'ekipi' ? 'block' : 'none';
+});
+
+renderNotifs();
+renderNotifHistory(notifications);
+renderConversations();
+renderKanalet();
+renderEmailTypes();
+renderEmailHistory();
+</script>

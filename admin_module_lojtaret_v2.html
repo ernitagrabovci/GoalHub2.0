@@ -1,0 +1,675 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:700px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.btn-sm:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus{outline:none;border-color:#1a9e5c;}
+.field .hint{font-size:10px;color:var(--color-text-tertiary);margin-top:3px;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.info-row:last-child{border-bottom:none;}
+.info-label{font-size:11px;color:var(--color-text-secondary);}
+.info-val{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.utbl{width:100%;border-collapse:collapse;}
+.utbl th{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left;font-weight:500;background:var(--color-background-secondary);}
+.utbl td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:var(--color-background-secondary);cursor:pointer;}
+.utbl td.name{color:var(--color-text-primary);font-weight:500;}
+.uav{width:28px;height:28px;border-radius:50%;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.prog-bar{height:5px;border-radius:3px;background:var(--color-border-tertiary);}
+.prog-fill{height:5px;border-radius:3px;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:400px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.upload-box{border:1px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;cursor:pointer;background:var(--color-background-secondary);transition:all .15s;font-size:11px;color:var(--color-text-secondary);}
+.upload-box:hover{border-color:#1a9e5c;}
+.doc-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.doc-row:last-child{border-bottom:none;}
+.lend-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.lend-row:last-child{border-bottom:none;}
+.rating-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.rating-label{font-size:11px;color:var(--color-text-secondary);min-width:90px;}
+.step-prog{display:flex;gap:6px;margin-bottom:16px;}
+.step{flex:1;height:3px;border-radius:2px;background:var(--color-border-tertiary);}
+.step.done{background:#1a9e5c;}
+.step.active{background:#1a9e5c88;}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);}
+.filter-sel{padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button><button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button><button class="ntab">Ekipet</button>
+  <button class="ntab active">Lojtarët</button><button class="ntab">Financat</button>
+  <button class="ntab">Raportet</button><button class="ntab">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Lojtarët</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('regjistro',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11c0-2.5 2-4 4.5-4M9 7.5v4M11 9.5H9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Regjistro lojtar
+  </button>
+  <button class="sitem" onclick="showPage('lista',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Lista e lojtarëve
+  </button>
+  <button class="sitem" onclick="showPage('profili',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Profili i lojtarit
+  </button>
+  <button class="sitem" onclick="showPage('statistikat',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 11V7M5 11V4M8 11V6M11 11V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Statistikat
+  </button>
+  <button class="sitem" onclick="showPage('mjekesore',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4.5v4M4.5 6.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Kartela mjekësore
+  </button>
+  <button class="sitem" onclick="showPage('dokumentet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="1" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.5h5M4 6.5h5M4 8.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Dokumentet
+  </button>
+  <button class="sitem" onclick="showPage('vlereesimet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5l1.3 2.8 3 .4-2.2 2.1.5 3-2.6-1.4L3.9 9.8l.5-3L2.2 4.7l3-.4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    Vlerësimet
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Financat</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Raportet</button>
+</div>
+
+<div class="content">
+
+<!-- 1. REGJISTRO -->
+<div class="page active" id="page-regjistro">
+  <div class="phead">
+    <div><div class="ptitle">Regjistro lojtar të ri</div><div class="psub" id="reg-sub">Hapi 1 nga 3 — Të dhënat personale</div></div>
+  </div>
+  <div class="step-prog">
+    <div class="step done" id="s1"></div>
+    <div class="step active" id="s2"></div>
+    <div class="step" id="s3"></div>
+  </div>
+  <div id="reg-step-content">
+    <div id="step1">
+      <div class="two" style="align-items:start;gap:12px;">
+        <div class="card">
+          <div class="cardh"><span class="cht">Të dhënat personale</span></div>
+          <div class="cardb">
+            <div class="field-row">
+              <div class="field"><label>Emri *</label><input type="text" id="r-fname" placeholder="p.sh. Ardit"></div>
+              <div class="field"><label>Mbiemri *</label><input type="text" id="r-lname" placeholder="p.sh. Berisha"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Data e lindjes *</label><input type="date" id="r-bday"></div>
+              <div class="field"><label>Nacionaliteti</label><input type="text" id="r-nat" placeholder="p.sh. Kosovar"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="ardit@email.com"></div>
+              <div class="field"><label>Telefon</label><input type="tel" id="r-phone" placeholder="+383 44..."></div>
+            </div>
+            <div class="field" style="margin-bottom:0;"><label>Fotografia</label>
+              <div class="upload-box" onclick="toast('Foto e ngarkuar!')">Ngarko foton · PNG, JPG · Max 5MB</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cardh"><span class="cht">Të dhënat sportive</span></div>
+          <div class="cardb">
+            <div class="field-row">
+              <div class="field"><label>Numri i fanellës *</label><input type="number" id="r-nr" placeholder="p.sh. 10" min="1" max="99"></div>
+              <div class="field"><label>Pozicioni *</label>
+                <select id="r-pos"><option value="">-- Zgjidh --</option><option>PO</option><option>MB</option><option>ML</option><option>SU</option></select>
+              </div>
+            </div>
+            <div class="field"><label>Ekipi *</label>
+              <select id="r-team"><option value="">-- Zgjidh ekipin --</option><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option><option>U-13</option></select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Fillimi kontratës</label><input type="date" id="r-cs"></div>
+              <div class="field"><label>Mbarimi kontratës</label><input type="date" id="r-ce"></div>
+            </div>
+            <div class="field" style="margin-bottom:0;"><label>Nr. licencës / kartela federale</label>
+              <input type="text" id="r-lic" placeholder="p.sh. FFK-2024-0234">
+              <div class="hint">Lëhet bosh nëse nuk është licencuar ende</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn-o" onclick="showPage('lista',document.querySelectorAll('.sitem')[1])">Anulo</button>
+        <button class="btn" style="margin-left:auto;" onclick="regStep2()">Vazhdo → Dokumentet</button>
+      </div>
+    </div>
+    <div id="step2" style="display:none;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Dokumentet</span><span style="font-size:11px;color:var(--color-text-tertiary);">Opsional — mund të shtohen edhe më vonë</span></div>
+        <div class="cardb">
+          <div class="two" style="gap:10px;">
+            <div class="field"><label>Kontrata</label><div class="upload-box" onclick="toast('Kontrata u ngarkua!')">Ngarko PDF · Max 10MB</div></div>
+            <div class="field"><label>Kartela federale / licenca</label><div class="upload-box" onclick="toast('Kartela u ngarkua!')">Ngarko PDF/IMG</div></div>
+            <div class="field"><label>Pasaporta / Letërnjoftimi</label><div class="upload-box" onclick="toast('Dokumenti u ngarkua!')">Ngarko PDF/IMG</div></div>
+            <div class="field"><label>Çertifikata e lindjes</label><div class="upload-box" onclick="toast('Çertifikata u ngarkua!')">Ngarko PDF/IMG · Vetëm për të mitur</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn-o" onclick="regBack()">← Kthehu</button>
+        <button class="btn" style="margin-left:auto;" onclick="regStep3()">Vazhdo → Konfirmimi</button>
+      </div>
+    </div>
+    <div id="step3" style="display:none;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Konfirmo regjistrimin</span></div>
+        <div class="cardb" id="reg-confirm-content"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn-o" onclick="regBack2()">← Kthehu</button>
+        <button class="btn" style="margin-left:auto;" onclick="confirmReg()">Regjistro lojtarin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. LISTA -->
+<div class="page" id="page-lista">
+  <div class="phead">
+    <div><div class="ptitle">Lista e lojtarëve</div><div class="psub">67 lojtarë gjithsej</div></div>
+    <button class="btn" onclick="showPage('regjistro',document.querySelectorAll('.sitem')[0])">+ Regjistro lojtar</button>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Gjithsej</div><div class="sval" id="lc-total">67</div></div>
+    <div class="scard"><div class="slabel">Aktivë</div><div class="sval" id="lc-active" style="color:#1a9e5c;">61</div></div>
+    <div class="scard"><div class="slabel">Lënduar</div><div class="sval" id="lc-injured" style="color:#e24b4a;">4</div></div>
+    <div class="scard"><div class="slabel">Pezulluar</div><div class="sval" id="lc-suspended" style="color:#f5a623;">2</div></div>
+  </div>
+  <div class="card">
+    <div class="filter-bar">
+      <input type="text" id="l-search" placeholder="Kërko emër ose nr. fanelle..." oninput="filterPlayers()" style="flex:1;min-width:120px;padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;">
+      <select id="l-team" onchange="filterPlayers()" class="filter-sel"><option value="">Të gjitha ekipet</option><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option><option>U-13</option></select>
+      <select id="l-pos" onchange="filterPlayers()" class="filter-sel"><option value="">Të gjitha pozicionet</option><option>PO</option><option>MB</option><option>ML</option><option>SU</option></select>
+      <select id="l-status" onchange="filterPlayers()" class="filter-sel"><option value="">Të gjitha statuset</option><option>Aktiv</option><option>Lënduar</option><option>Pezulluar</option></select>
+    </div>
+    <table class="utbl"><thead><tr><th></th><th>Nr</th><th>Emri</th><th>Pozicioni</th><th>Ekipi</th><th>Statusi</th><th>Kontr. skadon</th><th></th></tr></thead>
+    <tbody id="players-tbody"></tbody></table>
+  </div>
+</div>
+
+<!-- 3. PROFILI -->
+<div class="page" id="page-profili">
+  <div class="phead"><div><div class="ptitle">Profili i lojtarit</div><div class="psub">Zgjidh lojtarin nga lista</div></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;" id="player-selector"></div>
+  <div id="profile-detail"></div>
+</div>
+
+<!-- 4. STATISTIKAT -->
+<div class="page" id="page-statistikat">
+  <div class="phead">
+    <div><div class="ptitle">Statistikat e lojtarëve</div><div class="psub">Sezoni 2024/25</div></div>
+    <select id="stat-filter" onchange="filterStats(this.value)" class="filter-sel"><option value="">Të gjitha ekipet</option><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option></select>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Statistikat individuale</span></div>
+    <div class="cardb"><table class="utbl"><thead><tr><th>Lojtari</th><th>Ekipi</th><th>Nd</th><th>Min</th><th>Gola</th><th>Asiste</th><th>KV</th><th>KK</th><th>Prani %</th><th>Vlerësimi</th></tr></thead><tbody id="stats-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- 5. KARTELA MJEKËSORE -->
+<div class="page" id="page-mjekesore">
+  <div class="phead">
+    <div><div class="ptitle">Kartela mjekësore</div><div class="psub">Statusi shëndetësor i lojtarëve</div></div>
+    <button class="btn" onclick="openModal('modal-lendim')">+ Regjistro lëndim</button>
+  </div>
+  <div class="three" style="margin-bottom:4px;">
+    <div class="scard"><div class="slabel">Aktivë</div><div class="sval" style="color:#1a9e5c;">61</div></div>
+    <div class="scard"><div class="slabel">Lënduar</div><div class="sval" style="color:#e24b4a;">4</div></div>
+    <div class="scard"><div class="slabel">Në rehabilitim</div><div class="sval" style="color:#f5a623;">2</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Lojtarët me probleme mjekësore</span></div>
+    <div class="cardb" id="medical-list"></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Historia e lëndimeve — Sezoni 2024/25</span></div>
+    <div class="cardb" id="injury-history"></div>
+  </div>
+</div>
+
+<!-- 6. DOKUMENTET — NDRYSHIMI 1: filtrat në të njëjtin rresht -->
+<div class="page" id="page-dokumentet">
+  <div class="phead">
+    <div><div class="ptitle">Dokumentet</div><div class="psub">Kontratat dhe dokumentet zyrtare të lojtarëve</div></div>
+  </div>
+  <div class="card">
+    <div class="filter-bar">
+      <select id="doc-player" onchange="loadDocs(this.value)" class="filter-sel" style="flex:1;">
+        <option value="">— Zgjidh lojtarin —</option>
+      </select>
+      <select id="doc-type" onchange="loadDocs(document.getElementById('doc-player').value)" class="filter-sel" style="flex:1;">
+        <option value="">Të gjitha llojet</option>
+        <option>Kontrata</option>
+        <option>Licenca</option>
+        <option>Pasaporta</option>
+        <option>Çertifikata</option>
+      </select>
+    </div>
+    <div class="cardb" id="docs-list">
+      <div style="text-align:center;padding:20px;color:var(--color-text-tertiary);font-size:12px;">Zgjidh lojtarin për të parë dokumentet</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. VLERËSIMET — NDRYSHIMI 2: step="0.1" për vlera dhjetore -->
+<div class="page" id="page-vlereesimet">
+  <div class="phead">
+    <div><div class="ptitle">Vlerësimet e trajnerit</div><div class="psub">Performanca individuale sipas kategorive</div></div>
+    <button class="btn" onclick="openModal('modal-vlersim')">+ Vlerësim i ri</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;" id="vl-selector"></div>
+  <div id="vl-detail"></div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL: Lëndim -->
+<div class="modal-bg" id="modal-lendim">
+  <div class="modal">
+    <h3>Regjistro lëndim</h3>
+    <div class="field"><label>Lojtari *</label><select id="inj-player"><option>Ardit Llapashtica</option><option>Mergim Berisha</option><option>Dren Hyseni</option></select></div>
+    <div class="field"><label>Lloji i lëndimit *</label><select><option>Lëndim muskuli</option><option>Thyerje</option><option>Çezim</option><option>Lëndim koke</option><option>Tjetër</option></select></div>
+    <div class="field-row">
+      <div class="field"><label>Data e lëndimit</label><input type="date"></div>
+      <div class="field"><label>Kthimi i pritshëm</label><input type="date" id="inj-return"></div>
+    </div>
+    <div class="field"><label>Statusi</label><select><option>Lënduar</option><option>Në rehabilitim</option></select></div>
+    <div class="field" style="margin-bottom:0;"><label>Shënime nga mjeku</label>
+      <textarea id="inj-notes" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:60px;" placeholder="Rekomandime..."></textarea>
+    </div>
+    <div class="mactions"><button class="btn-o" onclick="closeModal('modal-lendim')">Anulo</button><button class="btn" onclick="saveInjury()">Regjistro</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Vlerësim — NDRYSHIMI 2: step="0.1" -->
+<div class="modal-bg" id="modal-vlersim">
+  <div class="modal">
+    <h3>Vlerësim i ri</h3>
+    <div class="field"><label>Lojtari *</label>
+      <select id="vl-player"><option>Ardit Llapashtica</option><option>Mergim Berisha</option><option>Dren Hyseni</option><option>Fatmir Krasniqi</option></select>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div class="rating-bar">
+        <span class="rating-label">Teknika</span>
+        <input type="range" min="1" max="10" value="8.0" step="0.1" id="vl-teknika" oninput="document.getElementById('vl-teknika-v').textContent=parseFloat(this.value).toFixed(1)" style="flex:1;">
+        <span id="vl-teknika-v" style="font-size:12px;font-weight:500;min-width:30px;text-align:right;color:var(--color-text-primary);">8.0</span>
+      </div>
+      <div class="rating-bar">
+        <span class="rating-label">Fiziku</span>
+        <input type="range" min="1" max="10" value="7.5" step="0.1" id="vl-fiziku" oninput="document.getElementById('vl-fiziku-v').textContent=parseFloat(this.value).toFixed(1)" style="flex:1;">
+        <span id="vl-fiziku-v" style="font-size:12px;font-weight:500;min-width:30px;text-align:right;color:var(--color-text-primary);">7.5</span>
+      </div>
+      <div class="rating-bar">
+        <span class="rating-label">Taktikat</span>
+        <input type="range" min="1" max="10" value="7.2" step="0.1" id="vl-taktikat" oninput="document.getElementById('vl-taktikat-v').textContent=parseFloat(this.value).toFixed(1)" style="flex:1;">
+        <span id="vl-taktikat-v" style="font-size:12px;font-weight:500;min-width:30px;text-align:right;color:var(--color-text-primary);">7.2</span>
+      </div>
+      <div class="rating-bar">
+        <span class="rating-label">Qëndrueshmëria</span>
+        <input type="range" min="1" max="10" value="9.1" step="0.1" id="vl-qend" oninput="document.getElementById('vl-qend-v').textContent=parseFloat(this.value).toFixed(1)" style="flex:1;">
+        <span id="vl-qend-v" style="font-size:12px;font-weight:500;min-width:30px;text-align:right;color:var(--color-text-primary);">9.1</span>
+      </div>
+      <div class="rating-bar">
+        <span class="rating-label">Puna ekipore</span>
+        <input type="range" min="1" max="10" value="8.3" step="0.1" id="vl-puna" oninput="document.getElementById('vl-puna-v').textContent=parseFloat(this.value).toFixed(1)" style="flex:1;">
+        <span id="vl-puna-v" style="font-size:12px;font-weight:500;min-width:30px;text-align:right;color:var(--color-text-primary);">8.3</span>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Komenti i trajnerit</label>
+      <textarea id="vl-comment" style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:60px;" placeholder="Vërejtje dhe rekomandime..."></textarea>
+    </div>
+    <div class="mactions"><button class="btn-o" onclick="closeModal('modal-vlersim')">Anulo</button><button class="btn" onclick="saveVleresim()">Ruaj vlerësimin</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var players=[
+  {id:1,ini:'AL',name:'Ardit Llapashtica',nr:9,pos:'SU',team:'Ekipi i Parë',status:'Aktiv',bday:'12/06/2002',nat:'Kosovar',email:'ardit.l@fcprishtina.com',kontr:'30/06/2026',lic:'FFK-24-001',bg:'#f5a62322',tc:'#ba7517',nd:18,min:1440,gola:9,asist:4,kv:2,kk:0,prani:87,vlr:8.4},
+  {id:2,ini:'MB',name:'Mergim Berisha',nr:8,pos:'ML',team:'Ekipi i Parë',status:'Lënduar',bday:'05/03/2000',nat:'Kosovar',email:'mergim.b@fcprishtina.com',kontr:'30/06/2025',lic:'FFK-24-002',bg:'#3b8bd422',tc:'#185fa5',nd:16,min:1320,gola:3,asist:6,kv:4,kk:1,prani:72,vlr:7.9},
+  {id:3,ini:'DH',name:'Dren Hyseni',nr:5,pos:'MB',team:'Ekipi i Parë',status:'Aktiv',bday:'22/09/1999',nat:'Kosovar',email:'dren.h@fcprishtina.com',kontr:'30/06/2027',lic:'FFK-24-003',bg:'#1a9e5c22',tc:'#1a9e5c',nd:17,min:1530,gola:1,asist:2,kv:3,kk:0,prani:78,vlr:7.7},
+  {id:4,ini:'FK',name:'Fatmir Krasniqi',nr:1,pos:'PO',team:'Ekipi i Parë',status:'Aktiv',bday:'14/11/1998',nat:'Kosovar',email:'fatmir.k@fcprishtina.com',kontr:'30/06/2026',lic:'FFK-24-004',bg:'#eeedfe',tc:'#3c3489',nd:18,min:1620,gola:0,asist:0,kv:1,kk:0,prani:95,vlr:7.5},
+  {id:5,ini:'ES',name:'Endrit Shabani',nr:10,pos:'ML',team:'Ekipi i Parë',status:'Pezulluar',bday:'08/07/2001',nat:'Kosovar',email:'endrit.s@fcprishtina.com',kontr:'30/06/2025',lic:'FFK-24-005',bg:'#3b8bd422',tc:'#185fa5',nd:14,min:1100,gola:2,asist:5,kv:5,kk:1,prani:83,vlr:7.1},
+  {id:6,ini:'BM',name:'Besnik Morina',nr:11,pos:'SU',team:'U-21',status:'Aktiv',bday:'30/04/2004',nat:'Kosovar',email:'besnik.m@fcprishtina.com',kontr:'30/06/2026',lic:'FFK-24-006',bg:'#f5a62322',tc:'#ba7517',nd:15,min:1100,gola:7,asist:3,kv:2,kk:0,prani:88,vlr:7.3},
+  {id:7,ini:'AG',name:'Agon Geci',nr:7,pos:'ML',team:'U-17',status:'Aktiv',bday:'15/12/2007',nat:'Kosovar',email:'agon.g@gmail.com',kontr:'30/06/2025',lic:'',bg:'#3b8bd422',tc:'#185fa5',nd:12,min:880,gola:4,asist:2,kv:1,kk:0,prani:91,vlr:7.0},
+];
+
+var injuries=[
+  {player:'Mergim Berisha',type:'Lëndim muskuli të kërcirit',date:'10 Mars 2025',return:'05 Prill 2025',status:'Lënduar',note:'Pushim i plotë 3 javë.'},
+  {player:'Liridon Gashi',type:'Çezim i kyçit',date:'22 Shkurt 2025',return:'15 Mars 2025',status:'Rehabilitim',note:'Stërvitje e lehtë e lejuar.'},
+];
+
+var vleresimet=[
+  {player:'Ardit Llapashtica',teknika:8.8,fiziku:8.5,taktikat:8.0,qend:8.2,puna:9.0,comment:'Sulmues i lindur. Duhet të punojë tek goditjet me kokë.',date:'15 Mars 2025'},
+  {player:'Dren Hyseni',teknika:7.5,fiziku:8.0,taktikat:7.8,qend:8.5,puna:8.0,comment:'Mbrojtës solid. Pak i ngadaltë në ndeshjet e shpejta.',date:'15 Mars 2025'},
+  {player:'Fatmir Krasniqi',teknika:8.0,fiziku:7.5,taktikat:7.5,qend:8.8,puna:8.5,comment:'Portier shumë i besueshëm.',date:'15 Mars 2025'},
+];
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id==='lista')renderPlayers(players);
+  if(id==='profili')renderPlayerSelector();
+  if(id==='statistikat')renderStats(players);
+  if(id==='mjekesore')renderMedical();
+  if(id==='dokumentet')renderDocSelector();
+  if(id==='vlereesimet')renderVleresimSelector();
+}
+
+function regStep2(){
+  var fn=document.getElementById('r-fname').value.trim();
+  var ln=document.getElementById('r-lname').value.trim();
+  if(!fn||!ln||!document.getElementById('r-pos').value||!document.getElementById('r-team').value){toast('Plotëso fushat e detyrueshme!');return;}
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='block';
+  document.getElementById('s1').className='step done';
+  document.getElementById('s2').className='step done';
+  document.getElementById('s3').className='step active';
+  document.getElementById('reg-sub').textContent='Hapi 2 nga 3 — Dokumentet';
+}
+function regStep3(){
+  var fn=document.getElementById('r-fname').value;
+  var ln=document.getElementById('r-lname').value;
+  var nr=document.getElementById('r-nr').value||'—';
+  var pos=document.getElementById('r-pos').value;
+  var team=document.getElementById('r-team').value;
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step3').style.display='block';
+  document.getElementById('s3').className='step done';
+  document.getElementById('reg-sub').textContent='Hapi 3 nga 3 — Konfirmimi';
+  document.getElementById('reg-confirm-content').innerHTML=
+    '<div class="info-row"><span class="info-label">Emri i plotë</span><span class="info-val">'+fn+' '+ln+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Nr. fanellës</span><span class="info-val">'+nr+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Pozicioni</span><span class="info-val">'+pos+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Ekipi</span><span class="info-val">'+team+'</span></div>';
+}
+function regBack(){document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='block';document.getElementById('s2').className='step active';document.getElementById('s3').className='step';document.getElementById('reg-sub').textContent='Hapi 1 nga 3 — Të dhënat personale';}
+function regBack2(){document.getElementById('step3').style.display='none';document.getElementById('step2').style.display='block';document.getElementById('s3').className='step active';document.getElementById('reg-sub').textContent='Hapi 2 nga 3 — Dokumentet';}
+function confirmReg(){
+  var fn=document.getElementById('r-fname').value;var ln=document.getElementById('r-lname').value;
+  var nr=parseInt(document.getElementById('r-nr').value)||players.length+1;
+  var pos=document.getElementById('r-pos').value;var team=document.getElementById('r-team').value;
+  var ini=(fn[0]||'?')+(ln[0]||'?');
+  var cl=[['#f5a62322','#ba7517'],['#3b8bd422','#185fa5'],['#1a9e5c22','#1a9e5c'],['#eeedfe','#3c3489']];
+  var ci=players.length%4;
+  players.push({id:players.length+1,ini,name:fn+' '+ln,nr,pos,team,status:'Aktiv',bday:'—',nat:'—',email:'—',kontr:'—',lic:'',bg:cl[ci][0],tc:cl[ci][1],nd:0,min:0,gola:0,asist:0,kv:0,kk:0,prani:0,vlr:0});
+  document.getElementById('lc-total').textContent=players.length;
+  document.getElementById('lc-active').textContent=players.filter(p=>p.status==='Aktiv').length;
+  document.getElementById('r-fname').value='';document.getElementById('r-lname').value='';
+  document.getElementById('r-nr').value='';document.getElementById('r-pos').value='';document.getElementById('r-team').value='';
+  document.getElementById('step3').style.display='none';document.getElementById('step1').style.display='block';
+  document.getElementById('s1').className='step done';document.getElementById('s2').className='step active';document.getElementById('s3').className='step';
+  document.getElementById('reg-sub').textContent='Hapi 1 nga 3 — Të dhënat personale';
+  toast(fn+' '+ln+' u regjistrua me sukses!');
+  showPage('lista',document.querySelectorAll('.sitem')[1]);
+}
+
+function renderPlayers(list){
+  var tbody=document.getElementById('players-tbody');tbody.innerHTML='';
+  if(!list.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--color-text-tertiary);">Asnjë lojtar</td></tr>';return;}
+  list.forEach(function(p){
+    var sc=p.status==='Aktiv'?'pill-g':p.status==='Lënduar'?'pill-r':'pill-y';
+    var pc=p.pos==='SU'?'pill-y':p.pos==='ML'?'pill-b':p.pos==='MB'?'pill-g':'pill-gr';
+    tbody.innerHTML+='<tr onclick="openPlayerProfile('+p.id+')">'+
+      '<td><div class="uav" style="background:'+p.bg+';color:'+p.tc+';">'+p.ini+'</div></td>'+
+      '<td><b>'+p.nr+'</b></td><td class="name">'+p.name+'</td>'+
+      '<td><span class="pill '+pc+'">'+p.pos+'</span></td><td>'+p.team+'</td>'+
+      '<td><span class="pill '+sc+'">'+p.status+'</span></td>'+
+      '<td style="font-size:11px;">'+p.kontr+'</td>'+
+      '<td onclick="event.stopPropagation()"><button class="btn-sm" onclick="openPlayerProfile('+p.id+')">Profili</button></td></tr>';
+  });
+}
+
+function filterPlayers(){
+  var s=document.getElementById('l-search').value.toLowerCase();
+  var t=document.getElementById('l-team').value;
+  var pos=document.getElementById('l-pos').value;
+  var st=document.getElementById('l-status').value;
+  renderPlayers(players.filter(p=>(!s||p.name.toLowerCase().includes(s)||String(p.nr).includes(s))&&(!t||p.team===t)&&(!pos||p.pos===pos)&&(!st||p.status===st)));
+}
+
+function openPlayerProfile(id){showPage('profili',document.querySelectorAll('.sitem')[2]);setTimeout(()=>selectPlayer(id),80);}
+
+function renderPlayerSelector(){
+  var sel=document.getElementById('player-selector');sel.innerHTML='';
+  players.slice(0,6).forEach(function(p){
+    var btn=document.createElement('button');btn.className='btn-sm';
+    btn.style.borderLeft='3px solid '+p.tc;btn.style.borderRadius='0 var(--border-radius-md) var(--border-radius-md) 0';
+    btn.textContent=p.name;btn.onclick=function(){selectPlayer(p.id);};sel.appendChild(btn);
+  });
+  if(players.length)selectPlayer(players[0].id);
+}
+
+function selectPlayer(id){
+  var p=players.find(x=>x.id===id);if(!p)return;
+  var sc=p.status==='Aktiv'?'pill-g':p.status==='Lënduar'?'pill-r':'pill-y';
+  var pc=p.pos==='SU'?'pill-y':p.pos==='ML'?'pill-b':p.pos==='MB'?'pill-g':'pill-gr';
+  document.getElementById('profile-detail').innerHTML=
+    '<div class="card"><div class="cardh">'+
+    '<div style="display:flex;align-items:center;gap:10px;">'+
+    '<div style="width:42px;height:42px;border-radius:50%;background:'+p.bg+';color:'+p.tc+';font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;border:2px solid '+p.tc+'44;">'+p.ini+'</div>'+
+    '<div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary);">'+p.name+'</div>'+
+    '<div style="font-size:10px;color:var(--color-text-tertiary);">Nr. '+p.nr+' · '+p.team+'</div></div>'+
+    '<span class="pill '+sc+'" style="margin-left:8px;">'+p.status+'</span><span class="pill '+pc+'" style="margin-left:4px;">'+p.pos+'</span></div>'+
+    '<button class="btn-sm" onclick="toast(\'Duke hapur editimin...\')">Edito</button></div>'+
+    '<div class="cardb"><div class="two" style="gap:16px;">'+
+    '<div>'+
+    '<div class="info-row"><span class="info-label">Data e lindjes</span><span class="info-val">'+p.bday+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Nacionaliteti</span><span class="info-val">'+p.nat+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Email</span><span class="info-val" style="color:#185fa5;font-size:11px;">'+p.email+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Kontrata skadon</span><span class="info-val">'+(p.kontr==='30/06/2025'?'<span class="pill pill-r">'+p.kontr+'</span>':p.kontr)+'</span></div>'+
+    '<div class="info-row"><span class="info-label">Licenca</span><span class="info-val">'+(p.lic||'<span style="color:var(--color-text-tertiary);">Pa licencë</span>')+'</span></div>'+
+    '</div>'+
+    '<div><div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Statistikat këtë sezon</div>'+
+    '<div class="four" style="gap:6px;">'+
+    '<div class="scard"><div class="slabel">Ndeshje</div><div class="sval" style="font-size:18px;">'+p.nd+'</div></div>'+
+    '<div class="scard"><div class="slabel">Gola</div><div class="sval" style="font-size:18px;color:#1a9e5c;">'+p.gola+'</div></div>'+
+    '<div class="scard"><div class="slabel">Asiste</div><div class="sval" style="font-size:18px;color:#185fa5;">'+p.asist+'</div></div>'+
+    '<div class="scard"><div class="slabel">Vlerësimi</div><div class="sval" style="font-size:18px;color:#ba7517;">'+p.vlr+'</div></div>'+
+    '</div></div></div></div></div>';
+}
+
+function renderStats(list){
+  var tbody=document.getElementById('stats-tbody');tbody.innerHTML='';
+  list.forEach(function(p){
+    var pc=p.pos==='SU'?'pill-y':p.pos==='ML'?'pill-b':p.pos==='MB'?'pill-g':'pill-gr';
+    var vc=p.vlr>=8?'#1a9e5c':p.vlr>=7?'#ba7517':'#e24b4a';
+    tbody.innerHTML+='<tr><td class="name"><div style="display:flex;align-items:center;gap:6px;"><div class="uav" style="background:'+p.bg+';color:'+p.tc+';">'+p.ini+'</div>'+p.name+'</div></td>'+
+      '<td>'+p.team+'</td><td>'+p.nd+'</td><td>'+p.min+'</td>'+
+      '<td style="color:#1a9e5c;font-weight:500;">'+p.gola+'</td>'+
+      '<td style="color:#185fa5;font-weight:500;">'+p.asist+'</td>'+
+      '<td style="color:#f5a623;">'+p.kv+'</td><td style="color:#e24b4a;">'+p.kk+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:6px;"><div class="prog-bar" style="width:50px;"><div class="prog-fill" style="background:#1a9e5c;width:'+p.prani+'%;"></div></div>'+p.prani+'%</div></td>'+
+      '<td style="font-weight:500;color:'+vc+';">'+p.vlr.toFixed(1)+'</td></tr>';
+  });
+}
+function filterStats(team){renderStats(team?players.filter(p=>p.team===team):players);}
+
+function renderMedical(){
+  var ml=document.getElementById('medical-list');ml.innerHTML='';
+  injuries.forEach(function(inj){
+    var sc=inj.status==='Lënduar'?'pill-r':'pill-y';
+    ml.innerHTML+='<div class="lend-row"><div style="flex:1;">'+
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+inj.player+'</span><span class="pill '+sc+'">'+inj.status+'</span></div>'+
+      '<div style="font-size:11px;color:var(--color-text-secondary);">'+inj.type+'</div>'+
+      '<div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Lëndim: '+inj.date+' · Kthim: '+inj.return+'</div>'+
+      '<div style="font-size:11px;color:var(--color-text-secondary);font-style:italic;margin-top:3px;">"'+inj.note+'"</div></div>'+
+      '<button class="btn-sm" onclick="toast(\'Duke hapur kartelën mjekësore...\')">Detajet</button></div>';
+  });
+  var ih=document.getElementById('injury-history');
+  ih.innerHTML='<table class="utbl"><thead><tr><th>Lojtari</th><th>Lëndimi</th><th>Data</th><th>Kthimi</th><th>Statusi</th></tr></thead><tbody>'+
+    injuries.map(function(i){return '<tr><td class="name">'+i.player+'</td><td>'+i.type+'</td><td>'+i.date+'</td><td>'+i.return+'</td><td><span class="pill '+(i.status==='Lënduar'?'pill-r':'pill-y')+'">'+i.status+'</span></td></tr>';}).join('')+'</tbody></table>';
+}
+
+function renderDocSelector(){
+  var sel=document.getElementById('doc-player');
+  sel.innerHTML='<option value="">— Zgjidh lojtarin —</option>';
+  players.forEach(function(p){sel.innerHTML+='<option value="'+p.id+'">'+p.name+'</option>';});
+}
+
+function loadDocs(id){
+  var dl=document.getElementById('docs-list');
+  var typeFilter=document.getElementById('doc-type').value;
+  if(!id){dl.innerHTML='<div style="text-align:center;padding:20px;color:var(--color-text-tertiary);font-size:12px;">Zgjidh lojtarin për të parë dokumentet</div>';return;}
+  var p=players.find(x=>x.id==id);
+  var allDocs=[
+    {name:'Kontrata 2024-2026.pdf',type:'Kontrata',date:'01 Shtator 2024',skad:'30 Qershor 2026',status:'g'},
+    {name:'Kartela federale FFK.pdf',type:'Licenca',date:'15 Korrik 2024',skad:'30 Qershor 2025',status:p&&p.kontr==='30/06/2025'?'r':'g'},
+    {name:'Pasaporta.pdf',type:'Pasaporta',date:'10 Janar 2024',skad:'10 Janar 2029',status:'g'},
+    {name:'Certifikata e lindjes.pdf',type:'Çertifikata',date:'20 Gusht 2024',skad:'—',status:'g'},
+  ];
+  var docs=typeFilter?allDocs.filter(d=>d.type===typeFilter):allDocs;
+  dl.innerHTML='<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">'+
+    (p?p.name:'Lojtari')+' · '+(typeFilter||'Të gjitha dokumentet')+' ('+docs.length+')</div>'+
+    docs.map(function(d){
+      return '<div class="doc-row">'+
+        '<div style="width:32px;height:32px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">'+
+        '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2" style="color:var(--color-text-tertiary)"/><path d="M4 4.5h6M4 6.5h6M4 8.5h4" stroke="currentColor" stroke-width="1" style="color:var(--color-text-tertiary)"/></svg></div>'+
+        '<div style="flex:1;"><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+d.name+'</div>'+
+        '<div style="font-size:10px;color:var(--color-text-tertiary);">'+d.type+' · Ngarkuar: '+d.date+' · Skadon: '+d.skad+'</div></div>'+
+        '<span class="pill pill-'+d.status+'">'+(d.status==='g'?'Valid':'Skadon shpejt')+'</span>'+
+        '<button class="btn-sm" onclick="toast(\'Duke shkarkuar...\')">Shkarko</button>'+
+        '<button class="btn-sm" onclick="toast(\'Duke hapur previstat...\')">Shiko</button></div>';
+    }).join('');
+}
+
+function renderVleresimSelector(){
+  var sel=document.getElementById('vl-selector');sel.innerHTML='';
+  players.slice(0,5).forEach(function(p){
+    var btn=document.createElement('button');btn.className='btn-sm';
+    btn.style.borderLeft='3px solid '+p.tc;btn.style.borderRadius='0 var(--border-radius-md) var(--border-radius-md) 0';
+    btn.textContent=p.name;btn.onclick=function(){showVleresim(p.id);};sel.appendChild(btn);
+  });
+  if(players.length)showVleresim(players[0].id);
+}
+
+function showVleresim(id){
+  var p=players.find(x=>x.id===id);
+  var v=vleresimet.find(x=>x.player===p.name);
+  var area=document.getElementById('vl-detail');
+  if(!v){area.innerHTML='<div class="card"><div class="cardb" style="text-align:center;padding:20px;"><div style="font-size:12px;color:var(--color-text-tertiary);">Nuk ka vlerësim për '+p.name+'</div><button class="btn" style="margin-top:10px;" onclick="openModal(\'modal-vlersim\')">+ Shto vlerësim</button></div></div>';return;}
+  function bar(val){return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div class="prog-bar" style="flex:1;"><div class="prog-fill" style="background:#1a9e5c;width:'+(val*10)+'%;"></div></div><span style="font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:30px;">'+val.toFixed(1)+'</span></div>';}
+  var avg=((v.teknika+v.fiziku+v.taktikat+v.qend+v.puna)/5).toFixed(1);
+  area.innerHTML='<div class="card"><div class="cardh">'+
+    '<div style="display:flex;align-items:center;gap:8px;"><div class="uav" style="background:'+p.bg+';color:'+p.tc+';">'+p.ini+'</div><span class="cht">'+p.name+'</span></div>'+
+    '<div style="display:flex;align-items:center;gap:8px;"><span style="font-size:10px;color:var(--color-text-tertiary);">'+v.date+'</span>'+
+    '<span style="font-size:18px;font-weight:500;color:#ba7517;">'+avg+'</span>'+
+    '<button class="btn-sm" onclick="openModal(\'modal-vlersim\')">+ Vlerësim i ri</button></div></div>'+
+    '<div class="cardb"><div class="two" style="gap:16px;">'+
+    '<div><div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Vlerësimet sipas kategorive</div>'+
+    '<div class="rating-bar"><span class="rating-label">Teknika</span>'+bar(v.teknika)+'</div>'+
+    '<div class="rating-bar"><span class="rating-label">Fiziku</span>'+bar(v.fiziku)+'</div>'+
+    '<div class="rating-bar"><span class="rating-label">Taktikat</span>'+bar(v.taktikat)+'</div>'+
+    '<div class="rating-bar"><span class="rating-label">Qëndrueshmëria</span>'+bar(v.qend)+'</div>'+
+    '<div class="rating-bar"><span class="rating-label">Puna ekipore</span>'+bar(v.puna)+'</div></div>'+
+    '<div><div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Komenti i trajnerit</div>'+
+    '<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-secondary);font-style:italic;border-left:3px solid #1a9e5c;">"'+v.comment+'"</div>'+
+    '<div style="margin-top:12px;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px;">Historia</div>'+
+    '<div class="scard"><div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--color-text-secondary);">Mars 2025</span><span style="font-size:15px;font-weight:500;color:#ba7517;">'+avg+'</span></div></div>'+
+    '<div class="scard" style="margin-top:6px;"><div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--color-text-secondary);">Janar 2025</span><span style="font-size:15px;font-weight:500;color:#ba7517;">'+(parseFloat(avg)-0.3).toFixed(1)+'</span></div></div>'+
+    '</div></div></div></div>';
+}
+
+function saveInjury(){
+  var player=document.getElementById('inj-player').value;
+  injuries.unshift({player,type:'Lëndim i regjistruar',date:'Sot',return:document.getElementById('inj-return').value||'E papërcaktuar',status:'Lënduar',note:document.getElementById('inj-notes').value||'Pa shënime'});
+  closeModal('modal-lendim');renderMedical();toast('Lëndimi i '+player+' u regjistrua!');
+}
+
+function saveVleresim(){
+  var player=document.getElementById('vl-player').value;
+  var teknika=parseFloat(document.getElementById('vl-teknika').value);
+  var fiziku=parseFloat(document.getElementById('vl-fiziku').value);
+  var taktikat=parseFloat(document.getElementById('vl-taktikat').value);
+  var qend=parseFloat(document.getElementById('vl-qend').value);
+  var puna=parseFloat(document.getElementById('vl-puna').value);
+  var comment=document.getElementById('vl-comment').value||'Pa koment.';
+  var idx=vleresimet.findIndex(x=>x.player===player);
+  var v={player,teknika,fiziku,taktikat,qend,puna,comment,date:'Sot'};
+  if(idx>=0)vleresimet[idx]=v;else vleresimet.push(v);
+  closeModal('modal-vlersim');
+  toast('Vlerësimi i '+player+' u ruajt!');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+
+renderPlayers(players);
+</script>

@@ -1,0 +1,447 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:680px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-r{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#e24b4a;color:#fff;border:none;cursor:pointer;}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus{outline:none;border-color:#1a9e5c;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.setting-desc{font-size:11px;color:var(--color-text-tertiary);margin-top:1px;}
+.toggle{width:36px;height:20px;border-radius:20px;cursor:pointer;transition:background .2s;position:relative;flex-shrink:0;border:none;}
+.toggle.on{background:#1a9e5c;}
+.toggle.off{background:var(--color-border-secondary);}
+.toggle-dot{width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;transition:left .2s;}
+.toggle.on .toggle-dot{left:19px;}
+.toggle.off .toggle-dot{left:3px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.sezon-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.sezon-row:last-child{border-bottom:none;}
+.log-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.log-row:last-child{border-bottom:none;}
+.log-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.device-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.device-row:last-child{border-bottom:none;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:360px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.upload-box{border:1px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:16px;text-align:center;cursor:pointer;background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);}
+.upload-box:hover{border-color:#1a9e5c;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button><button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button><button class="ntab">Ekipet</button>
+  <button class="ntab">Lojtarët</button><button class="ntab">Financat</button>
+  <button class="ntab">Komunikimet</button><button class="ntab">Raportet</button>
+  <button class="ntab active">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Cilësimet</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem" onclick="showPage('klubi',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1.5" y="4" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 4V3a2 2 0 014 0v1" stroke="currentColor" stroke-width="1.2"/></svg>
+    Cilësimet e klubit
+  </button>
+  <button class="sitem" onclick="showPage('sezoni',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5.5h11M4 1v3M9 1v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Cilësimet e sezonit
+  </button>
+  <button class="sitem active" onclick="showPage('llogaria',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Cilësimet e llogarisë
+  </button>
+  <button class="sitem" onclick="showPage('njoftimet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5a4 4 0 014 4v2l1 1.5H2l1-1.5v-2a4 4 0 014-4zM5 9.5a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Njoftimet
+  </button>
+  <button class="sitem" onclick="showPage('siguria',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5L2 3.5v4c0 2.5 2 4 4.5 5 2.5-1 4.5-2.5 4.5-5v-4L6.5 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    Siguria
+  </button>
+</div>
+
+<div class="content">
+
+<!-- 1. KLUBI -->
+<div class="page" id="page-klubi">
+  <div class="phead">
+    <div><div class="ptitle">Cilësimet e klubit</div><div class="psub">Informacioni zyrtar i FC Prishtina</div></div>
+    <button class="btn" onclick="toast('Cilësimet e klubit u ruajtën!')">Ruaj ndryshimet</button>
+  </div>
+  <div class="two" style="align-items:start;">
+    <div class="card">
+      <div class="cardh"><span class="cht">Identiteti i klubit</span></div>
+      <div class="cardb">
+        <div class="field"><label>Emri i klubit *</label><input type="text" value="FC Prishtina"></div>
+        <div class="field"><label>Viti i themelimit</label><input type="text" value="1922"></div>
+        <div class="field"><label>Federata e lidhur</label>
+          <select><option selected>FFK — Federata e Futbollit të Kosovës</option><option>UEFA</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0;"><label>Ngjyrat e klubit</label>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <div><input type="color" value="#1a9e5c" style="width:36px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-secondary);cursor:pointer;padding:2px;"><div style="font-size:9px;color:var(--color-text-tertiary);text-align:center;margin-top:1px;">Kryesore</div></div>
+            <div><input type="color" value="#ffffff" style="width:36px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-secondary);cursor:pointer;padding:2px;"><div style="font-size:9px;color:var(--color-text-tertiary);text-align:center;margin-top:1px;">Dytësore</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Logo e klubit</span></div>
+        <div class="cardb">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="width:56px;height:56px;border-radius:10px;background:#1a9e5c22;border:0.5px solid #1a9e5c44;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;color:#1a9e5c;flex-shrink:0;">FC</div>
+            <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div><div style="font-size:10px;color:var(--color-text-tertiary);">Logo aktuale</div></div>
+          </div>
+          <div class="upload-box" onclick="toast('Duke ngarkuar logon...')">Ndrysho logon · PNG, SVG · Max 2MB</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Kontakti zyrtar</span></div>
+        <div class="cardb">
+          <div class="field"><label>Email zyrtar</label><input type="email" value="info@fcprishtina.com"></div>
+          <div class="field"><label>Telefon</label><input type="tel" value="+383 38 000 000"></div>
+          <div class="field" style="margin-bottom:0;"><label>Adresa</label><input type="text" value="Stadiumi i Qytetit, Prishtinë"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. SEZONI -->
+<div class="page" id="page-sezoni">
+  <div class="phead">
+    <div><div class="ptitle">Cilësimet e sezonit</div><div class="psub">Menaxhimi i sezoneve sportive</div></div>
+    <button class="btn" onclick="openModal('modal-sezon')">+ Hap sezon të ri</button>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Sezoni aktual</span><span class="pill pill-g">Aktiv</span></div>
+    <div class="cardb">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div><div style="font-size:18px;font-weight:500;color:var(--color-text-primary);">Sezoni 2024/25</div><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px;">01 Shtator 2024 — 31 Maj 2025</div></div>
+        <button class="btn-r" onclick="openModal('modal-mbyll')">Mbyll sezonin</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Historia e sezoneve</span></div>
+    <div class="cardb" id="sezon-history"></div>
+  </div>
+</div>
+
+<!-- 3. LLOGARIA — RREGULLIM: profili i ndarë nga butonat -->
+<div class="page active" id="page-llogaria">
+  <div class="phead">
+    <div><div class="ptitle">Cilësimet e llogarisë</div><div class="psub">Profili dhe preferencat personale</div></div>
+  </div>
+  <div class="two" style="align-items:start;">
+    <div class="card">
+      <div class="cardh"><span class="cht">Të dhënat personale</span></div>
+      <div class="cardb">
+        <!-- Avatari dhe butoni "Ndrysho foton" — layout vertikal, butoni brenda kornizës -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;margin-bottom:14px;border-bottom:0.5px solid var(--color-border-tertiary);">
+          <div style="width:56px;height:56px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center;border:2px solid #1a9e5c44;">AG</div>
+          <div style="text-align:center;">
+            <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Administratori GoalHub</div>
+            <div style="font-size:11px;color:var(--color-text-tertiary);">admin@fcprishtina.com</div>
+          </div>
+          <button class="btn-sm" onclick="toast('Duke ngarkuar foton e profilit...')">Ndrysho foton e profilit</button>
+        </div>
+        <div class="field"><label>Emri i plotë</label><input type="text" value="Administratori GoalHub"></div>
+        <div class="field" style="margin-bottom:0;"><label>Gjuha e platformës</label>
+          <select onchange="toast(this.value==='en'?'Language changed to English!':'Gjuha u ndryshua në Shqip!')">
+            <option value="sq" selected>Shqip</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Ndrysho email adresën</span></div>
+        <div class="cardb">
+          <div class="field"><label>Email aktual</label><input type="email" value="admin@fcprishtina.com" disabled style="opacity:.6;"></div>
+          <div class="field"><label>Email i ri *</label><input type="email" placeholder="email@fcprishtina.com"></div>
+          <div class="field" style="margin-bottom:0;"><label>Konfirmo fjalëkalimin *</label><input type="password" placeholder="Fjalëkalimi aktual"></div>
+          <button class="btn" style="margin-top:10px;width:100%;" onclick="toast('Email adresa u ndryshua!')">Ndrysho email adresën</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Ndrysho fjalëkalimin</span></div>
+        <div class="cardb">
+          <div class="field"><label>Fjalëkalimi aktual *</label><input type="password" placeholder="••••••••"></div>
+          <div class="field"><label>Fjalëkalimi i ri *</label><input type="password" placeholder="Min. 8 karaktere"></div>
+          <div class="field" style="margin-bottom:0;"><label>Konfirmo fjalëkalimin e ri *</label><input type="password" placeholder="Përsërit fjalëkalimin"></div>
+          <button class="btn" style="margin-top:10px;width:100%;" onclick="toast('Fjalëkalimi u ndryshua!')">Ndrysho fjalëkalimin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. NJOFTIMET -->
+<div class="page" id="page-njoftimet">
+  <div class="phead">
+    <div><div class="ptitle">Njoftimet dhe preferencat</div><div class="psub">Kontrollo se çfarë njoftimesh merr</div></div>
+    <button class="btn" onclick="toast('Preferencat u ruajtën!')">Ruaj preferencat</button>
+  </div>
+  <div class="two" style="align-items:start;">
+    <div class="card">
+      <div class="cardh"><span class="cht">Njoftimet në platformë</span></div>
+      <div class="cardb" id="notif-settings"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Emailet automatike</span></div>
+        <div class="cardb" id="email-settings"></div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Orari i njoftimeve</span></div>
+        <div class="cardb">
+          <div class="field" style="margin-bottom:0;"><label>Mos disturbo nga ora</label>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+              <select style="flex:1;padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;"><option>22:00</option><option>21:00</option><option>23:00</option></select>
+              <span style="font-size:12px;color:var(--color-text-secondary);">deri në</span>
+              <select style="flex:1;padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;"><option>07:00</option><option>06:00</option><option>08:00</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SIGURIA -->
+<div class="page" id="page-siguria">
+  <div class="phead">
+    <div><div class="ptitle">Siguria</div><div class="psub">Mbroje llogarinë tënde</div></div>
+  </div>
+  <div class="two" style="align-items:start;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Autentikimi me dy hapa (2FA)</span><span class="pill pill-r" id="tfa-status">Joaktiv</span></div>
+        <div class="cardb">
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;line-height:1.6;">Autentikimi me dy hapa shton një shtresë shtesë sigurie. Pas aktivizimit, gjatë çdo hyrjeje do të nevojitet edhe një kod nga aplikacioni i autentikimit.</div>
+          <button class="btn" id="tfa-btn" onclick="toggleTfa()">Aktivizo 2FA</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Log-u i hyrjeve</span></div>
+        <div class="cardb" id="login-log"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Seancat aktive</span><span style="font-size:11px;color:var(--color-text-tertiary);">Pajisjet e kyçura</span></div>
+      <div class="cardb" id="active-sessions"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL: Sezon i ri -->
+<div class="modal-bg" id="modal-sezon">
+  <div class="modal">
+    <h3>Hap sezon të ri</h3>
+    <div class="field"><label>Emri i sezonit *</label><input type="text" id="sz-name" placeholder="p.sh. Sezoni 2025/26"></div>
+    <div class="field-row">
+      <div class="field"><label>Data e fillimit *</label><input type="date" id="sz-start"></div>
+      <div class="field"><label>Data e mbarimit *</label><input type="date" id="sz-end"></div>
+    </div>
+    <div style="background:#f5a62318;border-radius:var(--border-radius-md);padding:10px 12px;font-size:11px;color:#633806;border-left:3px solid #f5a623;">
+      Hapja e sezonit të ri do të arkivojë sezonin aktual 2024/25.
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-sezon')">Anulo</button>
+      <button class="btn" onclick="addSezon()">Hap sezonin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Mbyll -->
+<div class="modal-bg" id="modal-mbyll">
+  <div class="modal">
+    <h3>Mbyll sezonin 2024/25</h3>
+    <div style="background:#e24b4a18;border-radius:var(--border-radius-md);padding:12px 14px;font-size:12px;color:#a32d2d;border-left:3px solid #e24b4a;margin-bottom:14px;">
+      Ky veprim është i pakthyeshëm. Sezoni do të arkivohet dhe të gjitha ekipet do të kthehen në status joaktiv.
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Shkruaj "MBYLL" për të konfirmuar</label><input type="text" id="mbyll-confirm" placeholder="MBYLL"></div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-mbyll')">Anulo</button>
+      <button class="btn-r" onclick="mbyllSezon()">Mbyll sezonin</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var tfaActive=false;
+var sezoni=[
+  {name:'Sezoni 2023/24',start:'01 Sht 2023',end:'31 Maj 2024',status:'Arkivuar'},
+  {name:'Sezoni 2022/23',start:'01 Sht 2022',end:'31 Maj 2023',status:'Arkivuar'},
+  {name:'Sezoni 2021/22',start:'01 Sht 2021',end:'31 Maj 2022',status:'Arkivuar'},
+];
+var sessions=[
+  {device:'Chrome / Windows 11',location:'Prishtinë, Kosovo',time:'Tani · Aktiv',current:true},
+  {device:'Safari / iPhone 15',location:'Prishtinë, Kosovo',time:'Dje 22:14',current:false},
+  {device:'Firefox / macOS',location:'Prizren, Kosovo',time:'3 ditë',current:false},
+];
+var loginLog=[
+  {dot:'#1a9e5c',text:'Hyrje e suksesshme — Chrome / Windows',time:'Sot 08:30'},
+  {dot:'#1a9e5c',text:'Hyrje e suksesshme — iPhone 15 / Safari',time:'Dje 22:14'},
+  {dot:'#e24b4a',text:'Tentativë e dështuar e hyrjes',time:'Dje 18:05'},
+  {dot:'#1a9e5c',text:'Hyrje e suksesshme — macOS / Firefox',time:'3 ditë'},
+];
+var notifSettings=[
+  {label:'Njoftimet e klubit',desc:'Njoftime të përgjithshme nga administrata',on:true},
+  {label:'Njoftimet e ekipit',desc:'Mesazhe nga trajneri dhe ekipi',on:true},
+  {label:'Kujtesa e pagesave',desc:'Njoftimet për kuotat e papaguara',on:true},
+  {label:'Ndryshimet e orarit',desc:'Ndryshime në orarin e stërvitjeve',on:false},
+];
+var emailSettings=[
+  {label:'Emailet e ndeshjes',desc:'24 orë para çdo ndeshje',on:true},
+  {label:'Emailet e stërvitjes',desc:'12 orë para çdo stërvitjeje',on:false},
+  {label:'Raportet javore',desc:'Çdo të hënë në mëngjes',on:true},
+];
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id==='sezoni')renderSezoni();
+  if(id==='njoftimet'){renderNotifSettings();renderEmailSettings();}
+  if(id==='siguria'){renderSessions();renderLoginLog();}
+}
+
+function renderSezoni(){
+  var h=document.getElementById('sezon-history');h.innerHTML='';
+  sezoni.forEach(function(s){
+    h.innerHTML+='<div class="sezon-row"><div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+s.name+'</div><div style="font-size:10px;color:var(--color-text-tertiary);">'+s.start+' — '+s.end+'</div></div><span class="pill pill-gr">'+s.status+'</span></div>';
+  });
+}
+
+function renderNotifSettings(){
+  var c=document.getElementById('notif-settings');c.innerHTML='';
+  notifSettings.forEach(function(s,i){
+    c.innerHTML+='<div class="setting-row"><div><div class="setting-label">'+s.label+'</div><div class="setting-desc">'+s.desc+'</div></div><button class="toggle '+(s.on?'on':'off')+'" onclick="toggleN('+i+',0)"><div class="toggle-dot"></div></button></div>';
+  });
+}
+
+function renderEmailSettings(){
+  var c=document.getElementById('email-settings');c.innerHTML='';
+  emailSettings.forEach(function(s,i){
+    c.innerHTML+='<div class="setting-row"><div><div class="setting-label">'+s.label+'</div><div class="setting-desc">'+s.desc+'</div></div><button class="toggle '+(s.on?'on':'off')+'" onclick="toggleN('+i+',1)"><div class="toggle-dot"></div></button></div>';
+  });
+}
+
+function toggleN(i,arr){
+  if(arr===0)notifSettings[i].on=!notifSettings[i].on;
+  else emailSettings[i].on=!emailSettings[i].on;
+  renderNotifSettings();renderEmailSettings();
+}
+
+function renderSessions(){
+  var c=document.getElementById('active-sessions');c.innerHTML='';
+  sessions.forEach(function(s,i){
+    c.innerHTML+='<div class="device-row"><div style="flex:1;"><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">'+s.device+'</div><div style="font-size:10px;color:var(--color-text-tertiary);">'+s.location+' · '+s.time+'</div></div>'+(s.current?'<span class="pill pill-g">Ky pajisje</span>':'<button class="btn-sm" style="color:#a32d2d;border-color:#e24b4a44;" onclick="revokeSession('+i+')">Shkyç</button>')+'</div>';
+  });
+}
+
+function revokeSession(i){sessions.splice(i,1);renderSessions();toast('Seanca u shkyç me sukses!');}
+
+function renderLoginLog(){
+  var c=document.getElementById('login-log');c.innerHTML='';
+  loginLog.forEach(function(l){
+    c.innerHTML+='<div class="log-row"><div class="log-dot" style="background:'+l.dot+';"></div><div style="flex:1;font-size:12px;color:var(--color-text-secondary);">'+l.text+'</div><div style="font-size:10px;color:var(--color-text-tertiary);white-space:nowrap;">'+l.time+'</div></div>';
+  });
+}
+
+function toggleTfa(){
+  tfaActive=!tfaActive;
+  document.getElementById('tfa-status').textContent=tfaActive?'Aktiv':'Joaktiv';
+  document.getElementById('tfa-status').className='pill '+(tfaActive?'pill-g':'pill-r');
+  document.getElementById('tfa-btn').textContent=tfaActive?'Çaktivizo 2FA':'Aktivizo 2FA';
+  document.getElementById('tfa-btn').className=tfaActive?'btn-o':'btn';
+  toast('2FA '+(tfaActive?'u aktivizua':'u çaktivizua')+'!');
+}
+
+function addSezon(){
+  var name=document.getElementById('sz-name').value.trim();
+  if(!name){toast('Plotëso emrin e sezonit!');return;}
+  sezoni.unshift({name,start:'01 Sht 2025',end:'31 Maj 2026',status:'Aktiv'});
+  closeModal('modal-sezon');renderSezoni();
+  toast('Sezoni "'+name+'" u hap me sukses!');
+}
+
+function mbyllSezon(){
+  if(document.getElementById('mbyll-confirm').value!=='MBYLL'){toast('Shkruaj "MBYLL" për të konfirmuar!');return;}
+  closeModal('modal-mbyll');
+  toast('Sezoni 2024/25 u mbyll dhe u arkivua!');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+
+renderSezoni();renderNotifSettings();renderEmailSettings();renderSessions();renderLoginLog();
+</script>

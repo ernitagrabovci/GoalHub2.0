@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdatePlayerRequest extends FormRequest
+{
+    public function authorize(): bool { return true; }
+
+    public function rules(): array
+    {
+        $playerId = $this->route('player')->id ?? null;
+        $userId   = $this->route('player')->user_id ?? null;
+
+        return [
+            'name'           => ['required', 'string', 'max:255'],
+            'email'          => ['required', 'email', "unique:users,email,{$userId}"],
+            'team_id'        => ['required', 'exists:teams,id'],
+            'jersey_number'  => ['nullable', 'integer', 'min:1', 'max:99'],
+            'position'       => ['required', 'in:PO,MB,ML,SU'],
+            'date_of_birth'  => ['nullable', 'date'],
+            'nationality'    => ['nullable', 'string', 'max:100'],
+            'contract_start' => ['nullable', 'date'],
+            'contract_end'   => ['nullable', 'date'],
+            'ffk_license'    => ['nullable', 'string', 'max:100'],
+            'health_status'  => ['nullable', 'in:active,injured,rehabilitation,suspended'],
+        ];
+    }
+}

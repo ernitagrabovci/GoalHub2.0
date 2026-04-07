@@ -1,0 +1,81 @@
+@extends('layouts.player')
+
+@section('title', 'Dashboard')
+
+@section('content')
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+    <p class="text-gray-500 text-sm">Mirë se vini, {{ auth()->user()->name }}</p>
+</div>
+
+@if(!$player)
+<div class="bg-white rounded-xl p-8 shadow-sm text-center text-gray-500">
+    Profili i lojtarit nuk u gjet. Kontaktoni administratorin.
+</div>
+@else
+
+{{-- Stats cards --}}
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#f5a623;">
+        <div class="text-2xl font-bold" style="color:#f5a623;">Nr. {{ $player->jersey_number }}</div>
+        <div class="text-gray-500 text-xs mt-1">Numri i fanellës</div>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#1a9e5c;">
+        <div class="text-2xl font-bold" style="color:#1a9e5c;">{{ $stats['attendanceRate'] }}%</div>
+        <div class="text-gray-500 text-xs mt-1">Prezenca</div>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#185fa5;">
+        <div class="text-2xl font-bold" style="color:#185fa5;">
+            {{ $stats['latestRating'] ? number_format($stats['latestRating']->average, 1) : '—' }}
+        </div>
+        <div class="text-gray-500 text-xs mt-1">Vlerësimi i fundit</div>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
+        <div class="text-2xl font-bold capitalize"
+             style="color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
+            {{ $stats['activeInjuries'] > 0 ? 'I lënduar' : 'Aktiv' }}
+        </div>
+        <div class="text-gray-500 text-xs mt-1">Statusi shëndetësor</div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {{-- Upcoming training --}}
+    <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h2 class="font-semibold text-gray-700 mb-4">🏃 Stërvitja e ardhshme</h2>
+        @if($stats['upcomingTraining'])
+            <div class="p-4 rounded-lg" style="background:#fff8f0;">
+                <div class="font-medium text-gray-800">{{ $stats['upcomingTraining']->title }}</div>
+                <div class="text-sm text-gray-500 mt-1">
+                    {{ $stats['upcomingTraining']->scheduled_at->format('d M Y, H:i') }}
+                </div>
+                @if($stats['upcomingTraining']->location)
+                    <div class="text-sm text-gray-500">📍 {{ $stats['upcomingTraining']->location }}</div>
+                @endif
+            </div>
+        @else
+            <p class="text-gray-400 text-sm">Asnjë stërvitje e planifikuar.</p>
+        @endif
+    </div>
+
+    {{-- Fee alert --}}
+    <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h2 class="font-semibold text-gray-700 mb-4">💳 Kuota anëtarësie</h2>
+        @if($stats['unpaidFees'] > 0)
+            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#fde8e8;">
+                <span class="text-2xl">⚠️</span>
+                <div>
+                    <div class="font-semibold" style="color:#e24b4a;">{{ $stats['unpaidFees'] }} kuotë pa paguar</div>
+                    <a href="{{ route('player.profile') }}" class="text-sm underline" style="color:#e24b4a;">Shiko detajet</a>
+                </div>
+            </div>
+        @else
+            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#e8f7f0;">
+                <span class="text-2xl">✅</span>
+                <div class="font-semibold" style="color:#1a9e5c;">Të gjitha kuotat janë të paguara</div>
+            </div>
+        @endif
+    </div>
+</div>
+@endif
+@endsection

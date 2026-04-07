@@ -1,0 +1,541 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;position:relative;}
+.tnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 12px;display:flex;align-items:center;gap:3px;height:48px;}
+.logo{font-size:14px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:4px;flex-shrink:0;}
+.logo-dot{width:26px;height:26px;background:#1a9e5c;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.logo-dot svg{width:13px;height:13px;}
+.rbadge{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;border:0.5px solid;flex-shrink:0;margin-right:3px;}
+.nt{padding:4px 8px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.nt:hover{background:var(--color-background-secondary);}
+.nt.a{background:#1a9e5c15;color:#1a9e5c;font-weight:500;}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.uav{width:30px;height:30px;border-radius:50%;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;border:1.5px solid;cursor:pointer;}
+.role-sw{display:flex;gap:6px;align-items:center;margin-right:8px;}
+.role-btn{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-secondary);}
+.role-btn.on{background:#1a9e5c;color:#fff;border-color:#1a9e5c;}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:700px;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:10px 8px;display:flex;flex-direction:column;gap:1px;}
+.ki{padding:7px 7px 11px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:5px;}
+.sh{font-size:9px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em;padding:6px 8px 2px;margin-top:3px;}
+.si{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;}
+.si:hover{background:var(--color-background-secondary);}
+.si.a{background:#1a9e5c10;color:#1a9e5c;font-weight:500;}
+.si svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.si.a svg{opacity:1;}
+.cnt{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.sub{display:none;flex-direction:column;gap:12px;}
+.sub.s{display:flex;}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.pt{font-size:17px;font-weight:500;color:var(--color-text-primary);}
+.ps{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;white-space:nowrap;}
+.btn:hover{opacity:.88;}
+.bto{padding:5px 11px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.bts{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.bts:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.ch{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cb{padding:12px 14px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:11px;}
+.sl{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:500;}
+.sv{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.sd{font-size:10px;margin-top:3px;color:var(--color-text-tertiary);}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 7px;}
+.p-g{background:#1a9e5c18;color:#0d5c36;}.p-y{background:#f5a62318;color:#633806;}.p-b{background:#185fa518;color:#0c447c;}.p-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.fsel{padding:5px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.f{margin-bottom:10px;}
+.f label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.f input,.f select,.f textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#1a9e5c;}
+.f .hint{font-size:10px;color:var(--color-text-tertiary);margin-top:2px;}
+.fr{display:flex;gap:10px;}
+.fr .f{flex:1;}
+.mb{display:none;position:absolute;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:99;border-radius:var(--border-radius-lg);}
+.mb.o{display:flex;}
+.md{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:460px;max-height:90vh;overflow-y:auto;}
+.md h3{font-size:13px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+/* Nivelet */
+.nivel-tab{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-secondary);transition:all .15s;}
+.nivel-tab.on{background:#1a9e5c;color:#fff;border-color:#1a9e5c;}
+.nivel-tab.fil.on{background:#1a9e5c;border-color:#1a9e5c;}
+.nivel-tab.mes.on{background:#185fa5;border-color:#185fa5;}
+.nivel-tab.ava.on{background:#534ab7;border-color:#534ab7;}
+/* Drill cards */
+.drill-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;transition:border-color .15s;}
+.drill-card:hover{border-color:#1a9e5c44;}
+.drill-thumb{height:90px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.drill-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.0);transition:background .15s;cursor:pointer;}
+.drill-card:hover .drill-play{background:rgba(0,0,0,.32);}
+.drill-play-btn{width:34px;height:34px;border-radius:50%;background:#1a9e5c;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;}
+.drill-card:hover .drill-play-btn{opacity:1;}
+.drill-info{padding:9px 11px;}
+.drill-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px;}
+/* Upload zone */
+.upload-zone{border:2px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:28px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;}
+.upload-zone:hover{border-color:#1a9e5c;background:#1a9e5c08;}
+/* Lojtar view */
+.read-only-badge{background:#185fa518;color:#0c447c;border:0.5px solid #185fa533;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.progress-drill{height:4px;border-radius:2px;background:var(--color-border-tertiary);margin-top:5px;}
+.progress-fill{height:4px;border-radius:2px;background:#1a9e5c;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+</style>
+
+<div class="app" id="app">
+<div class="tnav">
+  <div class="logo">
+    <div class="logo-dot"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".15"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/></svg></div>
+    GoalHub
+  </div>
+  <span class="rbadge" id="role-badge" style="background:#1a9e5c18;color:#1a9e5c;border-color:#1a9e5c33;">Trajner Kryesor</span>
+  <button class="nt" onclick="toast('Dashboard')">Dashboard</button>
+  <button class="nt" onclick="toast('Ekipi im')">Ekipi im</button>
+  <button class="nt a">Akademia e Trajnimeve</button>
+  <button class="nt" onclick="toast('Komunikimet')">Komunikimet</button>
+  <div class="nav-r">
+    <!-- Ndërrimi i rolit për demo -->
+    <div class="role-sw">
+      <button class="role-btn on" id="rb-trajner" onclick="setRole('trajner')">Trajner</button>
+      <button class="role-btn" id="rb-lojtar" onclick="setRole('lojtar')">Lojtar</button>
+    </div>
+    <div class="uav" id="nav-av" style="background:#1a9e5c22;color:#0d5c36;border-color:#1a9e5c44;">RH</div>
+  </div>
+</div>
+
+<div class="layout">
+<div class="sidebar" id="sidebar"></div>
+<div class="cnt" id="cnt">
+
+<!-- ══ TRAJNER: LIBRARIA ══ -->
+<div class="sub s" id="sub-lib">
+  <div class="ph">
+    <div>
+      <div class="pt">Libraria e Trajnimeve</div>
+      <div class="ps">Organizuar sipas nivelit · 10 kategori · 247 ushtrime</div>
+    </div>
+    <div style="display:flex;gap:7px;" id="lib-actions">
+      <select class="fsel" id="lib-kat" onchange="renderLib()">
+        <option value="">Të gjitha kategoritë</option>
+        <option value="Goditjet">Goditjet</option>
+        <option value="Dribllimi">Dribllimi</option>
+        <option value="Pasa">Pasa</option>
+        <option value="Portieri">Portieri</option>
+        <option value="Ngrohja">Ngrohja</option>
+        <option value="Kontrolli">Kontrolli i topit</option>
+        <option value="Kokëgoditjet">Kokëgoditjet</option>
+        <option value="Truket">Truket</option>
+        <option value="Ndërhyrjet">Ndërhyrjet</option>
+        <option value="Salloni">Stërvitja e sallonit</option>
+      </select>
+      <input type="text" id="lib-search" placeholder="Kërko..." onkeyup="renderLib()" style="padding:5px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;width:150px;">
+      <button class="btn" id="btn-upload" onclick="openM('mb-upload')">+ Ngarko ushtrim</button>
+    </div>
+  </div>
+
+  <!-- Kartat statistikore -->
+  <div class="g4" id="lib-kartat"></div>
+
+  <!-- Tabset nivelit — kryesor -->
+  <div style="display:flex;gap:8px;align-items:center;">
+    <span style="font-size:11px;color:var(--color-text-tertiary);margin-right:4px;">Niveli:</span>
+    <button class="nivel-tab fil on" id="niv-fil" onclick="setNivel('Fillestar')">🟢 Fillestar</button>
+    <button class="nivel-tab mes" id="niv-mes" onclick="setNivel('Mesëm')">🔵 Mesëm</button>
+    <button class="nivel-tab ava" id="niv-ava" onclick="setNivel('Avancuar')">🟣 Avancuar</button>
+    <button class="nivel-tab" id="niv-all" onclick="setNivel('')" style="margin-left:4px;">Të gjitha</button>
+  </div>
+
+  <!-- Grid ushtrime -->
+  <div id="drills-grid"></div>
+</div>
+
+<!-- ══ TRAJNER: VIDEO STRATEGJIA ══ -->
+<div class="sub" id="sub-tak">
+  <div class="ph">
+    <div><div class="pt">Video Strategjia</div><div class="ps">Krijo taktika me animacione dhe ndaji me lojtarët</div></div>
+    <div style="display:flex;gap:7px;">
+      <button class="bts" onclick="toast('Skenarët e ruajtur...')">Skenarët (3)</button>
+      <button class="btn" onclick="toast('Skenar i ri!')">+ Skenar i ri</button>
+    </div>
+  </div>
+  <div style="background:#185fa508;border:0.5px solid #185fa533;border-radius:var(--border-radius-md);padding:10px 14px;font-size:11px;color:#0c447c;">
+    💡 Taktika e krijuar në Video Strategji mund të ndahet direkt me lojtarët — ata e shohin brenda modulit të tyre "Akademia".
+  </div>
+  <div style="background:#2e8a46;border-radius:var(--border-radius-lg);padding:30px;text-align:center;color:rgba(255,255,255,.7);font-size:12px;">
+    🎯 Tavola taktike interaktive me animacione<br><span style="font-size:10px;color:rgba(255,255,255,.4);margin-top:4px;display:block;">(si e kemi ndërtuar më lart — po e mbajmë kompakte këtu)</span>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;">
+      <button class="btn" onclick="toast('Duke hapur tavollën taktike...')">Hap tavollën taktike</button>
+      <button class="bto" style="color:#fff;border-color:rgba(255,255,255,.3);" onclick="toast('Duke ndarë me lojtarët...')">Ndaj me lojtarët</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="cht">Skenarët e ruajtur</span></div>
+    <div class="cb" style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Sulm nga krahu i majtë</div><div style="font-size:10px;color:var(--color-text-tertiary);">Sulm · 3 faza · Ndarë me lojtarët</div></div>
+        <div style="display:flex;gap:5px;"><span class="pill p-g">Ndarë</span><button class="bts" onclick="toast('Duke hapur...')">Hap</button></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Presing i lartë 4-3-3</div><div style="font-size:10px;color:var(--color-text-tertiary);">Mbrojtje · 2 faza · Ende pa ndarë</div></div>
+        <div style="display:flex;gap:5px;"><span class="pill p-gr">Draft</span><button class="bts" onclick="toast('Duke ndarë...')">Ndaj</button></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Kornieret — set-piece</div><div style="font-size:10px;color:var(--color-text-tertiary);">Sete fikse · 1 fazë · Ndarë me lojtarët</div></div>
+        <div style="display:flex;gap:5px;"><span class="pill p-g">Ndarë</span><button class="bts" onclick="toast('Duke hapur...')">Hap</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRAJNER: PLANET SESIONEVE ══ -->
+<div class="sub" id="sub-ses">
+  <div class="ph">
+    <div><div class="pt">Planet e Sesioneve</div><div class="ps">Kombino ushtrimet dhe strategjitë për sesionin</div></div>
+    <button class="btn" onclick="openM('mb-sesion')">+ Plan i ri</button>
+  </div>
+  <div class="g4">
+    <div class="sc"><div class="sl">Planet</div><div class="sv">6</div></div>
+    <div class="sc"><div class="sl">Ky muaj</div><div class="sv">3</div></div>
+    <div class="sc"><div class="sl">Kohëzgjatja mes.</div><div class="sv">90<span style="font-size:13px;">min</span></div></div>
+    <div class="sc"><div class="sl">Ushtrime mes.</div><div class="sv">5</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div class="card"><div class="ch"><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Sulmi — goditjet nga larg</div><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px;">Sot 17:00 · 90 min · 5 ushtrime</div></div><div style="display:flex;gap:6px;"><span class="pill p-b">Goditjet</span><button class="bts" onclick="toast('Duke hapur planin...')">Hap</button><button class="bts" onclick="toast('Duke ndarë...')">Ndaj</button></div></div></div>
+    <div class="card"><div class="ch"><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Pasa dhe lëvizje</div><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px;">E hënë 24 Mars · 75 min · 4 ushtrime</div></div><div style="display:flex;gap:6px;"><span class="pill p-b">Pasa</span><button class="bts" onclick="toast('Duke hapur...')">Hap</button></div></div></div>
+  </div>
+</div>
+
+<!-- ══ LOJTAR: AKADEMIA ══ -->
+<div class="sub" id="sub-lojtar-lib">
+  <div class="ph">
+    <div>
+      <div class="pt">Akademia e Trajnimeve</div>
+      <div class="ps">Studioni ushtrimet dhe strategjitë e trajnerit</div>
+    </div>
+    <span class="read-only-badge">Vetëm shiko</span>
+  </div>
+  <!-- Progres lojtarit -->
+  <div class="card" style="border:0.5px solid #1a9e5c44;background:#1a9e5c04;">
+    <div class="ch" style="background:#1a9e5c08;"><span class="cht" style="color:#0d5c36;">Progresi im</span></div>
+    <div class="cb">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div><div style="font-size:10px;color:var(--color-text-tertiary);margin-bottom:3px;">SHIKUAR</div><div style="font-size:18px;font-weight:500;color:#1a9e5c;">14</div><div class="progress-drill"><div class="progress-fill" style="width:60%;"></div></div></div>
+        <div><div style="font-size:10px;color:var(--color-text-tertiary);margin-bottom:3px;">TAKTIKA</div><div style="font-size:18px;font-weight:500;color:#185fa5;">3</div><div class="progress-drill"><div class="progress-fill" style="width:40%;background:#185fa5;"></div></div></div>
+        <div><div style="font-size:10px;color:var(--color-text-tertiary);margin-bottom:3px;">PLANET</div><div style="font-size:18px;font-weight:500;color:#534ab7;">2</div><div class="progress-drill"><div class="progress-fill" style="width:35%;background:#534ab7;"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- Tabset nivel -->
+  <div style="display:flex;gap:8px;align-items:center;">
+    <span style="font-size:11px;color:var(--color-text-tertiary);margin-right:4px;">Niveli:</span>
+    <button class="nivel-tab fil on" id="lniv-fil" onclick="setLNivel('Fillestar')">🟢 Fillestar</button>
+    <button class="nivel-tab mes" id="lniv-mes" onclick="setLNivel('Mesëm')">🔵 Mesëm</button>
+    <button class="nivel-tab ava" id="lniv-ava" onclick="setLNivel('Avancuar')">🟣 Avancuar</button>
+    <button class="nivel-tab" id="lniv-all" onclick="setLNivel('')">Të gjitha</button>
+    <div style="margin-left:auto;">
+      <select class="fsel" id="lojtar-kat" onchange="renderLojtarLib()">
+        <option value="">Të gjitha kategoritë</option>
+        <option value="Goditjet">Goditjet</option>
+        <option value="Dribllimi">Dribllimi</option>
+        <option value="Pasa">Pasa</option>
+      </select>
+    </div>
+  </div>
+  <div id="lojtar-drills-grid"></div>
+</div>
+
+<!-- ══ LOJTAR: TAKTIKA ══ -->
+<div class="sub" id="sub-lojtar-tak">
+  <div class="ph">
+    <div><div class="pt">Taktika e Trajnerit</div><div class="ps">Strategjitë e ndara nga trajneri</div></div>
+    <span class="read-only-badge">Vetëm shiko</span>
+  </div>
+  <div style="background:#f5a62308;border:0.5px solid #f5a62333;border-radius:var(--border-radius-md);padding:10px 14px;font-size:11px;color:#633806;">
+    📋 Trajneri ka ndarë 2 taktika me ekipin. Studioni ato para stërvitjes.
+  </div>
+  <div class="card">
+    <div class="ch"><span class="cht">Taktika të ndara nga trajneri</span></div>
+    <div class="cb" style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Sulm nga krahu i majtë</div><div style="font-size:10px;color:var(--color-text-tertiary);">Ndarë sot · Trajner Rexhep Hyseni</div></div>
+        <div style="display:flex;gap:5px;"><span class="pill p-g">E re</span><button class="bts" onclick="toast('Duke hapur taktikën...')">Shiko</button></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Kornieret — set-piece</div><div style="font-size:10px;color:var(--color-text-tertiary);">Ndarë 3 ditë · Trajner Rexhep Hyseni</div></div>
+        <div style="display:flex;gap:5px;"><button class="bts" onclick="toast('Duke hapur taktikën...')">Shiko</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="cht">Planet e sesioneve aktive</span></div>
+    <div class="cb">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+        <div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Sulmi — goditjet nga larg</div><div style="font-size:10px;color:var(--color-text-tertiary);">Sot 17:00 · 90 min · 5 ushtrime</div></div>
+        <button class="bts" onclick="toast('Duke hapur planin e sesionit...')">Shiko planin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div>
+
+<!-- MODAL: Upload -->
+<div class="mb" id="mb-upload">
+  <div class="md">
+    <h3>Ngarko ushtrim të ri</h3>
+    <div class="f"><label>Emri i ushtrimit *</label><input type="text" placeholder="p.sh. Goditje pas kombinimit 3 lojtarë"></div>
+    <div class="fr">
+      <div class="f"><label>Niveli *</label>
+        <select>
+          <option>Fillestar</option><option selected>Mesëm</option><option>Avancuar</option>
+        </select>
+      </div>
+      <div class="f"><label>Kategoria *</label>
+        <select>
+          <option>Goditjet</option><option>Dribllimi</option><option>Pasa</option>
+          <option>Truket</option><option>Ndërhyrjet</option><option>Ngrohja</option>
+          <option>Kontrolli</option><option>Portieri</option><option>Kokëgoditjet</option><option>Salloni</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr">
+      <div class="f"><label>Lojtarë të nevojshëm</label><input type="number" placeholder="6" min="1" max="22"></div>
+      <div class="f"><label>Kohëzgjatja (min)</label><input type="number" placeholder="15" min="5" max="60"></div>
+    </div>
+    <div class="f"><label>Materiali i nevojshëm</label><input type="text" placeholder="p.sh. 6 kone, 2 porte, topa"></div>
+    <div class="f"><label>Pershkrimi i ushtrimit</label><textarea rows="3" style="resize:vertical;" placeholder="Shpjego hap pas hapi..."></textarea></div>
+    <div class="f"><label>Ngarko skedarin *</label>
+      <div class="upload-zone" onclick="toast('Duke hapur zgjedhësin e skedarit...')">
+        <div style="font-size:22px;margin-bottom:6px;">📁</div>
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px;">Tërhiq ose kliko për të zgjedhur</div>
+        <div style="font-size:10px;color:var(--color-text-tertiary);">MP4 · GIF · PDF · Max 50MB</div>
+      </div>
+    </div>
+    <div class="f" style="margin-bottom:0;">
+      <label style="display:flex;align-items:center;gap:7px;font-weight:400;cursor:pointer;font-size:12px;">
+        <input type="checkbox" checked> Ndaje automatikisht me lojtarët pas ngarkimit
+      </label>
+    </div>
+    <div class="ma">
+      <button class="bto" onclick="closeM('mb-upload')">Anulo</button>
+      <button class="btn" onclick="closeM('mb-upload');toast('Ushtimi u ngarkua dhe u nda me lojtarët!')">Ngarko</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Plan sesioni -->
+<div class="mb" id="mb-sesion">
+  <div class="md">
+    <h3>Plan i ri sesioni</h3>
+    <div class="f"><label>Emri *</label><input type="text" placeholder="p.sh. Stërvitje goditjesh — e enjte"></div>
+    <div class="fr">
+      <div class="f"><label>Data</label><input type="date"></div>
+      <div class="f"><label>Kohëzgjatja (min)</label><input type="number" value="90"></div>
+    </div>
+    <div class="f"><label>Fokusi kryesor</label>
+      <select><option>Goditjet</option><option>Pasa</option><option>Dribllimi</option><option>Taktika</option></select>
+    </div>
+    <div class="f" style="margin-bottom:0;"><label>Shënime</label><textarea rows="2" style="resize:vertical;" placeholder="Objektivi i sesionit..."></textarea></div>
+    <div class="ma">
+      <button class="bto" onclick="closeM('mb-sesion')">Anulo</button>
+      <button class="btn" onclick="closeM('mb-sesion');toast('Plani u krijua!')">Krijo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var curRole = 'trajner';
+var curNivel = 'Fillestar';
+var curLNivel = 'Fillestar';
+
+var drills = [
+  // Fillestar
+  {name:'Ngrohja dinamike',nivel:'Fillestar',kat:'Ngrohja',lojtare:11,min:10,tipi:'mp4',emoji:'🔥',kol:'#ba7517'},
+  {name:'Slalom me kone',nivel:'Fillestar',kat:'Dribllimi',lojtare:3,min:10,tipi:'gif',emoji:'🏃',kol:'#185fa5'},
+  {name:'Trekëndësh pasimi',nivel:'Fillestar',kat:'Pasa',lojtare:3,min:10,tipi:'gif',emoji:'↗️',kol:'#534ab7'},
+  {name:'Goditje e drejtë',nivel:'Fillestar',kat:'Goditjet',lojtare:4,min:12,tipi:'mp4',emoji:'⚽',kol:'#1a9e5c'},
+  {name:'Kontrolli i topit',nivel:'Fillestar',kat:'Kontrolli',lojtare:2,min:8,tipi:'pdf',emoji:'🎯',kol:'#0c447c'},
+  {name:'1v1 bazë',nivel:'Fillestar',kat:'Ndërhyrjet',lojtare:2,min:10,tipi:'gif',emoji:'🛡️',kol:'#e24b4a'},
+  // Mesëm
+  {name:'Give and Go',nivel:'Mesëm',kat:'Goditjet',lojtare:4,min:18,tipi:'mp4',emoji:'⚽',kol:'#1a9e5c'},
+  {name:'Rondo 4v1',nivel:'Mesëm',kat:'Pasa',lojtare:5,min:12,tipi:'gif',emoji:'↗️',kol:'#534ab7'},
+  {name:'Dribllim me shpejtësi',nivel:'Mesëm',kat:'Dribllimi',lojtare:4,min:12,tipi:'gif',emoji:'🏃',kol:'#185fa5'},
+  {name:'Goditje pas kombinimit',nivel:'Mesëm',kat:'Goditjet',lojtare:5,min:20,tipi:'mp4',emoji:'⚽',kol:'#1a9e5c'},
+  {name:'Portieri — reaksion',nivel:'Mesëm',kat:'Portieri',lojtare:2,min:15,tipi:'mp4',emoji:'🧤',kol:'#3c3489'},
+  {name:'Goditje me kokë',nivel:'Mesëm',kat:'Kokëgoditjet',lojtare:4,min:12,tipi:'gif',emoji:'👆',kol:'#1a9e5c'},
+  // Avancuar
+  {name:'Kombinim final kompleks',nivel:'Avancuar',kat:'Goditjet',lojtare:5,min:20,tipi:'mp4',emoji:'⚽',kol:'#1a9e5c'},
+  {name:'Pasim hapësinor',nivel:'Avancuar',kat:'Pasa',lojtare:8,min:20,tipi:'mp4',emoji:'↗️',kol:'#534ab7'},
+  {name:'Presing i organizuar',nivel:'Avancuar',kat:'Ndërhyrjet',lojtare:11,min:25,tipi:'pdf',emoji:'🛡️',kol:'#e24b4a'},
+  {name:'Tranzicion i shpejtë',nivel:'Avancuar',kat:'Dribllimi',lojtare:8,min:18,tipi:'gif',emoji:'🏃',kol:'#185fa5'},
+  // Custom — ngarkuar nga trajneri
+  {name:'Goditje speciale (klubi)',nivel:'Mesëm',kat:'Goditjet',lojtare:6,min:15,tipi:'mp4',emoji:'⚽',kol:'#1a9e5c',custom:true},
+];
+
+var levelColors={'Fillestar':'#1a9e5c','Mesëm':'#185fa5','Avancuar':'#534ab7'};
+
+function renderSidebar(){
+  var sb=document.getElementById('sidebar');
+  if(curRole==='trajner'){
+    sb.innerHTML=
+      '<div class="ki"><div style="display:flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:7px;background:#1a9e5c22;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#1a9e5c;">FC</div><div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Rexhep Hyseni</div><div style="font-size:10px;color:var(--color-text-tertiary);">Trajner Kryesor</div></div></div></div>'+
+      '<div class="sh">Nënmodulet</div>'+
+      si('lib','Libraria e Trajnimeve','<svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>')+
+      si('tak','Video Strategjia','<svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 6.5h11M6.5 1v11" stroke="currentColor" stroke-width="1.2"/></svg>')+
+      si('ses','Planet e Sesioneve','<svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5.5h11M4 1v3M9 1v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>');
+  } else {
+    sb.innerHTML=
+      '<div class="ki"><div style="display:flex;align-items:center;gap:8px;"><div style="width:36px;height:36px;border-radius:50%;background:#f5a62322;color:#633806;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;border:2px solid #f5a62344;">AL</div><div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Ardit Llapashtica</div><div style="font-size:10px;color:var(--color-text-tertiary);">SU · Nr.9 · Ekipi i Parë</div></div></div></div>'+
+      '<div class="sh">Nënmodulet</div>'+
+      si('lojtar-lib','Ushtrimet','<svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>')+
+      si('lojtar-tak','Taktika e Trajnerit','<svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 6.5h11M6.5 1v11" stroke="currentColor" stroke-width="1.2"/></svg>');
+  }
+}
+
+function si(id,lbl,svg){
+  return '<button class="si" id="si-'+id+'" onclick="goSub(\''+id+'\')">'+svg+lbl+'</button>';
+}
+
+function setRole(r){
+  curRole=r;
+  document.getElementById('rb-trajner').classList.toggle('on',r==='trajner');
+  document.getElementById('rb-lojtar').classList.toggle('on',r==='lojtar');
+  var badge=document.getElementById('role-badge');
+  var av=document.getElementById('nav-av');
+  if(r==='trajner'){
+    badge.textContent='Trajner Kryesor';badge.style.cssText='background:#1a9e5c18;color:#1a9e5c;border-color:#1a9e5c33;';
+    av.textContent='RH';av.style.cssText='background:#1a9e5c22;color:#0d5c36;border-color:#1a9e5c44;';
+  } else {
+    badge.textContent='Lojtar';badge.style.cssText='background:#f5a62318;color:#633806;border-color:#f5a62344;';
+    av.textContent='AL';av.style.cssText='background:#f5a62322;color:#633806;border-color:#f5a62344;';
+  }
+  renderSidebar();
+  var def=r==='trajner'?'lib':'lojtar-lib';
+  goSub(def);
+}
+
+function goSub(s){
+  document.querySelectorAll('.sub').forEach(function(x){x.classList.remove('s');});
+  document.querySelectorAll('.si').forEach(function(x){x.classList.remove('a');});
+  var el=document.getElementById('sub-'+s);
+  var si=document.getElementById('si-'+s);
+  if(el)el.classList.add('s');
+  if(si)si.classList.add('a');
+  if(s==='lib') renderLib();
+  if(s==='lojtar-lib') renderLojtarLib();
+}
+
+function setNivel(n){
+  curNivel=n;
+  ['fil','mes','ava','all'].forEach(function(id){
+    var el=document.getElementById('niv-'+id);
+    if(!el)return;
+    var match=(id==='fil'&&n==='Fillestar')||(id==='mes'&&n==='Mesëm')||(id==='ava'&&n==='Avancuar')||(id==='all'&&n==='');
+    el.classList.toggle('on',match);
+    if(match&&id!=='all'){el.style.background=levelColors[n];el.style.color='#fff';el.style.borderColor=levelColors[n];}
+    else if(id!=='all'){el.style.background='';el.style.color='';el.style.borderColor='';}
+  });
+  renderLib();
+}
+
+function setLNivel(n){
+  curLNivel=n;
+  ['fil','mes','ava','all'].forEach(function(id){
+    var el=document.getElementById('lniv-'+id);
+    if(!el)return;
+    var match=(id==='fil'&&n==='Fillestar')||(id==='mes'&&n==='Mesëm')||(id==='ava'&&n==='Avancuar')||(id==='all'&&n==='');
+    el.classList.toggle('on',match);
+    if(match&&id!=='all'){el.style.background=levelColors[n];el.style.color='#fff';el.style.borderColor=levelColors[n];}
+    else if(id!=='all'){el.style.background='';el.style.color='';el.style.borderColor='';}
+  });
+  renderLojtarLib();
+}
+
+function renderLib(){
+  var kat=(document.getElementById('lib-kat')||{}).value||'';
+  var search=((document.getElementById('lib-search')||{}).value||'').toLowerCase();
+  var list=drills.filter(function(d){
+    return (!curNivel||d.nivel===curNivel)&&(!kat||d.kat===kat)&&(!search||d.name.toLowerCase().includes(search));
+  });
+
+  // Kartat
+  var fil=drills.filter(function(d){return d.nivel==='Fillestar';}).length;
+  var mes=drills.filter(function(d){return d.nivel==='Mesëm';}).length;
+  var ava=drills.filter(function(d){return d.nivel==='Avancuar';}).length;
+  var cus=drills.filter(function(d){return d.custom;}).length;
+  document.getElementById('lib-kartat').innerHTML=
+    '<div class="sc"><div class="sl">🟢 Fillestar</div><div class="sv" style="color:#1a9e5c;">'+fil+'</div><div class="sd">ushtrime</div></div>'+
+    '<div class="sc"><div class="sl">🔵 Mesëm</div><div class="sv" style="color:#185fa5;">'+mes+'</div><div class="sd">ushtrime</div></div>'+
+    '<div class="sc"><div class="sl">🟣 Avancuar</div><div class="sv" style="color:#534ab7;">'+ava+'</div><div class="sd">ushtrime</div></div>'+
+    '<div class="sc"><div class="sl">📁 Të ngarkuara</div><div class="sv" style="color:#ba7517;">'+cus+'</div><div class="sd">nga trajneri</div></div>';
+
+  renderDrillGrid('drills-grid', list, true);
+}
+
+function renderLojtarLib(){
+  var kat=(document.getElementById('lojtar-kat')||{}).value||'';
+  var list=drills.filter(function(d){
+    return (!curLNivel||d.nivel===curLNivel)&&(!kat||d.kat===kat);
+  });
+  renderDrillGrid('lojtar-drills-grid', list, false);
+}
+
+function renderDrillGrid(elId, list, isTrajner){
+  var el=document.getElementById(elId); if(!el)return;
+  if(!list.length){
+    el.innerHTML='<div style="text-align:center;padding:40px;color:var(--color-text-tertiary);font-size:12px;">Asnjë ushtrim i gjetur.</div>';
+    return;
+  }
+  var nCol=3;
+  el.innerHTML='<div style="display:grid;grid-template-columns:repeat('+nCol+',minmax(0,1fr));gap:10px;">'+
+  list.map(function(d){
+    var nc=d.nivel==='Fillestar'?'p-g':d.nivel==='Mesëm'?'p-b':'p-gr';
+    var lc=levelColors[d.nivel]||'#888';
+    var tipiIcon=d.tipi==='mp4'?'🎬':d.tipi==='gif'?'📸':'📄';
+    var customBadge=d.custom?'<span style="position:absolute;top:6px;left:6px;background:#ba7517;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;">Klubi</span>':'';
+    return '<div class="drill-card">'+
+      '<div class="drill-thumb" style="background:'+d.kol+'22;">'+
+        '<div style="font-size:26px;opacity:.45;">'+d.emoji+'</div>'+
+        customBadge+
+        '<span style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.4);color:#fff;font-size:9px;padding:2px 5px;border-radius:10px;">'+tipiIcon+' '+d.tipi.toUpperCase()+'</span>'+
+        '<div class="drill-play" onclick="toast(\'Duke luajtur: '+d.name+'...\')">'+
+          '<div class="drill-play-btn"><svg viewBox="0 0 10 13" fill="white"><polygon points="0,0 10,6.5 0,13"/></svg></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="drill-info">'+
+        '<div class="drill-name">'+d.name+'</div>'+
+        '<div style="display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap;">'+
+          '<span class="pill" style="background:'+lc+'22;color:'+lc+';">'+d.nivel+'</span>'+
+          '<span style="font-size:10px;color:var(--color-text-tertiary);">👥'+d.lojtare+' ⏱'+d.min+'min</span>'+
+          '<span style="font-size:10px;color:var(--color-text-tertiary);">'+d.kat+'</span>'+
+        '</div>'+
+        '<div style="display:flex;gap:4px;margin-top:7px;">'+
+          (isTrajner?
+            '<button class="bts" style="flex:1;" onclick="toast(\'\''+d.name+'\' → sesionit!\')">+ Sesion</button>'+
+            '<button class="bts" onclick="toast(\'Duke ndarë me lojtarët...\')">Ndaj</button>'
+          :
+            '<button class="bts" style="flex:1;" onclick="toast(\'Duke luajtur \''+d.name+'\'...\')">▶ Luaj</button>'+
+            '<button class="bts" onclick="toast(\'Duke shënuar si të parë...\')">✓ Shënuar</button>'
+          )+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('')+'</div>';
+}
+
+function openM(id){document.getElementById(id).classList.add('o');}
+function closeM(id){document.getElementById(id).classList.remove('o');}
+document.querySelectorAll('.mb').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('o');});});
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2600);}
+
+// Init
+renderSidebar();
+goSub('lib');
+</script>

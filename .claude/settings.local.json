@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan:*)",
+      "Bash(py --version)",
+      "Bash(python \"/c/Program Files/Python310/python.exe\" --version)",
+      "Bash(\"/c/Program Files/Python310/python.exe\" --version)",
+      "Read(//mnt/c/Users/aqerk/**)",
+      "Read(//mnt/c/Users/aqerk/.claude/**)",
+      "Bash(cmd.exe /c \"dir C:\\\\Users\\\\aqerk\\\\.claude\\\\projects\\\\C--Users-aqerk-Desktop-GoalHub\\\\memory\" \")",
+      "Bash(cmd.exe /c \"dir C:\\\\Users\\\\aqerk\\\\.claude\\\\projects\")",
+      "Bash(cmd.exe /c \"dir C:\\\\\\\\Users\\\\\\\\aqerk\\\\\\\\.claude\\\\\\\\\" 2>&1)",
+      "Bash(cmd.exe /c \"if exist C:\\\\\\\\Users\\\\\\\\aqerk\\\\\\\\.claude\\\\\\\\projects\\\\\\\\C--Users-aqerk-Desktop-GoalHub\\\\\\\\memory\\\\\\\\ \\(echo EXISTS\\) else \\(echo MISSING\\)\")",
+      "Bash(cmd.exe /c \"mkdir C:\\\\\\\\Users\\\\\\\\aqerk\\\\\\\\.claude\\\\\\\\projects\\\\\\\\C--Users-aqerk-Desktop-GoalHub\\\\\\\\memory 2>nul & echo done\")",
+      "Bash(php:*)",
+      "Bash(cd:*)",
+      "Bash(php -r \"require ''''vendor/autoload.php''''; $app = require ''''bootstrap/app.php''''; echo ''''OK'''';\")",
+      "mcp__laravel-boost__last-error",
+      "mcp__laravel-boost__browser-logs",
+      "mcp__laravel-boost__database-query"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "laravel-boost"
+  ]
+}

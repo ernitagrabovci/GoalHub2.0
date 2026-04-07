@@ -1,0 +1,71 @@
+<?php
+
+use App\Http\Controllers\Trainer\AcademyController;
+use App\Http\Controllers\Trainer\CommunicationController;
+use App\Http\Controllers\Trainer\DashboardController;
+use App\Http\Controllers\Trainer\GroupController;
+use App\Http\Controllers\Trainer\MatchController;
+use App\Http\Controllers\Trainer\MedicalController;
+use App\Http\Controllers\Trainer\SettingsController;
+use App\Http\Controllers\Trainer\TeamController;
+use App\Http\Controllers\Trainer\TrainingController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('trainer.dashboard');
+
+// Trainings
+Route::resource('trainings', TrainingController::class)->names('trainer.trainings');
+Route::get('trainings/{training}/attendance', [TrainingController::class, 'attendance'])->name('trainer.trainings.attendance');
+Route::post('trainings/{training}/attendance', [TrainingController::class, 'saveAttendance'])->name('trainer.trainings.attendance.save');
+Route::put('trainings/{training}/attendance', [TrainingController::class, 'updateAttendance'])->name('trainer.trainings.attendance.update');
+
+// Matches (read + stats only — CRUD is handled by Admin)
+Route::get('matches',              [MatchController::class, 'index'])->name('trainer.matches.index');
+Route::get('matches/{match}',      [MatchController::class, 'show'])->name('trainer.matches.show');
+Route::get('matches/{match}/stats', [MatchController::class, 'stats'])->name('trainer.matches.stats');
+Route::post('matches/{match}/stats', [MatchController::class, 'saveStats'])->name('trainer.matches.stats.save');
+
+// Medical
+Route::get('medical', [MedicalController::class, 'index'])->name('trainer.medical.index');
+Route::get('medical/create', [MedicalController::class, 'create'])->name('trainer.medical.create');
+Route::post('medical', [MedicalController::class, 'store'])->name('trainer.medical.store');
+Route::get('medical/{injury}', [MedicalController::class, 'show'])->name('trainer.medical.show');
+Route::get('medical/{injury}/edit', [MedicalController::class, 'edit'])->name('trainer.medical.edit');
+Route::put('medical/{injury}', [MedicalController::class, 'update'])->name('trainer.medical.update');
+Route::get('medical/{injury}/recover',   [MedicalController::class, 'showRecover'])->name('trainer.medical.recover.form');
+Route::patch('medical/{injury}/recover', [MedicalController::class, 'markRecovered'])->name('trainer.medical.recover');
+
+// Team & Ratings
+Route::get('team', [TeamController::class, 'index'])->name('trainer.team.index');
+Route::get('team/attendance',                          [TeamController::class, 'attendance'])->name('trainer.team.attendance');
+Route::post('team/attendance',                         [TeamController::class, 'saveTeamAttendance'])->name('trainer.team.attendance.save');
+Route::get('team/attendance/history',                  [TeamController::class, 'attendanceHistory'])->name('trainer.team.attendance.history');
+Route::get('team/attendance/history/{training}',       [TeamController::class, 'attendanceHistoryShow'])->name('trainer.team.attendance.history.show');
+Route::post('team/attendance/history/{training}',      [TeamController::class, 'updateAttendanceHistory'])->name('trainer.team.attendance.history.update');
+Route::get('team/ratings', [TeamController::class, 'ratings'])->name('trainer.team.ratings');
+Route::get('team/{player}', [TeamController::class, 'show'])->name('trainer.team.show');
+Route::get('team/{player}/rate', [TeamController::class, 'rate'])->name('trainer.team.rate');
+Route::post('team/{player}/rate', [TeamController::class, 'storeRating'])->name('trainer.team.rate.store');
+
+// Academy
+Route::get('academy/videos', [AcademyController::class, 'videos'])->name('trainer.academy.videos');
+Route::get('academy/sessions', [AcademyController::class, 'sessions'])->name('trainer.academy.sessions');
+Route::resource('academy', AcademyController::class)->names('trainer.academy');
+
+// Communication
+Route::get('communication', [CommunicationController::class, 'index'])->name('trainer.communication.index');
+Route::post('communication/messages', [CommunicationController::class, 'sendMessage'])->name('trainer.communication.message');
+Route::get('communication/channel', [CommunicationController::class, 'channel'])->name('trainer.communication.channel');
+Route::post('communication/channel', [CommunicationController::class, 'sendToChannel'])->name('trainer.communication.channel.send');
+Route::get('communication/{user}', [CommunicationController::class, 'conversation'])->name('trainer.communication.conversation');
+
+// Groups
+Route::get('groups', [GroupController::class, 'index'])->name('trainer.groups.index');
+Route::post('groups', [GroupController::class, 'store'])->name('trainer.groups.store');
+Route::get('groups/{group}', [GroupController::class, 'show'])->name('trainer.groups.show');
+Route::post('groups/{group}/message', [GroupController::class, 'sendMessage'])->name('trainer.groups.message');
+Route::delete('groups/{group}', [GroupController::class, 'destroy'])->name('trainer.groups.destroy');
+
+// Settings
+Route::get('settings', [SettingsController::class, 'index'])->name('trainer.settings.index');
+Route::put('settings', [SettingsController::class, 'update'])->name('trainer.settings.update');

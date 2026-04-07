@@ -1,0 +1,815 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:660px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.sbadge{margin-left:auto;background:#e24b4a;color:#fff;font-size:9px;border-radius:20px;padding:1px 5px;font-weight:500;}
+.sbadge-b{background:#3b8bd418;color:#0c447c;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-r{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#e24b4a;color:#fff;border:none;cursor:pointer;}
+.btn-sm{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.btn-sm:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.pill-p{background:#eeedfe;color:#3c3489;}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.sdelta{font-size:10px;margin-top:2px;color:var(--color-text-tertiary);}
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.filter-bar input{flex:1;min-width:140px;padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.filter-bar select{padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.utbl{width:100%;border-collapse:collapse;}
+.utbl th{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left;font-weight:500;background:var(--color-background-secondary);}
+.utbl td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:var(--color-background-secondary);cursor:pointer;}
+.utbl td.name{color:var(--color-text-primary);font-weight:500;}
+.uav{width:26px;height:26px;border-radius:50%;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.req-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.req-row:last-child{border-bottom:none;}
+.log-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.log-row:last-child{border-bottom:none;}
+.log-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus{outline:none;border-color:#1a9e5c;}
+.field .hint{font-size:10px;color:var(--color-text-tertiary);margin-top:3px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:360px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.info-row:last-child{border-bottom:none;}
+.info-label{font-size:11px;color:var(--color-text-secondary);}
+.info-val{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.alert-box{background:#e24b4a12;border:0.5px solid #e24b4a44;border-radius:var(--border-radius-md);padding:10px 12px;font-size:11.5px;color:#a32d2d;margin-bottom:12px;}
+.warning-box{background:#f5a62318;border:0.5px solid #f5a62344;border-radius:var(--border-radius-md);padding:8px 12px;font-size:11.5px;color:#633806;margin-bottom:12px;}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button>
+  <button class="ntab">Klubi</button>
+  <button class="ntab active">Përdoruesit</button>
+  <button class="ntab">Ekipet</button>
+  <button class="ntab">Lojtarët</button>
+  <button class="ntab">Financat</button>
+  <button class="ntab">Raportet</button>
+  <button class="ntab">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Përdoruesit</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('lista',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Lista e përdoruesve
+  </button>
+  <button class="sitem" onclick="showPage('krijo',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2-4.5 4.5-4.5M9 8v4M11 10H9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Krijo llogari
+  </button>
+  <button class="sitem" onclick="showPage('rolet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="7" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+    Menaxhimi i roleve
+  </button>
+  <button class="sitem" onclick="showPage('aprovimi',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Aprovimi <span class="sbadge">3</span>
+  </button>
+  <button class="sitem" onclick="showPage('statusi',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4v3l2 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Statusi i llogarisë
+  </button>
+  <button class="sitem" onclick="showPage('loga',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="1" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.5h5M4 6.5h5M4 8.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Loga e aktivitetit
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Klubi</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Ekipet</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Financat</button>
+</div>
+
+<div class="content">
+
+<!-- ═══ 1. LISTA E PËRDORUESVE ════════════════════════════════════════ -->
+<div class="page active" id="page-lista">
+  <div class="phead">
+    <div><div class="ptitle">Lista e përdoruesve</div><div class="psub">94 përdorues gjithsej në platformë</div></div>
+    <button class="btn" onclick="showPage('krijo',document.querySelectorAll('.sitem')[1])">+ Shto përdorues</button>
+  </div>
+
+  <div class="stats">
+    <div class="scard"><div class="slabel">Gjithsej</div><div class="sval" id="total-count">94</div><div class="sdelta">të gjitha rolet</div></div>
+    <div class="scard"><div class="slabel">Aktivë</div><div class="sval" id="active-count">87</div><div class="sdelta" style="color:#1a9e5c;">në platformë</div></div>
+    <div class="scard"><div class="slabel">Bllokuar</div><div class="sval" id="blocked-count">4</div><div class="sdelta" style="color:#e24b4a;">akses i ndaluar</div></div>
+    <div class="scard"><div class="slabel">Pret aprovim</div><div class="sval" id="pending-count">3</div><div class="sdelta" style="color:#f5a623;">kërkesa aktive</div></div>
+  </div>
+
+  <div class="card">
+    <div class="cardh">
+      <span class="cht">Të gjithë përdoruesit</span>
+      <button class="btn-o" style="font-size:11px;" onclick="exportUsers()">Eksporto listën</button>
+    </div>
+    <div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <div class="filter-bar">
+        <input type="text" id="search-inp" placeholder="Kërko me emër ose email..." oninput="filterUsers()">
+        <select id="fil-role" onchange="filterUsers()">
+          <option value="">Të gjitha rolet</option>
+          <option>Trajner</option>
+          <option>Lojtar</option>
+          <option>Prind</option>
+          <option>Financier</option>
+          <option>Mjek</option>
+        </select>
+        <select id="fil-team" onchange="filterUsers()">
+          <option value="">Të gjitha ekipet</option>
+          <option>Ekipi i Parë</option>
+          <option>U-21</option>
+          <option>U-17</option>
+          <option>U-15</option>
+          <option>U-13</option>
+        </select>
+        <select id="fil-status" onchange="filterUsers()">
+          <option value="">Të gjitha statuset</option>
+          <option>Aktiv</option>
+          <option>Bllokuar</option>
+          <option>Pret aprovim</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="utbl">
+        <thead>
+          <tr>
+            <th style="width:32px;"></th>
+            <th>Emri</th>
+            <th>Email</th>
+            <th>Roli</th>
+            <th>Ekipi</th>
+            <th>Statusi</th>
+            <th>Hyrja e fundit</th>
+            <th style="width:80px;"></th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2. KRIJO LLOGARI ══════════════════════════════════════════════ -->
+<div class="page" id="page-krijo">
+  <div class="phead">
+    <div><div class="ptitle">Krijo llogari të re</div><div class="psub">Shto një përdorues të ri dhe dërgo ftesë</div></div>
+  </div>
+  <div class="two" style="gap:12px;align-items:start;">
+    <div class="card">
+      <div class="cardh"><span class="cht">Të dhënat personale</span></div>
+      <div class="cardb">
+        <div class="two">
+          <div class="field"><label>Emri *</label><input type="text" id="new-fname" placeholder="p.sh. Arben"></div>
+          <div class="field"><label>Mbiemri *</label><input type="text" id="new-lname" placeholder="p.sh. Gashi"></div>
+        </div>
+        <div class="field"><label>Email adresa *</label><input type="email" id="new-email" placeholder="arben.gashi@email.com"><div class="hint">Ftesa do të dërgohet në këtë email</div></div>
+        <div class="field"><label>Numri i telefonit</label><input type="tel" id="new-phone" placeholder="+383 44 123 456"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Roli dhe ekipi</span></div>
+        <div class="cardb">
+          <div class="field"><label>Roli *</label>
+            <select id="new-role">
+              <option value="">-- Zgjidh rolin --</option>
+              <option>Trajner kryesor</option>
+              <option>Asistent trajner</option>
+              <option>Trajner portierësh</option>
+              <option>Lojtar</option>
+              <option>Prind / Kujdestar</option>
+              <option>Financier</option>
+              <option>Mjek i klubit</option>
+              <option>Fizioterapist</option>
+              <option>Analist</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Ekipi i lidhur</label>
+            <select id="new-team">
+              <option value="">-- Zgjidh ekipin --</option>
+              <option>Ekipi i Parë</option>
+              <option>U-21</option>
+              <option>U-17</option>
+              <option>U-15</option>
+              <option>U-13</option>
+              <option>Të gjitha ekipet</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Metoda e hyrjes</span></div>
+        <div class="cardb">
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;">
+              <input type="radio" name="login-method" value="link" checked style="margin-top:2px;"> 
+              <div><div style="font-weight:500;color:var(--color-text-primary);">Link aktivizimi</div><div style="font-size:10px;color:var(--color-text-tertiary);">Përdoruesi vendos fjalëkalimin vetë</div></div>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;">
+              <input type="radio" name="login-method" value="pass" style="margin-top:2px;">
+              <div><div style="font-weight:500;color:var(--color-text-primary);">Fjalëkalim i përkohshëm</div><div style="font-size:10px;color:var(--color-text-tertiary);">Sistemi gjeneron fjalëkalim automatik</div></div>
+            </label>
+          </div>
+          <div style="background:#1a9e5c12;border-radius:var(--border-radius-md);padding:8px 10px;font-size:11px;color:#0d6b3e;">
+            Ftesa me email do të dërgohet automatikisht pas krijimit të llogarisë.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-o" style="flex:1;" onclick="showPage('lista',document.querySelectorAll('.sitem')[0])">Anulo</button>
+        <button class="btn" style="flex:2;" onclick="createUser()">Krijo llogari dhe dërgo ftesë</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3. MENAXHIMI I ROLEVE ════════════════════════════════════════ -->
+<div class="page" id="page-rolet">
+  <div class="phead">
+    <div><div class="ptitle">Menaxhimi i roleve</div><div class="psub">Rolet e disponueshme dhe qasjet e tyre</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Rolet e platformës</span><span style="font-size:11px;color:var(--color-text-tertiary);">Çdo përdorues ka vetëm 1 rol</span></div>
+    <div class="cardb">
+      <table class="utbl">
+        <thead><tr><th>Roli</th><th>Përdoruesit</th><th>Qasja kryesore</th><th>Modifiko rolin</th></tr></thead>
+        <tbody id="roles-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Ndrysho rolin e një përdoruesi</span></div>
+    <div class="cardb">
+      <div class="two">
+        <div class="field"><label>Zgjidh përdoruesin</label>
+          <select id="role-user">
+            <option value="">-- Kërko përdoruesin --</option>
+          </select>
+        </div>
+        <div class="field"><label>Rol i ri</label>
+          <select id="role-new">
+            <option value="">-- Zgjidh rolin e ri --</option>
+            <option>Trajner kryesor</option><option>Asistent trajner</option>
+            <option>Lojtar</option><option>Prind / Kujdestar</option>
+            <option>Financier</option><option>Mjek i klubit</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:#f5a62318;border-radius:var(--border-radius-md);padding:8px 10px;font-size:11px;color:#633806;margin-bottom:10px;">
+        Ndryshimi i rolit ndikon direkt në çfarë sheh ky përdorues. Veprimi regjistrohet në log.
+      </div>
+      <button class="btn" onclick="changeRole()">Ruaj ndryshimin e rolit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4. APROVIMI I KËRKESAVE ═══════════════════════════════════════ -->
+<div class="page" id="page-aprovimi">
+  <div class="phead">
+    <div><div class="ptitle">Aprovimi i kërkesave</div><div class="psub">Regjistrimet që presin aprovimin tuaj</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Kërkesat aktive</span><span class="pill pill-y" id="req-count">3 në pritje</span></div>
+    <div class="cardb" id="requests-list">
+      <div class="req-row" id="req-1">
+        <div class="uav" style="background:#1a9e5c22;color:#1a9e5c;width:36px;height:36px;font-size:11px;">AK</div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Ardi Krasniqi</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);">ardi.krasniqi@gmail.com · Lojtar i ri · U-17</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:1px;">Dorëzuar: Sot, 09:14</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-direction:column;align-items:flex-end;">
+          <button class="btn" style="font-size:11px;padding:4px 12px;" onclick="approveReq('req-1','Ardi Krasniqi')">Aprovo</button>
+          <button class="btn-o" style="font-size:11px;padding:4px 12px;color:#a32d2d;border-color:#e24b4a44;" onclick="rejectReq('req-1','Ardi Krasniqi')">Refuzo</button>
+        </div>
+      </div>
+      <div class="req-row" id="req-2">
+        <div class="uav" style="background:#3b8bd422;color:#185fa5;width:36px;height:36px;font-size:11px;">BH</div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Besim Haliti</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);">besim.haliti@gmail.com · Prind · U-15</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:1px;">Dorëzuar: Sot, 10:32</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-direction:column;align-items:flex-end;">
+          <button class="btn" style="font-size:11px;padding:4px 12px;" onclick="approveReq('req-2','Besim Haliti')">Aprovo</button>
+          <button class="btn-o" style="font-size:11px;padding:4px 12px;color:#a32d2d;border-color:#e24b4a44;" onclick="rejectReq('req-2','Besim Haliti')">Refuzo</button>
+        </div>
+      </div>
+      <div class="req-row" id="req-3">
+        <div class="uav" style="background:#f5a62322;color:#ba7517;width:36px;height:36px;font-size:11px;">EM</div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Egzon Morina</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);">egzon.morina@gmail.com · Lojtar · Ekipi i Parë</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:1px;">Dorëzuar: Dje, 16:45</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-direction:column;align-items:flex-end;">
+          <button class="btn" style="font-size:11px;padding:4px 12px;" onclick="approveReq('req-3','Egzon Morina')">Aprovo</button>
+          <button class="btn-o" style="font-size:11px;padding:4px 12px;color:#a32d2d;border-color:#e24b4a44;" onclick="rejectReq('req-3','Egzon Morina')">Refuzo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Kërkesa të trajtuara (sot)</span></div>
+    <div class="cardb" id="handled-list">
+      <div style="font-size:12px;color:var(--color-text-tertiary);text-align:center;padding:12px 0;">Asnjë kërkesë e trajtuar sot</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 5. STATUSI I LLOGARISË ════════════════════════════════════════ -->
+<div class="page" id="page-statusi">
+  <div class="phead">
+    <div><div class="ptitle">Statusi i llogarisë</div><div class="psub">Aktivizo, blloko, fshi ose rivendos fjalëkalimin</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Zgjidh përdoruesin</span></div>
+    <div class="cardb">
+      <div class="filter-bar" style="margin-bottom:12px;">
+        <input type="text" id="status-search" placeholder="Kërko emrin ose email-in..." oninput="filterStatusUsers()" style="flex:1;">
+      </div>
+      <div id="status-users-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 6. LOGA E AKTIVITETIT ════════════════════════════════════════ -->
+<div class="page" id="page-loga">
+  <div class="phead">
+    <div><div class="ptitle">Loga e aktivitetit</div><div class="psub">Historiku i veprimeve të të gjithë përdoruesve</div></div>
+    <div style="display:flex;gap:8px;">
+      <select style="padding:5px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;" onchange="filterLog(this.value)">
+        <option value="">Të gjitha veprimet</option>
+        <option value="hyrje">Hyrje në sistem</option>
+        <option value="ndryshim">Ndryshime profili</option>
+        <option value="aprovim">Aprovime</option>
+        <option value="bllokuar">Bllokime</option>
+        <option value="fjalëkalim">Fjalëkalim</option>
+      </select>
+      <button class="btn-o" onclick="exportLog()">Eksporto log</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Regjistri i veprimeve</span><span style="font-size:11px;color:var(--color-text-tertiary);" id="log-count">24 veprime sot</span></div>
+    <div class="cardb" id="log-list"></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ── MODAL: Profili i përdoruesit ──────────────────────────────────── -->
+<div class="modal-bg" id="modal-profile">
+  <div class="modal">
+    <h3 id="profile-title">Profili i përdoruesit</h3>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div id="profile-av" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex-shrink:0;"></div>
+      <div><div id="profile-name" style="font-size:14px;font-weight:500;color:var(--color-text-primary);"></div><div id="profile-role" style="font-size:11px;color:var(--color-text-tertiary);margin-top:1px;"></div></div>
+    </div>
+    <div id="profile-details"></div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-profile')">Mbyll</button>
+      <button class="btn" onclick="closeModal('modal-profile');showPage('statusi',document.querySelectorAll('.sitem')[4])">Menaxho llogarinë</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Refuzo kërkesën ─────────────────────────────────────── -->
+<div class="modal-bg" id="modal-refuzo">
+  <div class="modal">
+    <h3>Refuzo kërkesën</h3>
+    <div class="field"><label>Arsyeja e refuzimit *</label>
+      <select id="refuzo-reason">
+        <option value="">-- Zgjidh arsyen --</option>
+        <option>Të dhëna të pasakta</option>
+        <option>Llogari e dyfishtë</option>
+        <option>Nuk është anëtar i klubit</option>
+        <option>Dokumentet mungojnë</option>
+        <option>Tjetër</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Shënim shtesë</label>
+      <textarea id="refuzo-note" placeholder="Shënim opsional për përdoruesin..." style="min-height:60px;width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;"></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-refuzo')">Anulo</button>
+      <button class="btn-r" onclick="confirmRefuzo()">Dërgo refuzimin</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Blloko llogarinë ──────────────────────────────────────── -->
+<div class="modal-bg" id="modal-blloko">
+  <div class="modal">
+    <h3 id="blloko-title">Blloko llogarinë</h3>
+    <div class="warning-box">Përdoruesi nuk do të ketë akses në platformë deri sa të zhbllokoni llogarinë.</div>
+    <div class="field" style="margin-bottom:0;"><label>Arsyeja e bllokimit *</label>
+      <select id="blloko-reason">
+        <option value="">-- Zgjidh arsyen --</option>
+        <option>Shkelje e rregullave</option>
+        <option>Pagesa e vonuar</option>
+        <option>Llogari e dyfishtë</option>
+        <option>Kërkesë e vetë-shërbimit</option>
+        <option>Tjetër</option>
+      </select>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-blloko')">Anulo</button>
+      <button class="btn-r" onclick="confirmBlloko()">Blloko llogarinë</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Fshi llogarinë ─────────────────────────────────────────── -->
+<div class="modal-bg" id="modal-fshi">
+  <div class="modal">
+    <h3 id="fshi-title">Fshi llogarinë</h3>
+    <div class="alert-box">Ky veprim është i pakthyeshëm. Të gjitha të dhënat e këtij përdoruesi do të fshihen përgjithmonë.</div>
+    <div class="field"><label>Shkruaj "FSHI" për të konfirmuar</label><input type="text" id="confirm-fshi" placeholder="FSHI"></div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-fshi')">Anulo</button>
+      <button class="btn-r" onclick="confirmFshi()">Fshi përgjithmonë</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var users = [
+  {id:1,ini:'RH',name:'Rexhep Hyseni',email:'rexhep@fcprishtina.com',role:'Trajner kryesor',team:'Ekipi i Parë',status:'Aktiv',last:'Sot 08:30',bg:'#1a9e5c22',tc:'#1a9e5c'},
+  {id:2,ini:'AL',name:'Ardit Llapashtica',email:'ardit.l@fcprishtina.com',role:'Lojtar',team:'Ekipi i Parë',status:'Aktiv',last:'Sot 09:15',bg:'#f5a62322',tc:'#ba7517'},
+  {id:3,ini:'MB',name:'Mergim Berisha',email:'mergim.b@fcprishtina.com',role:'Lojtar',team:'Ekipi i Parë',status:'Aktiv',last:'Dje 18:00',bg:'#f5a62322',tc:'#ba7517'},
+  {id:4,ini:'BG',name:'Besnik Gashi',email:'besnik.g@gmail.com',role:'Prind',team:'U-17',status:'Aktiv',last:'2 ditë',bg:'#3b8bd422',tc:'#185fa5'},
+  {id:5,ini:'FK',name:'Fatmir Krasniqi',email:'fatmir.k@fcprishtina.com',role:'Financier',team:'Të gjitha',status:'Aktiv',last:'Sot 07:45',bg:'#eeedfe',tc:'#3c3489'},
+  {id:6,ini:'DH',name:'Dren Hyseni',email:'dren.h@fcprishtina.com',role:'Mjek i klubit',team:'Ekipi i Parë',status:'Aktiv',last:'Sot 10:00',bg:'#e1f5ee',tc:'#085041'},
+  {id:7,ini:'AG',name:'Agron Geci',email:'agron.g@fcprishtina.com',role:'Lojtar',team:'U-21',status:'Bllokuar',last:'5 ditë',bg:'#f5a62322',tc:'#ba7517'},
+  {id:8,ini:'LM',name:'Liridon Morina',email:'liridon.m@gmail.com',role:'Prind',team:'U-15',status:'Bllokuar',last:'1 javë',bg:'#3b8bd422',tc:'#185fa5'},
+  {id:9,ini:'ES',name:'Endrit Shabani',email:'endrit.s@fcprishtina.com',role:'Lojtar',team:'Ekipi i Parë',status:'Aktiv',last:'Sot 11:20',bg:'#f5a62322',tc:'#ba7517'},
+  {id:10,ini:'AB',name:'Agon Berisha',email:'agon.b@fcprishtina.com',role:'Asistent trajner',team:'U-21',status:'Aktiv',last:'Dje 14:30',bg:'#1a9e5c22',tc:'#1a9e5c'},
+];
+
+var currentRefuzoId = null;
+var currentBllokId = null;
+var currentFshiId = null;
+
+var roles = [
+  {role:'Trajner kryesor', count:2, qasja:'Ekipi, stërvitjet, lojtarët, statistikat', pill:'pill-g'},
+  {role:'Asistent trajner', count:3, qasja:'Stërvitjet, lojtarët (vetëm lexim)', pill:'pill-g'},
+  {role:'Lojtar', count:54, qasja:'Profili personal, orari, mesazhet', pill:'pill-y'},
+  {role:'Prind / Kujdestar', count:18, qasja:'Fëmija, orari, pagesat, komunikimet', pill:'pill-b'},
+  {role:'Financier', count:2, qasja:'Pagesat, faturat, raportet financiare', pill:'pill-p'},
+  {role:'Mjek i klubit', count:2, qasja:'Kartat mjekësore, lëndimet', pill:'pill-gr'},
+  {role:'Fizioterapist', count:1, qasja:'Lëndimet, rehabilitimi', pill:'pill-gr'},
+];
+
+var logs = [
+  {dot:'#1a9e5c', user:'R. Hyseni', action:'Hyri në sistem', time:'Sot 08:30', type:'hyrje'},
+  {dot:'#1a9e5c', user:'F. Krasniqi', action:'Hyri në sistem', time:'Sot 07:45', type:'hyrje'},
+  {dot:'#3b8bd4', user:'Admin (ti)', action:'Aprovoi kërkesën e M. Berberi', time:'Sot 09:00', type:'aprovim'},
+  {dot:'#f5a623', user:'Admin (ti)', action:'Ndryshoi rolin e A. Berisha: Lojtar → Asistent trajner', time:'Dje 15:20', type:'ndryshim'},
+  {dot:'#e24b4a', user:'Admin (ti)', action:'Bllokoi llogarinë e A. Geci (shkelje rregullash)', time:'5 ditë 14:00', type:'bllokuar'},
+  {dot:'#1a9e5c', user:'E. Shabani', action:'Hyri në sistem', time:'Sot 11:20', type:'hyrje'},
+  {dot:'#3b8bd4', user:'Admin (ti)', action:'Dërgoi ftesë të re: ardi.krasniqi@gmail.com', time:'Sot 08:00', type:'aprovim'},
+  {dot:'#f5a623', user:'Admin (ti)', action:'Rivendosi fjalëkalimin për D. Hyseni', time:'Dje 10:15', type:'fjalëkalim'},
+  {dot:'#1a9e5c', user:'B. Gashi', action:'Hyri në sistem (hyrja e parë)', time:'2 ditë 16:00', type:'hyrje'},
+  {dot:'#e24b4a', user:'Admin (ti)', action:'Fshi llogarinë e G. Lushi (kërkesë vetë-shërbimi)', time:'3 ditë 09:30', type:'bllokuar'},
+];
+
+var allLogs = [...logs];
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s => s.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id === 'lista') renderUsers(users);
+  if(id === 'rolet') renderRoles();
+  if(id === 'loga') renderLog(allLogs);
+  if(id === 'statusi') renderStatusUsers(users);
+}
+
+function renderUsers(list) {
+  var tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '';
+  if(!list.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--color-text-tertiary);">Asnjë përdorues nuk u gjet</td></tr>'; return; }
+  list.forEach(function(u) {
+    var sc = u.status === 'Aktiv' ? 'pill-g' : u.status === 'Bllokuar' ? 'pill-r' : 'pill-y';
+    tbody.innerHTML += '<tr onclick="openProfile(' + u.id + ')">' +
+      '<td><div class="uav" style="background:' + u.bg + ';color:' + u.tc + ';">' + u.ini + '</div></td>' +
+      '<td class="name">' + u.name + '</td>' +
+      '<td>' + u.email + '</td>' +
+      '<td><span class="pill ' + (u.role.includes('Trajner') ? 'pill-g' : u.role === 'Lojtar' ? 'pill-y' : u.role === 'Prind / Kujdestar' ? 'pill-b' : 'pill-gr') + '">' + u.role + '</span></td>' +
+      '<td>' + u.team + '</td>' +
+      '<td><span class="pill ' + sc + '">' + u.status + '</span></td>' +
+      '<td>' + u.last + '</td>' +
+      '<td onclick="event.stopPropagation()"><button class="btn-sm" onclick="openProfile(' + u.id + ')">Shiko</button></td>' +
+      '</tr>';
+  });
+}
+
+function filterUsers() {
+  var s = document.getElementById('search-inp').value.toLowerCase();
+  var r = document.getElementById('fil-role').value;
+  var t = document.getElementById('fil-team').value;
+  var st = document.getElementById('fil-status').value;
+  var filtered = users.filter(function(u) {
+    return (!s || u.name.toLowerCase().includes(s) || u.email.toLowerCase().includes(s)) &&
+           (!r || u.role.includes(r)) &&
+           (!t || u.team === t) &&
+           (!st || u.status === st);
+  });
+  renderUsers(filtered);
+}
+
+function openProfile(id) {
+  var u = users.find(x => x.id === id);
+  if(!u) return;
+  document.getElementById('profile-title').textContent = 'Profili — ' + u.name;
+  var av = document.getElementById('profile-av');
+  av.style.background = u.bg; av.style.color = u.tc; av.textContent = u.ini;
+  document.getElementById('profile-name').textContent = u.name;
+  document.getElementById('profile-role').textContent = u.role + ' · ' + u.team;
+  var sc = u.status === 'Aktiv' ? 'pill-g' : u.status === 'Bllokuar' ? 'pill-r' : 'pill-y';
+  document.getElementById('profile-details').innerHTML =
+    '<div class="info-row"><span class="info-label">Email</span><span class="info-val" style="color:#185fa5;">' + u.email + '</span></div>' +
+    '<div class="info-row"><span class="info-label">Roli</span><span class="info-val">' + u.role + '</span></div>' +
+    '<div class="info-row"><span class="info-label">Ekipi</span><span class="info-val">' + u.team + '</span></div>' +
+    '<div class="info-row"><span class="info-label">Statusi</span><span><span class="pill ' + sc + '">' + u.status + '</span></span></div>' +
+    '<div class="info-row"><span class="info-label">Hyrja e fundit</span><span class="info-val">' + u.last + '</span></div>';
+  openModal('modal-profile');
+}
+
+function renderRoles() {
+  var tbody = document.getElementById('roles-tbody');
+  var sel = document.getElementById('role-user');
+  tbody.innerHTML = '';
+  sel.innerHTML = '<option value="">-- Kërko përdoruesin --</option>';
+  roles.forEach(function(r) {
+    tbody.innerHTML += '<tr><td><span class="pill ' + r.pill + '">' + r.role + '</span></td><td>' + r.count + ' përdorues</td><td style="font-size:11px;color:var(--color-text-secondary);">' + r.qasja + '</td><td><button class="btn-sm" onclick="toast(\'Editimi i qasjes — funksion i ardhshëm\')">Edito qasjen</button></td></tr>';
+  });
+  users.forEach(function(u) {
+    sel.innerHTML += '<option value="' + u.id + '">' + u.name + ' (' + u.role + ')</option>';
+  });
+}
+
+function changeRole() {
+  var uid = document.getElementById('role-user').value;
+  var nr = document.getElementById('role-new').value;
+  if(!uid || !nr) { toast('Zgjidh përdoruesin dhe rolin e ri!'); return; }
+  var u = users.find(x => x.id == uid);
+  var old = u.role;
+  u.role = nr;
+  logs.unshift({dot:'#f5a623', user:'Admin (ti)', action:'Ndryshoi rolin e ' + u.name + ': ' + old + ' → ' + nr, time:'Tani', type:'ndryshim'});
+  allLogs = [...logs];
+  toast('Roli i ' + u.name + ' u ndryshua në "' + nr + '"');
+  document.getElementById('role-user').value = '';
+  document.getElementById('role-new').value = '';
+}
+
+var pendingRefuzoName = '';
+function approveReq(id, name) {
+  var el = document.getElementById(id);
+  if(el) { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }
+  var cnt = document.querySelectorAll('.req-row').length - 1;
+  document.getElementById('req-count').textContent = cnt + ' në pritje';
+  document.getElementById('pending-count').textContent = Math.max(0, parseInt(document.getElementById('pending-count').textContent) - 1);
+  var hl = document.getElementById('handled-list');
+  var d = document.createElement('div');
+  d.style.cssText = 'display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;';
+  d.innerHTML = '<span class="pill pill-g">Aprovuar</span><span style="color:var(--color-text-primary);font-weight:500;">' + name + '</span><span style="color:var(--color-text-tertiary);margin-left:auto;">Tani</span>';
+  if(hl.querySelector('div[style*="text-align"]')) hl.innerHTML = '';
+  hl.appendChild(d);
+  logs.unshift({dot:'#1a9e5c', user:'Admin (ti)', action:'Aprovoi kërkesën e ' + name, time:'Tani', type:'aprovim'});
+  allLogs = [...logs];
+  toast(name + ' u aprovua! Ftesa u dërgua me email.');
+}
+
+function rejectReq(id, name) {
+  currentRefuzoId = id;
+  pendingRefuzoName = name;
+  openModal('modal-refuzo');
+}
+
+function confirmRefuzo() {
+  var reason = document.getElementById('refuzo-reason').value;
+  if(!reason) { toast('Zgjidh arsyen e refuzimit!'); return; }
+  var el = document.getElementById(currentRefuzoId);
+  if(el) { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }
+  var cnt = document.querySelectorAll('.req-row').length - 1;
+  document.getElementById('req-count').textContent = cnt + ' në pritje';
+  var hl = document.getElementById('handled-list');
+  var d = document.createElement('div');
+  d.style.cssText = 'display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;';
+  d.innerHTML = '<span class="pill pill-r">Refuzuar</span><span style="color:var(--color-text-primary);font-weight:500;">' + pendingRefuzoName + '</span><span style="font-size:10px;color:var(--color-text-tertiary);">' + reason + '</span><span style="color:var(--color-text-tertiary);margin-left:auto;">Tani</span>';
+  if(hl.querySelector('div[style*="text-align"]')) hl.innerHTML = '';
+  hl.appendChild(d);
+  closeModal('modal-refuzo');
+  document.getElementById('refuzo-reason').value = '';
+  toast(pendingRefuzoName + ' u refuzua. Njoftimi u dërgua me email.');
+}
+
+function renderStatusUsers(list) {
+  var container = document.getElementById('status-users-list');
+  container.innerHTML = '';
+  list.forEach(function(u) {
+    var sc = u.status === 'Aktiv' ? 'pill-g' : u.status === 'Bllokuar' ? 'pill-r' : 'pill-y';
+    var isBlocked = u.status === 'Bllokuar';
+    container.innerHTML += '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);">' +
+      '<div class="uav" style="background:' + u.bg + ';color:' + u.tc + ';width:30px;height:30px;font-size:10px;">' + u.ini + '</div>' +
+      '<div style="flex:1;"><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">' + u.name + '</div>' +
+      '<div style="font-size:10px;color:var(--color-text-tertiary);">' + u.role + ' · ' + u.email + '</div></div>' +
+      '<span class="pill ' + sc + '">' + u.status + '</span>' +
+      '<div style="display:flex;gap:5px;">' +
+      (isBlocked ? '<button class="btn-sm" style="color:#0d6b3e;border-color:#1a9e5c44;" onclick="unblockUser(' + u.id + ')">Zhblloko</button>' :
+                   '<button class="btn-sm" style="color:#a32d2d;border-color:#e24b4a44;" onclick="blockUser(' + u.id + ',\'' + u.name + '\')">Blloko</button>') +
+      '<button class="btn-sm" onclick="resetPass(' + u.id + ',\'' + u.name + '\')">Rivendos</button>' +
+      '<button class="btn-sm" style="color:#a32d2d;border-color:#e24b4a44;" onclick="deleteUser(' + u.id + ',\'' + u.name + '\')">Fshi</button>' +
+      '</div></div>';
+  });
+}
+
+function filterStatusUsers() {
+  var s = document.getElementById('status-search').value.toLowerCase();
+  var filtered = users.filter(u => !s || u.name.toLowerCase().includes(s) || u.email.toLowerCase().includes(s));
+  renderStatusUsers(filtered);
+}
+
+function blockUser(id, name) {
+  currentBllokId = id;
+  document.getElementById('blloko-title').textContent = 'Blloko llogarinë — ' + name;
+  openModal('modal-blloko');
+}
+
+function confirmBlloko() {
+  var reason = document.getElementById('blloko-reason').value;
+  if(!reason) { toast('Zgjidh arsyen e bllokimit!'); return; }
+  var u = users.find(x => x.id === currentBllokId);
+  if(u) { u.status = 'Bllokuar'; }
+  closeModal('modal-blloko');
+  document.getElementById('blloko-reason').value = '';
+  renderStatusUsers(users);
+  document.getElementById('blocked-count').textContent = users.filter(x => x.status === 'Bllokuar').length;
+  logs.unshift({dot:'#e24b4a', user:'Admin (ti)', action:'Bllokoi llogarinë e ' + u.name + ' (' + reason + ')', time:'Tani', type:'bllokuar'});
+  allLogs = [...logs];
+  toast('Llogaria e ' + u.name + ' u bllokua.');
+}
+
+function unblockUser(id) {
+  var u = users.find(x => x.id === id);
+  if(u) { u.status = 'Aktiv'; }
+  renderStatusUsers(users);
+  document.getElementById('blocked-count').textContent = users.filter(x => x.status === 'Bllokuar').length;
+  document.getElementById('active-count').textContent = users.filter(x => x.status === 'Aktiv').length;
+  toast('Llogaria e ' + u.name + ' u zhbllokua.');
+}
+
+function resetPass(id, name) {
+  logs.unshift({dot:'#f5a623', user:'Admin (ti)', action:'Rivendosi fjalëkalimin për ' + name, time:'Tani', type:'fjalëkalim'});
+  allLogs = [...logs];
+  toast('Fjalëkalimi i ri u dërgua me email te ' + name);
+}
+
+function deleteUser(id, name) {
+  currentFshiId = id;
+  document.getElementById('fshi-title').textContent = 'Fshi llogarinë — ' + name;
+  openModal('modal-fshi');
+}
+
+function confirmFshi() {
+  var val = document.getElementById('confirm-fshi').value.trim();
+  if(val !== 'FSHI') { toast('Shkruaj "FSHI" për të konfirmuar!'); return; }
+  var u = users.find(x => x.id === currentFshiId);
+  users = users.filter(x => x.id !== currentFshiId);
+  document.getElementById('total-count').textContent = users.length;
+  document.getElementById('active-count').textContent = users.filter(x => x.status === 'Aktiv').length;
+  document.getElementById('blocked-count').textContent = users.filter(x => x.status === 'Bllokuar').length;
+  closeModal('modal-fshi');
+  document.getElementById('confirm-fshi').value = '';
+  renderStatusUsers(users);
+  if(document.getElementById('page-lista').classList.contains('active')) renderUsers(users);
+  toast('Llogaria e ' + u.name + ' u fshi përgjithmonë.');
+}
+
+function renderLog(list) {
+  var container = document.getElementById('log-list');
+  document.getElementById('log-count').textContent = list.length + ' veprime';
+  container.innerHTML = '';
+  list.forEach(function(l) {
+    container.innerHTML += '<div class="log-row">' +
+      '<div class="log-dot" style="background:' + l.dot + ';"></div>' +
+      '<div style="flex:1;font-size:12px;color:var(--color-text-secondary);"><span style="font-weight:500;color:var(--color-text-primary);">' + l.user + '</span> · ' + l.action + '</div>' +
+      '<div style="font-size:10px;color:var(--color-text-tertiary);white-space:nowrap;">' + l.time + '</div>' +
+      '</div>';
+  });
+}
+
+function filterLog(type) {
+  if(!type) { renderLog(allLogs); return; }
+  renderLog(allLogs.filter(l => l.type === type));
+}
+
+function createUser() {
+  var fn = document.getElementById('new-fname').value.trim();
+  var ln = document.getElementById('new-lname').value.trim();
+  var em = document.getElementById('new-email').value.trim();
+  var rl = document.getElementById('new-role').value;
+  var tm = document.getElementById('new-team').value;
+  if(!fn || !ln || !em || !rl) { toast('Plotëso fushat e detyrueshme!'); return; }
+  var colors = ['#1a9e5c22','#3b8bd422','#f5a62322','#eeedfe'];
+  var tcolors = ['#1a9e5c','#185fa5','#ba7517','#3c3489'];
+  var ci = users.length % 4;
+  users.push({id: users.length+1, ini: fn[0]+ln[0], name: fn+' '+ln, email: em, role: rl, team: tm||'—', status:'Aktiv', last:'Tani', bg:colors[ci], tc:tcolors[ci]});
+  document.getElementById('total-count').textContent = users.length;
+  document.getElementById('active-count').textContent = users.filter(x=>x.status==='Aktiv').length;
+  logs.unshift({dot:'#1a9e5c', user:'Admin (ti)', action:'Krijoi llogari dhe dërgoi ftesë: '+fn+' '+ln+' ('+rl+')', time:'Tani', type:'aprovim'});
+  allLogs = [...logs];
+  document.getElementById('new-fname').value='';
+  document.getElementById('new-lname').value='';
+  document.getElementById('new-email').value='';
+  document.getElementById('new-role').value='';
+  document.getElementById('new-team').value='';
+  toast('Llogaria e '+fn+' '+ln+' u krijua. Ftesa u dërgua me email!');
+  showPage('lista', document.querySelectorAll('.sitem')[0]);
+}
+
+function exportUsers() { toast('Lista u eksportua si Excel me ' + users.length + ' përdorues.'); }
+function exportLog() { toast('Loga u eksportua si PDF.'); }
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2800);
+}
+
+renderUsers(users);
+renderLog(allLogs);
+renderStatusUsers(users);
+</script>

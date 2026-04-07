@@ -1,0 +1,538 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:680px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.btn-sm:hover{background:var(--color-background-secondary);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.sdelta{font-size:10px;margin-top:2px;color:var(--color-text-tertiary);}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.field input:focus,.field select:focus{outline:none;border-color:#1a9e5c;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.info-row:last-child{border-bottom:none;}
+.info-label{font-size:11px;color:var(--color-text-secondary);}
+.info-val{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.utbl{width:100%;border-collapse:collapse;}
+.utbl th{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left;font-weight:500;background:var(--color-background-secondary);}
+.utbl td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:var(--color-background-secondary);cursor:pointer;}
+.utbl td.name{color:var(--color-text-primary);font-weight:500;}
+.uav{width:26px;height:26px;border-radius:50%;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.prog-bar{height:5px;border-radius:3px;background:var(--color-border-tertiary);}
+.prog-fill{height:5px;border-radius:3px;}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px;width:380px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);}
+.mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+.team-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:all .15s;}
+.team-card:hover{border-color:var(--color-border-secondary);}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button>
+  <button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button>
+  <button class="ntab active">Ekipet</button>
+  <button class="ntab">Lojtarët</button>
+  <button class="ntab">Financat</button>
+  <button class="ntab">Raportet</button>
+  <button class="ntab">Cilësimet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Ekipet</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('lista',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Lista e ekipeve
+  </button>
+  <button class="sitem" onclick="showPage('krijo',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4v5M4 6.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Krijo ekip të ri
+  </button>
+  <button class="sitem" onclick="showPage('menaxho',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Menaxhimi i ekipit
+  </button>
+  <button class="sitem" onclick="showPage('transferimet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 4.5h9M8 2l3 2.5-3 2.5M11 8.5H2M5 6l-3 2.5 3 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Transferimet
+  </button>
+  <button class="sitem" onclick="showPage('statistikat',this)">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M2 11V7M5 11V4M8 11V6M11 11V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Statistikat
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Lojtarët</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Financat</button>
+  <button class="sitem" style="opacity:.4;cursor:default;">Raportet</button>
+</div>
+
+<div class="content">
+
+<!-- LISTA -->
+<div class="page active" id="page-lista">
+  <div class="phead">
+    <div><div class="ptitle">Lista e ekipeve</div><div class="psub">FC Prishtina — Sezoni 2024/25</div></div>
+    <button class="btn" onclick="showPage('krijo',document.querySelectorAll('.sitem')[1])">+ Ekip i ri</button>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Ekipet gjithsej</div><div class="sval" id="total-teams">5</div><div class="sdelta">kategori aktive</div></div>
+    <div class="scard"><div class="slabel">Lojtarët total</div><div class="sval">84</div><div class="sdelta">të gjitha ekipet</div></div>
+    <div class="scard"><div class="slabel">Trajnerët</div><div class="sval">8</div><div class="sdelta">staf teknik</div></div>
+    <div class="scard"><div class="slabel">Sezoni</div><div class="sval" style="font-size:14px;">2024/25</div><div class="sdelta" style="color:#1a9e5c;">Aktiv</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;" id="teams-grid"></div>
+</div>
+
+<!-- KRIJO -->
+<div class="page" id="page-krijo">
+  <div class="phead"><div><div class="ptitle">Krijo ekip të ri</div><div class="psub">Shto kategori të re në FC Prishtina</div></div></div>
+  <div class="two" style="align-items:start;">
+    <div class="card">
+      <div class="cardh"><span class="cht">Informacioni bazë</span></div>
+      <div class="cardb">
+        <div class="field"><label>Emri i ekipit *</label><input type="text" id="new-tname" placeholder="p.sh. U-11"></div>
+        <div class="field"><label>Kategoria e moshës *</label>
+          <select id="new-tcat">
+            <option value="">-- Zgjidh kategorinë --</option>
+            <option>Ekipi i Parë</option><option>U-21</option><option>U-19</option>
+            <option>U-17</option><option>U-15</option><option>U-13</option>
+            <option>U-11</option><option>U-9</option><option>Femrat</option><option>Veteranët</option>
+          </select>
+        </div>
+        <div class="field"><label>Sezoni aktiv</label>
+          <select><option selected>Sezoni 2024/25</option><option>Sezoni 2025/26</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0;"><label>Ngjyrat e ekipit</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+            <div><input type="color" value="#1a9e5c" style="width:36px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-secondary);cursor:pointer;padding:2px;"><div style="font-size:9px;color:var(--color-text-tertiary);text-align:center;margin-top:1px;">Kryesore</div></div>
+            <div><input type="color" value="#ffffff" style="width:36px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-secondary);cursor:pointer;padding:2px;"><div style="font-size:9px;color:var(--color-text-tertiary);text-align:center;margin-top:1px;">Dytësore</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="cardh"><span class="cht">Stafi teknik</span></div>
+        <div class="cardb">
+          <div class="field"><label>Trajneri kryesor *</label>
+            <select id="new-tcoach"><option value="">-- Zgjidh trajnerin --</option>
+              <option>Rexhep Hyseni</option><option>Agim Berisha</option>
+              <option>Blerim Morina</option><option>Faton Krasniqi</option></select>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Asistent trajner</label>
+            <select><option value="">-- Opsional --</option>
+              <option>Agon Berisha</option><option>Burim Gashi</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardh"><span class="cht">Infrastruktura</span></div>
+        <div class="cardb">
+          <div class="field" style="margin-bottom:0;"><label>Fusha e stërvitjes</label>
+            <select id="new-tfield"><option value="">-- Zgjidh fushën --</option>
+              <option>Fusha Prishtina A</option><option>Fusha Akademia B</option><option>Salla e brendshme</option></select>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-o" style="flex:1;" onclick="showPage('lista',document.querySelectorAll('.sitem')[0])">Anulo</button>
+        <button class="btn" style="flex:2;" onclick="createTeam()">Krijo ekipin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENAXHO -->
+<div class="page" id="page-menaxho">
+  <div class="phead"><div><div class="ptitle">Menaxhimi i ekipit</div><div class="psub">Zgjidh ekipin që dëshiron të menaxhosh</div></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;" id="team-selector"></div>
+  <div id="team-detail-area"></div>
+</div>
+
+<!-- TRANSFERIMET -->
+<div class="page" id="page-transferimet">
+  <div class="phead">
+    <div><div class="ptitle">Transferimet e lojtarëve</div><div class="psub">Lëviz lojtarë ndërmjet ekipeve</div></div>
+    <button class="btn" onclick="openModal('modal-transfer')">+ Transferim i ri</button>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Transferim i shpejtë</span></div>
+    <div class="cardb">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:end;">
+        <div class="field" style="margin:0;"><label>Lojtari</label>
+          <select id="tr-player">
+            <option value="">-- Zgjidh lojtarin --</option>
+            <option>Ardit Llapashtica (Ekipi i Parë)</option>
+            <option>Mergim Berisha (Ekipi i Parë)</option>
+            <option>Dren Gashi (U-21)</option>
+            <option>Ardi Krasniqi (U-17)</option>
+            <option>Faton Shabani (U-15)</option>
+          </select>
+        </div>
+        <div style="font-size:18px;color:var(--color-text-tertiary);padding-bottom:8px;">→</div>
+        <div class="field" style="margin:0;"><label>Ekipi i ri</label>
+          <select id="tr-team">
+            <option value="">-- Ekipi destinacion --</option>
+            <option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option><option>U-13</option>
+          </select>
+        </div>
+        <button class="btn" onclick="quickTransfer()">Transfero</button>
+      </div>
+      <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Arsyeja</label>
+        <select id="tr-reason">
+          <option>Promovim (kalim në ekip më të lartë)</option>
+          <option>Degradim (kalim në ekip më të ulët)</option>
+          <option>Hua nga klubi tjetër</option>
+          <option>Kthim nga huaja</option>
+          <option>Riorganizim i ekipit</option>
+          <option>Tjetër</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Historia e transferimeve</span><span style="font-size:11px;color:var(--color-text-tertiary);">Sezoni 2024/25</span></div>
+    <div class="cardb"><table class="utbl"><thead><tr><th>Lojtari</th><th>Nga ekipi</th><th>Tek ekipi</th><th>Arsyeja</th><th>Data</th></tr></thead><tbody id="transfer-history"></tbody></table></div>
+  </div>
+</div>
+
+<!-- STATISTIKAT -->
+<div class="page" id="page-statistikat">
+  <div class="phead">
+    <div><div class="ptitle">Statistikat e ekipeve</div><div class="psub">Performanca e sezonit 2024/25</div></div>
+    <select style="padding:5px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;" onchange="filterStats(this.value)">
+      <option value="">Të gjitha ekipet</option>
+      <option>Ekipi i Parë</option><option>U-21</option><option>U-17</option><option>U-15</option><option>U-13</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Krahasimi i ekipeve</span></div>
+    <div class="cardb">
+      <table class="utbl">
+        <thead>
+          <tr>
+            <th>Ekipi</th><th>Ndeshje</th><th>F</th><th>B</th><th>H</th>
+            <th>Gola +</th><th>Gola -</th><th>Prani %</th>
+            <th>Lojtari i sezonit</th>
+          </tr>
+        </thead>
+        <tbody id="stats-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL: Transfer i detajuar -->
+<div class="modal-bg" id="modal-transfer">
+  <div class="modal">
+    <h3>Transferim i detajuar</h3>
+    <div class="field"><label>Lojtari *</label>
+      <select><option>Ardit Llapashtica</option><option>Dren Gashi</option><option>Ardi Krasniqi</option></select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Nga ekipi</label>
+        <select><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option></select>
+      </div>
+      <div class="field"><label>Tek ekipi *</label>
+        <select><option>U-21</option><option>Ekipi i Parë</option><option>U-17</option><option>U-15</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Data e transferimit</label><input type="date"></div>
+    <div class="field"><label>Arsyeja *</label>
+      <select><option>Promovim</option><option>Degradim</option><option>Hua</option><option>Kthim nga huaja</option><option>Riorganizim</option><option>Tjetër</option></select>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Shënim shtesë</label>
+      <textarea style="width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;resize:vertical;min-height:60px;" placeholder="Opsional..."></textarea>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-transfer')">Anulo</button>
+      <button class="btn" onclick="closeModal('modal-transfer');toast('Transferimi u regjistrua me sukses!')">Konfirmo transferimin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Edito ekipin -->
+<div class="modal-bg" id="modal-edit-team">
+  <div class="modal">
+    <h3 id="edit-team-title">Edito ekipin</h3>
+    <div class="field"><label>Emri i ekipit</label><input type="text" id="edit-tname"></div>
+    <div class="field"><label>Trajneri kryesor</label>
+      <select id="edit-tcoach">
+        <option>Rexhep Hyseni</option><option>Agim Berisha</option>
+        <option>Blerim Morina</option><option>Faton Krasniqi</option>
+      </select>
+    </div>
+    <div class="field"><label>Fusha e stërvitjes</label>
+      <select><option>Fusha Prishtina A</option><option>Fusha Akademia B</option><option>Salla e brendshme</option></select>
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Statusi</label>
+      <select id="edit-tstatus"><option>Aktiv</option><option>Joaktiv</option></select>
+    </div>
+    <div class="mactions">
+      <button class="btn-o" onclick="closeModal('modal-edit-team')">Anulo</button>
+      <button class="btn" onclick="saveEditTeam()">Ruaj ndryshimet</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var teams=[
+  {id:1,name:'Ekipi i Parë',cat:'Ekipi i Parë',coach:'Rexhep Hyseni',asist:'Agon Berisha',field:'Fusha Prishtina A',players:24,status:'Aktiv',color:'#1a9e5c'},
+  {id:2,name:'U-21',cat:'U-21',coach:'Agim Berisha',asist:'Burim Gashi',field:'Fusha Prishtina A',players:18,status:'Aktiv',color:'#185fa5'},
+  {id:3,name:'U-17',cat:'U-17',coach:'Blerim Morina',asist:'—',field:'Fusha Akademia B',players:16,status:'Aktiv',color:'#ba7517'},
+  {id:4,name:'U-15',cat:'U-15',coach:'Faton Krasniqi',asist:'—',field:'Fusha Akademia B',players:14,status:'Aktiv',color:'#993556'},
+  {id:5,name:'U-13',cat:'U-13',coach:'Driton Haxhiu',asist:'—',field:'Fusha Akademia B',players:12,status:'Aktiv',color:'#534ab7'},
+];
+var transfers=[
+  {player:'Liridon Geci',from:'U-17',to:'U-21',reason:'Promovim',date:'15 Mars 2025'},
+  {player:'Faton Berisha',from:'U-21',to:'Ekipi i Parë',reason:'Promovim',date:'01 Mars 2025'},
+  {player:'Agron Hyseni',from:'Ekipi i Parë',to:'U-21',reason:'Riorganizim',date:'20 Shkurt 2025'},
+  {player:'Ardi Krasniqi',from:'U-15',to:'U-17',reason:'Promovim',date:'15 Shkurt 2025'},
+];
+var statsData=[
+  {team:'Ekipi i Parë',nd:18,f:12,b:3,h:3,gp:41,gm:18,prani:87,ljs:'A. Llapashtica'},
+  {team:'U-21',nd:16,f:10,b:3,h:3,gp:35,gm:20,prani:82,ljs:'D. Gashi'},
+  {team:'U-17',nd:14,f:9,b:2,h:3,gp:28,gm:16,prani:79,ljs:'A. Krasniqi'},
+  {team:'U-15',nd:12,f:7,b:2,h:3,gp:22,gm:18,prani:85,ljs:'B. Morina'},
+  {team:'U-13',nd:10,f:6,b:1,h:3,gp:18,gm:14,prani:91,ljs:'F. Hyseni'},
+];
+var currentEditId=null;
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id==='lista')renderTeamsGrid();
+  if(id==='menaxho')renderTeamSelector();
+  if(id==='transferimet')renderTransferHistory();
+  if(id==='statistikat')renderStats(statsData);
+}
+
+function renderTeamsGrid(){
+  var g=document.getElementById('teams-grid');
+  g.innerHTML='';
+  document.getElementById('total-teams').textContent=teams.length;
+  teams.forEach(function(t){
+    var sc=t.status==='Aktiv'?'pill-g':'pill-r';
+    g.innerHTML+='<div class="team-card" onclick="openTeamDetail('+t.id+')">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
+      '<div style="width:38px;height:38px;border-radius:9px;background:'+t.color+'22;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:'+t.color+';border:1px solid '+t.color+'44;">'+t.name.substring(0,3)+'</div>' +
+      '<div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">'+t.name+'</div><div style="font-size:10px;color:var(--color-text-tertiary);">'+t.cat+'</div></div>' +
+      '<span class="pill '+sc+'" style="margin-left:auto;">'+t.status+'</span></div>' +
+      '<div class="info-row"><span class="info-label">Trajneri</span><span class="info-val" style="font-size:11px;">'+t.coach+'</span></div>' +
+      '<div class="info-row"><span class="info-label">Lojtarët</span><span class="info-val">'+t.players+'</span></div>' +
+      '<div class="info-row" style="border:none;"><span class="info-label">Fusha</span><span class="info-val" style="font-size:11px;">'+t.field+'</span></div>' +
+      '<div style="margin-top:10px;display:flex;gap:6px;">' +
+      '<button class="btn-sm" style="flex:1;" onclick="event.stopPropagation();editTeam('+t.id+')">Edito</button>' +
+      '<button class="btn-sm" style="flex:1;" onclick="event.stopPropagation();showPage(\'menaxho\',document.querySelectorAll(\'.sitem\')[2]);selectTeam('+t.id+')">Menaxho</button>' +
+      '</div></div>';
+  });
+}
+
+function openTeamDetail(id){showPage('menaxho',document.querySelectorAll('.sitem')[2]);setTimeout(()=>selectTeam(id),80);}
+
+function renderTeamSelector(){
+  var sel=document.getElementById('team-selector');
+  sel.innerHTML='';
+  teams.forEach(function(t){
+    var btn=document.createElement('button');
+    btn.className='btn-o';
+    btn.style.cssText='font-size:12px;padding:5px 14px;border-left:3px solid '+t.color+';border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;';
+    btn.textContent=t.name;
+    btn.onclick=function(){selectTeam(t.id);};
+    sel.appendChild(btn);
+  });
+  if(teams.length)selectTeam(teams[0].id);
+}
+
+function selectTeam(id){
+  var t=teams.find(x=>x.id===id);
+  if(!t)return;
+  var players=[
+    {ini:'AL',name:'Ardit Llapashtica',pos:'SU',nr:9,bg:'#f5a62322',tc:'#ba7517',prani:87},
+    {ini:'MB',name:'Mergim Berisha',pos:'ML',nr:8,bg:'#3b8bd422',tc:'#185fa5',prani:92},
+    {ini:'DH',name:'Dren Hyseni',pos:'MB',nr:5,bg:'#1a9e5c22',tc:'#1a9e5c',prani:78},
+    {ini:'FK',name:'Fatmir Krasniqi',pos:'PO',nr:1,bg:'#eeedfe',tc:'#3c3489',prani:95},
+    {ini:'ES',name:'Endrit Shabani',pos:'ML',nr:10,bg:'#3b8bd422',tc:'#185fa5',prani:83},
+  ];
+  var rows=players.map(function(p){
+    return '<tr><td><div style="display:flex;align-items:center;gap:7px;"><div class="uav" style="background:'+p.bg+';color:'+p.tc+';">'+p.ini+'</div><span class="name">'+p.name+'</span></div></td>' +
+      '<td>'+p.nr+'</td>' +
+      '<td><span class="pill '+(p.pos==='SU'?'pill-y':p.pos==='ML'?'pill-b':p.pos==='MB'?'pill-g':'pill-gr')+'">'+p.pos+'</span></td>' +
+      '<td><div class="prog-bar" style="width:80px;"><div class="prog-fill" style="background:#1a9e5c;width:'+p.prani+'%;"></div></div></td>' +
+      '<td>'+p.prani+'%</td>' +
+      '<td><button class="btn-sm" onclick="toast(\'Duke hapur profilin...\')">Profili</button></td></tr>';
+  }).join('');
+  document.getElementById('team-detail-area').innerHTML=
+    '<div class="card"><div class="cardh"><div style="display:flex;align-items:center;gap:8px;">' +
+    '<div style="width:28px;height:28px;border-radius:6px;background:'+t.color+'22;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:'+t.color+';">'+t.name.substring(0,3)+'</div>' +
+    '<span class="cht">'+t.name+'</span><span class="pill pill-g">'+t.status+'</span></div>' +
+    '<div style="display:flex;gap:6px;"><button class="btn-sm" onclick="editTeam('+t.id+')">Edito</button>' +
+    '<button class="btn-o" style="font-size:11px;padding:4px 10px;color:#a32d2d;border-color:#e24b4a44;" onclick="toggleStatus('+t.id+')">Deaktivizo</button></div></div>' +
+    '<div class="cardb"><div class="two" style="gap:16px;margin-bottom:14px;">' +
+    '<div>' +
+    '<div class="info-row"><span class="info-label">Kategoria</span><span class="info-val">'+t.cat+'</span></div>' +
+    '<div class="info-row"><span class="info-label">Trajneri kryesor</span><span class="info-val">'+t.coach+'</span></div>' +
+    '<div class="info-row"><span class="info-label">Asistenti</span><span class="info-val">'+t.asist+'</span></div>' +
+    '<div class="info-row"><span class="info-label">Fusha e stërvitjes</span><span class="info-val">'+t.field+'</span></div>' +
+    '<div class="info-row"><span class="info-label">Lojtarët</span><span class="info-val">'+t.players+'</span></div>' +
+    '</div><div><div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Statistikat e sezonit</div>' +
+    '<div class="three" style="gap:6px;"><div class="scard"><div class="slabel">Ndeshje</div><div class="sval" style="font-size:18px;">18</div></div>' +
+    '<div class="scard"><div class="slabel">Fitore</div><div class="sval" style="font-size:18px;color:#1a9e5c;">12</div></div>' +
+    '<div class="scard"><div class="slabel">Gola</div><div class="sval" style="font-size:18px;">41</div></div></div></div></div>' +
+    '<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary);">Lojtarët e ekipit</div>' +
+    '<table class="utbl"><thead><tr><th>Lojtari</th><th>Nr</th><th>Pozicioni</th><th>Prani</th><th>%</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>' +
+    '</div></div>';
+}
+
+function editTeam(id){
+  var t=teams.find(x=>x.id===id);
+  currentEditId=id;
+  document.getElementById('edit-team-title').textContent='Edito — '+t.name;
+  document.getElementById('edit-tname').value=t.name;
+  document.getElementById('edit-tcoach').value=t.coach;
+  document.getElementById('edit-tstatus').value=t.status;
+  openModal('modal-edit-team');
+}
+
+function saveEditTeam(){
+  var t=teams.find(x=>x.id===currentEditId);
+  if(t){t.name=document.getElementById('edit-tname').value||t.name;t.coach=document.getElementById('edit-tcoach').value;t.status=document.getElementById('edit-tstatus').value;}
+  closeModal('modal-edit-team');
+  renderTeamsGrid();
+  toast('Ekipi "'+t.name+'" u përditësua!');
+}
+
+function toggleStatus(id){
+  var t=teams.find(x=>x.id===id);
+  if(t)t.status=t.status==='Aktiv'?'Joaktiv':'Aktiv';
+  showPage('menaxho',document.querySelectorAll('.sitem')[2]);
+  setTimeout(()=>selectTeam(id),80);
+  toast('Statusi i ekipit u ndryshua.');
+}
+
+function createTeam(){
+  var name=document.getElementById('new-tname').value.trim();
+  var cat=document.getElementById('new-tcat').value;
+  var coach=document.getElementById('new-tcoach').value;
+  var field=document.getElementById('new-tfield').value;
+  if(!name||!cat||!coach){toast('Plotëso fushat e detyrueshme!');return;}
+  var cl=['#1a9e5c','#185fa5','#ba7517','#993556','#534ab7'];
+  teams.push({id:teams.length+1,name,cat,coach,asist:'—',field:field||'—',players:0,status:'Aktiv',color:cl[teams.length%cl.length]});
+  document.getElementById('new-tname').value='';
+  document.getElementById('new-tcat').value='';
+  document.getElementById('new-tcoach').value='';
+  toast('Ekipi "'+name+'" u krijua!');
+  showPage('lista',document.querySelectorAll('.sitem')[0]);
+}
+
+function renderTransferHistory(){
+  var tbody=document.getElementById('transfer-history');
+  tbody.innerHTML='';
+  transfers.forEach(function(tr){
+    tbody.innerHTML+='<tr><td class="name">'+tr.player+'</td><td><span class="pill pill-gr">'+tr.from+'</span></td><td><span class="pill pill-g">'+tr.to+'</span></td><td style="font-size:11px;">'+tr.reason+'</td><td>'+tr.date+'</td></tr>';
+  });
+}
+
+function quickTransfer(){
+  var player=document.getElementById('tr-player').value;
+  var team=document.getElementById('tr-team').value;
+  var reason=document.getElementById('tr-reason').value;
+  if(!player||!team){toast('Zgjidh lojtarin dhe ekipin!');return;}
+  var pname=player.split(' (')[0];
+  var fromTeam=player.includes('(')?player.split('(')[1].replace(')',''):'—';
+  transfers.unshift({player:pname,from:fromTeam,to:team,reason:reason.split(' ')[0],date:'Sot'});
+  renderTransferHistory();
+  document.getElementById('tr-player').value='';
+  document.getElementById('tr-team').value='';
+  toast('Transferimi i '+pname+' u regjistrua!');
+}
+
+function renderStats(data){
+  var tbody=document.getElementById('stats-tbody');
+  tbody.innerHTML='';
+  data.forEach(function(s){
+    tbody.innerHTML+='<tr><td class="name">'+s.team+'</td><td>'+s.nd+'</td>' +
+      '<td style="color:#1a9e5c;font-weight:500;">'+s.f+'</td>' +
+      '<td>'+s.b+'</td><td style="color:#e24b4a;">'+s.h+'</td>' +
+      '<td>'+s.gp+'</td><td>'+s.gm+'</td>' +
+      '<td><div style="display:flex;align-items:center;gap:6px;"><div class="prog-bar" style="width:50px;"><div class="prog-fill" style="background:#1a9e5c;width:'+s.prani+'%;"></div></div>'+s.prani+'%</div></td>' +
+      '<td style="font-size:11px;font-weight:500;color:#ba7517;">'+s.ljs+'</td></tr>';
+  });
+}
+
+function filterStats(t){if(!t)renderStats(statsData);else renderStats(statsData.filter(s=>s.team===t));}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+
+renderTeamsGrid();renderTransferHistory();renderStats(statsData);
+</script>

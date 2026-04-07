@@ -1,0 +1,406 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-size:13px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.topnav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 14px;display:flex;align-items:center;gap:8px;height:46px;}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;margin-right:6px;}
+.logo-box{width:24px;height:24px;background:#1a9e5c;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box svg{width:13px;height:13px;}
+.ntab{padding:4px 10px;border-radius:var(--border-radius-md);font-size:11.5px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;white-space:nowrap;}
+.ntab:hover{background:var(--color-background-secondary);}
+.ntab.active{background:#1a9e5c15;color:#1a9e5c;}
+.av{width:28px;height:28px;border-radius:50%;background:#1a9e5c22;color:#1a9e5c;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1.5px solid #1a9e5c44;flex-shrink:0;}
+.layout{display:grid;grid-template-columns:170px 1fr;}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;min-height:680px;}
+.shead{font-size:9.5px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 3px;margin-top:4px;}
+.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--border-radius-md);font-size:11.5px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;}
+.sitem:hover{background:var(--color-background-secondary);}
+.sitem.active{background:#1a9e5c12;color:#1a9e5c;font-weight:500;}
+.sitem svg{width:13px;height:13px;flex-shrink:0;opacity:.5;}
+.sitem.active svg{opacity:1;}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.page{display:none;flex-direction:column;gap:12px;}
+.page.active{display:flex;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);}
+.psub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px;}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:#1a9e5c;color:#fff;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn-o{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;white-space:nowrap;}
+.btn-o:hover{background:var(--color-background-secondary);}
+.btn-sm{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:none;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.cardh{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;}
+.cht{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.cardb{padding:12px 14px;}
+.pill{display:inline-block;border-radius:20px;font-size:10px;font-weight:500;padding:2px 8px;}
+.pill-g{background:#1a9e5c18;color:#0d6b3e;}
+.pill-r{background:#e24b4a18;color:#a32d2d;}
+.pill-y{background:#f5a62318;color:#633806;}
+.pill-b{background:#3b8bd418;color:#0c447c;}
+.pill-gr{background:var(--color-background-tertiary);color:var(--color-text-secondary);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.slabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.sval{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1;}
+.sdelta{font-size:10px;margin-top:2px;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.info-row:last-child{border-bottom:none;}
+.info-label{font-size:11px;color:var(--color-text-secondary);}
+.info-val{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.utbl{width:100%;border-collapse:collapse;}
+.utbl th{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left;font-weight:500;background:var(--color-background-secondary);}
+.utbl td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:var(--color-background-secondary);}
+.utbl td.name{color:var(--color-text-primary);font-weight:500;}
+.prog-bar{height:5px;border-radius:3px;background:var(--color-border-tertiary);}
+.prog-fill{height:5px;border-radius:3px;}
+.fsel{padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;}
+.toast{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 16px;border-radius:var(--border-radius-md);z-index:200;white-space:nowrap;}
+.log-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.log-row:last-child{border-bottom:none;}
+.log-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+</style>
+
+<div class="app" style="position:relative;" id="app">
+<div class="topnav">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".2"/><circle cx="6.5" cy="6.5" r="2.8" fill="white" fill-opacity=".9"/><path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    GoalHub
+  </div>
+  <button class="ntab">Dashboard</button><button class="ntab">Klubi</button>
+  <button class="ntab">Përdoruesit</button><button class="ntab">Ekipet</button>
+  <button class="ntab">Lojtarët</button><button class="ntab">Financat</button>
+  <button class="ntab">Komunikimet</button><button class="ntab active">Raportet</button>
+  <div class="av">AG</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div style="padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:6px;">
+    <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">FC Prishtina</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Moduli: Raportet</div>
+  </div>
+  <div class="shead">Nënmodulet</div>
+  <button class="sitem active" onclick="showPage('lojtaret',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Raportet e lojtarëve
+  </button>
+  <button class="sitem" onclick="showPage('ndeshjet',this)">
+    <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5h2.5M6.5 4v2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Raportet e ndeshjeve
+  </button>
+  <button class="sitem" onclick="showPage('financiare',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 6h11" stroke="currentColor" stroke-width="1.2"/></svg>
+    Raportet financiare
+  </button>
+  <button class="sitem" onclick="showPage('aktiviteti',this)">
+    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="1" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.5h5M4 6.5h5M4 8.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Aktiviteti i platformës
+  </button>
+  <div class="shead">Modulet tjera</div>
+  <button class="sitem" style="opacity:.4;cursor:default;">Cilësimet</button>
+</div>
+
+<div class="content">
+
+<!-- ═══ 1. RAPORTET E LOJTARËVE ════════════════════════════════════ -->
+<div class="page active" id="page-lojtaret">
+  <div class="phead">
+    <div><div class="ptitle">Raportet e lojtarëve</div><div class="psub">Statistikat individuale dhe prezenca</div></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-o" onclick="exportRep('Excel','Lojtarëve')">Excel</button>
+      <button class="btn" onclick="exportRep('PDF','Lojtarëve')">Eksporto PDF</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <select class="fsel" onchange="filterPlayerRep(this.value,'team')" style="flex:1;">
+      <option value="">Të gjitha ekipet</option><option>Ekipi i Parë</option><option>U-21</option><option>U-17</option>
+    </select>
+    <select class="fsel" onchange="filterPlayerRep(this.value,'pos')" style="flex:1;">
+      <option value="">Të gjitha pozicionet</option><option>PO</option><option>MB</option><option>ML</option><option>SU</option>
+    </select>
+    <select class="fsel" style="flex:1;">
+      <option>Sezoni 2024/25</option><option>Sezoni 2023/24</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Raporti individual i lojtarëve</span></div>
+    <div class="cardb" style="overflow-x:auto;">
+      <table class="utbl" style="min-width:700px;">
+        <thead><tr>
+          <th>Lojtari</th><th>Ekipi</th><th>Ndeshje</th><th>Gola</th><th>Asiste</th>
+          <th>Min</th>
+          <th style="color:#f5a623;">Karton i verdhë</th>
+          <th style="color:#e24b4a;">Karton i kuq</th>
+          <th>Prani %</th><th>Vlerësimi</th>
+        </tr></thead>
+        <tbody id="player-rep-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Prezenca në stërvitje</span><span style="font-size:11px;color:var(--color-text-tertiary);">Sezoni 2024/25</span></div>
+      <div style="padding:12px 14px;">
+        <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px;">
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Prezent</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Mungesë</span>
+        </div>
+        <div style="position:relative;height:160px;"><canvas id="chart-prani"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Golat sipas pozicionit</span></div>
+      <div style="padding:12px 14px;">
+        <div style="display:flex;gap:10px;margin-bottom:10px;font-size:11px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#f5a623;display:inline-block;"></span>SU</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#185fa5;display:inline-block;"></span>ML</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>MB</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#888780;display:inline-block;"></span>PO</span>
+        </div>
+        <div style="position:relative;height:160px;"><canvas id="chart-gola"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2. RAPORTET E NDESHJEVE ════════════════════════════════════ -->
+<div class="page" id="page-ndeshjet">
+  <div class="phead">
+    <div><div class="ptitle">Raportet e ndeshjeve</div><div class="psub">Statistikat dhe rezultatet e ndeshjeve</div></div>
+    <button class="btn" onclick="exportRep('PDF','Ndeshjeve')">Eksporto PDF</button>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Ndeshje gjithsej</div><div class="sval">18</div></div>
+    <div class="scard"><div class="slabel">Fitore</div><div class="sval" style="color:#1a9e5c;">12</div><div class="sdelta" style="color:#1a9e5c;">67%</div></div>
+    <div class="scard"><div class="slabel">Gola shënuar</div><div class="sval">41</div><div class="sdelta" style="color:#1a9e5c;">2.3/ndeshje</div></div>
+    <div class="scard"><div class="slabel">Gola pësuar</div><div class="sval">18</div><div class="sdelta">1.0/ndeshje</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Rezultatet e ndeshjeve</span>
+        <select class="fsel" style="font-size:11px;" onchange="filterMatches(this.value)">
+          <option value="">Të gjitha</option><option value="Fitore">Fitore</option><option value="Barazim">Barazime</option><option value="Humbje">Humbje</option>
+        </select>
+      </div>
+      <div class="cardb">
+        <table class="utbl"><thead><tr><th>Kundërshtari</th><th>Kompeticion</th><th>Rez.</th><th>Gola +</th><th>Gola -</th><th>Statusi</th></tr></thead>
+        <tbody id="matches-tbody"></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Rezultatet sipas kompeticionit</span></div>
+      <div style="padding:12px 14px;">
+        <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px;">
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Fitore</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#f5a623;display:inline-block;"></span>Barazim</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Humbje</span>
+        </div>
+        <div style="position:relative;height:180px;"><canvas id="chart-results"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3. RAPORTET FINANCIARE ═════════════════════════════════════ -->
+<div class="page" id="page-financiare">
+  <div class="phead">
+    <div><div class="ptitle">Raportet financiare</div><div class="psub">Analiza financiare e klubit</div></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-o" onclick="exportRep('Excel','Financiar')">Excel</button>
+      <button class="btn" onclick="exportRep('PDF','Financiar')">Eksporto PDF</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:4px;">
+    <select class="fsel" style="flex:1;"><option>Mars 2025</option><option>Shkurt 2025</option></select>
+    <select class="fsel" style="flex:1;"><option>Sezoni 2024/25</option><option>Sezoni 2023/24</option></select>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Të ardhura totale</div><div class="sval" style="color:#1a9e5c;">18,240€</div></div>
+    <div class="scard"><div class="slabel">Shpenzime totale</div><div class="sval" style="color:#e24b4a;">12,780€</div></div>
+    <div class="scard"><div class="slabel">Kuota të mbledhura</div><div class="sval">14,400€</div></div>
+    <div class="scard"><div class="slabel">Bilanci neto</div><div class="sval" style="color:#1a9e5c;">+5,460€</div></div>
+  </div>
+  <div class="card">
+    <div class="cardh"><span class="cht">Trendet financiare — Sezoni 2024/25</span></div>
+    <div style="padding:12px 14px;">
+      <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;">
+        <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Të ardhura</span>
+        <span style="display:flex;align-items:center;gap:5px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Shpenzime</span>
+      </div>
+      <div style="position:relative;height:200px;"><canvas id="chart-fin"></canvas></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Kuotat — Mars 2025</span></div>
+      <div class="cardb">
+        <div class="info-row"><span class="info-label">Kuota të mbledhura</span><span class="info-val" style="color:#1a9e5c;">2,100€</span></div>
+        <div class="info-row"><span class="info-label">Kuota të vonuara</span><span class="info-val" style="color:#e24b4a;">480€ (4 lojt.)</span></div>
+        <div class="info-row"><span class="info-label">Kuota të papaguara</span><span class="info-val" style="color:#f5a623;">420€ (3 lojt.)</span></div>
+        <div class="info-row"><span class="info-label">Norma e mbledhjes</span><span class="info-val" style="color:#1a9e5c;">70%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Shpenzimet sipas kategorisë</span></div>
+      <div class="cardb">
+        <div class="info-row"><span class="info-label">Paga stafi</span><div style="display:flex;align-items:center;gap:8px;"><div class="prog-bar" style="width:80px;"><div class="prog-fill" style="background:#185fa5;width:42%;"></div></div><span class="info-val">42%</span></div></div>
+        <div class="info-row"><span class="info-label">Pajisjet</span><div style="display:flex;align-items:center;gap:8px;"><div class="prog-bar" style="width:80px;"><div class="prog-fill" style="background:#f5a623;width:24%;"></div></div><span class="info-val">24%</span></div></div>
+        <div class="info-row"><span class="info-label">Udhëtimi</span><div style="display:flex;align-items:center;gap:8px;"><div class="prog-bar" style="width:80px;"><div class="prog-fill" style="background:#1a9e5c;width:18%;"></div></div><span class="info-val">18%</span></div></div>
+        <div class="info-row"><span class="info-label">Të tjera</span><div style="display:flex;align-items:center;gap:8px;"><div class="prog-bar" style="width:80px;"><div class="prog-fill" style="background:#888780;width:16%;"></div></div><span class="info-val">16%</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4. AKTIVITETI ═══════════════════════════════════════════════ -->
+<div class="page" id="page-aktiviteti">
+  <div class="phead">
+    <div><div class="ptitle">Aktiviteti i platformës</div><div class="psub">Hyrjet dhe veprimet e përdoruesve</div></div>
+    <button class="btn" onclick="exportRep('PDF','Aktivitetit')">Eksporto PDF</button>
+  </div>
+  <div class="four">
+    <div class="scard"><div class="slabel">Hyrje sot</div><div class="sval">34</div></div>
+    <div class="scard"><div class="slabel">Aktivë këtë javë</div><div class="sval">67</div><div class="sdelta" style="color:#1a9e5c;">71% e total</div></div>
+    <div class="scard"><div class="slabel">Joaktivë</div><div class="sval" style="color:#f5a623;">27</div></div>
+    <div class="scard"><div class="slabel">Veprime sot</div><div class="sval">142</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="cardh"><span class="cht">Hyrjet sipas rolit</span></div>
+      <div style="padding:12px 14px;">
+        <div style="display:flex;gap:10px;margin-bottom:10px;font-size:11px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Trajner</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#f5a623;display:inline-block;"></span>Lojtar</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#185fa5;display:inline-block;"></span>Prind</span>
+          <span style="display:flex;align-items:center;gap:4px;color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#534ab7;display:inline-block;"></span>Financier</span>
+        </div>
+        <div style="position:relative;height:180px;"><canvas id="chart-logins"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardh"><span class="cht">Log-u i aktivitetit</span>
+        <select class="fsel" style="font-size:11px;" onchange="filterLog(this.value)">
+          <option value="">Të gjitha</option><option value="hyrje">Hyrje</option><option value="ndryshim">Ndryshime</option><option value="aprovim">Aprovime</option>
+        </select>
+      </div>
+      <div class="cardb" id="log-area"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var players=[
+  {name:'Ardit Llapashtica',team:'Ekipi i Parë',pos:'SU',nd:18,gola:9,asist:4,min:1440,kv:2,kk:0,prani:87,vlr:8.4},
+  {name:'Mergim Berisha',team:'Ekipi i Parë',pos:'ML',nd:16,gola:3,asist:6,min:1320,kv:4,kk:1,prani:72,vlr:7.9},
+  {name:'Dren Hyseni',team:'Ekipi i Parë',pos:'MB',nd:17,gola:1,asist:2,min:1530,kv:3,kk:0,prani:78,vlr:7.7},
+  {name:'Fatmir Krasniqi',team:'Ekipi i Parë',pos:'PO',nd:18,gola:0,asist:0,min:1620,kv:1,kk:0,prani:95,vlr:7.5},
+  {name:'Besnik Morina',team:'U-21',pos:'SU',nd:15,gola:7,asist:3,min:1100,kv:2,kk:0,prani:88,vlr:7.3},
+  {name:'Agon Geci',team:'U-17',pos:'ML',nd:12,gola:4,asist:2,min:880,kv:1,kk:0,prani:91,vlr:7.0},
+];
+
+var matches=[
+  {opp:'FC Drita',komp:'Superliga',rez:'F',gp:2,gm:1,status:'Fitore'},
+  {opp:'FC Gjilani',komp:'Kupa',rez:'F',gp:3,gm:0,status:'Fitore'},
+  {opp:'FC Ballkani',komp:'Superliga',rez:'B',gp:1,gm:1,status:'Barazim'},
+  {opp:'FC Trepça',komp:'Superliga',rez:'F',gp:4,gm:1,status:'Fitore'},
+  {opp:'FC Ferizaj',komp:'Superliga',rez:'F',gp:2,gm:0,status:'Fitore'},
+  {opp:'FC Flamurtari',komp:'Superliga',rez:'H',gp:0,gm:1,status:'Humbje'},
+];
+
+var logs=[
+  {dot:'#1a9e5c',text:'R. Hyseni hyri në sistem',time:'Sot 08:30',type:'hyrje'},
+  {dot:'#1a9e5c',text:'F. Krasniqi hyri në sistem',time:'Sot 07:45',type:'hyrje'},
+  {dot:'#3b8bd4',text:'Admin aprovoi kërkesën e M. Berberi',time:'Sot 09:00',type:'aprovim'},
+  {dot:'#f5a623',text:'Admin ndryshoi rolin e A. Berisha',time:'Dje 15:20',type:'ndryshim'},
+  {dot:'#1a9e5c',text:'A. Llapashtica hyri në sistem',time:'Sot 11:20',type:'hyrje'},
+  {dot:'#3b8bd4',text:'Admin dërgoi ftesë të re',time:'Sot 08:00',type:'aprovim'},
+  {dot:'#f5a623',text:'Admin rivendosi fjalëkalimin',time:'Dje 10:15',type:'ndryshim'},
+];
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(id==='ndeshjet')renderMatches(matches);
+  if(id==='aktiviteti')renderLog(logs);
+}
+
+function renderPlayerRep(list){
+  var tb=document.getElementById('player-rep-tbody');tb.innerHTML='';
+  list.forEach(function(p){
+    var vc=p.vlr>=8?'#1a9e5c':p.vlr>=7?'#ba7517':'#e24b4a';
+    tb.innerHTML+='<tr>'+
+      '<td class="name">'+p.name+'</td>'+
+      '<td>'+p.team+'</td>'+
+      '<td>'+p.nd+'</td>'+
+      '<td style="color:#1a9e5c;font-weight:500;">'+p.gola+'</td>'+
+      '<td style="color:#185fa5;font-weight:500;">'+p.asist+'</td>'+
+      '<td>'+p.min+'</td>'+
+      '<td style="color:#f5a623;font-weight:500;">'+p.kv+'</td>'+
+      '<td style="color:#e24b4a;font-weight:500;">'+p.kk+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:6px;"><div class="prog-bar" style="width:50px;"><div class="prog-fill" style="background:#1a9e5c;width:'+p.prani+'%;"></div></div>'+p.prani+'%</div></td>'+
+      '<td style="font-weight:500;color:'+vc+';">'+p.vlr.toFixed(1)+'</td>'+
+      '</tr>';
+  });
+}
+
+function filterPlayerRep(val,type){
+  renderPlayerRep(players.filter(function(p){
+    if(type==='team')return !val||p.team===val;
+    if(type==='pos')return !val||p.pos===val;
+    return true;
+  }));
+}
+
+function renderMatches(list){
+  var tb=document.getElementById('matches-tbody');tb.innerHTML='';
+  list.forEach(function(m){
+    var sc=m.status==='Fitore'?'pill-g':m.status==='Humbje'?'pill-r':'pill-y';
+    tb.innerHTML+='<tr><td class="name">'+m.opp+'</td><td>'+m.komp+'</td>'+
+      '<td style="font-weight:500;">'+(m.status==='Fitore'?'<span style="color:#1a9e5c;">F</span>':m.status==='Humbje'?'<span style="color:#e24b4a;">H</span>':'<span style="color:#f5a623;">B</span>')+'</td>'+
+      '<td style="color:#1a9e5c;font-weight:500;">'+m.gp+'</td><td style="color:#e24b4a;">'+m.gm+'</td>'+
+      '<td><span class="pill '+sc+'">'+m.status+'</span></td></tr>';
+  });
+}
+
+function filterMatches(status){renderMatches(status?matches.filter(m=>m.status===status):matches);}
+
+function renderLog(list){
+  var area=document.getElementById('log-area');area.innerHTML='';
+  list.forEach(function(l){
+    area.innerHTML+='<div class="log-row"><div class="log-dot" style="background:'+l.dot+';"></div>'+
+      '<div style="flex:1;font-size:12px;color:var(--color-text-secondary);">'+l.text+'</div>'+
+      '<div style="font-size:10px;color:var(--color-text-tertiary);white-space:nowrap;">'+l.time+'</div></div>';
+  });
+}
+
+function filterLog(type){renderLog(type?logs.filter(l=>l.type===type):logs);}
+function exportRep(fmt,type){toast('Raporti i '+type+' u eksportua si '+fmt+'!');}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+
+renderPlayerRep(players);
+renderMatches(matches);
+renderLog(logs);
+
+new Chart(document.getElementById('chart-prani'),{type:'bar',data:{labels:['Tet','Nen','Dhj','Jan','Shk','Mar'],datasets:[{label:'Prezent',data:[22,20,21,23,19,22],backgroundColor:'#1a9e5c88',borderColor:'#1a9e5c',borderWidth:1},{label:'Mungesë',data:[2,4,3,1,5,2],backgroundColor:'#e24b4a55',borderColor:'#e24b4a',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+new Chart(document.getElementById('chart-gola'),{type:'doughnut',data:{labels:['SU','ML','MB','PO'],datasets:[{data:[28,8,4,1],backgroundColor:['#f5a623','#185fa5','#1a9e5c','#888780'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'60%'}});
+
+new Chart(document.getElementById('chart-results'),{type:'bar',data:{labels:['Superliga','Kupa'],datasets:[{label:'Fitore',data:[10,2],backgroundColor:'#1a9e5c88'},{label:'Barazim',data:[3,0],backgroundColor:'#f5a62388'},{label:'Humbje',data:[2,1],backgroundColor:'#e24b4a88'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{stacked:true,ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+new Chart(document.getElementById('chart-fin'),{type:'line',data:{labels:['Sht','Tet','Nen','Dhj','Jan','Shk','Mar'],datasets:[{label:'Të ardhura',data:[1800,2100,2300,1800,2400,2540,2840],borderColor:'#1a9e5c',backgroundColor:'rgba(26,158,92,0.08)',tension:0.4,pointRadius:3,fill:true},{label:'Shpenzime',data:[1200,1500,1600,1200,1700,1410,1340],borderColor:'#e24b4a',backgroundColor:'rgba(226,75,74,0.06)',tension:0.4,pointRadius:3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888',callback:v=>v+'€'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+new Chart(document.getElementById('chart-logins'),{type:'bar',data:{labels:['E Hënë','E Martë','E Mërkurë','E Enjte','E Premte'],datasets:[{label:'Trajner',data:[8,7,9,8,6],backgroundColor:'#1a9e5c88'},{label:'Lojtar',data:[32,28,35,30,22],backgroundColor:'#f5a62388'},{label:'Prind',data:[12,10,14,11,8],backgroundColor:'#185fa588'},{label:'Financier',data:[3,2,3,3,2],backgroundColor:'#534ab788'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{stacked:true,ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+</script>
