@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Sezoni</div>
@@ -22,19 +23,18 @@
 
 @php
     $clubId = $club?->id;
-    $competitions = $season->competitions ?? [];
-    $selectedComp = request('comp', $competitions[0] ?? null);
+    $selectedComp = request('comp', $availableCompetitions->first()?->name);
 @endphp
 
-@if(!empty($competitions))
+@if($availableCompetitions->isNotEmpty())
 
     {{-- Dropdown zgjedhës --}}
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
         <label style="font-size:12px;font-weight:600;color:#6b6b6b;white-space:nowrap;">Kompeticion:</label>
         <form method="GET" action="{{ route('admin.club.sezoni') }}" style="display:flex;align-items:center;gap:8px;flex:1;">
             <select name="comp" class="select" onchange="this.form.submit()" style="min-width:220px;">
-                @foreach($competitions as $c)
-                <option value="{{ $c }}" {{ $selectedComp === $c ? 'selected' : '' }}>{{ $c }}</option>
+                @foreach($availableCompetitions as $c)
+                <option value="{{ $c->name }}" {{ $selectedComp === $c->name ? 'selected' : '' }}>{{ $c->name }}</option>
                 @endforeach
             </select>
         </form>
@@ -254,19 +254,23 @@
                 </div>
             </div>
             <div style="margin-bottom:16px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                    <label style="font-size:11px;font-weight:600;color:#6b6b6b;">Kompeticionet</label>
-                    <button type="button" onclick="addCompetition()"
-                            style="font-size:10px;font-weight:600;color:#1a9e5c;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:6px;padding:3px 9px;cursor:pointer;">
-                        + Shto të ri
-                    </button>
+                <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">Kompeticionet</label>
+                @if($availableCompetitions->isEmpty())
+                <div style="font-size:11px;color:#9a9a9a;font-style:italic;padding:6px 0;">
+                    Nuk ka kompeticioneve aktive. Shto nga moduli <strong>Kompeticionet</strong>.
                 </div>
-                <div id="competitions-list" style="display:flex;flex-direction:column;gap:6px;">
-                    {{-- rreshtat dinamike shtohen këtu --}}
+                @else
+                <div style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;border:1px solid #f0f0f0;border-radius:8px;padding:8px 10px;">
+                    @foreach($availableCompetitions as $c)
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:#1a1a1a;">
+                        <input type="checkbox" name="competitions[]" value="{{ $c->name }}"
+                               style="accent-color:#1a9e5c;width:14px;height:14px;">
+                        {{ $c->name }}
+                        <span style="font-size:10px;color:#9a9a9a;">({{ ['league'=>'Ligë','cup'=>'Kupë','friendly'=>'Miqësore'][$c->type] ?? $c->type }})</span>
+                    </label>
+                    @endforeach
                 </div>
-                <div id="competitions-empty" style="font-size:11px;color:#9a9a9a;font-style:italic;padding:6px 0;">
-                    Asnjë kompeticion i shtuar. Kliko "Shto të ri".
-                </div>
+                @endif
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;">
                 <button type="button" onclick="document.getElementById('modal-sezon').classList.remove('open')" class="btn-o">Anulo</button>
@@ -275,31 +279,5 @@
         </form>
     </div>
 </div>
-
-<script>
-function addCompetition(value) {
-    var list = document.getElementById('competitions-list');
-    var empty = document.getElementById('competitions-empty');
-
-    var row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:6px;';
-    row.innerHTML =
-        '<input type="text" name="competitions[]" value="' + (value || '') + '" placeholder="p.sh. Superliga, Kupa e Kosovës…"' +
-        ' style="flex:1;padding:6px 10px;border:1px solid #e0e0e0;border-radius:6px;font-size:12px;color:#1a1a1a;background:#f9f9f9;">' +
-        '<button type="button" onclick="removeCompetition(this)"' +
-        ' style="width:26px;height:26px;flex-shrink:0;border-radius:6px;border:1px solid #e24b4a44;background:#fff5f5;color:#e24b4a;font-size:14px;cursor:pointer;line-height:1;">✕</button>';
-
-    list.appendChild(row);
-    empty.style.display = 'none';
-}
-
-function removeCompetition(btn) {
-    var list = document.getElementById('competitions-list');
-    btn.parentElement.remove();
-    if (list.children.length === 0) {
-        document.getElementById('competitions-empty').style.display = 'block';
-    }
-}
-</script>
 
 @endsection

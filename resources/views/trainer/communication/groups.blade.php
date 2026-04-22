@@ -57,7 +57,7 @@
                 @if($gUnread > 0)
                 <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center text-white font-bold" style="background:#e24b4a">{{ $gUnread }}</span>
                 @endif
-                <span class="text-xs" style="color:#c0c0c0">{{ $g->lastMessage->created_at->diffForHumans() }}</span>
+                <span class="text-xs" style="color:#c0c0c0">{{ $g->lastMessage->created_at?->diffForHumans() ?? '—' }}</span>
             </div>
             @else
             <span class="text-xs" style="color:#c0c0c0">Asnjë mesazh akoma</span>

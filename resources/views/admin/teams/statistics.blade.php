@@ -28,12 +28,15 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Statistikat e ekipeve</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Performanca e sezonit {{ $stats['season'] }}</div>
     </div>
-    <a href="#" class="btn-o" onclick="window.print()">Eksporto</a>
+    <div style="display:flex;gap:8px;">
+        <a href="#" class="btn-o" onclick="window.print()">Eksporto</a>
+    </div>
 </div>
 
 {{-- Summary cards --}}
@@ -105,9 +108,6 @@
                         <span style="font-size:12px;font-weight:500;color:{{ $diff >= 0 ? '#1a9e5c' : '#e24b4a' }};">
                             {{ $diff >= 0 ? '+' : '' }}{{ $diff }}
                         </span>
-                    </td>
-                    <td style="padding-right:14px;">
-                        <a href="{{ route('admin.teams.show', $row['team']) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
                     </td>
                 </tr>
                 @empty

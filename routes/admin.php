@@ -38,18 +38,14 @@ Route::get('users/activity', [UserController::class, 'activity'])->name('admin.u
 Route::resource('users', UserController::class)->names('admin.users');
 Route::patch('users/{user}/toggle', [UserController::class, 'toggle'])->name('admin.users.toggle');
 
-// Finance
-Route::get('finance',                       [FinanceController::class, 'index'])->name('admin.finance.index');
-Route::get('finance/fees',                  [FinanceController::class, 'fees'])->name('admin.finance.fees');
-Route::post('finance/fees',                 [FinanceController::class, 'store'])->name('admin.finance.store');
-Route::get('finance/expenses',              [FinanceController::class, 'expenses'])->name('admin.finance.expenses');
-Route::post('finance/expenses',             [FinanceController::class, 'storeExpense'])->name('admin.finance.expenses.store');
-Route::get('finance/invoices',              [FinanceController::class, 'invoices'])->name('admin.finance.invoices');
-Route::post('finance/invoices',             [FinanceController::class, 'storeInvoice'])->name('admin.finance.invoices.store');
-Route::patch('finance/invoices/{invoice}/pay', [FinanceController::class, 'markInvoicePaid'])->name('admin.finance.invoices.pay');
-Route::get('finance/reports',               [FinanceController::class, 'reports'])->name('admin.finance.reports');
-Route::get('finance/{fee}',                 [FinanceController::class, 'show'])->name('admin.finance.show');
-Route::patch('finance/{fee}/pay',           [FinanceController::class, 'registerPayment'])->name('admin.finance.pay');
+// Pagesat
+Route::get('finance',                             [FinanceController::class, 'index'])->name('admin.finance.index');
+Route::get('finance/fees',                        [FinanceController::class, 'fees'])->name('admin.finance.fees');
+Route::post('finance/fees',                       [FinanceController::class, 'store'])->name('admin.finance.store');
+Route::get('finance/reports',                     [FinanceController::class, 'reports'])->name('admin.finance.reports');
+Route::get('finance/player/{player}/unpaid',      [FinanceController::class, 'playerUnpaidMonths'])->name('admin.finance.player.unpaid');
+Route::get('finance/{fee}',                       [FinanceController::class, 'show'])->name('admin.finance.show');
+Route::patch('finance/{fee}/pay',                 [FinanceController::class, 'registerPayment'])->name('admin.finance.pay');
 
 // Matches
 Route::resource('matches', MatchController::class)->names('admin.matches');

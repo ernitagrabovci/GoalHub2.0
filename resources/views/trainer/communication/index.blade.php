@@ -1,72 +1,207 @@
 @extends('layouts.trainer')
 @section('title', 'Mesazhet')
 @section('content')
-<div class="mb-6">
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Mesazhet</h1>
+
+@php
+$roleLabels = [
+    'administrator'    => ['label' => 'Administrator', 'color' => '#1a9e5c'],
+    'trainer'          => ['label' => 'Trajner',       'color' => '#1a9e5c'],
+    'assistant_trainer'=> ['label' => 'Asistent',      'color' => '#185fa5'],
+    'technical_staff'  => ['label' => 'Staf Teknik',   'color' => '#534ab7'],
+    'player'           => ['label' => 'Lojtar',         'color' => '#f5a623'],
+    'parent'           => ['label' => 'Prind',          'color' => '#993556'],
+];
+$groups = $contacts->groupBy('role');
+$groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','player','parent'];
+@endphp
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komunikimet direkte</div>
+    </div>
 </div>
 
 @if(session('success'))
-<div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
+<div style="background:#e8f7f0;border:1px solid #a8dfc4;border-radius:8px;padding:10px 14px;font-size:12px;color:#0d5c36;margin-bottom:14px;">
+    {{ session('success') }}
+</div>
 @endif
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    {{-- Contacts --}}
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b">
-            <h2 class="font-semibold text-sm" style="color:#1a1a1a">Kontaktet</h2>
+<div style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
+
+    {{-- ═══ Kolona e majtë: të gjithë kontaktet ═══ --}}
+    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;">
+        <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
+            <div class="card-head" style="border-bottom:none;">
+                <span class="card-title">Kontaktet</span>
+                @php $totalUnread = $contacts->sum('unread_count'); @endphp
+                @if($totalUnread > 0)
+                <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;">{{ $totalUnread }}</span>
+                @endif
+            </div>
+            {{-- Kërkim --}}
+            <div style="padding:0 10px 8px;">
+                <input type="text" id="contact-search" placeholder="Kërko..." oninput="filterContacts()"
+                       style="width:100%;box-sizing:border-box;padding:6px 10px;font-size:11px;border:1px solid #e5e7eb;border-radius:7px;outline:none;color:#1a1a1a;">
+            </div>
+            {{-- Filtra të shpejtë --}}
+            <div style="padding:0 10px 8px;display:flex;gap:4px;flex-wrap:wrap;">
+                <button onclick="setFilter('all')" id="filter-all" class="filter-btn active-filter"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #1a9e5c;background:#1a9e5c;color:#fff;cursor:pointer;">Të gjithë</button>
+                <button onclick="setFilter('administrator')" id="filter-administrator" class="filter-btn"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Admin</button>
+                <button onclick="setFilter('trainer')" id="filter-trainer" class="filter-btn"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Trajner</button>
+                <button onclick="setFilter('player')" id="filter-player" class="filter-btn"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Lojtar</button>
+                <button onclick="setFilter('parent')" id="filter-parent" class="filter-btn"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Prind</button>
+            </div>
         </div>
-        <div class="divide-y">
-            @foreach($contacts as $contact)
-            <a href="{{ route('trainer.communication.conversation', $contact) }}"
-               class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 {{ isset($user) && $user->id === $contact->id ? 'bg-green-50' : '' }}">
-                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background:#1a9e5c">
-                    {{ strtoupper(substr($contact->name, 0, 2)) }}
-                </div>
-                <div>
-                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $contact->name }}</div>
-                    <div class="text-xs" style="color:#6b6b6b">{{ ucfirst($contact->role) }}</div>
-                </div>
-            </a>
-            @endforeach
+
+        @foreach($groupOrder as $role)
+        @if($groups->has($role))
+        @php $info = $roleLabels[$role] ?? ['label'=>$role,'color'=>'#6b6b6b']; @endphp
+        <div class="contact-group" data-role="{{ $role }}" style="padding:6px 14px 2px;font-size:10px;font-weight:600;color:#9a9a9a;text-transform:uppercase;letter-spacing:.5px;border-top:1px solid #f5f5f5;">
+            {{ $info['label'] }}
         </div>
+        @foreach($groups[$role] as $contact)
+        <a href="{{ route('trainer.communication.conversation', $contact) }}"
+           data-role="{{ $contact->role }}" data-name="{{ strtolower($contact->name) }}" class="contact-item"
+           style="display:flex;align-items:center;gap:9px;padding:8px 14px;text-decoration:none;
+                  background:{{ isset($user) && $user->id === $contact->id ? '#f0faf5' : 'transparent' }};
+                  border-left:3px solid {{ isset($user) && $user->id === $contact->id ? '#1a9e5c' : 'transparent' }};"
+           onmouseover="this.style.background='#f8f8f8'"
+           onmouseout="this.style.background='{{ isset($user) && $user->id === $contact->id ? '#f0faf5' : 'transparent' }}'">
+            <div style="width:34px;height:34px;border-radius:50%;background:{{ $info['color'] }}22;border:1px solid {{ $info['color'] }}44;display:flex;align-items:center;justify-content:center;color:{{ $info['color'] }};font-size:11px;font-weight:700;flex-shrink:0;">
+                {{ strtoupper(substr($contact->name, 0, 2)) }}
+            </div>
+            <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;font-weight:{{ $contact->unread_count > 0 ? '700' : '500' }};color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    {{ $contact->name }}
+                </div>
+                @if($contact->last_message)
+                <div style="font-size:10px;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    {{ Str::limit($contact->last_message->body, 28) }}
+                </div>
+                @endif
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;">
+                @if($contact->unread_count > 0)
+                <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:600;">{{ $contact->unread_count }}</span>
+                @endif
+                @if($contact->last_message)
+                <span style="font-size:10px;color:#b0b0b0;">{{ $contact->last_message->created_at->format('H:i') }}</span>
+                @endif
+            </div>
+        </a>
+        @endforeach
+        @endif
+        @endforeach
     </div>
 
-    {{-- Conversation / Send --}}
-    <div class="md:col-span-2 flex flex-col gap-4">
+    {{-- ═══ Kolona e djathtë: biseda ═══ --}}
+    <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
+
         @if(isset($user))
-        <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="max-height:400px">
-            <div class="p-4 border-b flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:#1a9e5c">
-                    {{ strtoupper(substr($user->name, 0, 2)) }}
-                </div>
-                <span class="font-medium" style="color:#1a1a1a">{{ $user->name }}</span>
+        @php $uInfo = $roleLabels[$user->role] ?? ['label'=>$user->role,'color'=>'#6b6b6b']; @endphp
+
+        {{-- Header bisedës --}}
+        <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+            <div style="width:38px;height:38px;border-radius:50%;background:{{ $uInfo['color'] }}22;border:1px solid {{ $uInfo['color'] }}44;display:flex;align-items:center;justify-content:center;color:{{ $uInfo['color'] }};font-size:12px;font-weight:700;">
+                {{ strtoupper(substr($user->name, 0, 2)) }}
             </div>
-            <div class="flex-1 overflow-y-auto p-4 space-y-3">
-                @forelse($messages as $msg)
-                <div class="flex {{ $msg->sender_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
-                    <div class="max-w-xs px-4 py-2 rounded-2xl text-sm"
-                         style="background:{{ $msg->sender_id === auth()->id() ? '#1a9e5c' : '#f0f0f0' }};color:{{ $msg->sender_id === auth()->id() ? '#fff' : '#1a1a1a' }}">
-                        {{ $msg->body }}
-                        <div class="text-xs mt-1 opacity-70">{{ $msg->created_at->format('H:i') }}</div>
-                    </div>
-                </div>
-                @empty
-                <p class="text-center text-sm" style="color:#6b6b6b">Filloni bisedën...</p>
-                @endforelse
+            <div>
+                <div style="font-size:13px;font-weight:600;color:#1a1a1a;">{{ $user->name }}</div>
+                <div style="font-size:10px;color:#9a9a9a;">{{ $uInfo['label'] }}</div>
             </div>
         </div>
-        <form method="POST" action="{{ route('trainer.communication.message') }}" class="bg-white rounded-xl p-4 shadow-sm flex gap-3">
+
+        {{-- Thread --}}
+        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;" id="msg-thread">
+            @forelse($messages as $msg)
+            @php $mine = $msg->sender_id === auth()->id(); @endphp
+            <div style="display:flex;justify-content:{{ $mine ? 'flex-end' : 'flex-start' }};">
+                <div style="max-width:68%;padding:9px 13px;border-radius:{{ $mine ? '14px 14px 4px 14px' : '14px 14px 14px 4px' }};font-size:12px;line-height:1.5;
+                            background:{{ $mine ? '#1a9e5c' : '#f0f0f0' }};
+                            color:{{ $mine ? '#fff' : '#1a1a1a' }};">
+                    {{ $msg->body }}
+                    <div style="font-size:10px;margin-top:3px;opacity:0.65;text-align:right;">{{ $msg->created_at->format('d/m H:i') }}</div>
+                </div>
+            </div>
+            @empty
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
+                <div style="font-size:28px;">💬</div>
+                <div style="font-size:12px;">Filloni bisedën me {{ $user->name }}</div>
+            </div>
+            @endforelse
+        </div>
+
+        {{-- Send --}}
+        <form method="POST" action="{{ route('trainer.communication.message') }}"
+              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $user->id }}">
-            <input type="text" name="body" required placeholder="Shkruaj mesazhin..." class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
-            <button type="submit" class="px-4 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Dërgo</button>
+            <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $user->name }}..." class="input" style="flex:1;">
+            <button type="submit" class="btn" style="flex-shrink:0;">Dërgo</button>
         </form>
+
         @else
-        <div class="bg-white rounded-xl p-12 shadow-sm text-center">
-            <div class="text-4xl mb-3">💬</div>
-            <p class="text-sm" style="color:#6b6b6b">Zgjedh një kontakt për të filluar bisedën.</p>
+        {{-- Placeholder --}}
+        <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+            <div style="font-size:40px;">💬</div>
+            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një kontakt</div>
+            <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një emër në të majtë për të hapur bisedën</div>
         </div>
         @endif
+
     </div>
 </div>
+
+<script>
+var thread = document.getElementById('msg-thread');
+if (thread) thread.scrollTop = thread.scrollHeight;
+
+var activeFilter = 'all';
+
+function setFilter(role) {
+    activeFilter = role;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.style.background = '#fff';
+        btn.style.color = '#6b6b6b';
+        btn.style.borderColor = '#e5e7eb';
+    });
+    var active = document.getElementById('filter-' + role);
+    if (active) {
+        active.style.background = '#1a9e5c';
+        active.style.color = '#fff';
+        active.style.borderColor = '#1a9e5c';
+    }
+    filterContacts();
+}
+
+function filterContacts() {
+    var search = document.getElementById('contact-search').value.toLowerCase().trim();
+
+    document.querySelectorAll('.contact-item').forEach(function(el) {
+        var name = el.getAttribute('data-name') || '';
+        var role = el.getAttribute('data-role') || '';
+        var matchRole = activeFilter === 'all'
+            || role === activeFilter
+            || (activeFilter === 'trainer' && (role === 'trainer' || role === 'assistant_trainer' || role === 'technical_staff'));
+        var matchSearch = name.includes(search);
+        el.style.display = (matchRole && matchSearch) ? 'flex' : 'none';
+    });
+
+    // Fshih/trego titujt e grupeve
+    document.querySelectorAll('.contact-group').forEach(function(header) {
+        var role = header.getAttribute('data-role');
+        var hasVisible = Array.from(document.querySelectorAll('.contact-item[data-role="' + role + '"]'))
+            .some(el => el.style.display !== 'none');
+        header.style.display = hasVisible ? 'block' : 'none';
+    });
+}
+</script>
+
 @endsection

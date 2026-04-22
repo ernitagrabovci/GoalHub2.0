@@ -1,11 +1,12 @@
 @extends('layouts.admin')
-@section('title', 'Mjeku')
+@section('title', 'Lëndimet')
 @section('module-label', 'Mjeku')
 
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mjeku</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Lëndimet</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Të gjitha lëndimet e regjistruara në klub</div>
     </div>
 </div>

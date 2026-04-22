@@ -15,7 +15,7 @@ class TrainingController extends Controller
     private function trainerTeam(): Team
     {
         $user = auth()->user();
-        if ($user->role === 'assistant_trainer') {
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff'])) {
             return Team::findOrFail($user->team_id);
         }
         return Team::where('trainer_id', $user->id)->firstOrFail();
@@ -39,7 +39,7 @@ class TrainingController extends Controller
 
     public function store(StoreTrainingRequest $request)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të shtojë stërvitje.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të shtojë stërvitje.');
         $team     = $this->trainerTeam();
         $training = Training::create([
             ...$request->validated(),
@@ -65,7 +65,7 @@ class TrainingController extends Controller
 
     public function update(UpdateTrainingRequest $request, Training $training)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të editojë stërvitje.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të editojë stërvitje.');
         $this->authorizeTeam($training->team_id);
         $data = $request->validated();
         if ($training->attendance_finalized) {
@@ -77,7 +77,7 @@ class TrainingController extends Controller
 
     public function destroy(Training $training)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të fshijë stërvitje.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të fshijë stërvitje.');
         $this->authorizeTeam($training->team_id);
         $training->delete();
         return redirect()->route('trainer.trainings.index')->with('success', 'Stërvitja u fshi.');

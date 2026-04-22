@@ -1,19 +1,13 @@
 @extends('layouts.admin')
 @section('title', 'Kartela mjekësore')
-@section('module-label', 'Lojtarët')
-
-@section('sidebar-nav')
-@include('admin.players._sidebar')
-@endsection
+@section('module-label', 'Mjeku')
 
 @section('content')
 
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kartela mjekësore</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statusi shëndetësor i lojtarëve</div>
-    </div>
-    <button class="btn" onclick="document.getElementById('modal-injury').style.display='flex'">+ Regjistro lëndim</button>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div style="margin-bottom:14px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kartela mjekësore</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statusi shëndetësor i lojtarëve</div>
 </div>
 
 @if(session('success'))
@@ -77,9 +71,6 @@
                     <td style="font-size:11px;color:{{ $latestInj?->expected_return?->isPast() ? '#e24b4a' : '#6b6b6b' }};">
                         {{ $latestInj?->expected_return?->format('d/m/Y') ?? '—' }}
                     </td>
-                    <td style="padding-right:14px;">
-                        <a href="{{ route('admin.players.show', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Profili</a>
-                    </td>
                 </tr>
                 @endforeach
             </tbody>
@@ -88,122 +79,68 @@
     @endif
 </div>
 
-{{-- Injury history --}}
+{{-- Lëndimet --}}
 <div class="card">
     <div class="card-head">
-        <span class="card-title">Historia e lëndimeve</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $recentInjuries->count() }} raste</span>
+        <span class="card-title">Lëndimet</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $injuries->total() }} gjithsej</span>
     </div>
-    @if($recentInjuries->isEmpty())
+    <form method="GET" action="{{ route('admin.players.medical') }}"
+          style="padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;flex-wrap:wrap;">
+        <select name="team_id" class="select" onchange="this.form.submit()">
+            <option value="">Të gjitha ekipet</option>
+            @foreach($teams as $t)
+            <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
+            @endforeach
+        </select>
+        <select name="status" class="select" onchange="this.form.submit()">
+            <option value="">Të gjitha statuset</option>
+            <option value="injured"        {{ request('status')==='injured'        ?'selected':'' }}>I Lënduar</option>
+            <option value="rehabilitation" {{ request('status')==='rehabilitation' ?'selected':'' }}>Rehabilitim</option>
+            <option value="recovered"      {{ request('status')==='recovered'      ?'selected':'' }}>Shëruar</option>
+        </select>
+        @if(request('team_id') || request('status'))
+        <a href="{{ route('admin.players.medical') }}" class="btn-o">Pastro</a>
+        @endif
+    </form>
+    @if($injuries->isEmpty())
     <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">Asnjë lëndim i regjistruar.</div>
     @else
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
                 <th style="padding-left:14px;">Lojtari</th>
-                <th>Lloji</th><th>Ndodhi gjatë</th><th>Data</th>
-                <th>Statusi</th><th>Kthimi</th>
+                <th>Ekipi</th><th>Lloji</th><th>Ndodhi gjatë</th>
+                <th>Data</th><th>Statusi</th><th>Kthimi</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
-                @foreach($recentInjuries as $inj)
+                @foreach($injuries as $inj)
                 @php
-                    $sp = ['pill-r'=>'injured','pill-y'=>'rehabilitation','pill-g'=>'recovered'];
                     $sl = ['injured'=>'pill-r','rehabilitation'=>'pill-y','recovered'=>'pill-g'];
                     $ll = ['injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','recovered'=>'Shëruar'];
                     $dl = ['training'=>'Stërvitje','match'=>'Ndeshje','other'=>'Tjetër'];
                 @endphp
                 <tr>
-                    <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;">
-                        {{ $inj->player?->user?->name ?? '—' }}
-                    </td>
+                    <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;">{{ $inj->player?->user?->name ?? '—' }}</td>
+                    <td style="font-size:11px;color:#6b6b6b;">{{ $inj->player?->team?->name ?? '—' }}</td>
                     <td style="font-size:11px;">{{ $inj->injury_type }}</td>
                     <td style="font-size:11px;">{{ $dl[$inj->occurred_during] ?? $inj->occurred_during }}</td>
                     <td style="font-size:11px;color:#9a9a9a;">{{ $inj->injury_date->format('d/m/Y') }}</td>
                     <td><span class="pill {{ $sl[$inj->status] ?? 'pill-gr' }}">{{ $ll[$inj->status] ?? '—' }}</span></td>
                     <td style="font-size:11px;color:#9a9a9a;">{{ $inj->expected_return?->format('d/m/Y') ?? '—' }}</td>
                     <td style="padding-right:14px;">
-                        @if($inj->player)
-                        <a href="{{ route('admin.players.show', $inj->player) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
-                        @endif
+                        <a href="{{ route('admin.medical.show', $inj) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
                     </td>
                 </tr>
                 @endforeach
             </tbody>
         </table>
     </div>
+    @if($injuries->hasPages())
+    <div style="padding:10px 14px;border-top:1px solid #f0f0f0;">{{ $injuries->links() }}</div>
+    @endif
     @endif
 </div>
-
-{{-- Modal: Register injury --}}
-<div id="modal-injury" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
-    <div style="background:#fff;border-radius:12px;border:0.5px solid #e0e0e0;padding:20px;width:420px;max-height:90vh;overflow-y:auto;">
-        <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:14px;">Regjistro lëndim të ri</div>
-
-        <form method="POST" id="injuryForm" action="">
-        @csrf
-        <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Lojtari *</label>
-            <select id="inj-player-sel" class="select" style="width:100%;" onchange="updateInjuryAction(this.value)">
-                <option value="">— Zgjidh lojtarin —</option>
-                @foreach($injured->merge(\App\Models\Player::with('user')->whereNotIn('id',$injured->pluck('id'))->get()) as $p)
-                <option value="{{ $p->id }}">{{ $p->user->name }} ({{ $p->team?->name }})</option>
-                @endforeach
-            </select>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-            <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Lloji i lëndimit *</label>
-                <input type="text" name="injury_type" class="input" placeholder="p.sh. Lëndim muskuli" style="width:100%;" required>
-            </div>
-            <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ndodhi gjatë *</label>
-                <select name="occurred_during" class="select" style="width:100%;">
-                    <option value="training">Stërvitje</option>
-                    <option value="match">Ndeshje</option>
-                    <option value="other">Tjetër</option>
-                </select>
-            </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-            <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e lëndimit *</label>
-                <input type="date" name="injury_date" class="input" style="width:100%;" required value="{{ date('Y-m-d') }}">
-            </div>
-            <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Kthimi i pritshëm</label>
-                <input type="date" name="expected_return" class="input" style="width:100%;">
-            </div>
-        </div>
-        <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Statusi *</label>
-            <select name="status" class="select" style="width:100%;">
-                <option value="injured">Lënduar</option>
-                <option value="rehabilitation">Rehabilitim</option>
-                <option value="recovered">Shëruar</option>
-            </select>
-        </div>
-        <div style="margin-bottom:14px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Shënime</label>
-            <textarea name="description" class="input" rows="3" placeholder="Rekomandime mjekësore..." style="width:100%;resize:vertical;"></textarea>
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" class="btn-o" onclick="document.getElementById('modal-injury').style.display='none'">Anulo</button>
-            <button type="submit" class="btn">Regjistro</button>
-        </div>
-        </form>
-    </div>
-</div>
-
-<script>
-function updateInjuryAction(playerId) {
-    if (playerId) {
-        document.getElementById('injuryForm').action = '/admin/players/' + playerId + '/injury';
-    }
-}
-document.getElementById('modal-injury').addEventListener('click', function(e) {
-    if (e.target === this) this.style.display = 'none';
-});
-</script>
 
 @endsection

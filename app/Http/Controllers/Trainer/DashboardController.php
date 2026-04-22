@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trainer;
 use App\Http\Controllers\Controller;
 use App\Models\GameMatch;
 use App\Models\Injury;
+use App\Models\MembershipFee;
 use App\Models\Notification;
 use App\Models\Team;
 use App\Models\Training;
@@ -14,7 +15,7 @@ class DashboardController extends Controller
     public function index()
     {
         $trainer = auth()->user();
-        $team    = $trainer->role === 'assistant_trainer'
+        $team    = in_array($trainer->role, ['assistant_trainer', 'technical_staff'])
             ? Team::with('players.user')->find($trainer->team_id)
             : Team::where('trainer_id', $trainer->id)->with('players.user')->first();
 
@@ -124,10 +125,19 @@ class DashboardController extends Controller
             ->orderBy('created_at', 'desc')
             ->limit(5)->get();
 
+        // --- 1.6 Pagesat e skaduara të ekipit ---
+        $overdueFeePlayers = MembershipFee::where('status', 'overdue')
+            ->whereHas('player', fn($q) => $q->where('team_id', $team->id))
+            ->with('player.user')
+            ->orderBy('due_date')
+            ->get()
+            ->groupBy('player_id');
+
         return view('trainer.dashboard', compact(
             'team', 'stats', 'upcomingTrainings', 'upcomingMatches',
             'activeInjuries', 'suspendedPlayers', 'todayTraining', 'todayAttendances',
-            'unconfirmedCount', 'pendingMatchReports', 'recentNotifications'
+            'unconfirmedCount', 'pendingMatchReports', 'recentNotifications',
+            'overdueFeePlayers'
         ));
     }
 }

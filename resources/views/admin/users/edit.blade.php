@@ -48,6 +48,7 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
 @endphp
 
 {{-- Page header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div style="display:flex;align-items:center;gap:10px;">
         <div class="av-sm" style="background:{{ $av[0] }};color:{{ $av[1] }};width:36px;height:36px;font-size:13px;">
@@ -58,7 +59,6 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
             <div style="font-size:11px;color:#9a9a9a;margin-top:1px;">{{ $roleLabels[$user->role] ?? $user->role }} · {{ $user->email }}</div>
         </div>
     </div>
-    <a href="{{ route('admin.users.roles') }}" class="btn-o">← Kthehu</a>
 </div>
 
 @if(session('success'))
@@ -115,7 +115,7 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Roli *</label>
-                    <select name="role" required class="select" style="width:100%;">
+                    <select name="role" required class="select" style="width:100%;" onchange="updateRoleFields(this.value)">
                         @foreach($roleLabels as $val => $lbl)
                         <option value="{{ $val }}" {{ old('role',$user->role)===$val ? 'selected' : '' }}>{{ $lbl }}</option>
                         @endforeach
@@ -126,17 +126,15 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
                     <input type="text" name="role_label" value="{{ old('role_label', $user->role_label) }}" class="input" style="width:100%;" placeholder="p.sh. Asistent Trajner, Drejtori Sportiv...">
                     <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Nëse lihet bosh, shfaqet emri standard i rolit.</div>
                 </div>
-                @if($user->role === 'assistant_trainer')
-                <div>
+                <div id="field-team" style="display:none;">
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ekipi i lidhur</label>
                     <select name="team_id" class="select" style="width:100%;">
                         <option value="">-- Asnjë ekip --</option>
                         @foreach($teams as $team)
-                        <option value="{{ $team->id }}" {{ old('team_id', $user->team_id) == $team->id ? 'selected' : '' }}>{{ $team->name }}</option>
+                        <option value="{{ $team->id }}" {{ old('team_id', $currentTeamId) == $team->id ? 'selected' : '' }}>{{ $team->name }}</option>
                         @endforeach
                     </select>
                 </div>
-                @endif
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#f8f8f8;border-radius:7px;">
                     <div>
                         <div style="font-size:11px;font-weight:500;color:#1a1a1a;">Statusi i llogarisë</div>
@@ -184,5 +182,13 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
 
 </div>
 </form>
+
+<script>
+function updateRoleFields(role) {
+    document.getElementById('field-team').style.display =
+        ['trainer','assistant_trainer','technical_staff'].includes(role) ? 'block' : 'none';
+}
+updateRoleFields(document.querySelector('[name="role"]').value);
+</script>
 
 @endsection

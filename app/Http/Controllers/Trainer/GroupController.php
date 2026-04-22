@@ -13,7 +13,7 @@ class GroupController extends Controller
     private function trainerTeams()
     {
         $user = auth()->user();
-        if ($user->role === 'assistant_trainer') {
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff'])) {
             return Team::where('id', $user->team_id)->get();
         }
         return Team::where('trainer_id', $user->id)->get();

@@ -15,7 +15,7 @@ class MedicalController extends Controller
     private function trainerTeam(): Team
     {
         $user = auth()->user();
-        if ($user->role === 'assistant_trainer') {
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff'])) {
             return Team::with('players.user')->findOrFail($user->team_id);
         }
         return Team::where('trainer_id', $user->id)->with('players.user')->firstOrFail();
@@ -38,7 +38,7 @@ class MedicalController extends Controller
 
     public function store(StoreInjuryRequest $request)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të regjistrojë lëndime.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të regjistrojë lëndime.');
         $data = $request->validated();
         $data['notify_admin'] = $request->boolean('notify_admin', true);
         $this->injuryService->register($data);
@@ -59,7 +59,7 @@ class MedicalController extends Controller
 
     public function update(UpdateInjuryRequest $request, Injury $injury)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të editojë lëndime.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të editojë lëndime.');
         $injury->update($request->validated());
         if ($request->status === 'recovered') {
             $this->injuryService->markRecovered($injury);
@@ -71,14 +71,14 @@ class MedicalController extends Controller
 
     public function showRecover(Injury $injury)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403);
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403);
         $injury->load('player.user');
         return view('trainer.medical.recover', compact('injury'));
     }
 
     public function markRecovered(\Illuminate\Http\Request $request, Injury $injury)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403);
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403);
         $request->validate([
             'recovered_at'  => ['required', 'date', 'after_or_equal:' . $injury->injury_date->toDateString()],
             'medical_notes' => ['nullable', 'string', 'max:2000'],

@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet financiare</div>
@@ -123,7 +124,7 @@
     <div class="card">
         <div class="card-head">
             <span class="card-title">Shpenzimet sipas kategorisë</span>
-            <a href="{{ route('admin.finance.expenses') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Detajet</a>
+            {{-- expenses module coming soon --}}
         </div>
         <div style="padding:12px 14px;">
             @php

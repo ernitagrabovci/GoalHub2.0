@@ -56,29 +56,78 @@ class PlayerController extends Controller
                 'role'     => 'player',
             ]);
 
+            $deadlineDays = (int) ($request->payment_deadline_days ?? 7);
+
             $player = Player::create([
-                'user_id'        => $user->id,
-                'team_id'        => $request->team_id,
-                'jersey_number'  => $request->jersey_number,
-                'position'       => $request->position,
-                'date_of_birth'  => $request->date_of_birth,
-                'nationality'    => $request->nationality ?? 'Kosovar',
-                'contract_start' => $request->contract_start,
-                'contract_end'   => $request->contract_end,
-                'ffk_license'    => $request->ffk_license,
-                'contract_type'  => $request->contract_type,
-                'monthly_amount' => $request->monthly_amount,
+                'user_id'                => $user->id,
+                'team_id'                => $request->team_id,
+                'jersey_number'          => $request->jersey_number,
+                'position'               => $request->position,
+                'date_of_birth'          => $request->date_of_birth,
+                'nationality'            => $request->nationality ?? 'Kosovar',
+                'contract_start'         => $request->contract_start,
+                'contract_end'           => $request->contract_end,
+                'ffk_license'            => $request->ffk_license,
+                'contract_type'          => $request->contract_type,
+                'monthly_amount'         => $request->monthly_amount,
+                'payment_deadline_days'  => $deadlineDays,
+                'billing_cycle'          => $request->billing_cycle ?? 'anniversary',
             ]);
 
-            // Auto-create fee for current month
-            if ($request->monthly_amount > 0) {
+            // Auto-create first fee based on contract_start (or today)
+            if ($request->monthly_amount > 0 && $request->contract_type === 'anetare') {
+                $amount       = (float) $request->monthly_amount;
+                $billingCycle = $request->billing_cycle ?? 'anniversary';
+                $start        = $request->contract_start
+                    ? \Carbon\Carbon::parse($request->contract_start)
+                    : now()->startOfDay();
+
+                if ($billingCycle === 'calendar_month') {
+                    // First period: from start date to end of that calendar month
+                    $periodStart = $start->copy();
+                    $periodEnd   = $start->copy()->endOfMonth()->startOfDay();
+                    // First fee due date = start + deadline_days (personal grace period)
+                    $dueDate     = $start->copy()->addDays($deadlineDays);
+                } else {
+                    // Anniversary: start date → same date next month
+                    $periodStart = $start->copy();
+                    $periodEnd   = $start->copy()->addMonth();
+                    $dueDate     = $start->copy()->addDays($deadlineDays);
+                }
+
+                // Proration for partial first period
+                $daysInMonth = $periodStart->daysInMonth;
+                $daysActive  = $periodStart->copy()->startOfDay()->diffInDays($periodEnd->copy()->addDay());
+                $discount    = 0;
+                $note        = null;
+
+                if ($daysActive < $daysInMonth - 2) {
+                    $prorated = round(($amount / $daysInMonth) * $daysActive, 2);
+                    $discount = round($amount - $prorated, 2);
+                    $note     = "Fillim {$periodStart->format('d/m/Y')} ({$daysActive}/{$daysInMonth} ditë)";
+                }
+
                 MembershipFee::create([
-                    'player_id'  => $player->id,
-                    'month'      => now()->startOfMonth(),
-                    'amount'     => $request->monthly_amount,
-                    'discount'   => 0,
-                    'due_date'   => now()->startOfMonth()->addDays(25),
-                    'status'     => 'unpaid',
+                    'player_id'     => $player->id,
+                    'month'         => $periodStart->toDateString(),
+                    'period_end'    => $periodEnd->toDateString(),
+                    'amount'        => $amount,
+                    'discount'      => $discount,
+                    'discount_note' => $note,
+                    'due_date'      => $dueDate->toDateString(),
+                    'status'        => 'unpaid',
+                ]);
+
+                // Notify the player about their first fee
+                Notification::create([
+                    'user_id'    => $user->id,
+                    'type'       => 'fee_created',
+                    'source'     => 'admin',
+                    'title'      => 'Mirë se vini! Kuota juaj e parë është e gatshme.',
+                    'body'       => "Periudha: {$periodStart->format('d/m/Y')} — {$periodEnd->format('d/m/Y')}. "
+                                 . "Shuma: €" . number_format($amount - $discount, 2) . ". "
+                                 . "Afati i pagesës: {$dueDate->format('d/m/Y')}.",
+                    'created_at' => now(),
                 ]);
             }
         });
@@ -139,15 +188,19 @@ class PlayerController extends Controller
                 'email' => $request->email,
             ]);
             $player->update([
-                'team_id'        => $request->team_id,
-                'jersey_number'  => $request->jersey_number,
-                'position'       => $request->position,
-                'date_of_birth'  => $request->date_of_birth,
-                'nationality'    => $request->nationality,
-                'contract_start' => $request->contract_start,
-                'contract_end'   => $request->contract_end,
-                'ffk_license'    => $request->ffk_license,
-                'health_status'  => $request->health_status ?? $player->health_status,
+                'team_id'               => $request->team_id,
+                'jersey_number'         => $request->jersey_number,
+                'position'              => $request->position,
+                'date_of_birth'         => $request->date_of_birth,
+                'nationality'           => $request->nationality,
+                'contract_start'        => $request->contract_start,
+                'contract_end'          => $request->contract_end,
+                'ffk_license'           => $request->ffk_license,
+                'health_status'         => $request->health_status ?? $player->health_status,
+                'contract_type'         => $request->contract_type,
+                'monthly_amount'        => $request->monthly_amount,
+                'payment_deadline_days' => $request->payment_deadline_days,
+                'billing_cycle'         => $request->billing_cycle,
             ]);
         });
 
@@ -173,10 +226,14 @@ class PlayerController extends Controller
         $injured = Player::with(['user', 'team', 'injuries' => fn($q) => $q->latest()->limit(1)])
             ->whereIn('health_status', ['injured', 'rehabilitation', 'suspended'])
             ->get();
-        $recentInjuries = Injury::with(['player.user', 'player.team'])
-            ->latest('injury_date')->limit(20)->get();
+        $injuries = Injury::with(['player.user', 'player.team'])
+            ->when(request('team_id'), fn($q) => $q->whereHas('player', fn($q2) => $q2->where('team_id', request('team_id'))))
+            ->when(request('status'), fn($q) => $q->where('status', request('status')))
+            ->latest('injury_date')
+            ->paginate(20)
+            ->withQueryString();
         $teams = Team::orderBy('name')->get();
-        return view('admin.players.medical', compact('stats', 'injured', 'recentInjuries', 'teams'));
+        return view('admin.players.medical', compact('stats', 'injured', 'injuries', 'teams'));
     }
 
     public function storeInjury(Request $request, Player $player)

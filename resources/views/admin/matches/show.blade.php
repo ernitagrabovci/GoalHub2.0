@@ -8,9 +8,9 @@
     $awayTeam = $match->venue === 'home' ? $match->opponent : $club?->name;
 @endphp
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-    <div style="display:flex;align-items:center;gap:10px;">
-        <a href="{{ route('admin.matches.index') }}" style="font-size:12px;color:#1a9e5c;">← Kthehu</a>
+    <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $homeTeam }} — {{ $awayTeam }}</div>
     </div>
     <div style="display:flex;gap:8px;">

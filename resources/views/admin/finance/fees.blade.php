@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Kuotat e anëtarësisë')
-@section('module-label', 'Financat')
+@section('module-label', 'Pagesat')
 
 @section('sidebar-nav')
 @include('admin.finance._sidebar')
@@ -8,11 +8,35 @@
 
 @section('content')
 
+@php
+    $isDrillDown = isset($player);
+    $statusOrder = ['overdue' => 0, 'unpaid' => 1, 'paid' => 2];
+    $statusPill  = ['paid'=>'pill-g','unpaid'=>'pill-y','overdue'=>'pill-r'];
+    $statusLabel = ['paid'=>'Paguar','unpaid'=>'Pa paguar','overdue'=>'Skaduar'];
+@endphp
+
+<a href="{{ $isDrillDown ? route('admin.finance.fees', array_filter(['team_id'=>request('team_id'),'search'=>request('search')])) : 'javascript:history.back()' }}" class="btn-back">
+    ← {{ $isDrillDown ? 'Kthehu te lista' : 'Kthehu' }}
+</a>
+
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
+        @if($isDrillDown)
+        <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#6b6b6b;">
+                {{ strtoupper(substr($player->user->name,0,2)) }}
+            </div>
+            <div>
+                <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $player->user->name }}</div>
+                <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $player->team?->name ?? '—' }} · Të gjitha kuotat</div>
+            </div>
+        </div>
+        @else
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kuotat e anëtarësisë</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Menaxhimi i pagesave të lojtarëve</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Menaxhimi i pagesave të lojtarëve · Toleranca: <strong>{{ $graceDays }} ditë</strong></div>
+        @endif
     </div>
+    <button class="btn" onclick="openPayModal()">+ Regjistro pagesën</button>
 </div>
 
 @if(session('success'))
@@ -26,96 +50,358 @@
     <div class="stat-card">
         <div class="stat-label">Kuota të mbledhura</div>
         <div class="stat-val" style="color:#1a9e5c;">€{{ number_format($stats['collected'],0) }}</div>
-        <div class="stat-sub">{{ $stats['paid'] }} kuota të paguara</div>
+        <div class="stat-sub">{{ $stats['paid'] }} pagesa të kryera</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">Kuota të vonuara</div>
-        <div class="stat-val" style="color:#e24b4a;">{{ $stats['delayed'] + $stats['critical'] }}</div>
-        <div class="stat-sub" style="color:#e24b4a;">lojtarë</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-label">Kuota të papaguara</div>
+        <div class="stat-label">Pa paguar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['unpaid'] }}</div>
-        <div class="stat-sub">€{{ number_format($stats['pending'],0) }} total</div>
+        <div class="stat-sub">brenda afatit</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Skaduar</div>
+        <div class="stat-val" style="color:#e24b4a;">{{ $stats['overdue'] }}</div>
+        <div class="stat-sub" style="color:#e24b4a;">pas {{ $graceDays }} ditësh tolerancë</div>
     </div>
 </div>
 
-
-{{-- Filters --}}
+{{-- Filtrat --}}
 <form method="GET" action="{{ route('admin.finance.fees') }}" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+    @if($isDrillDown)
+    <input type="hidden" name="player_id" value="{{ $player->id }}">
+    @endif
     <select name="team_id" class="select" onchange="this.form.submit()">
         <option value="">Të gjitha ekipet</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
     </select>
-    <select name="status" class="select" onchange="this.form.submit()">
-        <option value="">Të gjitha statuset</option>
-        <option value="paid"     {{ request('status')==='paid'?'selected':'' }}>Paguar</option>
-        <option value="unpaid"   {{ request('status')==='unpaid'?'selected':'' }}>Papaguar</option>
-        <option value="delayed"  {{ request('status')==='delayed'?'selected':'' }}>Vonuar</option>
-        <option value="critical" {{ request('status')==='critical'?'selected':'' }}>Kritike</option>
-    </select>
-    @if(request('team_id') || request('status'))
-    <a href="{{ route('admin.finance.fees') }}" class="btn-o">Pastro</a>
+    @if(!$isDrillDown)
+    <input type="text" name="search" class="input" placeholder="Kërko me emër lojtari..."
+           value="{{ request('search') }}" style="min-width:200px;">
+    <button type="submit" class="btn-o">Kërko</button>
+    @endif
+    @if(request('team_id') || request('search'))
+    <a href="{{ route('admin.finance.fees', $isDrillDown ? ['player_id'=>$player->id] : []) }}" class="btn-o">Pastro</a>
     @endif
 </form>
 
-{{-- Table --}}
+{{-- ════════════════════════════════════════════════════════════
+     MËNYRA KRYESORE: Lista e lojtarëve (1 rresht = 1 lojtar)
+     ════════════════════════════════════════════════════════════ --}}
+@if(!$isDrillDown)
 <div class="card">
     <div class="card-head">
-        <span class="card-title">Lista e kuotave</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $fees->total() }} rekorde</span>
+        <span class="card-title">Lojtarët</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} lojtar{{ $players->count()===1?'':'ë' }}</span>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
                 <th style="padding-left:14px;">Lojtari</th>
-                <th>Ekipi</th><th>Muaji</th>
-                <th>Shuma</th><th>Zbritja</th><th>Finale</th>
-                <th>Afati</th><th>Statusi</th>
-                <th>Pagesa</th>
+                <th>Ekipi</th>
+                <th>Kuotat</th>
+                <th>Mbledhur</th>
+                <th>Në pritje</th>
+                <th style="padding-right:14px;">Statuset</th>
+            </tr></thead>
+            <tbody>
+                @forelse($players as $p)
+                @php
+                    $pFees      = $p->fees;
+                    $paidCnt    = $pFees->where('status','paid')->count();
+                    $unpaidCnt  = $pFees->where('status','unpaid')->count();
+                    $overdueCnt = $pFees->where('status','overdue')->count();
+                    $totalCnt   = $pFees->count();
+                    $collected  = $pFees->where('status','paid')->sum(fn($f) => $f->final_amount);
+                    $pending    = $pFees->whereIn('status',['unpaid','overdue'])->sum(fn($f) => $f->final_amount);
+                    // Worst status
+                    $worstStatus = $overdueCnt > 0 ? 'overdue' : ($unpaidCnt > 0 ? 'unpaid' : 'paid');
+                @endphp
+                <tr onclick="location.href='{{ route('admin.finance.fees', ['player_id'=>$p->id]) }}'"
+                    style="cursor:pointer;" class="tr-hover">
+                    <td style="padding-left:14px;">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <div style="width:28px;height:28px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#6b6b6b;flex-shrink:0;">
+                                {{ strtoupper(substr($p->user->name,0,2)) }}
+                            </div>
+                            <span style="font-size:12px;font-weight:500;color:#1a1a1a;">{{ $p->user->name }}</span>
+                        </div>
+                    </td>
+                    <td style="font-size:11px;color:#6b6b6b;">{{ $p->team?->name ?? '—' }}</td>
+                    <td>
+                        @if($totalCnt === 0)
+                        <span style="font-size:11px;color:#9a9a9a;">—</span>
+                        @else
+                        <span style="font-size:12px;font-weight:500;color:#1a1a1a;">{{ $paidCnt }}/{{ $totalCnt }}</span>
+                        <span style="font-size:10px;color:#9a9a9a;margin-left:4px;">paguar</span>
+                        @endif
+                    </td>
+                    <td style="font-size:12px;font-weight:500;color:#1a9e5c;">
+                        {{ $collected > 0 ? '€'.number_format($collected,2) : '—' }}
+                    </td>
+                    <td style="font-size:12px;font-weight:500;color:{{ $pending > 0 ? '#e24b4a' : '#9a9a9a' }};">
+                        {{ $pending > 0 ? '€'.number_format($pending,2) : '—' }}
+                    </td>
+                    <td style="padding-right:14px;">
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            @if($overdueCnt > 0)
+                            <span class="pill pill-r">{{ $overdueCnt }} skaduar</span>
+                            @endif
+                            @if($unpaidCnt > 0)
+                            <span class="pill pill-y">{{ $unpaidCnt }} papaguar</span>
+                            @endif
+                            @if($paidCnt > 0)
+                            <span class="pill pill-g">{{ $paidCnt }} paguar</span>
+                            @endif
+                            @if($totalCnt === 0)
+                            <span style="font-size:11px;color:#9a9a9a;">Pa kuota</span>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+                @empty
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">Nuk u gjet asnjë lojtar.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{-- ════════════════════════════════════════════════════════════
+     MËNYRA DRILL-DOWN: Fees individuale të një lojtari
+     ════════════════════════════════════════════════════════════ --}}
+@else
+<div class="card">
+    <div class="card-head">
+        <span class="card-title">Kuotat e {{ $player->user->name }}</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $fees->count() }} gjithsej</span>
+    </div>
+    <div style="overflow-x:auto;">
+        <table class="tbl">
+            <thead><tr>
+                <th style="padding-left:14px;">Periudha</th>
+                <th>Shuma</th>
+                <th>Afati</th>
+                <th>U pagua</th>
+                <th>Statusi</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
                 @forelse($fees as $fee)
                 @php
-                    $sp = ['paid'=>'pill-g','unpaid'=>'pill-gr','delayed'=>'pill-y','critical'=>'pill-r'];
-                    $sl = ['paid'=>'Paguar','unpaid'=>'Papaguar','delayed'=>'Vonuar','critical'=>'Kritike'];
+                    $periodLabel = $fee->month->format('d/m/Y')
+                        . ($fee->period_end ? ' — '.$fee->period_end->format('d/m/Y') : '');
                 @endphp
-                <tr>
-                    <td style="padding-left:14px;" class="name">{{ $fee->player->user->name }}</td>
-                    <td style="font-size:11px;">{{ $fee->player->team?->name ?? '—' }}</td>
-                    <td style="font-size:11px;">{{ $fee->month->format('M Y') }}</td>
-                    <td style="font-size:12px;color:#1a1a1a;">€{{ number_format($fee->amount,2) }}</td>
-                    <td style="font-size:11px;color:{{ $fee->discount > 0 ? '#534ab7' : '#9a9a9a' }};">
-                        {{ $fee->discount > 0 ? '-€'.number_format($fee->discount,2) : '—' }}
-                        @if($fee->discount_note)
-                        <div style="font-size:10px;color:#9a9a9a;">{{ $fee->discount_note }}</div>
-                        @endif
-                    </td>
+                <tr onclick="location.href='{{ route('admin.finance.show',$fee) }}'"
+                    style="cursor:pointer;" class="tr-hover">
+                    <td style="padding-left:14px;font-size:11px;color:#6b6b6b;">{{ $periodLabel }}</td>
                     <td style="font-size:13px;font-weight:600;color:#1a1a1a;">€{{ number_format($fee->final_amount,2) }}</td>
-                    <td style="font-size:11px;color:{{ $fee->due_date->isPast() && $fee->status !== 'paid' ? '#e24b4a' : '#6b6b6b' }};">
+                    <td style="font-size:11px;color:{{ $fee->status==='overdue'?'#e24b4a':'#6b6b6b' }};">
                         {{ $fee->due_date->format('d/m/Y') }}
                     </td>
-                    <td><span class="pill {{ $sp[$fee->status] ?? 'pill-gr' }}">{{ $sl[$fee->status] ?? '—' }}</span></td>
-                    <td style="font-size:11px;color:#9a9a9a;">{{ $fee->paid_at ? $fee->paid_at->format('d/m/Y') : '—' }}</td>
+                    <td style="font-size:11px;color:#9a9a9a;">
+                        {{ $fee->paid_at ? $fee->paid_at->format('d/m/Y') : '—' }}
+                    </td>
+                    <td><span class="pill {{ $statusPill[$fee->status] ?? 'pill-gr' }}">{{ $statusLabel[$fee->status] ?? '—' }}</span></td>
                     <td style="padding-right:14px;">
-                        <a href="{{ route('admin.finance.show', $fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Detajet</a>
+                        <a href="{{ route('admin.finance.show',$fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;" onclick="event.stopPropagation()">Detajet</a>
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">Nuk ka kuota.</td></tr>
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">Nuk ka kuota të regjistruara.</td></tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-    @if($fees->hasPages())
-    <div style="padding:10px 14px;border-top:1px solid #f5f5f5;">
-        {{ $fees->links() }}
+</div>
+@endif
+
+{{-- Modal: Regjistro pagesën --}}
+<div id="modal-fee" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
+    <div style="background:#fff;border-radius:12px;border:0.5px solid #e0e0e0;padding:20px;width:460px;max-height:90vh;overflow-y:auto;">
+        <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Regjistro pagesën</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Zgjedh lojtarin dhe shëno datën e dokumentit të pagesës</div>
+
+        <form method="POST" action="{{ route('admin.finance.store') }}" enctype="multipart/form-data" id="fee-form">
+        @csrf
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ekipi</label>
+                <select id="reg-team" class="select" style="width:100%;" onchange="filterPlayers(this.value)">
+                    <option value="">— Të gjitha —</option>
+                    @foreach($teams as $t)
+                    <option value="{{ $t->id }}">{{ $t->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Lojtari *</label>
+                <select name="player_id" id="reg-player" class="select" style="width:100%;" required onchange="loadUnpaidFees(this.value)">
+                    <option value="">— Zgjidh lojtarin —</option>
+                    @foreach($allPlayers as $p)
+                    <option value="{{ $p->id }}" data-team="{{ $p->team_id }}">{{ $p->user->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Zgjedh periudhat *</label>
+            <div id="fees-empty" style="font-size:11px;color:#9a9a9a;padding:6px 0;">Zgjidh lojtarin për të parë kuotat.</div>
+            <div id="fees-loading" style="display:none;font-size:11px;color:#9a9a9a;padding:6px 0;">Duke ngarkuar...</div>
+            <div id="section-unpaid" style="display:none;margin-bottom:8px;">
+                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Kuota të hapura</div>
+                <div id="list-unpaid" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;"></div>
+            </div>
+            <div id="section-future" style="display:none;">
+                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Periudha të ardhshme (parapagim)</div>
+                <div id="list-future" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;max-height:240px;overflow-y:auto;"></div>
+            </div>
+            <div id="fees-total" style="display:none;margin-top:8px;font-size:12px;font-weight:600;color:#1a1a1a;text-align:right;">
+                Totali: <span id="total-val" style="color:#1a9e5c;">€0.00</span>
+            </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e dokumentit të pagesës *</label>
+            <input type="date" name="paid_at" class="input" style="width:100%;" required value="{{ date('Y-m-d') }}" max="{{ date('Y-m-d') }}">
+        </div>
+        <div style="margin-bottom:10px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Metoda e pagesës *</label>
+            <select name="payment_method" class="select" style="width:100%;" id="reg-method" onchange="toggleMethodFields(this.value)" required>
+                <option value="cash">Kesh</option>
+                <option value="bank_transfer">Transfer Bankar</option>
+                <option value="card">Kartë</option>
+            </select>
+        </div>
+        <div id="reg-field-cash" style="margin-bottom:10px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Fatura</label>
+            <input type="text" name="invoice_number" class="input" style="width:100%;" placeholder="F-2025-001">
+        </div>
+        <div id="reg-field-bank" style="display:none;margin-bottom:10px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Transaksioni</label>
+            <input type="text" name="transaction_number" class="input" style="width:100%;" placeholder="TRX-...">
+        </div>
+        <div id="reg-field-card" style="display:none;margin-bottom:10px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Autorizimi</label>
+            <input type="text" name="authorization_number" class="input" style="width:100%;" placeholder="AUTH-...">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Dokumenti i pagesës</label>
+            <input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png" style="font-size:12px;width:100%;">
+            <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">PDF, JPG ose PNG · maks. 5MB</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-o" onclick="closePayModal()">Anulo</button>
+            <button type="submit" class="btn" id="submit-btn" disabled>Regjistro pagesën</button>
+        </div>
+        </form>
     </div>
-    @endif
 </div>
 
+<script>
+var selectedAmounts = {};
+
+function openPayModal()  { document.getElementById('modal-fee').style.display = 'flex'; }
+function closePayModal() { document.getElementById('modal-fee').style.display = 'none'; }
+document.getElementById('modal-fee').addEventListener('click', function(e) {
+    if (e.target === this) closePayModal();
+});
+
+function filterPlayers(teamId) {
+    document.getElementById('reg-player').querySelectorAll('option').forEach(function(o) {
+        if (!o.value) return;
+        o.style.display = (!teamId || o.dataset.team == teamId) ? '' : 'none';
+    });
+    document.getElementById('reg-player').value = '';
+    resetFees();
+}
+
+function resetFees() {
+    document.getElementById('fees-empty').style.display     = 'block';
+    document.getElementById('fees-loading').style.display   = 'none';
+    document.getElementById('section-unpaid').style.display = 'none';
+    document.getElementById('section-future').style.display = 'none';
+    document.getElementById('fees-total').style.display     = 'none';
+    document.getElementById('submit-btn').disabled          = true;
+    document.getElementById('list-unpaid').innerHTML        = '';
+    document.getElementById('list-future').innerHTML        = '';
+    selectedAmounts = {};
+}
+
+function loadUnpaidFees(playerId) {
+    resetFees();
+    if (!playerId) return;
+    document.getElementById('fees-empty').style.display   = 'none';
+    document.getElementById('fees-loading').style.display = 'block';
+    fetch('{{ route("admin.finance.player.unpaid", ":id") }}'.replace(':id', playerId))
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('fees-loading').style.display = 'none';
+            renderSection('list-unpaid', 'section-unpaid', data.unpaid, false);
+            renderSection('list-future', 'section-future', data.future, false);
+        });
+}
+
+function renderSection(listId, sectionId, items, autoCheck) {
+    if (!items || items.length === 0) return;
+    var list = document.getElementById(listId);
+    items.forEach(function(f) { list.appendChild(makeRow(f, autoCheck)); });
+    document.getElementById(sectionId).style.display = 'block';
+    updateTotal();
+}
+
+function makeRow(f, autoCheck) {
+    var statusColor = f.status === 'overdue' ? '#e24b4a' : (f.is_new ? '#9a9a9a' : '#f5a623');
+    var statusLabel = f.status === 'overdue' ? 'Skaduar' : (f.is_new ? 'E ardhshme' : 'Pa paguar');
+    var key = f.is_new ? ('new_' + f.period_start) : ('ex_' + f.id);
+
+    var row = document.createElement('label');
+    row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f5f5f5;cursor:pointer;';
+
+    var cb = document.createElement('input');
+    cb.type  = 'checkbox';
+    cb.name  = f.is_new ? 'new_periods[]' : 'fee_ids[]';
+    cb.value = f.is_new ? (f.period_start + '|' + f.period_end) : f.id;
+    cb.checked = autoCheck;
+    cb.style.accentColor = '#1a9e5c';
+    cb.addEventListener('change', function() {
+        if (this.checked) selectedAmounts[key] = f.final_amount;
+        else delete selectedAmounts[key];
+        updateTotal();
+    });
+    if (autoCheck) selectedAmounts[key] = f.final_amount;
+
+    var info = document.createElement('div');
+    info.style.flex = '1';
+    info.innerHTML =
+        '<div style="font-size:12px;font-weight:500;color:#1a1a1a;">' + f.period + '</div>' +
+        '<div style="font-size:10px;color:#9a9a9a;">Afati: ' + f.due_date + '</div>';
+
+    var right = document.createElement('div');
+    right.style.cssText = 'text-align:right;';
+    right.innerHTML =
+        '<div style="font-size:13px;font-weight:700;color:#1a1a1a;">€' + f.final_amount.toFixed(2) + '</div>' +
+        '<span style="font-size:9px;color:' + statusColor + ';">' + statusLabel + '</span>';
+
+    row.appendChild(cb); row.appendChild(info); row.appendChild(right);
+    return row;
+}
+
+function updateTotal() {
+    var total = Object.values(selectedAmounts).reduce(function(s,v){ return s+v; }, 0);
+    var count = Object.keys(selectedAmounts).length;
+    document.getElementById('total-val').textContent    = '€' + total.toFixed(2);
+    document.getElementById('fees-total').style.display = count > 0 ? 'block' : 'none';
+    document.getElementById('submit-btn').disabled       = count === 0;
+}
+
+function toggleMethodFields(val) {
+    document.getElementById('reg-field-cash').style.display = val === 'cash'          ? 'block' : 'none';
+    document.getElementById('reg-field-bank').style.display = val === 'bank_transfer' ? 'block' : 'none';
+    document.getElementById('reg-field-card').style.display = val === 'card'          ? 'block' : 'none';
+}
+</script>
 
 @endsection

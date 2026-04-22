@@ -28,6 +28,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Transferimet e lojtarëve</div>
@@ -81,8 +82,6 @@
                 <select name="reason" class="select" style="width:100%;">
                     <option>Promovim</option>
                     <option>Degradim</option>
-                    <option>Hua nga klubi tjetër</option>
-                    <option>Kthim nga huaja</option>
                     <option>Riorganizim i ekipit</option>
                     <option>Tjetër</option>
                 </select>

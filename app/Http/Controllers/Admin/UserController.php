@@ -29,10 +29,14 @@ class UserController extends Controller
             $query->where('is_active', 0);
         }
         if ($teamId = request('team_id')) {
-            $query->whereHas('player', fn($q) => $q->where('team_id', $teamId));
+            $query->where(function ($q) use ($teamId) {
+                $q->whereHas('player', fn($q2) => $q2->where('team_id', $teamId))
+                  ->orWhereHas('trainerTeam', fn($q2) => $q2->where('id', $teamId))
+                  ->orWhereHas('assistantTeam', fn($q2) => $q2->where('id', $teamId));
+            });
         }
 
-        $users = $query->with('player.team')->orderBy('name')->paginate(20)->withQueryString();
+        $users = $query->with('player.team', 'trainerTeam', 'assistantTeam')->orderBy('name')->paginate(20)->withQueryString();
 
         $teams = \App\Models\Team::orderBy('name')->get();
         $stats = $this->getStats();
@@ -62,7 +66,7 @@ class UserController extends Controller
             Team::find($request->team_id)->update(['trainer_id' => $user->id]);
         }
 
-        if ($request->role === 'assistant_trainer' && $request->team_id) {
+        if (in_array($request->role, ['assistant_trainer', 'technical_staff']) && $request->team_id) {
             $user->update(['team_id' => $request->team_id]);
         }
 
@@ -80,7 +84,16 @@ class UserController extends Controller
     {
         $teams = \App\Models\Team::orderBy('name')->get();
         $stats = $this->getStats();
-        return view('admin.users.edit', compact('user', 'teams', 'stats'));
+
+        // Gjej ekipin aktual sipas rolit
+        $currentTeamId = null;
+        if ($user->role === 'trainer') {
+            $currentTeamId = Team::where('trainer_id', $user->id)->value('id');
+        } elseif ($user->role === 'assistant_trainer') {
+            $currentTeamId = Team::where('assistant_trainer_id', $user->id)->value('id');
+        }
+
+        return view('admin.users.edit', compact('user', 'teams', 'stats', 'currentTeamId'));
     }
 
     public function update(UpdateUserRequest $request, User $user)
@@ -90,12 +103,23 @@ class UserController extends Controller
             'email'      => $request->email,
             'role'       => $request->role,
             'role_label' => $request->filled('role_label') ? $request->role_label : null,
-            'team_id'    => $request->role === 'assistant_trainer' ? $request->team_id : null,
         ];
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
         }
         $user->update($data);
+
+        // Pastro caktimet e vjetra
+        Team::where('trainer_id', $user->id)->update(['trainer_id' => null]);
+        Team::where('assistant_trainer_id', $user->id)->update(['assistant_trainer_id' => null]);
+
+        // Cakto ekipin e ri sipas rolit
+        if ($request->role === 'trainer' && $request->team_id) {
+            Team::find($request->team_id)->update(['trainer_id' => $user->id]);
+        } elseif ($request->role === 'assistant_trainer' && $request->team_id) {
+            Team::find($request->team_id)->update(['assistant_trainer_id' => $user->id]);
+        }
+
         return redirect()->route('admin.users.roles')->with('success', 'Llogaria u përditësua.');
     }
 
@@ -122,6 +146,7 @@ class UserController extends Controller
             'administrator'    => 'Administrator',
             'trainer'          => 'Trajner kryesor',
             'assistant_trainer'=> 'Asistent Trajner',
+            'technical_staff'  => 'Staf Teknik',
             'player'           => 'Lojtar',
             'parent'           => 'Prind',
             'financier'        => 'Financier',
@@ -134,7 +159,7 @@ class UserController extends Controller
     public function changeRole(User $user)
     {
         $role = request('role');
-        $allowed = ['administrator', 'trainer', 'assistant_trainer', 'player', 'parent', 'financier'];
+        $allowed = ['administrator', 'trainer', 'assistant_trainer', 'technical_staff', 'player', 'parent', 'financier'];
         if (!in_array($role, $allowed)) {
             return back()->with('error', 'Rol i pavlefshëm.');
         }
@@ -160,7 +185,7 @@ class UserController extends Controller
 
     private function getStats(): array
     {
-        $roles = ['administrator','trainer','assistant_trainer','player','parent','financier'];
+        $roles = ['administrator','trainer','assistant_trainer','technical_staff','player','parent','financier'];
         $byRole = [];
         foreach ($roles as $role) {
             $byRole[$role] = User::where('role', $role)->count();

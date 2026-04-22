@@ -30,6 +30,7 @@
 
 @php $color = old('color_hex', $team->color_hex) ?: '#1a9e5c'; @endphp
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div style="display:flex;align-items:center;gap:10px;">
         <div style="width:34px;height:34px;border-radius:8px;background:{{ $color }}22;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:{{ $color }};border:1px solid {{ $color }}44;">
@@ -40,7 +41,6 @@
             <div style="font-size:11px;color:#9a9a9a;margin-top:1px;">{{ $team->season }} · {{ $team->players->count() }} lojtarë</div>
         </div>
     </div>
-    <a href="{{ route('admin.teams.show', $team) }}" class="btn-o">← Kthehu</a>
 </div>
 
 @if($errors->any())
@@ -75,6 +75,15 @@
                     <option value="">— Pa trajner —</option>
                     @foreach($trainers as $t)
                     <option value="{{ $t->id }}" {{ old('trainer_id', $team->trainer_id)==$t->id ? 'selected':'' }}>{{ $t->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Asistent Trajner</label>
+                <select name="assistant_trainer_id" class="select" style="width:100%;">
+                    <option value="">— Pa asistent —</option>
+                    @foreach($assistantTrainers as $a)
+                    <option value="{{ $a->id }}" {{ old('assistant_trainer_id', $team->assistant_trainer_id)==$a->id ? 'selected':'' }}>{{ $a->name }}</option>
                     @endforeach
                 </select>
             </div>

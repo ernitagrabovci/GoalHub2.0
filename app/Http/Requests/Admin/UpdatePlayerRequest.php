@@ -24,7 +24,11 @@ class UpdatePlayerRequest extends FormRequest
             'contract_start' => ['nullable', 'date'],
             'contract_end'   => ['nullable', 'date'],
             'ffk_license'    => ['nullable', 'string', 'max:100'],
-            'health_status'  => ['nullable', 'in:active,injured,rehabilitation,suspended'],
+            'health_status'          => ['nullable', 'in:active,injured,rehabilitation,suspended'],
+            'contract_type'          => ['required', 'in:anetare,kontraktual'],
+            'monthly_amount'         => ['required', 'numeric', 'min:0'],
+            'payment_deadline_days'  => ['required', 'integer', 'min:1', 'max:90'],
+            'billing_cycle'          => ['required', 'in:anniversary,calendar_month'],
         ];
     }
 }

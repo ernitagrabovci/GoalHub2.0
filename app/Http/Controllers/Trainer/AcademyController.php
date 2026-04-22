@@ -44,7 +44,7 @@ class AcademyController extends Controller
 
     public function store(StoreLibraryRequest $request)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të shtojë materiale.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të shtojë materiale.');
         $data = $request->validated();
         $data['trainer_id'] = auth()->id();
         $data['is_shared']  = $request->boolean('is_shared');
@@ -72,7 +72,7 @@ class AcademyController extends Controller
 
     public function update(Request $request, TrainingLibrary $academy)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të editojë materiale.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të editojë materiale.');
         abort_if($academy->trainer_id !== auth()->id(), 403);
         $request->validate([
             'title'       => ['required', 'string', 'max:200'],
@@ -93,7 +93,7 @@ class AcademyController extends Controller
 
     public function destroy(TrainingLibrary $academy)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403, 'Asistenti nuk mund të fshijë materiale.');
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403, 'Asistenti nuk mund të fshijë materiale.');
         abort_if($academy->trainer_id !== auth()->id(), 403);
         $academy->delete();
         return redirect()->route('trainer.academy.index')->with('success', 'Materiali u fshi.');

@@ -5,6 +5,7 @@
 <div x-data="{ tab: '{{ session('tab', 'profili') }}' }">
 
 {{-- Header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:18px;font-weight:600;color:#1a1a1a;">Klubi</div>

@@ -2,6 +2,7 @@
 @section('title', 'Kompeticionet')
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div class="flex justify-between items-center mb-5">
     <div>
         <h1 class="text-xl font-bold" style="color:#1a1a1a">Kompeticionet</h1>

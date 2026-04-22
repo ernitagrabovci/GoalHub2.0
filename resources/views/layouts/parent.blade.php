@@ -97,6 +97,8 @@
         .acc-sub:hover{background:var(--gray-50);color:var(--gray-700);}
         .acc-sub.act{background:var(--gray-900);color:#fff;font-weight:600;}
         .sbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
+        .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
+        .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
     </style>
 </head>
 <body>

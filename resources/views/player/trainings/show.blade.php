@@ -1,11 +1,16 @@
 @extends('layouts.player')
 
-@section('title', $training->title)
+@php
+    $typeLabels = ['tactical'=>'Taktike','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'E rregullt'];
+    $typeLabel  = $typeLabels[$training->type] ?? $training->type;
+@endphp
+
+@section('title', $typeLabel . ' — ' . $training->scheduled_at->format('d.m.Y'))
 
 @section('content')
 <div class="mb-6">
     <a href="{{ route('player.trainings.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">{{ $training->title }}</h1>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">Stërvitje {{ $typeLabel }}</h1>
     <p class="text-gray-500 text-sm">{{ $training->scheduled_at->format('d M Y, H:i') }}</p>
 </div>
 
@@ -16,7 +21,7 @@
         <dl class="grid grid-cols-2 gap-4 text-sm">
             <div>
                 <dt class="text-gray-400 text-xs uppercase">Lokacioni</dt>
-                <dd class="font-medium text-gray-800 mt-0.5">{{ $training->location ?? '—' }}</dd>
+                <dd class="font-medium text-gray-800 mt-0.5">{{ $training->field ?? '—' }}</dd>
             </div>
             <div>
                 <dt class="text-gray-400 text-xs uppercase">Kohëzgjatja</dt>
@@ -24,16 +29,12 @@
             </div>
             <div>
                 <dt class="text-gray-400 text-xs uppercase">Lloji</dt>
-                <dd class="font-medium text-gray-800 mt-0.5 capitalize">{{ $training->type ?? '—' }}</dd>
-            </div>
-            <div>
-                <dt class="text-gray-400 text-xs uppercase">Intensiteti</dt>
-                <dd class="font-medium text-gray-800 mt-0.5 capitalize">{{ $training->intensity ?? '—' }}</dd>
+                <dd class="font-medium text-gray-800 mt-0.5">{{ $typeLabel }}</dd>
             </div>
         </dl>
-        @if($training->description)
+        @if($training->notes)
         <div class="mt-4 p-4 rounded-lg bg-gray-50 text-sm text-gray-600">
-            {{ $training->description }}
+            {{ $training->notes }}
         </div>
         @endif
     </div>
@@ -44,8 +45,8 @@
             <div class="p-4 rounded-lg text-center" style="background:#e8f7f0;">
                 <div class="text-3xl mb-2">✅</div>
                 <div class="font-semibold" style="color:#1a9e5c;">Prezent</div>
-                @if($attendance->note)
-                    <div class="text-xs text-gray-500 mt-1">{{ $attendance->note }}</div>
+                @if($attendance->reason)
+                    <div class="text-xs text-gray-500 mt-1">{{ $attendance->reason }}</div>
                 @endif
             </div>
         @elseif($attendance && $attendance->status === 'absent')

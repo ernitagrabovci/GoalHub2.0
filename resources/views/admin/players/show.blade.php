@@ -16,6 +16,7 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
 @endphp
 
 {{-- Header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:44px;height:44px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#6b6b6b;flex-shrink:0;">
@@ -29,10 +30,6 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                 {{ $player->team?->name ?? '—' }}
             </div>
         </div>
-    </div>
-    <div style="display:flex;gap:8px;">
-        <a href="{{ route('admin.players.edit', $player) }}" class="btn-o">Edito</a>
-        <a href="{{ route('admin.players.index') }}" class="btn-o">← Lista</a>
     </div>
 </div>
 
@@ -79,22 +76,6 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
             </div>
         </div>
 
-        {{-- Health status change --}}
-        <div class="card">
-            <div class="card-head"><span class="card-title">Ndrysho statusin</span></div>
-            <div style="padding:12px 14px;">
-                <form method="POST" action="{{ route('admin.players.health', $player) }}">
-                    @csrf @method('PATCH')
-                    <select name="health_status" class="select" style="width:100%;margin-bottom:8px;"
-                            onchange="this.form.submit()">
-                        @foreach($healthLabels as $val => $lbl)
-                        <option value="{{ $val }}" {{ $player->health_status===$val?'selected':'' }}>{{ $lbl }}</option>
-                        @endforeach
-                    </select>
-                </form>
-            </div>
-        </div>
-
     </div>
 
     {{-- Right col --}}
@@ -110,7 +91,7 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                 ['Minuta', $ms->minutes ?? 0, '#185fa5'],
                 ['Gola', $ms->goals ?? 0, '#1a9e5c'],
                 ['Asiste', $ms->assists ?? 0, '#f5a623'],
-                ['Prani %', $attendancePct.'%', '#1a9e5c'],
+                ['Prania në stërvitje', $attendancePct.'%', '#1a9e5c'],
             ] as [$lbl, $val, $col])
             <div class="stat-card">
                 <div class="stat-label">{{ $lbl }}</div>
@@ -181,12 +162,47 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
         </div>
         @endif
 
+        {{-- Injury history --}}
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">Historia e lëndimeve</span>
+                <span style="font-size:11px;color:#9a9a9a;">{{ $player->injuries->count() }} gjithsej</span>
+            </div>
+            @if($player->injuries->isEmpty())
+            <div style="padding:14px;font-size:12px;color:#9a9a9a;font-style:italic;">Nuk ka lëndime të regjistruara.</div>
+            @else
+            <div style="overflow-x:auto;">
+                <table class="tbl">
+                    <thead><tr>
+                        <th style="padding-left:14px;">Lloji</th>
+                        <th>Data e lëndimit</th>
+                        <th>Data e kthimit</th>
+                        <th style="padding-right:14px;">Statusi</th>
+                    </tr></thead>
+                    <tbody>
+                        @foreach($player->injuries as $inj)
+                        @php
+                            $injPill  = ['injured'=>'pill-r','rehabilitation'=>'pill-y','recovered'=>'pill-g'];
+                            $injLabel = ['injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','recovered'=>'Shëruar'];
+                        @endphp
+                        <tr>
+                            <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;">{{ $inj->injury_type }}</td>
+                            <td style="font-size:11px;color:#6b6b6b;">{{ $inj->injury_date->format('d/m/Y') }}</td>
+                            <td style="font-size:11px;color:#6b6b6b;">{{ $inj->expected_return?->format('d/m/Y') ?? '—' }}</td>
+                            <td style="padding-right:14px;"><span class="pill {{ $injPill[$inj->status] ?? 'pill-gr' }}">{{ $injLabel[$inj->status] ?? '—' }}</span></td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @endif
+        </div>
+
         {{-- Fee status --}}
         @if($player->fees->isNotEmpty())
         <div class="card">
             <div class="card-head">
                 <span class="card-title">Kuotat e anëtarësisë</span>
-                <a href="{{ route('admin.finance.index') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko të gjitha</a>
             </div>
             <div style="overflow-x:auto;">
                 <table class="tbl">
@@ -196,14 +212,16 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                         <th style="padding-right:14px;"></th>
                     </tr></thead>
                     <tbody>
-                        @foreach($player->fees->take(4) as $fee)
+                        @foreach($player->fees->sortByDesc('month')->take(4) as $fee)
                         @php
-                            $fp = ['paid'=>'pill-g','unpaid'=>'pill-r','delayed'=>'pill-y','critical'=>'pill-r'];
-                            $fl = ['paid'=>'Paguar','unpaid'=>'Papaguar','delayed'=>'Vonuar','critical'=>'Kritik'];
+                            $fp = ['paid'=>'pill-g','unpaid'=>'pill-y','overdue'=>'pill-r'];
+                            $fl = ['paid'=>'Paguar','unpaid'=>'Pa paguar','overdue'=>'Skaduar'];
                         @endphp
-                        <tr>
-                            <td style="padding-left:14px;font-size:11px;">{{ \Carbon\Carbon::parse($fee->month)->format('M Y') }}</td>
-                            <td style="font-size:12px;font-weight:500;">€{{ number_format($fee->amount,2) }}</td>
+                        <tr onclick="location.href='{{ route('admin.finance.show',$fee) }}'" style="cursor:pointer;">
+                            <td style="padding-left:14px;font-size:11px;color:#6b6b6b;">
+                                {{ $fee->month->format('d/m/Y') }}{{ $fee->period_end ? ' — '.$fee->period_end->format('d/m/Y') : '' }}
+                            </td>
+                            <td style="font-size:12px;font-weight:500;color:#1a1a1a;">€{{ number_format($fee->final_amount,2) }}</td>
                             <td><span class="pill {{ $fp[$fee->status] ?? 'pill-gr' }}">{{ $fl[$fee->status] ?? '—' }}</span></td>
                             <td style="padding-right:14px;font-size:10px;color:#9a9a9a;">{{ $fee->due_date?->format('d/m/Y') }}</td>
                         </tr>
@@ -214,19 +232,6 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
         </div>
         @endif
 
-        {{-- Danger zone --}}
-        <div class="card" style="border-color:#fde8e8;">
-            <div class="card-head" style="border-color:#fde8e8;"><span class="card-title" style="color:#a32d2d;">Veprime të rrezikshme</span></div>
-            <div style="padding:12px 14px;">
-                <form method="POST" action="{{ route('admin.players.destroy', $player) }}"
-                      onsubmit="return confirm('Fshi lojtarin {{ $player->user->name }}? Kjo fshin edhe llogarinë e tij.')">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn-o" style="font-size:11px;color:#a32d2d;border-color:#e24b4a44;">
-                        Fshi llogarinë e lojtarit
-                    </button>
-                </form>
-            </div>
-        </div>
 
     </div>
 </div>

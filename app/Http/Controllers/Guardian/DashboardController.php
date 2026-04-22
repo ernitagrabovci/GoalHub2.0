@@ -12,14 +12,15 @@ class DashboardController extends Controller
         $user     = auth()->user();
         $children = $user->children()->with([
             'team',
-            'fees'     => fn($q) => $q->whereIn('status', ['unpaid', 'overdue', 'delayed', 'critical']),
-            'injuries' => fn($q) => $q->where('status', '!=', 'recovered')->latest()->limit(3),
+            'fees'     => fn($q) => $q->whereIn('status', ['unpaid', 'overdue']),
+            'injuries' => fn($q) => $q->whereIn('status', ['injured','rehabilitation'])->latest()->limit(3),
         ])->get();
 
         $stats = Cache::remember("parent_dashboard_{$user->id}", 300, function () use ($children) {
-            $unpaidFees     = $children->sum(fn($c) => $c->fees->count());
+            $unpaidFees     = $children->sum(fn($c) => $c->fees->where('status', 'unpaid')->count());
+            $overdueFees    = $children->sum(fn($c) => $c->fees->where('status', 'overdue')->count());
             $activeInjuries = $children->sum(fn($c) => $c->injuries->count());
-            return compact('unpaidFees', 'activeInjuries');
+            return compact('unpaidFees', 'overdueFees', 'activeInjuries');
         });
 
         return view('parent.dashboard', compact('children', 'stats'));

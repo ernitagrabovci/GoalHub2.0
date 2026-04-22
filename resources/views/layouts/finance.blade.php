@@ -118,6 +118,8 @@
         nav[role="navigation"] span>span,nav[role="navigation"] a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:var(--radius-sm);font-size:12px;color:var(--gray-500);border:1px solid var(--gray-200);background:#fff;text-decoration:none;transition:all .15s;}
         nav[role="navigation"] a:hover{background:var(--gray-50);}
         nav[role="navigation"] span[aria-current] span{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600;}
+        .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
+        .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
     </style>
 </head>
 <body>

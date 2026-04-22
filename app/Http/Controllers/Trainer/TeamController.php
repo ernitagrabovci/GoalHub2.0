@@ -18,7 +18,7 @@ class TeamController extends Controller
     private function trainerTeam(): Team
     {
         $user = auth()->user();
-        if ($user->role === 'assistant_trainer') {
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff'])) {
             return Team::findOrFail($user->team_id);
         }
         return Team::where('trainer_id', $user->id)->firstOrFail();

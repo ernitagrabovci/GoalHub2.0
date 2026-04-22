@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Trainer\AcademyController;
+use App\Http\Controllers\Trainer\TacticalController;
 use App\Http\Controllers\Trainer\CommunicationController;
 use App\Http\Controllers\Trainer\DashboardController;
 use App\Http\Controllers\Trainer\GroupController;
@@ -58,6 +59,16 @@ Route::post('communication/messages', [CommunicationController::class, 'sendMess
 Route::get('communication/channel', [CommunicationController::class, 'channel'])->name('trainer.communication.channel');
 Route::post('communication/channel', [CommunicationController::class, 'sendToChannel'])->name('trainer.communication.channel.send');
 Route::get('communication/{user}', [CommunicationController::class, 'conversation'])->name('trainer.communication.conversation');
+
+// Tactical Board
+Route::get('tactical',                           [TacticalController::class, 'index'])->name('trainer.tactical.index');
+Route::get('tactical/create',                    [TacticalController::class, 'create'])->name('trainer.tactical.create');
+Route::post('tactical',                          [TacticalController::class, 'store'])->name('trainer.tactical.store');
+Route::get('tactical/{tacticalScene}',           [TacticalController::class, 'show'])->name('trainer.tactical.show');
+Route::get('tactical/{tacticalScene}/edit',      [TacticalController::class, 'edit'])->name('trainer.tactical.edit');
+Route::put('tactical/{tacticalScene}',           [TacticalController::class, 'update'])->name('trainer.tactical.update');
+Route::patch('tactical/{tacticalScene}/share',   [TacticalController::class, 'toggleShare'])->name('trainer.tactical.share');
+Route::delete('tactical/{tacticalScene}',        [TacticalController::class, 'destroy'])->name('trainer.tactical.destroy');
 
 // Groups
 Route::get('groups', [GroupController::class, 'index'])->name('trainer.groups.index');

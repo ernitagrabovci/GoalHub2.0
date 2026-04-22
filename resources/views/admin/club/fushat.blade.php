@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Fushat e stërvitjes</div>

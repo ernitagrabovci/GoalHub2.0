@@ -796,6 +796,49 @@
         .acc-sub.act { background: var(--gray-900); color: #fff; font-weight: 600; }
         .acc-sub .sbadge, .acc-sub .sbadge-y { margin-left: auto; }
         .acc-divider { height: 1px; background: var(--gray-100); margin: 4px 0; }
+
+        /* ── Back Button ──────────────────────────────── */
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 4px;
+            margin-bottom: 10px; font-size: 11px; font-weight: 500;
+            color: #0d5c36; background: #e8f7f0;
+            border: 1px solid #a8dfc4; border-radius: var(--radius-sm);
+            padding: 4px 10px; text-decoration: none; transition: background .12s, color .12s;
+        }
+        .btn-back:hover { background: #d0f0e2; color: #0d5c36; }
+
+        /* ── Print ────────────────────────────────────── */
+        @media print {
+            .topnav,
+            .sidebar,
+            .back-link,
+            .btn, .btn-o,
+            form[method="GET"],
+            .pagination,
+            nav[role="navigation"] { display: none !important; }
+
+            body { background: #fff; }
+
+            .layout { display: block; }
+
+            .content {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb !important;
+            }
+
+            .stat-card {
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb !important;
+            }
+
+            a { color: inherit !important; text-decoration: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -805,9 +848,10 @@ $mod = match(true) {
     request()->routeIs('admin.dashboard')        => 'dashboard',
     request()->routeIs('admin.club.*','admin.club.profili','admin.club.sezoni','admin.club.fushat','admin.competitions.*') => 'klubi',
     request()->routeIs('admin.users.*')          => 'perdoruesit',
+    request()->routeIs('admin.players.medical')  => 'mjeku',
     request()->routeIs('admin.players.*')        => 'lojtaret',
     request()->routeIs('admin.matches.*')        => 'ndeshjet',
-    request()->routeIs('admin.medical.*')        => 'mjeku',
+    request()->routeIs('admin.medical.*','admin.players.medical') => 'mjeku',
     request()->routeIs('admin.teams.*')          => 'ekipet',
     request()->routeIs('admin.finance.*')        => 'financat',
     request()->routeIs('admin.communication.*')  => 'komunikimet',
@@ -882,8 +926,9 @@ $club = \App\Models\Club::first();
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='perdoruesit' ? 'open' : '' }}" id="acc-perdoruesit">
+        <a href="{{ route('admin.users.index') }}"    class="acc-sub {{ request()->routeIs('admin.users.index','admin.users.edit') ? 'act':'' }}">Lista e përdoruesve</a>
         <a href="{{ route('admin.users.create') }}"   class="acc-sub {{ request()->routeIs('admin.users.create') ? 'act':'' }}">Krijo llogari</a>
-        <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles','admin.users.index','admin.users.edit') ? 'act':'' }}">Rolet</a>
+        <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
         <a href="{{ route('admin.users.activity') }}" class="acc-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
     </div>
 
@@ -925,8 +970,7 @@ $club = \App\Models\Club::first();
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='ekipet' ? 'open' : '' }}" id="acc-ekipet">
-        <a href="{{ route('admin.teams.index') }}"      class="acc-sub {{ request()->routeIs('admin.teams.index','admin.teams.show','admin.teams.edit') ? 'act':'' }}">Lista e ekipeve</a>
-        <a href="{{ route('admin.teams.create') }}"     class="acc-sub {{ request()->routeIs('admin.teams.create') ? 'act':'' }}">Krijo ekip</a>
+        <a href="{{ route('admin.teams.index') }}"      class="acc-sub {{ request()->routeIs('admin.teams.index','admin.teams.show','admin.teams.edit','admin.teams.create') ? 'act':'' }}">Lista e ekipeve</a>
         <a href="{{ route('admin.teams.statistics') }}" class="acc-sub {{ request()->routeIs('admin.teams.statistics') ? 'act':'' }}">Statistikat</a>
         <a href="{{ route('admin.teams.transfers') }}"  class="acc-sub {{ request()->routeIs('admin.teams.transfers') ? 'act':'' }}">Transferimet</a>
     </div>
@@ -944,45 +988,38 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.players.create') }}"    class="acc-sub {{ request()->routeIs('admin.players.create') ? 'act':'' }}">Regjistro lojtar</a>
         <a href="{{ route('admin.players.index') }}"     class="acc-sub {{ request()->routeIs('admin.players.index','admin.players.show','admin.players.edit') ? 'act':'' }}">Lista e lojtarëve</a>
         <a href="{{ route('admin.players.statistics') }}" class="acc-sub {{ request()->routeIs('admin.players.statistics') ? 'act':'' }}">Statistikat</a>
-        <a href="{{ route('admin.players.medical') }}"   class="acc-sub {{ request()->routeIs('admin.players.medical') ? 'act':'' }}">
-            Kartela mjekësore
-            @if($injured > 0)<span class="sbadge">{{ $injured }}</span>@endif
-        </a>
         <a href="{{ route('admin.players.ratings') }}"   class="acc-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
     </div>
 
     {{-- Mjeku --}}
-    <a href="{{ route('admin.medical.index') }}"
+    <a href="{{ route('admin.players.medical') }}"
        class="acc-head {{ $mod==='mjeku' ? 'active' : '' }}"
        style="text-decoration:none;display:flex;align-items:center;gap:8px;">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <rect x="5.5" y="1" width="2" height="11" rx="1" fill="currentColor"/>
             <rect x="1" y="5.5" width="11" height="2" rx="1" fill="currentColor"/>
         </svg>
-        Mjeku
+        Kartela mjekësore
         @if($injuryNotifs > 0)<span class="sbadge" style="background:#e24b4a;">{{ $injuryNotifs }}</span>@endif
     </a>
 
-    {{-- Financat --}}
+    {{-- Pagesat --}}
     <button class="acc-head {{ $mod==='financat' ? 'active open' : '' }}" id="head-financat" data-key="financat">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
             <path d="M1 5.5h11" stroke="currentColor" stroke-width="1.2"/>
             <path d="M4 8.5h2M8.5 8.5h.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
         </svg>
-        Financat
+        Pagesat
         @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='financat' ? 'open' : '' }}" id="acc-financat">
-        <a href="{{ route('admin.finance.index') }}"    class="acc-sub {{ request()->routeIs('admin.finance.index') ? 'act':'' }}">Pasqyra financiare</a>
-        <a href="{{ route('admin.finance.fees') }}"     class="acc-sub {{ request()->routeIs('admin.finance.fees','admin.finance.show') ? 'act':'' }}">
-            Kuotat e anëtarësisë
+        <a href="{{ route('admin.finance.fees') }}" class="acc-sub {{ request()->routeIs('admin.finance.fees','admin.finance.show','admin.finance.index') ? 'act':'' }}">
+            Lista e pagesave
             @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
         </a>
-        <a href="{{ route('admin.finance.expenses') }}" class="acc-sub {{ request()->routeIs('admin.finance.expenses') ? 'act':'' }}">Shpenzimet</a>
-        <a href="{{ route('admin.finance.invoices') }}" class="acc-sub {{ request()->routeIs('admin.finance.invoices') ? 'act':'' }}">Faturat</a>
-        <a href="{{ route('admin.finance.reports') }}"  class="acc-sub {{ request()->routeIs('admin.finance.reports') ? 'act':'' }}">Raportet financiare</a>
+        <a href="{{ route('admin.finance.reports') }}" class="acc-sub {{ request()->routeIs('admin.finance.reports') ? 'act':'' }}">Raporti</a>
     </div>
 
     {{-- Komunikimet --}}
@@ -1003,7 +1040,6 @@ $club = \App\Models\Club::first();
             Mesazhet direkte
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
         </a>
-        <a href="{{ route('admin.communication.channels') }}" class="acc-sub {{ request()->routeIs('admin.communication.channels') ? 'act':'' }}">Kanalet e ekipit</a>
         <a href="{{ route('admin.communication.emails') }}"   class="acc-sub {{ request()->routeIs('admin.communication.emails') ? 'act':'' }}">Emailet automatike</a>
     </div>
 

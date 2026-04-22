@@ -201,7 +201,7 @@
 {{-- Fees --}}
 @if($player->fees->count())
 <div class="mt-6 bg-white rounded-xl shadow-sm p-6">
-    <h2 class="font-semibold text-gray-700 mb-4">💳 Kuotat e anëtarësisë</h2>
+    <h2 class="font-semibold text-gray-700 mb-4">Kuotat e anëtarësisë</h2>
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
@@ -213,27 +213,37 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($player->fees as $fee)
+                @foreach($player->fees->sortByDesc('month') as $fee)
                 @php
+                    $isPartial   = $fee->discount > 0 && $fee->discount_note;
+                    $periodLabel = $fee->month->format('d/m/Y')
+                                 . ($fee->period_end ? ' — ' . $fee->period_end->format('d/m/Y') : '');
                     $statusColor = match($fee->status) {
-                        'paid'      => '#1a9e5c',
-                        'unpaid'    => '#e24b4a',
-                        'overdue'   => '#e24b4a',
-                        'partial'   => '#f5a623',
-                        default     => '#6b6b6b',
+                        'paid'    => '#1a9e5c',
+                        'unpaid'  => '#f5a623',
+                        'overdue' => '#e24b4a',
+                        default   => '#6b6b6b',
                     };
                     $statusLabel = match($fee->status) {
                         'paid'    => 'Paguar',
                         'unpaid'  => 'Pa paguar',
-                        'overdue' => 'Vonuar',
-                        'partial' => 'Pjesërisht',
+                        'overdue' => 'Skaduar',
                         default   => $fee->status,
                     };
                 @endphp
                 <tr class="border-b hover:bg-gray-50">
-                    <td class="py-2">{{ $fee->period_label ?? ($fee->month ?? '—') }}</td>
-                    <td class="py-2 text-right font-medium">{{ number_format($fee->amount, 2) }} €</td>
-                    <td class="py-2 text-center text-gray-500">{{ $fee->due_date }}</td>
+                    <td class="py-2">
+                        <div style="font-size:12px;color:#1a1a1a;">{{ $periodLabel }}</div>
+                        @if($isPartial)
+                        <div style="font-size:10px;color:#185fa5;margin-top:1px;">Muaj jo i plotë · {{ $fee->discount_note }}</div>
+                        @endif
+                    </td>
+                    <td class="py-2 text-right font-medium" style="color:#1a1a1a;">
+                        €{{ number_format($fee->final_amount, 2) }}
+                    </td>
+                    <td class="py-2 text-center" style="font-size:12px;color:#6b6b6b;">
+                        {{ $fee->due_date->format('d/m/Y') }}
+                    </td>
                     <td class="py-2 text-center">
                         <span class="px-2 py-0.5 rounded-full text-xs font-semibold text-white"
                               style="background:{{ $statusColor }};">{{ $statusLabel }}</span>

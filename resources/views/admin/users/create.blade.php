@@ -29,6 +29,7 @@
 @section('content')
 
 {{-- Page header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="margin-bottom:14px;">
     <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Krijo llogari të re</div>
     <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Shto një përdorues të ri në platformë</div>
@@ -97,6 +98,7 @@
                         <option value="administrator" {{ old('role')==='administrator' ? 'selected' : '' }}>Administrator</option>
                         <option value="trainer"            {{ old('role')==='trainer'            ? 'selected' : '' }}>Trajner kryesor</option>
                         <option value="assistant_trainer" {{ old('role')==='assistant_trainer' ? 'selected' : '' }}>Asistent Trajner</option>
+                        <option value="technical_staff"  {{ old('role')==='technical_staff'  ? 'selected' : '' }}>Staf Teknik</option>
                         <option value="parent"            {{ old('role')==='parent'            ? 'selected' : '' }}>Prind / Kujdestar</option>
                         <option value="financier"     {{ old('role')==='financier'     ? 'selected' : '' }}>Financier</option>
                     </select>
@@ -141,7 +143,7 @@
 
 <script>
 function updateRoleFields(role) {
-    document.getElementById('field-team').style.display   = (role === 'trainer' || role === 'assistant_trainer') ? 'block' : 'none';
+    document.getElementById('field-team').style.display   = ['trainer','assistant_trainer','technical_staff'].includes(role) ? 'block' : 'none';
     document.getElementById('field-player').style.display = role === 'parent'  ? 'block' : 'none';
 }
 updateRoleFields(document.querySelector('[name="role"]').value);

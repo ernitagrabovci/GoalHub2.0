@@ -46,12 +46,15 @@ $roleColors = [
 @endphp
 
 {{-- Page header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Loga e aktivitetit</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Historiku i hyrjeve dhe veprimeve të përdoruesve</div>
     </div>
-    <a href="{{ route('admin.users.index') }}" class="btn-o" onclick="window.print()">Eksporto log</a>
+    <div style="display:flex;gap:8px;">
+        <a href="{{ route('admin.users.index') }}" class="btn-o" onclick="window.print()">Eksporto log</a>
+    </div>
 </div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">

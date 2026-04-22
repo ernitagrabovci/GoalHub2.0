@@ -4,6 +4,7 @@ use App\Http\Controllers\Player\CommunicationController;
 use App\Http\Controllers\Player\DashboardController;
 use App\Http\Controllers\Player\ProfileController;
 use App\Http\Controllers\Player\SettingsController;
+use App\Http\Controllers\Player\TacticalController;
 use App\Http\Controllers\Player\TrainingMatchController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,15 +26,24 @@ Route::get('/matches/{match}', [TrainingMatchController::class, 'showMatch'])->n
 Route::get('/academy', [TrainingMatchController::class, 'academy'])->name('player.academy.index');
 
 /* ── Communication (trainer & admin only) ── */
+Route::get('/notifications', [CommunicationController::class, 'notifications'])->name('player.communication.notifications');
 Route::get('/messages', [CommunicationController::class, 'index'])->name('player.communication.index');
 Route::get('/messages/{contact}', [CommunicationController::class, 'show'])->name('player.communication.show');
 Route::post('/messages/{contact}', [CommunicationController::class, 'send'])->name('player.communication.send');
 Route::get('/channel', [CommunicationController::class, 'channel'])->name('player.communication.channel');
+Route::post('/channel', [CommunicationController::class, 'sendToChannel'])->name('player.communication.channel.send');
 
 /* ── Groups ── */
 Route::get('/groups', [CommunicationController::class, 'groups'])->name('player.groups.index');
 Route::get('/groups/{group}', [CommunicationController::class, 'group'])->name('player.groups.show');
 Route::post('/groups/{group}/message', [CommunicationController::class, 'sendToGroup'])->name('player.groups.message');
+
+/* ── Tactical Board (shared scenes only) ── */
+Route::get('/tactical', [TacticalController::class, 'index'])->name('player.tactical.index');
+Route::get('/tactical/{tacticalScene}', [TacticalController::class, 'show'])->name('player.tactical.show');
+
+/* ── Notifications ── */
+Route::post('/notifications/read-all', [DashboardController::class, 'markNotificationsRead'])->name('player.notifications.read');
 
 /* ── Settings ── */
 Route::get('/settings', [SettingsController::class, 'index'])->name('player.settings');

@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 @section('title', 'Raporti i Lojtarëve')
 @section('content')
-<div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('admin.reports.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div class="mb-6">
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Raporti i Lojtarëve</h1>
 </div>
 

@@ -38,7 +38,7 @@
 </a>
 <a href="{{ route('admin.finance.index') }}" class="sitem">
     <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2.5" width="11" height="8" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M1 5.5h11" stroke="currentColor" stroke-width="1.2"/><path d="M4 8h1.5M7.5 8H9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Financat
+    Pagesat
 </a>
 @endsection
 
@@ -69,16 +69,12 @@ $roleAvatarColors = [
 @endphp
 
 {{-- Page header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Lista e përdoruesve</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $stats['total'] }} përdorues gjithsej në platformë</div>
     </div>
-    @if(request('role'))
-    <a href="{{ route('admin.users.roles') }}" class="btn-o">← Kthehu</a>
-    @else
-    <a href="{{ route('admin.users.create') }}" class="btn">+ Shto përdorues</a>
-    @endif
 </div>
 
 {{-- Rreshti 1: Gjendja e llogarive --}}
@@ -182,7 +178,10 @@ $roleAvatarColors = [
                 @php
                     $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
                     $pill = $rolePills[$user->role] ?? 'pill-gr';
-                    $playerTeam = $user->player?->team?->name ?? null;
+                    $playerTeam = $user->player?->team?->name
+                        ?? $user->trainerTeam?->name
+                        ?? $user->assistantTeam?->name
+                        ?? null;
                 @endphp
                 <tr>
                     <td style="padding-left:14px;width:36px;">

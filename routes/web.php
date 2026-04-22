@@ -14,7 +14,7 @@ Route::get('/', function () {
         $role = auth()->user()->role;
         return match($role) {
             'administrator' => redirect('/admin/dashboard'),
-            'trainer'       => redirect('/trainer/dashboard'),
+            'trainer', 'assistant_trainer' => redirect('/trainer/dashboard'),
             'player'        => redirect('/player/dashboard'),
             'parent'        => redirect('/parent/dashboard'),
             'financier'     => redirect('/finance/dashboard'),

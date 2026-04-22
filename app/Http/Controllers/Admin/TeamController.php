@@ -22,10 +22,11 @@ class TeamController extends Controller
 
     public function create()
     {
-        $trainers = User::where('role', 'trainer')->orderBy('name')->get();
-        $teams    = Team::with('players')->orderBy('name')->get();
-        $stats    = $this->buildStats($teams);
-        return view('admin.teams.create', compact('trainers', 'stats', 'teams'));
+        $trainers          = User::where('role', 'trainer')->orderBy('name')->get();
+        $assistantTrainers = User::where('role', 'assistant_trainer')->orderBy('name')->get();
+        $teams             = Team::with('players')->orderBy('name')->get();
+        $stats             = $this->buildStats($teams);
+        return view('admin.teams.create', compact('trainers', 'assistantTrainers', 'stats', 'teams'));
     }
 
     public function store(StoreTeamRequest $request)
@@ -57,10 +58,11 @@ class TeamController extends Controller
 
     public function edit(Team $team)
     {
-        $trainers = User::where('role', 'trainer')->orderBy('name')->get();
-        $teams    = Team::with('players')->orderBy('name')->get();
-        $stats    = $this->buildStats($teams);
-        return view('admin.teams.edit', compact('team', 'trainers', 'stats', 'teams'));
+        $trainers          = User::where('role', 'trainer')->orderBy('name')->get();
+        $assistantTrainers = User::where('role', 'assistant_trainer')->orderBy('name')->get();
+        $teams             = Team::with('players')->orderBy('name')->get();
+        $stats             = $this->buildStats($teams);
+        return view('admin.teams.edit', compact('team', 'trainers', 'assistantTrainers', 'stats', 'teams'));
     }
 
     public function update(UpdateTeamRequest $request, Team $team)

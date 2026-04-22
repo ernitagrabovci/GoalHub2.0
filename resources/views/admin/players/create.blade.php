@@ -8,12 +8,12 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Regjistro lojtar të ri</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;" id="step-sub">Hapi 1 nga 2 — Të dhënat personale & sportive</div>
     </div>
-    <a href="{{ route('admin.players.index') }}" class="btn-o">← Kthehu</a>
 </div>
 
 {{-- Progress bar --}}
@@ -100,8 +100,11 @@
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fillimi kontratës</label>
-                        <input type="date" name="contract_start" value="{{ old('contract_start') }}" class="input" style="width:100%;">
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fillimi kontratës *</label>
+                        <input type="date" name="contract_start" value="{{ old('contract_start') }}" min="{{ date('Y-m-d') }}" class="input" style="width:100%;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
+                        @error('contract_start')
+                        <div style="font-size:10px;color:#e24b4a;margin-top:3px;">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Mbarimi kontratës</label>
@@ -132,10 +135,36 @@
                         </label>
                     </div>
                 </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;" id="lbl-amount">Kuota mujore (€) *</label>
+                        <input type="number" name="monthly_amount" id="monthly_amount" value="{{ old('monthly_amount','30') }}" step="0.01" min="0" class="input" placeholder="30.00" style="width:100%;" required>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;" id="amount-hint">Krijohet kuotë automatikisht pas regjistrimit.</div>
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Afati i pagesës (ditë) *</label>
+                        <input type="number" name="payment_deadline_days" value="{{ old('payment_deadline_days', 7) }}" min="1" max="90" class="input" placeholder="7" style="width:100%;" required>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Ditë nga fillimi i periudhës deri në afat</div>
+                    </div>
+                </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;" id="lbl-amount">Kuota mujore (€) *</label>
-                    <input type="number" name="monthly_amount" id="monthly_amount" value="{{ old('monthly_amount','30') }}" step="0.01" min="0" class="input" placeholder="30.00" style="width:100%;" required>
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;" id="amount-hint">Do të krijohet kuota mujore automatikisht pas regjistrimit.</div>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Cikli i faturimit *</label>
+                    <div style="display:flex;gap:8px;">
+                        <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-anniversary">
+                            <input type="radio" name="billing_cycle" value="anniversary" {{ old('billing_cycle','anniversary')==='anniversary'?'checked':'' }} style="accent-color:#1a9e5c;margin-top:2px;">
+                            <div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Nga data e fillimit</div>
+                                <div style="font-size:10px;color:#9a9a9a;">P.sh. 13 Feb→13 Mar, 13 Mar→13 Apr</div>
+                            </div>
+                        </label>
+                        <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-calendar">
+                            <input type="radio" name="billing_cycle" value="calendar_month" {{ old('billing_cycle')==='calendar_month'?'checked':'' }} style="accent-color:#1a9e5c;margin-top:2px;">
+                            <div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Fillimi i muajit</div>
+                                <div style="font-size:10px;color:#9a9a9a;">P.sh. 13→28 Feb (proporcional), 1→31 Mar</div>
+                            </div>
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -200,15 +229,20 @@ function goStep2() {
     var lic = document.querySelector('[name="ffk_license"]').value || '—';
     var ct  = document.querySelector('[name="contract_type"]:checked').value;
     var amt = document.querySelector('[name="monthly_amount"]').value || '—';
-    var ctLabel = ct === 'kontraktual' ? 'Kontraktual' : 'Nxënës / Anëtar';
+    var ctLabel  = ct === 'kontraktual' ? 'Kontraktual' : 'Nxënës / Anëtar';
     var amtLabel = ct === 'kontraktual' ? 'Paga mujore' : 'Kuota mujore';
+    var deadline  = document.querySelector('[name="payment_deadline_days"]').value || '7';
+    var cycleVal  = document.querySelector('[name="billing_cycle"]:checked')?.value || 'anniversary';
+    var cycleLabel = cycleVal === 'calendar_month' ? 'Fillimi i muajit' : 'Nga data e fillimit';
 
     document.getElementById('confirm-content').innerHTML =
         row('Emri i plotë', name) + row('Email', email) +
         row('Nr. fanellës', nr) + row('Pozicioni', pos) +
         row('Ekipi', teamName) + row('Data e lindjes', dob || '—') +
         row('Kontr. skadon', ce || '—') + row('Licenca FFK', lic) +
-        row('Lloji', ctLabel) + row(amtLabel, '€' + parseFloat(amt).toFixed(2));
+        row('Lloji', ctLabel) + row(amtLabel, '€' + parseFloat(amt).toFixed(2)) +
+        row('Afati i pagesës', deadline + ' ditë') +
+        row('Cikli i faturimit', cycleLabel);
 }
 function row(label, val) {
     return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f5f5f5;">' +

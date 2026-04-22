@@ -20,12 +20,17 @@ class TrainingMatchController extends Controller
 
     public function trainings()
     {
-        $teamId    = $this->playerTeamId();
+        $teamId  = $this->playerTeamId();
+        $player  = auth()->user()->player;
+
+        // Trego vetëm stërvitjet pas datës së regjistrimit të lojtarit
+        $joinedAt = $player->contract_start ?? $player->created_at;
+
         $trainings = Training::where('team_id', $teamId)
+            ->where('scheduled_at', '>=', $joinedAt)
             ->orderBy('scheduled_at', 'desc')
             ->paginate(15);
 
-        $player      = auth()->user()->player;
         $attendedIds = $player
             ? $player->attendances()->pluck('training_id')->toArray()
             : [];

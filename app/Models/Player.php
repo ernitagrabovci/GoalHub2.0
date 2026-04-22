@@ -13,6 +13,7 @@ class Player extends Model
         'user_id', 'team_id', 'jersey_number', 'position',
         'date_of_birth', 'nationality', 'contract_start', 'contract_end',
         'ffk_license', 'health_status', 'contract_type', 'monthly_amount',
+        'payment_deadline_days', 'billing_cycle',
     ];
 
     protected function casts(): array

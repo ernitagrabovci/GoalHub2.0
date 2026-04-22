@@ -11,15 +11,10 @@ class CommunicationController extends Controller
 {
     public function index()
     {
-        $messages = Message::with(['sender', 'receiver'])
-            ->where(fn($q) => $q->where('sender_id', auth()->id())->orWhere('receiver_id', auth()->id()))
-            ->orderByDesc('created_at')->paginate(20);
-
-        $contacts = User::whereIn('role', ['administrator', 'player', 'parent'])
-            ->where('id', '!=', auth()->id())
-            ->orderBy('name')->get();
-
-        return view('trainer.communication.index', compact('messages', 'contacts'));
+        $me       = auth()->id();
+        $contacts = $this->buildContacts($me);
+        $messages = collect();
+        return view('trainer.communication.index', compact('contacts', 'messages'));
     }
 
     public function sendMessage(Request $request)
@@ -39,7 +34,7 @@ class CommunicationController extends Controller
     public function channel()
     {
         $user  = auth()->user();
-        $team  = $user->role === 'assistant_trainer'
+        $team  = in_array($user->role, ['assistant_trainer', 'technical_staff'])
             ? Team::find($user->team_id)
             : Team::where('trainer_id', $user->id)->first();
         $posts = $team
@@ -52,7 +47,7 @@ class CommunicationController extends Controller
     public function sendToChannel(Request $request)
     {
         $user = auth()->user();
-        $team = $user->role === 'assistant_trainer'
+        $team = in_array($user->role, ['assistant_trainer', 'technical_staff'])
             ? Team::findOrFail($user->team_id)
             : Team::where('trainer_id', $user->id)->firstOrFail();
         $request->validate(['body' => 'required|string|max:2000']);
@@ -68,18 +63,46 @@ class CommunicationController extends Controller
 
     public function conversation(User $user)
     {
-        $messages = Message::where(
-            fn($q) => $q->where('sender_id', auth()->id())->where('receiver_id', $user->id)
-        )->orWhere(
-            fn($q) => $q->where('sender_id', $user->id)->where('receiver_id', auth()->id())
-        )->orderBy('created_at')->get();
+        $me = auth()->id();
 
-        Message::where('sender_id', $user->id)->where('receiver_id', auth()->id())
+        $messages = Message::whereNull('team_id')
+            ->where(fn($q) => $q
+                ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $user->id))
+                ->orWhere(fn($q2) => $q2->where('sender_id', $user->id)->where('receiver_id', $me))
+            )->orderBy('created_at')->get();
+
+        Message::where('sender_id', $user->id)->where('receiver_id', $me)
             ->update(['is_read' => true, 'read_at' => now()]);
 
-        $contacts = User::whereIn('role', ['administrator', 'player', 'parent'])
-            ->where('id', '!=', auth()->id())->orderBy('name')->get();
+        $contacts = $this->buildContacts($me);
 
         return view('trainer.communication.index', compact('messages', 'contacts', 'user'));
+    }
+
+    private function buildContacts(int $me): \Illuminate\Support\Collection
+    {
+        $roleOrder = ['administrator' => 0, 'trainer' => 1, 'assistant_trainer' => 2, 'technical_staff' => 3, 'player' => 4, 'parent' => 5];
+
+        return User::whereIn('role', ['administrator', 'trainer', 'assistant_trainer', 'technical_staff', 'player', 'parent'])
+            ->where('id', '!=', $me)
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get()
+            ->map(function ($contact) use ($me) {
+                $contact->unread_count = Message::where('sender_id', $contact->id)
+                    ->where('receiver_id', $me)->where('is_read', false)->count();
+                $contact->last_message = Message::whereNull('team_id')
+                    ->where(fn($q) => $q
+                        ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $contact->id))
+                        ->orWhere(fn($q2) => $q2->where('sender_id', $contact->id)->where('receiver_id', $me))
+                    )->latest()->first();
+                return $contact;
+            })
+            ->sort(function ($a, $b) use ($roleOrder) {
+                $ra = $roleOrder[$a->role] ?? 99;
+                $rb = $roleOrder[$b->role] ?? 99;
+                return $ra !== $rb ? $ra - $rb : strcmp($a->name, $b->name);
+            })
+            ->values();
     }
 }

@@ -14,12 +14,10 @@ $healthLabels= ['active'=>'Aktiv','injured'=>'Lënduar','rehabilitation'=>'Rehab
 $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y','suspended'=>'pill-r'];
 @endphp
 
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Lista e lojtarëve</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $stats['total'] }} lojtarë gjithsej</div>
-    </div>
-    <a href="{{ route('admin.players.create') }}" class="btn">+ Regjistro lojtar</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div style="margin-bottom:14px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Lista e lojtarëve</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $stats['total'] }} lojtarë gjithsej</div>
 </div>
 
 @if(session('success'))

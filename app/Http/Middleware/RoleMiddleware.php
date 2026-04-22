@@ -16,8 +16,13 @@ class RoleMiddleware
 
         $user = auth()->user();
 
-        // Asistent Trajneri ka qasje në të njëjtat route si Trajneri
-        if ($user->role === 'assistant_trainer' && $role === 'trainer') {
+        if (!$user->is_active) {
+            auth()->logout();
+            return redirect()->route('login')->withErrors(['email' => 'Llogaria juaj është çaktivizuar.']);
+        }
+
+        // Asistent Trajneri dhe Stafi Teknik kanë qasje në route-t e Trajnerit
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff']) && $role === 'trainer') {
             return $next($request);
         }
 

@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div style="display:flex;align-items:center;gap:10px;">
         <div style="width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#6b6b6b;">
@@ -18,7 +19,6 @@
             <div style="font-size:11px;color:#9a9a9a;">{{ $player->team?->name }} · Nr. {{ $player->jersey_number ?? '—' }}</div>
         </div>
     </div>
-    <a href="{{ route('admin.players.show', $player) }}" class="btn-o">← Kthehu</a>
 </div>
 
 @if($errors->any())
@@ -109,6 +109,90 @@
         </div>
     </div>
 </div>
+
+{{-- Finance fields --}}
+<div class="card" style="margin-bottom:12px;">
+    <div class="card-head"><span class="card-title">Të dhënat financiare</span></div>
+    <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+
+        {{-- Contract type --}}
+        <div>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Lloji i anëtarësimit *</label>
+            <div style="display:flex;gap:8px;" id="ct-wrap">
+                <label style="flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+                    <input type="radio" name="contract_type" value="anetare"
+                        {{ old('contract_type', $player->contract_type) === 'anetare' ? 'checked' : '' }}
+                        onchange="updateCtLabels()" style="accent-color:#1a9e5c;">
+                    <div>
+                        <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Nxënës / Anëtar</div>
+                        <div style="font-size:10px;color:#9a9a9a;">Paguan kuotë mujore</div>
+                    </div>
+                </label>
+                <label style="flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+                    <input type="radio" name="contract_type" value="kontraktual"
+                        {{ old('contract_type', $player->contract_type) === 'kontraktual' ? 'checked' : '' }}
+                        onchange="updateCtLabels()" style="accent-color:#1a9e5c;">
+                    <div>
+                        <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Kontraktual</div>
+                        <div style="font-size:10px;color:#9a9a9a;">Merr pagë mujore</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            {{-- Monthly amount --}}
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;" id="lbl-amount-edit">Kuota mujore (€) *</label>
+                <input type="number" name="monthly_amount" id="monthly_amount_edit"
+                    value="{{ old('monthly_amount', $player->monthly_amount) }}"
+                    step="0.01" min="0" class="input" style="width:100%;" required>
+                <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Ndryshimi nuk ndikon kuotat ekzistuese</div>
+            </div>
+            {{-- Deadline days --}}
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Afati i pagesës (ditë) *</label>
+                <input type="number" name="payment_deadline_days"
+                    value="{{ old('payment_deadline_days', $player->payment_deadline_days ?? 7) }}"
+                    min="1" max="90" class="input" style="width:100%;" required>
+                <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Ditë nga fillimi i periudhës deri në afat</div>
+            </div>
+        </div>
+
+        {{-- Billing cycle --}}
+        <div>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Cikli i faturimit *</label>
+            <div style="display:flex;gap:8px;">
+                <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+                    <input type="radio" name="billing_cycle" value="anniversary"
+                        {{ old('billing_cycle', $player->billing_cycle) === 'anniversary' ? 'checked' : '' }}
+                        style="accent-color:#1a9e5c;margin-top:2px;">
+                    <div>
+                        <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Nga data e fillimit</div>
+                        <div style="font-size:10px;color:#9a9a9a;">P.sh. 13 Feb→13 Mar, 13 Mar→13 Apr</div>
+                    </div>
+                </label>
+                <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+                    <input type="radio" name="billing_cycle" value="calendar_month"
+                        {{ old('billing_cycle', $player->billing_cycle) === 'calendar_month' ? 'checked' : '' }}
+                        style="accent-color:#1a9e5c;margin-top:2px;">
+                    <div>
+                        <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Fillimi i muajit</div>
+                        <div style="font-size:10px;color:#9a9a9a;">P.sh. 13→28 Feb (proporcional), 1→31 Mar</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateCtLabels() {
+    var isK = document.querySelector('[name="contract_type"]:checked')?.value === 'kontraktual';
+    document.getElementById('lbl-amount-edit').textContent = isK ? 'Paga mujore (€) *' : 'Kuota mujore (€) *';
+}
+updateCtLabels();
+</script>
 
 <div style="display:flex;gap:8px;justify-content:flex-end;">
     <a href="{{ route('admin.players.show', $player) }}" class="btn-o">Anulo</a>

@@ -3,8 +3,8 @@
 @section('module-label', 'Ndeshjet')
 
 @section('content')
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-    <a href="{{ route('admin.matches.index') }}" style="font-size:12px;color:#1a9e5c;">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div style="margin-bottom:16px;">
     <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Shto Ndeshje të Re</div>
 </div>
 

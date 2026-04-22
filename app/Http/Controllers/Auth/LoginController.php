@@ -51,7 +51,8 @@ class LoginController extends Controller
         return match($role) {
             'administrator'    => '/admin/dashboard',
             'trainer'          => '/trainer/dashboard',
-            'assistant_trainer'=> '/trainer/dashboard',
+            'assistant_trainer' => '/trainer/dashboard',
+            'technical_staff'   => '/trainer/dashboard',
             'player'           => '/player/dashboard',
             'parent'           => '/parent/dashboard',
             'financier'        => '/finance/dashboard',

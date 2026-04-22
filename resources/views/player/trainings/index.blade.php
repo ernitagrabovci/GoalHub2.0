@@ -26,9 +26,12 @@
                 @foreach($trainings as $training)
                 @php $attended = in_array($training->id, $attendedIds); @endphp
                 <tr class="border-t hover:bg-gray-50">
-                    <td class="px-5 py-3 font-medium text-gray-800">{{ $training->title }}</td>
+                    @php
+                        $typeLabels = ['tactical'=>'Taktike','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'E rregullt'];
+                    @endphp
+                    <td class="px-5 py-3 font-medium text-gray-800">{{ $typeLabels[$training->type] ?? $training->type }}</td>
                     <td class="px-5 py-3 text-gray-600">{{ $training->scheduled_at->format('d.m.Y H:i') }}</td>
-                    <td class="px-5 py-3 text-gray-500">{{ $training->location ?? '—' }}</td>
+                    <td class="px-5 py-3 text-gray-500">{{ $training->field ?? '—' }}</td>
                     <td class="px-5 py-3 text-center">
                         @if($attended)
                             <span class="px-2 py-0.5 rounded-full text-xs font-semibold text-white" style="background:#1a9e5c;">✓ Prezent</span>

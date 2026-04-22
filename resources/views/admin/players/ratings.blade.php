@@ -8,12 +8,10 @@
 
 @section('content')
 
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Vlerësimet e trajnerit</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Performanca individuale sipas kategorive</div>
-    </div>
-    <button class="btn" onclick="document.getElementById('modal-rating').style.display='flex'">+ Vlerësim i ri</button>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div style="margin-bottom:14px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Vlerësimet e trajnerit</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Performanca individuale sipas kategorive</div>
 </div>
 
 @if(session('success'))
@@ -87,12 +85,6 @@
             Asnjë vlerësim i shtuar ende.
         </div>
         @endif
-        <div style="padding:8px 14px;border-top:1px solid #f5f5f5;">
-            <button class="btn-o" style="width:100%;font-size:11px;"
-                    onclick="openRatingModal({{ $p->id }}, '{{ addslashes($p->user->name) }}')">
-                + Shto vlerësim
-            </button>
-        </div>
     </div>
     @empty
     <div style="grid-column:1/-1;text-align:center;padding:40px;color:#9a9a9a;font-size:13px;">
@@ -100,77 +92,5 @@
     </div>
     @endforelse
 </div>
-
-{{-- Modal --}}
-<div id="modal-rating" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
-    <div style="background:#fff;border-radius:12px;border:0.5px solid #e0e0e0;padding:20px;width:420px;max-height:90vh;overflow-y:auto;">
-        <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Vlerësim i ri</div>
-        <div id="rating-player-name" style="font-size:11px;color:#9a9a9a;margin-bottom:14px;"></div>
-
-        <form method="POST" id="ratingForm" action="">
-        @csrf
-        <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Lojtari *</label>
-            <select id="rating-player-sel" class="select" style="width:100%;" onchange="updateRatingAction(this.value)">
-                <option value="">— Zgjidh lojtarin —</option>
-                @foreach($allPlayers as $p)
-                <option value="{{ $p->id }}">{{ $p->user->name }}</option>
-                @endforeach
-            </select>
-        </div>
-
-        @foreach([
-            ['technique',   'Teknika'],
-            ['physical',    'Fiziku'],
-            ['tactics',     'Taktikat'],
-            ['consistency', 'Qëndrueshmëria'],
-            ['teamwork',    'Puna ekipore'],
-        ] as [$field, $label])
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <span style="font-size:11px;color:#6b6b6b;min-width:100px;">{{ $label }}</span>
-            <input type="range" name="{{ $field }}" min="1" max="10" step="0.1" value="7.0"
-                   id="rng-{{ $field }}"
-                   oninput="document.getElementById('val-{{ $field }}').textContent=parseFloat(this.value).toFixed(1)"
-                   style="flex:1;">
-            <span id="val-{{ $field }}" style="font-size:12px;font-weight:500;color:#1a1a1a;min-width:28px;text-align:right;">7.0</span>
-        </div>
-        @endforeach
-
-        <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e vlerësimit *</label>
-            <input type="date" name="rated_at" class="input" style="width:100%;" value="{{ date('Y-m-d') }}" required>
-        </div>
-        <div style="margin-bottom:14px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Komenti i trajnerit</label>
-            <textarea name="comment" class="input" rows="3" placeholder="Vërejtje dhe rekomandime..." style="width:100%;resize:vertical;"></textarea>
-        </div>
-
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" class="btn-o" onclick="document.getElementById('modal-rating').style.display='none'">Anulo</button>
-            <button type="submit" class="btn">Ruaj vlerësimin</button>
-        </div>
-        </form>
-    </div>
-</div>
-
-<script>
-function openRatingModal(playerId, playerName) {
-    document.getElementById('modal-rating').style.display = 'flex';
-    document.getElementById('rating-player-name').textContent = playerName;
-    var sel = document.getElementById('rating-player-sel');
-    for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value == playerId) { sel.selectedIndex = i; break; }
-    }
-    updateRatingAction(playerId);
-}
-function updateRatingAction(playerId) {
-    if (playerId) {
-        document.getElementById('ratingForm').action = '/admin/players/' + playerId + '/rating';
-    }
-}
-document.getElementById('modal-rating').addEventListener('click', function(e) {
-    if (e.target === this) this.style.display = 'none';
-});
-</script>
 
 @endsection

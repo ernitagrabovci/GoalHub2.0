@@ -19,11 +19,13 @@ class StorePlayerRequest extends FormRequest
             'position'       => ['required', 'in:PO,MB,ML,SU'],
             'date_of_birth'  => ['nullable', 'date'],
             'nationality'    => ['nullable', 'string', 'max:100'],
-            'contract_start' => ['nullable', 'date'],
+            'contract_start' => ['required', 'date', 'after_or_equal:today'],
             'contract_end'   => ['nullable', 'date', 'after:contract_start'],
             'ffk_license'    => ['nullable', 'string', 'max:100'],
-            'contract_type'  => ['required', 'in:anetare,kontraktual'],
-            'monthly_amount' => ['required', 'numeric', 'min:0'],
+            'contract_type'           => ['required', 'in:anetare,kontraktual'],
+            'monthly_amount'          => ['required', 'numeric', 'min:0'],
+            'payment_deadline_days'   => ['required', 'integer', 'min:1', 'max:90'],
+            'billing_cycle'           => ['required', 'in:anniversary,calendar_month'],
         ];
     }
 }

@@ -254,6 +254,35 @@
 </div>
 @endif
 
+{{-- ===== 1.6 PAGESAT E SKADUARA ===== --}}
+@if($overdueFeePlayers->isNotEmpty())
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border-left:4px solid #e24b4a;">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold" style="color:#1a1a1a;">Pagesat e skaduara</h2>
+        <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#fff0f0;color:#e24b4a;">
+            {{ $overdueFeePlayers->count() }} lojtar
+        </span>
+    </div>
+    <div class="flex flex-col gap-2">
+        @foreach($overdueFeePlayers as $playerId => $fees)
+        @php $player = $fees->first()->player; @endphp
+        <div class="flex items-center justify-between p-3 rounded-lg" style="background:#fff8f8;">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:#e24b4a;">
+                    {{ strtoupper(substr($player->user->name, 0, 2)) }}
+                </div>
+                <div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a;">{{ $player->user->name }}</div>
+                    <div class="text-xs" style="color:#9a9a9a;">{{ $fees->count() }} muaj · €{{ number_format($fees->sum('amount'), 0) }}</div>
+                </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-full" style="background:#fff0f0;color:#e24b4a;">Skaduar</span>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endif
+
 {{-- ===== 1.5 NJOFTIME TË FUNDIT ===== --}}
 <div class="bg-white rounded-xl p-6 shadow-sm">
     <div class="flex justify-between items-center mb-4">
@@ -268,7 +297,7 @@
             @if($notif->body)
             <div class="text-xs mt-0.5" style="color:#6b6b6b">{{ Str::limit($notif->body, 80) }}</div>
             @endif
-            <div class="text-xs mt-1" style="color:#9b9b9b">{{ $notif->created_at->diffForHumans() }}</div>
+            <div class="text-xs mt-1" style="color:#9b9b9b">{{ $notif->created_at?->diffForHumans() ?? '—' }}</div>
         </div>
         @php
             $sourceColors = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#534ab7'];

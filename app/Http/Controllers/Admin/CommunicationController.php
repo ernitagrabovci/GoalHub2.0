@@ -40,27 +40,47 @@ class CommunicationController extends Controller
 
     public function sendNotification(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'title'       => 'required|string|max:200',
             'body'        => 'nullable|string|max:1000',
-            'target_type' => 'required|in:all,team,role,trainers,parents,players',
-            'team_id'     => 'nullable|exists:teams,id',
+            'target_type' => 'required|in:all,filtered',
+            'team_ids'    => 'nullable|array',
+            'team_ids.*'  => 'exists:teams,id',
+            'roles'       => 'nullable|array',
+            'roles.*'     => 'in:player,trainer,parent',
         ]);
 
-        $users = match($validated['target_type']) {
-            'all'      => User::where('id', '!=', auth()->id())->get(),
-            'team'     => User::whereHas('player', fn($q) => $q->where('team_id', $validated['team_id']))->get(),
-            'trainers' => User::where('role', 'trainer')->get(),
-            'parents'  => User::where('role', 'parent')->get(),
-            'players'  => User::where('role', 'player')->get(),
-            'role'     => User::where('role', $request->role ?? 'player')->get(),
-            default    => collect(),
-        };
+        if ($request->target_type === 'all') {
+            $users = User::where('id', '!=', auth()->id())->get();
+        } else {
+            $teamIds = $request->team_ids ?? [];
+            $roles   = $request->roles   ?? [];
+            $users   = collect();
+
+            if (in_array('player', $roles)) {
+                $playerUserIds = \App\Models\Player::whereIn('team_id', $teamIds)->pluck('user_id');
+                $users = $users->merge(User::whereIn('id', $playerUserIds)->get());
+            }
+
+            if (in_array('trainer', $roles)) {
+                $trainerIds = Team::whereIn('id', $teamIds)->pluck('trainer_id')->filter();
+                $assistantIds = Team::whereIn('id', $teamIds)->pluck('assistant_trainer_id')->filter();
+                $users = $users->merge(User::whereIn('id', $trainerIds->merge($assistantIds))->get());
+            }
+
+            if (in_array('parent', $roles)) {
+                $playerIds     = \App\Models\Player::whereIn('team_id', $teamIds)->pluck('id');
+                $parentUserIds = DB::table('parent_player')->whereIn('player_id', $playerIds)->pluck('parent_id');
+                $users = $users->merge(User::whereIn('id', $parentUserIds)->get());
+            }
+
+            $users = $users->unique('id')->values();
+        }
 
         foreach ($users as $user) {
             $this->notificationService->send(
                 'admin_notification', 'admin',
-                $validated['title'], $user->id, $validated['body'] ?? null
+                $request->title, $user->id, $request->body ?? null
             );
         }
 
@@ -111,7 +131,9 @@ class CommunicationController extends Controller
             }
         }
 
-        $users = User::where('id', '!=', $me)->orderBy('name')->get();
+        $users = User::where('id', '!=', $me)
+            ->whereIn('role', ['administrator', 'trainer', 'assistant_trainer'])
+            ->orderBy('name')->get();
 
         return view('admin.communication.messages', compact('conversations', 'activeUser', 'thread', 'users'));
     }
@@ -122,6 +144,11 @@ class CommunicationController extends Controller
             'receiver_id' => 'required|exists:users,id',
             'body'        => 'required|string|max:2000',
         ]);
+
+        abort_if(
+            !in_array(optional(\App\Models\User::find($request->receiver_id))->role, ['administrator','trainer','assistant_trainer']),
+            403, 'Admini mund të dërgojë mesazhe vetëm tek trajnerët dhe administratorët.'
+        );
 
         Message::create([
             'sender_id'   => auth()->id(),

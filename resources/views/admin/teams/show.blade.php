@@ -32,6 +32,8 @@
 
 @php $color = $team->color_hex ?: '#1a9e5c'; @endphp
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+
 {{-- Team selector tabs --}}
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
     @foreach($allTeams as $t)
@@ -118,7 +120,6 @@
     <div class="card">
         <div class="card-head">
             <span class="card-title">Lojtarët ({{ $team->players->count() }})</span>
-            <a href="{{ route('admin.players.create') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">+ Shto lojtar</a>
         </div>
         <div style="overflow-x:auto;">
             <table class="tbl">

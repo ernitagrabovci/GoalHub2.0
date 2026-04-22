@@ -14,11 +14,11 @@
         <div class="text-2xl font-bold" style="color:#534ab7;">{{ $children->count() }}</div>
         <div class="text-gray-500 text-xs mt-1">Fëmijë të regjistruar</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['unpaidFees'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
-        <div class="text-2xl font-bold" style="color:{{ $stats['unpaidFees'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
-            {{ $stats['unpaidFees'] }}
+    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['overdueFees'] > 0 ? '#e24b4a' : ($stats['unpaidFees'] > 0 ? '#f5a623' : '#1a9e5c') }};">
+        <div class="text-2xl font-bold" style="color:{{ $stats['overdueFees'] > 0 ? '#e24b4a' : ($stats['unpaidFees'] > 0 ? '#f5a623' : '#1a9e5c') }};">
+            {{ $stats['overdueFees'] > 0 ? $stats['overdueFees'] : $stats['unpaidFees'] }}
         </div>
-        <div class="text-gray-500 text-xs mt-1">Kuota pa paguar</div>
+        <div class="text-gray-500 text-xs mt-1">{{ $stats['overdueFees'] > 0 ? 'Kuota të skaduara' : 'Kuota pa paguar' }}</div>
     </div>
     <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
         <div class="text-2xl font-bold" style="color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
@@ -57,10 +57,20 @@
                       style="background:{{ $hcolor }};">{{ $hlabel }}</span>
             </div>
 
-            @if($child->fees->count())
-            <div class="p-3 rounded-lg mb-3" style="background:#fde8e8;">
+            @php
+                $childOverdue = $child->fees->where('status', 'overdue')->count();
+                $childUnpaid  = $child->fees->where('status', 'unpaid')->count();
+            @endphp
+            @if($childOverdue > 0)
+            <div class="p-3 rounded-lg mb-3" style="background:#fff0f0;border:1px solid #f5c0c0;">
                 <div class="text-xs font-semibold" style="color:#e24b4a;">
-                    ⚠ {{ $child->fees->count() }} kuotë pa paguar
+                    ⚠ {{ $childOverdue }} kuotë e skaduar — kontaktoni klubin
+                </div>
+            </div>
+            @elseif($childUnpaid > 0)
+            <div class="p-3 rounded-lg mb-3" style="background:#fff8e6;border:1px solid #f5d88a;">
+                <div class="text-xs font-semibold" style="color:#c27a00;">
+                    {{ $childUnpaid }} kuotë pa paguar
                 </div>
             </div>
             @endif

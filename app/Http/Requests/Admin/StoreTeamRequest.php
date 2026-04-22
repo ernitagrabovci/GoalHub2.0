@@ -13,7 +13,8 @@ class StoreTeamRequest extends FormRequest
         return [
             'name'       => ['required', 'string', 'max:100'],
             'color_hex'  => ['required', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'trainer_id' => ['nullable', 'exists:users,id'],
+            'trainer_id'           => ['nullable', 'exists:users,id'],
+            'assistant_trainer_id' => ['nullable', 'exists:users,id'],
             'season'     => ['required', 'string', 'max:20'],
         ];
     }

@@ -19,9 +19,10 @@ class ClubController extends Controller
 
     public function sezoni()
     {
-        $club    = Club::with(['seasons' => fn($q) => $q->orderByDesc('start_date')])->first();
-        $season  = $club?->seasons()->where('is_active', true)->first();
-        return view('admin.club.sezoni', compact('club', 'season'));
+        $club                 = Club::with(['seasons' => fn($q) => $q->orderByDesc('start_date')])->first();
+        $season               = $club?->seasons()->where('is_active', true)->first();
+        $availableCompetitions = \App\Models\Competition::where('is_active', true)->orderBy('name')->get();
+        return view('admin.club.sezoni', compact('club', 'season', 'availableCompetitions'));
     }
 
     public function fushat()

@@ -1,58 +1,115 @@
 @extends('layouts.player')
 @section('title', 'Kanali i ekipit')
-
 @section('content')
-<div class="mb-6 flex items-center justify-between">
+
+@php
+$roleColor = fn($role) => match($role) {
+    'administrator'     => '#1a9e5c',
+    'trainer'           => '#185fa5',
+    'assistant_trainer' => '#534ab7',
+    'technical_staff'   => '#c97d0a',
+    default             => '#f5a623',
+};
+$roleLabel = fn($role) => match($role) {
+    'administrator'     => 'Admin',
+    'trainer'           => 'Trajner',
+    'assistant_trainer' => 'Asistent',
+    'technical_staff'   => 'Staf',
+    default             => 'Lojtar',
+};
+@endphp
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Kanali i ekipit</h1>
-        <p class="text-gray-500 text-sm mt-1">{{ $team?->name ?? 'Nuk je i caktuar në asnjë ekip' }}</p>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kanali i ekipit</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $team?->name ?? 'Nuk je i caktuar në asnjë ekip' }}</div>
     </div>
-    <a href="{{ route('player.communication.index') }}"
-       class="text-sm px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">← Mesazhet</a>
 </div>
 
 @if(!$team)
-<div class="bg-white rounded-xl p-8 text-center text-gray-400">
+<div class="card" style="padding:48px;text-align:center;color:#9a9a9a;font-size:13px;">
     Nuk je i caktuar në asnjë ekip ende.
 </div>
 @else
-<div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="min-height:400px;">
-    <div class="p-4 border-b flex items-center gap-3" style="background:#f8fffe;">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold"
-             style="background:{{ $team->color_hex ?? '#1a9e5c' }};">
+<div style="display:flex;flex-direction:column;gap:10px;height:calc(100vh - 160px);">
+
+    {{-- Header ekipit --}}
+    <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div style="width:36px;height:36px;border-radius:8px;background:{{ $team->color_hex ?? '#1a9e5c' }}22;border:1px solid {{ $team->color_hex ?? '#1a9e5c' }}44;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ $team->color_hex ?? '#1a9e5c' }};">
             {{ strtoupper(substr($team->name, 0, 2)) }}
         </div>
-        <span class="font-semibold text-sm" style="color:#1a1a1a;">{{ $team->name }}</span>
-        <span class="text-xs text-gray-400 ml-auto">{{ $posts->count() }} mesazhe</span>
+        <div style="flex:1;">
+            <div style="font-size:13px;font-weight:600;color:#1a1a1a;">{{ $team->name }}</div>
+            <div style="font-size:10px;color:#9a9a9a;">{{ $posts->count() }} mesazhe në kanal</div>
+        </div>
     </div>
 
-    <div class="flex-1 p-4 space-y-3 overflow-y-auto">
+    {{-- Thread --}}
+    <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;" id="channel-thread">
         @forelse($posts as $post)
-        <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                 style="background:{{ $post->sender?->role === 'administrator' ? '#1a9e5c' : '#185fa5' }};">
+        @php
+            $isMe   = $post->sender_id === auth()->id();
+            $role   = $post->sender?->role ?? 'player';
+            $color  = $roleColor($role);
+            $label  = $roleLabel($role);
+        @endphp
+
+        @if($isMe)
+        {{-- Mesazhi im -- djathtas --}}
+        <div style="display:flex;justify-content:flex-end;gap:8px;align-items:flex-end;">
+            <div style="max-width:68%;">
+                <div style="font-size:10px;color:#9a9a9a;text-align:right;margin-bottom:3px;">
+                    {{ $post->created_at->format('d/m H:i') }}
+                </div>
+                <div style="padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:12px;line-height:1.5;background:#f5a623;color:#fff;">
+                    {{ $post->body }}
+                </div>
+            </div>
+            <div style="width:30px;height:30px;border-radius:50%;background:#f5a62322;border:1px solid #f5a62344;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#f5a623;flex-shrink:0;">
                 {{ strtoupper(substr($post->sender?->name ?? '?', 0, 2)) }}
             </div>
-            <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs font-semibold" style="color:#1a1a1a;">
-                        {{ $post->sender?->name ?? 'I panjohur' }}
-                    </span>
-                    <span class="text-xs px-1.5 py-0.5 rounded text-white"
-                          style="background:{{ $post->sender?->role === 'administrator' ? '#1a9e5c' : '#185fa5' }}; font-size:10px;">
-                        {{ $post->sender?->role === 'administrator' ? 'Admin' : 'Trajner' }}
-                    </span>
-                    <span class="text-xs text-gray-400">{{ $post->created_at->format('d/m H:i') }}</span>
+        </div>
+        @else
+        {{-- Mesazhi i tjetrit -- majtas --}}
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:30px;height:30px;border-radius:50%;background:{{ $color }}22;border:1px solid {{ $color }}44;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:{{ $color }};flex-shrink:0;">
+                {{ strtoupper(substr($post->sender?->name ?? '?', 0, 2)) }}
+            </div>
+            <div style="max-width:68%;">
+                <div style="font-size:10px;color:#9a9a9a;margin-bottom:3px;display:flex;align-items:center;gap:5px;">
+                    <span style="font-weight:600;color:#1a1a1a;">{{ $post->sender?->name ?? 'I panjohur' }}</span>
+                    <span style="background:{{ $color }}22;color:{{ $color }};padding:1px 5px;border-radius:4px;font-size:9px;font-weight:600;">{{ $label }}</span>
+                    <span>{{ $post->created_at->format('d/m H:i') }}</span>
                 </div>
-                <div class="text-sm text-gray-700 bg-gray-50 rounded-xl px-4 py-2 inline-block">
+                <div style="padding:9px 13px;border-radius:14px 14px 14px 4px;font-size:12px;line-height:1.5;background:#f0f0f0;color:#1a1a1a;">
                     {{ $post->body }}
                 </div>
             </div>
         </div>
+        @endif
+
         @empty
-        <div class="text-center text-gray-400 text-sm py-12">Asnjë mesazh në kanal akoma.</div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
+            <div style="font-size:28px;">📢</div>
+            <div style="font-size:12px;">Asnjë mesazh në kanal akoma.</div>
+        </div>
         @endforelse
     </div>
+
+    {{-- Forma e dërgimit --}}
+    <form method="POST" action="{{ route('player.communication.channel.send') }}"
+          class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+        @csrf
+        <input type="text" name="body" required placeholder="Shkruaj në kanal..." class="input" style="flex:1;">
+        <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">Dërgo</button>
+    </form>
+
 </div>
 @endif
+
+<script>
+var thread = document.getElementById('channel-thread');
+if (thread) thread.scrollTop = thread.scrollHeight;
+</script>
+
 @endsection

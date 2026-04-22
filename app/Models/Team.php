@@ -9,7 +9,7 @@ class Team extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['club_id', 'name', 'color_hex', 'trainer_id', 'season'];
+    protected $fillable = ['club_id', 'name', 'color_hex', 'trainer_id', 'assistant_trainer_id', 'season'];
 
     public function club()
     {
@@ -19,6 +19,11 @@ class Team extends Model
     public function trainer()
     {
         return $this->belongsTo(User::class, 'trainer_id');
+    }
+
+    public function assistantTrainer()
+    {
+        return $this->belongsTo(User::class, 'assistant_trainer_id');
     }
 
     public function players()

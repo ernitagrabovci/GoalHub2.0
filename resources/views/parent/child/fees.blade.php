@@ -27,18 +27,16 @@
                 @foreach($fees as $fee)
                 @php
                     $statusColor = match($fee->status) {
-                        'paid'     => '#1a9e5c',
-                        'unpaid'   => '#e24b4a',
-                        'delayed'  => '#f5a623',
-                        'critical' => '#e24b4a',
-                        default    => '#6b6b6b',
+                        'paid'    => '#1a9e5c',
+                        'unpaid'  => '#f5a623',
+                        'overdue' => '#e24b4a',
+                        default   => '#6b6b6b',
                     };
                     $statusLabel = match($fee->status) {
-                        'paid'     => 'Paguar',
-                        'unpaid'   => 'Pa paguar',
-                        'delayed'  => 'Vonuar',
-                        'critical' => 'Kritike',
-                        default    => $fee->status,
+                        'paid'    => 'Paguar',
+                        'unpaid'  => 'Pa paguar',
+                        'overdue' => 'Skaduar',
+                        default   => $fee->status,
                     };
                 @endphp
                 <tr class="border-t hover:bg-gray-50">

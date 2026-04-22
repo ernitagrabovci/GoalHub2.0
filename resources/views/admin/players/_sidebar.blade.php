@@ -26,14 +26,7 @@
     <svg viewBox="0 0 13 13" fill="none"><path d="M2 11V7M5 11V4M8 11V6M11 11V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
     Statistikat
 </a>
-<a href="{{ route('admin.players.medical') }}"
-   class="sitem {{ request()->routeIs('admin.players.medical') ? 'act' : '' }}">
-    <svg viewBox="0 0 13 13" fill="none"><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4.5v4M4.5 6.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Kartela mjekësore
-    @if(($stats['injured'] ?? 0) > 0)
-    <span class="sbadge">{{ $stats['injured'] }}</span>
-    @endif
-</a>
+
 <a href="{{ route('admin.players.ratings') }}"
    class="sitem {{ request()->routeIs('admin.players.ratings') ? 'act' : '' }}">
     <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5l1.3 2.8 3 .4-2.2 2.1.5 3-2.6-1.4L3.9 9.8l.5-3L2.2 4.7l3-.4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>

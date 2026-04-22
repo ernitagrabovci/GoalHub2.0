@@ -12,50 +12,87 @@ use App\Models\User;
 
 class CommunicationController extends Controller
 {
-    /** Allowed roles to message */
-    private const ALLOWED_ROLES = ['administrator', 'trainer'];
+    private function allowedContactIds(): array
+    {
+        $player = auth()->user()->player;
+        $team   = $player ? Team::find($player->team_id) : null;
+
+        $ids = User::where('role', 'administrator')->where('is_active', true)->pluck('id')->toArray();
+
+        if ($team) {
+            if ($team->trainer_id)           $ids[] = $team->trainer_id;
+            if ($team->assistant_trainer_id) $ids[] = $team->assistant_trainer_id;
+            // Stafi teknik i lidhur me ekipin e lojtarit
+            $techIds = User::where('role', 'technical_staff')
+                ->where('team_id', $team->id)
+                ->where('is_active', true)
+                ->pluck('id')->toArray();
+            $ids = array_merge($ids, $techIds);
+        }
+
+        return array_unique($ids);
+    }
 
     public function index()
     {
-        $userId = auth()->id();
-
-        $contacts = User::whereIn('role', self::ALLOWED_ROLES)
-            ->where('is_active', true)
-            ->get()
-            ->map(function ($contact) use ($userId) {
-                $contact->unread = Message::where('sender_id', $contact->id)
-                    ->where('receiver_id', $userId)
-                    ->where('is_read', false)
-                    ->count();
-                $contact->last_message = Message::where(function ($q) use ($userId, $contact) {
-                    $q->where('sender_id', $userId)->where('receiver_id', $contact->id);
-                })->orWhere(function ($q) use ($userId, $contact) {
-                    $q->where('sender_id', $contact->id)->where('receiver_id', $userId);
-                })->latest()->first();
-                return $contact;
-            });
-
-        return view('player.communication.index', compact('contacts'));
+        $contacts = $this->buildContacts();
+        $messages = collect();
+        return view('player.communication.index', compact('contacts', 'messages'));
     }
 
     public function show(User $contact)
     {
-        abort_unless(in_array($contact->role, self::ALLOWED_ROLES), 403);
+        abort_unless(in_array($contact->id, $this->allowedContactIds()), 403);
 
-        $userId = auth()->id();
+        $me = auth()->id();
 
-        Message::where('sender_id', $contact->id)
-            ->where('receiver_id', $userId)
+        Message::where('sender_id', $contact->id)->where('receiver_id', $me)
             ->where('is_read', false)
             ->update(['is_read' => true, 'read_at' => now()]);
 
-        $messages = Message::where(function ($q) use ($userId, $contact) {
-            $q->where('sender_id', $userId)->where('receiver_id', $contact->id);
-        })->orWhere(function ($q) use ($userId, $contact) {
-            $q->where('sender_id', $contact->id)->where('receiver_id', $userId);
-        })->orderBy('created_at')->get();
+        $messages = Message::whereNull('team_id')
+            ->where(fn($q) => $q
+                ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $contact->id))
+                ->orWhere(fn($q2) => $q2->where('sender_id', $contact->id)->where('receiver_id', $me))
+            )->orderBy('created_at')->get();
 
-        return view('player.communication.show', compact('contact', 'messages'));
+        $contacts = $this->buildContacts();
+
+        return view('player.communication.index', compact('contacts', 'messages', 'contact'));
+    }
+
+    private function buildContacts(): \Illuminate\Support\Collection
+    {
+        $me         = auth()->id();
+        $allowedIds = $this->allowedContactIds();
+        $player     = auth()->user()->player;
+        $team       = $player ? Team::find($player->team_id) : null;
+
+        $roleOrder = ['administrator' => 0, 'trainer' => 1, 'assistant_trainer' => 2, 'technical_staff' => 3];
+
+        return User::whereIn('id', $allowedIds)->where('is_active', true)->get()
+            ->map(function ($contact) use ($me, $team) {
+                $contact->unread_count = Message::where('sender_id', $contact->id)
+                    ->where('receiver_id', $me)->where('is_read', false)->count();
+                $contact->last_message = Message::whereNull('team_id')
+                    ->where(fn($q) => $q
+                        ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $contact->id))
+                        ->orWhere(fn($q2) => $q2->where('sender_id', $contact->id)->where('receiver_id', $me))
+                    )->latest()->first();
+                $contact->badge = null;
+                if ($team) {
+                    if ($contact->id === $team->trainer_id)           $contact->badge = 'Trajneri im';
+                    if ($contact->id === $team->assistant_trainer_id) $contact->badge = 'Asistenti im';
+                    if ($contact->role === 'technical_staff')         $contact->badge = 'Stafi teknik';
+                }
+                return $contact;
+            })
+            ->sort(function ($a, $b) use ($roleOrder) {
+                $ra = $roleOrder[$a->role] ?? 99;
+                $rb = $roleOrder[$b->role] ?? 99;
+                return $ra !== $rb ? $ra - $rb : strcmp($a->name, $b->name);
+            })
+            ->values();
     }
 
     public function channel()
@@ -66,18 +103,32 @@ class CommunicationController extends Controller
             ? Message::with('sender')->where('team_id', $team->id)->orderBy('created_at')->get()
             : collect();
 
-        // Shëno njoftimet e kanalit si të lexuara
         Notification::where('user_id', auth()->id())
-            ->where('type', 'team_channel')
-            ->where('is_read', false)
+            ->where('type', 'team_channel')->where('is_read', false)
             ->update(['is_read' => true, 'read_at' => now()]);
 
         return view('player.communication.channel', compact('team', 'posts'));
     }
 
+    public function sendToChannel(\Illuminate\Http\Request $request)
+    {
+        $player = auth()->user()->player;
+        abort_unless($player && $player->team_id, 403);
+
+        $request->validate(['body' => 'required|string|max:2000']);
+
+        Message::create([
+            'sender_id' => auth()->id(),
+            'team_id'   => $player->team_id,
+            'body'      => $request->body,
+        ]);
+
+        return back();
+    }
+
     public function send(SendMessageRequest $request, User $contact)
     {
-        abort_unless(in_array($contact->role, self::ALLOWED_ROLES), 403);
+        abort_unless(in_array($contact->id, $this->allowedContactIds()), 403);
 
         Message::create([
             'sender_id'   => auth()->id(),
@@ -124,6 +175,22 @@ class CommunicationController extends Controller
             ->get();
 
         return view('player.communication.group', compact('group', 'messages', 'groups'));
+    }
+
+    public function notifications()
+    {
+        $notifications = Notification::where('user_id', auth()->id())
+            ->whereNotIn('type', ['team_channel'])
+            ->latest('created_at')
+            ->paginate(20);
+
+        // Mark all as read
+        Notification::where('user_id', auth()->id())
+            ->where('is_read', false)
+            ->whereNotIn('type', ['team_channel'])
+            ->update(['is_read' => true, 'read_at' => now()]);
+
+        return view('player.communication.notifications', compact('notifications'));
     }
 
     public function sendToGroup(MessageGroup $group, \Illuminate\Http\Request $request)

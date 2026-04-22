@@ -28,12 +28,12 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Krijo ekip të ri</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Shto kategori të re</div>
     </div>
-    <a href="{{ route('admin.teams.index') }}" class="btn-o">← Kthehu</a>
 </div>
 
 @if($errors->any())
@@ -62,14 +62,25 @@
                            class="input" placeholder="2024/2025" style="width:100%;">
                 </div>
             </div>
-            <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Trajneri kryesor</label>
-                <select name="trainer_id" class="select" style="width:100%;">
-                    <option value="">— Pa trajner —</option>
-                    @foreach($trainers as $t)
-                    <option value="{{ $t->id }}" {{ old('trainer_id')==$t->id ? 'selected':'' }}>{{ $t->name }}</option>
-                    @endforeach
-                </select>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Trajneri kryesor</label>
+                    <select name="trainer_id" class="select" style="width:100%;">
+                        <option value="">— Pa trajner —</option>
+                        @foreach($trainers as $t)
+                        <option value="{{ $t->id }}" {{ old('trainer_id')==$t->id ? 'selected':'' }}>{{ $t->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Asistent trajneri</label>
+                    <select name="assistant_trainer_id" class="select" style="width:100%;">
+                        <option value="">— Pa asistent —</option>
+                        @foreach($assistantTrainers as $a)
+                        <option value="{{ $a->id }}" {{ old('assistant_trainer_id')==$a->id ? 'selected':'' }}>{{ $a->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
             <div>
                 <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Ngjyra e ekipit</label>

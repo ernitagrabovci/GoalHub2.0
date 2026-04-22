@@ -11,6 +11,7 @@ class RegisterPaymentRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'paid_at'              => ['required', 'date', 'before_or_equal:today'],
             'method'               => ['required', 'in:cash,bank_transfer,card'],
             'invoice_number'       => ['nullable', 'string', 'max:50'],
             'transaction_number'   => ['nullable', 'string', 'max:100'],

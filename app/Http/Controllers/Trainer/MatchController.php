@@ -13,7 +13,7 @@ class MatchController extends Controller
     private function trainerTeam(): Team
     {
         $user = auth()->user();
-        if ($user->role === 'assistant_trainer') {
+        if (in_array($user->role, ['assistant_trainer', 'technical_staff'])) {
             return Team::findOrFail($user->team_id);
         }
         return Team::where('trainer_id', $user->id)->firstOrFail();
@@ -57,7 +57,7 @@ class MatchController extends Controller
 
     public function saveStats(Request $request, GameMatch $match)
     {
-        abort_if(auth()->user()->role === 'assistant_trainer', 403);
+        abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403);
         $this->authorizeTeam($match->team_id);
         foreach ($request->stats ?? [] as $playerId => $data) {
             MatchPlayerStat::updateOrCreate(

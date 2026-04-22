@@ -33,6 +33,7 @@ $roleLabels = [
     'administrator'    => 'Administrator',
     'trainer'          => 'Trajner kryesor',
     'assistant_trainer'=> 'Asistent Trajner',
+    'technical_staff'  => 'Staf Teknik',
     'player'           => 'Lojtar',
     'parent'           => 'Prind / Kujdestar',
     'financier'        => 'Financier',
@@ -41,6 +42,7 @@ $rolePills = [
     'administrator'    => 'pill-g',
     'trainer'          => 'pill-g',
     'assistant_trainer'=> 'pill-g',
+    'technical_staff'  => 'pill-y',
     'player'           => 'pill-y',
     'parent'           => 'pill-b',
     'financier'        => 'pill-b',
@@ -49,6 +51,7 @@ $roleAccess = [
     'administrator'    => 'Akses i plotë — të gjithë modulet',
     'trainer'          => 'Ekipi, stërvitjet, lojtarët, statistikat',
     'assistant_trainer'=> 'Lexim i moduleve të trajnerit, mesazhe dhe kanal — pa shkrim',
+    'technical_staff'  => 'Lojtarët, stërvitjet, ndeshjet, mjekësia — vetëm lexim, mesazhe me lojtarë',
     'player'           => 'Profili personal, orari, mesazhet',
     'parent'           => 'Fëmija, orari, pagesat, komunikimet',
     'financier'        => 'Pagesat, faturat, raportet financiare',
@@ -56,6 +59,7 @@ $roleAccess = [
 @endphp
 
 {{-- Page header --}}
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Menaxhimi i roleve</div>

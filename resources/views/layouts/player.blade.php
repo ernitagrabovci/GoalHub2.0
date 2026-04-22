@@ -102,7 +102,10 @@
         .acc-sub:hover{background:var(--gray-50);color:var(--gray-700);}
         .acc-sub.act{background:var(--gray-900);color:#fff;font-weight:600;}
         .sbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
+        .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
+        .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
     </style>
+@stack('styles')
 </head>
 <body>
 
@@ -113,12 +116,15 @@ $mod = match(true) {
     request()->routeIs('player.trainings.*')      => 'stervitjet',
     request()->routeIs('player.matches.*')        => 'ndeshjet',
     request()->routeIs('player.academy.*')        => 'akademia',
-    request()->routeIs('player.communication.*')  => 'komunikimet',
-    request()->routeIs('player.groups.*')         => 'komunikimet',
+    request()->routeIs('player.tactical.*')       => 'akademia',
+    request()->routeIs('player.communication.*')   => 'komunikimet',
+    request()->routeIs('player.groups.*')          => 'komunikimet',
     request()->routeIs('player.settings*')        => 'cilesimet',
     default                                       => 'dashboard',
 };
-$club = \App\Models\Club::first();
+$club            = \App\Models\Club::first();
+$unreadNotif     = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->whereNotIn('type', ['team_channel'])->count();
+$recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->whereNotIn('type', ['team_channel'])->latest('created_at')->limit(6)->get();
 @endphp
 
 <nav class="topnav">
@@ -136,6 +142,50 @@ $club = \App\Models\Club::first();
     <a href="{{ route('player.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
     <div class="nav-right">
+        {{-- Bell --}}
+        <div style="position:relative;" x-data="{ open: false }" @click.outside="open = false">
+            <button @click="open = !open"
+                    style="position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--gray-200);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .14s;"
+                    :style="open ? 'background:var(--gray-100);' : ''"
+                    title="Njoftimet">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2a4.5 4.5 0 00-4.5 4.5c0 2-.8 3-1.5 3.5h12c-.7-.5-1.5-1.5-1.5-3.5A4.5 4.5 0 008 2z" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M6.5 10.5a1.5 1.5 0 003 0" stroke="#6b7280" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                @if($unreadNotif > 0)
+                <span style="position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#e24b4a;border:1.5px solid #fff;"></span>
+                @endif
+            </button>
+
+            {{-- Dropdown --}}
+            <div x-show="open" x-transition
+                 style="position:absolute;right:0;top:42px;width:300px;background:#fff;border:1px solid var(--gray-200);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:999;overflow:hidden;">
+                <div style="padding:10px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Njoftimet</span>
+                    @if($unreadNotif > 0)
+                    <form method="POST" action="{{ route('player.notifications.read') }}" style="display:inline;">
+                        @csrf
+                        <button type="submit" style="font-size:10px;color:#185fa5;background:none;border:none;cursor:pointer;padding:0;">Shëno të gjitha si lexuar</button>
+                    </form>
+                    @endif
+                </div>
+                @forelse($recentNotifsList as $notif)
+                <div style="padding:10px 14px;border-bottom:1px solid #f5f5f5;display:flex;gap:9px;align-items:flex-start;background:{{ $notif->is_read ? '#fff' : '#f8fff9' }};">
+                    <span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;background:{{ $notif->is_read ? '#d0d0d0' : '#1a9e5c' }};"></span>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:11.5px;font-weight:{{ $notif->is_read ? '400' : '500' }};color:#1a1a1a;line-height:1.4;">{{ $notif->title }}</div>
+                        @if($notif->body)
+                        <div style="font-size:10.5px;color:#6b6b6b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ $notif->body }}</div>
+                        @endif
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ $notif->created_at?->diffForHumans() ?? '—' }}</div>
+                    </div>
+                </div>
+                @empty
+                <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">Nuk ka njoftime.</div>
+                @endforelse
+            </div>
+        </div>
+
         <a href="{{ route('player.settings') }}" class="av-nav">
             {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
         </a>
@@ -196,6 +246,7 @@ $club = \App\Models\Club::first();
     </button>
     <div class="acc-body {{ $mod==='akademia' ? 'open' : '' }}" id="acc-akademia">
         <a href="{{ route('player.academy.index') }}" class="acc-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">Materialet</a>
+        <a href="{{ route('player.tactical.index') }}" class="acc-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">⚽ Tavola Taktike</a>
     </div>
 
     {{-- Komunikimet --}}
@@ -206,6 +257,10 @@ $club = \App\Models\Club::first();
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
+        <a href="{{ route('player.communication.notifications') }}" class="acc-sub {{ request()->routeIs('player.communication.notifications') ? 'act':'' }}">
+            Njoftimet
+            @if($unreadNotif > 0)<span class="sbadge">{{ $unreadNotif }}</span>@endif
+        </a>
         <a href="{{ route('player.communication.index') }}" class="acc-sub {{ request()->routeIs('player.communication.index','player.communication.show') ? 'act':'' }}">
             Mesazhet
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
@@ -287,5 +342,6 @@ document.querySelectorAll('.acc-head[data-key]').forEach(btn => {
     });
 });
 </script>
+@stack('scripts')
 </body>
 </html>

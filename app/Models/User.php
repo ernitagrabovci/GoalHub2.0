@@ -32,6 +32,16 @@ class User extends Authenticatable
         return $this->hasOne(Player::class);
     }
 
+    public function trainerTeam()
+    {
+        return $this->hasOne(Team::class, 'trainer_id');
+    }
+
+    public function assistantTeam()
+    {
+        return $this->hasOne(Team::class, 'assistant_trainer_id');
+    }
+
     public function children()
     {
         return $this->belongsToMany(Player::class, 'parent_player', 'parent_id', 'player_id');

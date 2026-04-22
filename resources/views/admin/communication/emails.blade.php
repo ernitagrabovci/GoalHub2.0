@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Emailet automatike</div>
@@ -80,7 +81,7 @@
                     <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">{{ $n->user?->name ?? '—' }}</div>
                 </div>
                 <span style="font-size:10px;color:{{ $srcColor }};background:{{ $srcColor }}18;padding:2px 7px;border-radius:20px;white-space:nowrap;">{{ $srcLabel }}</span>
-                <span style="font-size:10px;color:#9a9a9a;white-space:nowrap;">{{ $n->created_at->format('d/m H:i') }}</span>
+                <span style="font-size:10px;color:#9a9a9a;white-space:nowrap;">{{ $n->created_at?->format('d/m H:i') ?? '—' }}</span>
                 <span class="pill {{ $n->is_read ? 'pill-g' : 'pill-gr' }}" style="font-size:9px;">{{ $n->is_read ? 'Lexuar' : 'Palexuar' }}</span>
             </div>
             @empty

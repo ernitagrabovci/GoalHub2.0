@@ -8,6 +8,7 @@
 
 @section('content')
 
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Cilësimet e klubit</div>
@@ -147,6 +148,45 @@
                 <div style="margin-top:8px;">
                     <a href="{{ route('admin.club.edit') }}" class="btn-o" style="font-size:10px;padding:3px 9px;">Ndrysho rrjetet sociale</a>
                 </div>
+            </div>
+        </div>
+
+        {{-- Cilësimet e pagesave --}}
+        <div class="card">
+            <div class="card-head"><span class="card-title">Cilësimet e pagesave</span></div>
+            <div style="padding:14px;">
+                <form method="POST" action="{{ route('admin.settings.klubi.update') }}">
+                    @csrf @method('PUT')
+                    <div style="margin-bottom:12px;">
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">
+                            Dita e afatit të pagesës
+                        </label>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <input type="number" name="fee_due_day"
+                                   value="{{ old('fee_due_day', $club?->fee_due_day ?? 5) }}"
+                                   min="1" max="28" class="input" style="width:80px;">
+                            <span style="font-size:11px;color:#6b6b6b;">e çdo muaji (p.sh. <strong>5</strong> = deri më 5 të muajit)</span>
+                        </div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">
+                            Muaji i parë proporcional → afati = kjo ditë e muajit <strong>pasues</strong>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:4px;">
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">
+                            Periudha e tolerancës (ditë)
+                        </label>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <input type="number" name="fee_grace_days"
+                                   value="{{ old('fee_grace_days', $club?->fee_grace_days ?? 10) }}"
+                                   min="0" max="90" class="input" style="width:80px;">
+                            <span style="font-size:11px;color:#6b6b6b;">ditë pas afatit → statusi kalon në <strong>Skaduar</strong></span>
+                        </div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">
+                            0 = skadon menjëherë pas afatit · 30 = një muaj tolerancë
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="margin-top:12px;width:100%;">Ruaj cilësimet</button>
+                </form>
             </div>
         </div>
 

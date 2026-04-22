@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Trajner') — GoalHub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -133,7 +134,10 @@
         .acc-sub{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--radius-sm);font-size:12px;color:var(--gray-400);text-decoration:none;transition:all .12s;white-space:nowrap;}
         .acc-sub:hover{background:var(--gray-50);color:var(--gray-700);}
         .acc-sub.act{background:var(--gray-900);color:#fff;font-weight:600;}
+        .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
+        .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
     </style>
+@stack('styles')
 </head>
 <body>
 
@@ -145,6 +149,7 @@ $mod = match(true) {
     request()->routeIs('trainer.team.*')          => 'ekipi',
     request()->routeIs('trainer.medical.*')       => 'mjekesoria',
     request()->routeIs('trainer.academy.*')       => 'akademia',
+    request()->routeIs('trainer.tactical.*')      => 'akademia',
     request()->routeIs('trainer.communication.*') => 'komunikimet',
     request()->routeIs('trainer.groups.*')        => 'komunikimet',
     request()->routeIs('trainer.settings.*')      => 'cilesimet',
@@ -262,6 +267,7 @@ $club = \App\Models\Club::first();
         <a href="{{ route('trainer.academy.index') }}"    class="acc-sub {{ request()->routeIs('trainer.academy.index','trainer.academy.show','trainer.academy.create','trainer.academy.edit') ? 'act':'' }}">Libraria</a>
         <a href="{{ route('trainer.academy.videos') }}"   class="acc-sub {{ request()->routeIs('trainer.academy.videos') ? 'act':'' }}">Video strategjia</a>
         <a href="{{ route('trainer.academy.sessions') }}" class="acc-sub {{ request()->routeIs('trainer.academy.sessions') ? 'act':'' }}">Planet e sesioneve</a>
+        <a href="{{ route('trainer.tactical.index') }}"   class="acc-sub {{ request()->routeIs('trainer.tactical.*') ? 'act':'' }}">⚽ Tavola Taktike</a>
     </div>
 
     {{-- Komunikimet --}}

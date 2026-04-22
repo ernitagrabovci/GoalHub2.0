@@ -79,16 +79,18 @@ class SettingsController extends Controller
     public function updateClub(Request $request)
     {
         $request->validate([
-            'name'         => 'required|string|max:255',
-            'email'        => 'nullable|email|max:255',
-            'phone'        => 'nullable|string|max:50',
-            'address'      => 'nullable|string|max:255',
-            'founded_year' => 'nullable|integer|min:1800|max:' . date('Y'),
+            'name'           => 'required|string|max:255',
+            'email'          => 'nullable|email|max:255',
+            'phone'          => 'nullable|string|max:50',
+            'address'        => 'nullable|string|max:255',
+            'founded_year'   => 'nullable|integer|min:1800|max:' . date('Y'),
+            'fee_due_day'    => 'nullable|integer|min:1|max:28',
+            'fee_grace_days' => 'nullable|integer|min:0|max:90',
         ]);
 
         $club = Club::first();
         if ($club) {
-            $club->update($request->only('name', 'email', 'phone', 'address', 'founded_year'));
+            $club->update($request->only('name', 'email', 'phone', 'address', 'founded_year', 'fee_due_day', 'fee_grace_days'));
         }
 
         return back()->with('success', 'Cilësimet e klubit u ruajtën me sukses!');

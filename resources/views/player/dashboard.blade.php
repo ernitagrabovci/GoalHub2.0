@@ -60,19 +60,33 @@
 
     {{-- Fee alert --}}
     <div class="bg-white rounded-xl p-6 shadow-sm">
-        <h2 class="font-semibold text-gray-700 mb-4">💳 Kuota anëtarësie</h2>
-        @if($stats['unpaidFees'] > 0)
-            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#fde8e8;">
-                <span class="text-2xl">⚠️</span>
+        <h2 class="font-semibold mb-4" style="color:#1a1a1a;">Kuota anëtarësie</h2>
+        @if($stats['overdueFees'] > 0)
+            <div class="flex items-center gap-3 p-4 rounded-lg mb-2" style="background:#fff0f0;border:1px solid #f5c0c0;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#e24b4a;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 5v4M8 11h.01" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6.5" stroke="#fff" stroke-width="1.5"/></svg>
+                </div>
                 <div>
-                    <div class="font-semibold" style="color:#e24b4a;">{{ $stats['unpaidFees'] }} kuotë pa paguar</div>
-                    <a href="{{ route('player.profile') }}" class="text-sm underline" style="color:#e24b4a;">Shiko detajet</a>
+                    <div class="font-semibold text-sm" style="color:#e24b4a;">{{ $stats['overdueFees'] }} kuotë e skaduar</div>
+                    <div class="text-xs" style="color:#9a9a9a;">Kontaktoni zyrën e klubit sa më shpejt</div>
+                </div>
+            </div>
+        @elseif($stats['unpaidFees'] > 0)
+            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#fff8e6;border:1px solid #f5d88a;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#f5a623;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 5v4M8 11h.01" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6.5" stroke="#fff" stroke-width="1.5"/></svg>
+                </div>
+                <div>
+                    <div class="font-semibold text-sm" style="color:#c27a00;">{{ $stats['unpaidFees'] }} kuotë pa paguar</div>
+                    <div class="text-xs" style="color:#9a9a9a;">Brenda afatit — kryejeni pagesën në kohë</div>
                 </div>
             </div>
         @else
-            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#e8f7f0;">
-                <span class="text-2xl">✅</span>
-                <div class="font-semibold" style="color:#1a9e5c;">Të gjitha kuotat janë të paguara</div>
+            <div class="flex items-center gap-3 p-4 rounded-lg" style="background:#e8f7f0;border:1px solid #a8dfc4;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#1a9e5c;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="font-semibold text-sm" style="color:#0d5c36;">Të gjitha kuotat janë të paguara</div>
             </div>
         @endif
     </div>

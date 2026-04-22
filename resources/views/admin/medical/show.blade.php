@@ -3,8 +3,8 @@
 @section('module-label', 'Mjeku')
 
 @section('content')
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-    <a href="{{ route('admin.medical.index') }}" style="font-size:12px;color:#1a9e5c;">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<div style="margin-bottom:16px;">
     <div style="font-size:17px;font-weight:600;color:#1a1a1a;">
         {{ $injury->player->user->name }} — {{ $injury->injury_type }}
     </div>
@@ -24,7 +24,7 @@
         <span class="pill" style="background:{{ $s[0] }};color:{{ $s[1] }};">{{ $s[2] }}</span>
     </div>
     <div style="padding:6px 14px 14px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+        <div style="display:flex;flex-direction:column;">
             @php
             $rows = [
                 ['Lojtari',            $injury->player->user->name],
