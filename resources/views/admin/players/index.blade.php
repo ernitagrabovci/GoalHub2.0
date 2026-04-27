@@ -10,6 +10,7 @@
 
 @php
 $posPills    = ['PO'=>'pill-gr','MB'=>'pill-g','ML'=>'pill-b','SU'=>'pill-y'];
+$posColors   = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
 $healthLabels= ['active'=>'Aktiv','injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
 $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y','suspended'=>'pill-r'];
 @endphp
@@ -83,21 +84,27 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;width:32px;"></th>
-                <th>Nr.</th><th>Emri</th><th>Pozicioni</th><th>Ekipi</th>
+                <th style="padding-left:14px;">Nr.</th><th>Emri</th><th>Pozicioni</th><th>Ekipi</th>
                 <th>Statusi</th><th>Kontr. skadon</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
                 @forelse($players as $p)
+                @php $pc = $posColors[$p->position] ?? '#6b6b6b'; @endphp
                 <tr>
-                    <td style="padding-left:14px;">
-                        <div class="av-sm" style="background:#f0f0f0;color:#6b6b6b;font-size:10px;">
-                            {{ strtoupper(substr($p->user->name,0,2)) }}
+                    <td style="padding-left:14px;font-size:12px;font-weight:600;color:#1a1a1a;">{{ $p->jersey_number ?? '—' }}</td>
+                    <td class="name">
+                        <div style="display:flex;align-items:center;gap:9px;">
+                            @if($p->user->avatar)
+                            <img src="{{ Storage::url($p->user->avatar) }}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+                            @else
+                            <div style="width:30px;height:30px;border-radius:50%;background:{{ $pc }}22;color:{{ $pc }};font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                {{ strtoupper(substr($p->user->name,0,2)) }}
+                            </div>
+                            @endif
+                            <span>{{ $p->user->name }}</span>
                         </div>
                     </td>
-                    <td style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ $p->jersey_number ?? '—' }}</td>
-                    <td class="name">{{ $p->user->name }}</td>
                     <td><span class="pill {{ $posPills[$p->position] ?? 'pill-gr' }}">{{ $p->position }}</span></td>
                     <td style="font-size:11px;">{{ $p->team?->name ?? '—' }}</td>
                     <td><span class="pill {{ $healthPills[$p->health_status] ?? 'pill-gr' }}">{{ $healthLabels[$p->health_status] ?? '—' }}</span></td>
@@ -106,13 +113,13 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                     </td>
                     <td style="padding-right:14px;">
                         <div style="display:flex;gap:5px;justify-content:flex-end;">
-                            <a href="{{ route('admin.players.show', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
+                            <a href="{{ route('admin.players.show', $p) . (request('team_id') ? '?team_id='.request('team_id') : '') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
                             <a href="{{ route('admin.players.edit', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Edito</a>
                         </div>
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
+                <tr><td colspan="7" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
                     Nuk u gjet asnjë lojtar.
                 </td></tr>
                 @endforelse

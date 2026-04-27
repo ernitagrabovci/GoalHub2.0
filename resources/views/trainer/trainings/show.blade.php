@@ -139,6 +139,42 @@
 
 @elseif(!$finalized && now()->lt($training->scheduled_at))
 {{-- Stërvitja nuk ka filluar ende --}}
+@php
+    $reportedAbsences = $training->attendances->where('status', 'absent')->filter(fn($a) => $a->reason);
+@endphp
+
+{{-- Mungesat e lajmëruara --}}
+@if($reportedAbsences->count())
+<div class="mb-4">
+    <div class="flex items-center justify-between mb-2">
+        <h2 class="text-sm font-semibold tracking-wide" style="color:#1a1a1a">MUNGESAT E LAJMËRUARA</h2>
+        <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#fff7ed;color:#ea580c;">
+            {{ $reportedAbsences->count() }} lojtar
+        </span>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        @foreach($reportedAbsences->sortBy('player.jersey_number') as $att)
+        @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
+        <div class="px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                     style="background:{{ $posColor }}">
+                    {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+                </div>
+                <div class="flex-1">
+                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
+                    <div class="text-xs mt-0.5" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+                </div>
+            </div>
+            <div class="mt-1.5 ml-11 text-xs px-3 py-1.5 rounded-lg" style="background:#fff7ed;color:#9a3412;">
+                {{ $att->reason }}
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endif
+
 <div class="flex items-center justify-between mb-2">
     <h2 class="text-sm font-semibold tracking-wide" style="color:#1a1a1a">PREZENCA NË STËRVITJE</h2>
     <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#f0f0f0;color:#9b9b9b">

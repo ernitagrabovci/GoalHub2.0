@@ -50,15 +50,29 @@ class MatchController extends Controller
     {
         $this->authorizeTeam($match->team_id);
         $team    = $this->trainerTeam();
-        $players = $team->players()->with('user')->get();
-        $match->load('playerStats.player.user');
-        return view('trainer.matches.stats', compact('match', 'players'));
+        $players = $team->players()->with('user')->orderBy('jersey_number')->get();
+        $match->load('playerStats.player.user', 'team');
+        $club = Club::first();
+        return view('trainer.matches.stats', compact('match', 'players', 'club'));
     }
 
     public function saveStats(Request $request, GameMatch $match)
     {
         abort_if(in_array(auth()->user()->role, ['assistant_trainer','technical_staff']), 403);
         $this->authorizeTeam($match->team_id);
+        abort_unless($match->scheduled_at->isPast(), 403);
+
+        $request->validate([
+            'goals_for'     => ['required', 'integer', 'min:0', 'max:99'],
+            'goals_against' => ['required', 'integer', 'min:0', 'max:99'],
+        ]);
+
+        $match->update([
+            'goals_for'     => $request->goals_for,
+            'goals_against' => $request->goals_against,
+            'status'        => 'played',
+        ]);
+
         foreach ($request->stats ?? [] as $playerId => $data) {
             MatchPlayerStat::updateOrCreate(
                 ['match_id' => $match->id, 'player_id' => $playerId],
@@ -72,7 +86,8 @@ class MatchController extends Controller
                 ]
             );
         }
-        return back()->with('success', 'Statistikat u ruajtën.');
+
+        return redirect()->route('trainer.matches.show', $match)->with('success', 'Rezultati dhe statistikat u ruajtën.');
     }
 
     private function authorizeTeam(int $teamId): void

@@ -79,36 +79,43 @@
 
     @foreach($training->attendances->sortBy('player.jersey_number') as $att)
     @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
-    <div class="flex items-center justify-between px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                 style="background:{{ $posColor }}">
-                {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+    <div class="px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                     style="background:{{ $posColor }}">
+                    {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+                </div>
+                <div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
+                    <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+                </div>
             </div>
-            <div>
-                <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
-                <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+            <div class="flex gap-2 items-center">
+                <input type="hidden" :name="`attendance[{{ $att->player_id }}][status]`" :value="statuses[{{ $att->player_id }}]">
+                <button type="button"
+                        @click="statuses[{{ $att->player_id }}] = 'present'"
+                        :style="statuses[{{ $att->player_id }}] === 'present'
+                            ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
+                            : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
+                        class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
+                    Prezent
+                </button>
+                <button type="button"
+                        @click="statuses[{{ $att->player_id }}] = 'absent'"
+                        :style="statuses[{{ $att->player_id }}] === 'absent'
+                            ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
+                            : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
+                        class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
+                    Mungues
+                </button>
             </div>
         </div>
-        <div class="flex gap-2 items-center">
-            <input type="hidden" :name="`attendance[{{ $att->player_id }}][status]`" :value="statuses[{{ $att->player_id }}]">
-            <button type="button"
-                    @click="statuses[{{ $att->player_id }}] = 'present'"
-                    :style="statuses[{{ $att->player_id }}] === 'present'
-                        ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
-                        : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
-                    class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Prezent
-            </button>
-            <button type="button"
-                    @click="statuses[{{ $att->player_id }}] = 'absent'"
-                    :style="statuses[{{ $att->player_id }}] === 'absent'
-                        ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
-                        : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
-                    class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Mungues
-            </button>
+        @if($att->reason && $att->status === 'absent')
+        <div class="mt-1.5 ml-12 text-xs px-3 py-1.5 rounded-lg" style="background:#fff7ed;color:#9a3412;">
+            Arsyeja: {{ $att->reason }}
         </div>
+        @endif
     </div>
     @endforeach
 </div>
@@ -149,36 +156,43 @@
 
     @foreach($training->attendances->sortBy('player.jersey_number') as $att)
     @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
-    <div class="flex items-center justify-between px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                 style="background:{{ $posColor }}">
-                {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+    <div class="px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                     style="background:{{ $posColor }}">
+                    {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+                </div>
+                <div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
+                    <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+                </div>
             </div>
-            <div>
-                <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
-                <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+            <div class="flex gap-2 items-center">
+                <input type="hidden" :name="`attendance[{{ $att->player_id }}][status]`" :value="statuses[{{ $att->player_id }}]">
+                <button type="button"
+                        @click="statuses[{{ $att->player_id }}] = 'present'"
+                        :style="statuses[{{ $att->player_id }}] === 'present'
+                            ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
+                            : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
+                        class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
+                    Prezent
+                </button>
+                <button type="button"
+                        @click="statuses[{{ $att->player_id }}] = 'absent'"
+                        :style="statuses[{{ $att->player_id }}] === 'absent'
+                            ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
+                            : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
+                        class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
+                    Mungues
+                </button>
             </div>
         </div>
-        <div class="flex gap-2 items-center">
-            <input type="hidden" :name="`attendance[{{ $att->player_id }}][status]`" :value="statuses[{{ $att->player_id }}]">
-            <button type="button"
-                    @click="statuses[{{ $att->player_id }}] = 'present'"
-                    :style="statuses[{{ $att->player_id }}] === 'present'
-                        ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
-                        : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
-                    class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Prezent
-            </button>
-            <button type="button"
-                    @click="statuses[{{ $att->player_id }}] = 'absent'"
-                    :style="statuses[{{ $att->player_id }}] === 'absent'
-                        ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
-                        : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
-                    class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Mungues
-            </button>
+        @if($att->reason && $att->status === 'absent')
+        <div class="mt-1.5 ml-12 text-xs px-3 py-1.5 rounded-lg" style="background:#fff7ed;color:#9a3412;">
+            Arsyeja: {{ $att->reason }}
         </div>
+        @endif
     </div>
     @endforeach
 </div>
@@ -199,21 +213,28 @@
 
     @foreach($training->attendances->sortBy('player.jersey_number') as $att)
     @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
-    <div class="flex items-center justify-between px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                 style="background:{{ $posColor }}">
-                {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+    <div class="px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                     style="background:{{ $posColor }}">
+                    {{ strtoupper(substr($att->player->user->name, 0, 2)) }}
+                </div>
+                <div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
+                    <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
+                </div>
             </div>
-            <div>
-                <div class="text-sm font-medium" style="color:#1a1a1a">{{ $att->player->user->name }}</div>
-                <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
-            </div>
+            <span class="text-xs font-medium px-3 py-1.5 rounded-lg"
+                  style="background:{{ ($statusColors[$att->status] ?? '#9b9b9b') }}18;color:{{ $statusColors[$att->status] ?? '#9b9b9b' }}">
+                {{ $statusLabels[$att->status] ?? $att->status }}
+            </span>
         </div>
-        <span class="text-xs font-medium px-3 py-1.5 rounded-lg"
-              style="background:{{ ($statusColors[$att->status] ?? '#9b9b9b') }}18;color:{{ $statusColors[$att->status] ?? '#9b9b9b' }}">
-            {{ $statusLabels[$att->status] ?? $att->status }}
-        </span>
+        @if($att->reason && $att->status === 'absent')
+        <div class="mt-1.5 ml-12 text-xs px-3 py-1.5 rounded-lg" style="background:#fff7ed;color:#9a3412;">
+            Arsyeja: {{ $att->reason }}
+        </div>
+        @endif
     </div>
     @endforeach
 </div>

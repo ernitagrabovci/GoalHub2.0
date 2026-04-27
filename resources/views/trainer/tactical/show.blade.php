@@ -5,29 +5,23 @@
 <style>
 .show-wrap { display:flex;flex-direction:column;height:calc(100vh - 60px);background:#1a1a2e;border-radius:12px;overflow:hidden;user-select:none; }
 
-/* Toolbar */
 .show-toolbar { display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16213e;border-bottom:1px solid #0f3460;flex-shrink:0; }
 .show-toolbar .t-sep { width:1px;height:24px;background:#0f3460;margin:0 4px; }
 .t-btn { display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid #0f3460;background:#1a1a2e;color:#a0aec0;font-size:11px;cursor:pointer;transition:all .15s; }
 .t-btn:hover { background:#0f3460;color:#fff; }
 .t-btn.active { background:#1a9e5c;border-color:#1a9e5c;color:#fff; }
-.t-title { font-size:14px;font-weight:600;color:#e2e8f0;padding:4px 8px;flex:1; }
 .speed-select { background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:11px;padding:4px 8px;border-radius:6px;outline:none; }
 
-/* Canvas */
 .show-canvas-wrap { flex:1;display:flex;align-items:center;justify-content:center;background:#0d1117;overflow:hidden;position:relative; }
 #show-canvas { border-radius:4px;box-shadow:0 4px 30px rgba(0,0,0,.5); }
 
-/* Timeline */
 .show-timeline { height:90px;background:#16213e;border-top:1px solid #0f3460;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;overflow-x:auto; }
 .kf-item { display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;cursor:pointer; }
 .kf-thumb { width:80px;height:50px;border-radius:6px;border:2px solid #0f3460;background:#0d1117;overflow:hidden;transition:border-color .15s; }
 .kf-thumb img { width:100%;height:100%;object-fit:cover; }
 .kf-thumb.active-kf { border-color:#1a9e5c; }
 .kf-label { font-size:9px;color:#718096; }
-.playhead-bar { height:4px;background:linear-gradient(90deg,#1a9e5c,#185fa5);position:absolute;bottom:0;left:0;transition:width .1s; }
 
-/* Info bar */
 .info-bar { display:flex;align-items:center;gap:12px;padding:6px 12px;background:#0f3460;border-bottom:1px solid #16213e;flex-shrink:0; }
 .info-bar span { font-size:10px;color:#718096; }
 .info-bar strong { color:#a0aec0; }
@@ -41,25 +35,21 @@
     <div class="show-toolbar">
         <a href="{{ route('trainer.tactical.index') }}" class="t-btn" style="padding:5px 8px">← Kthehu</a>
         <div class="t-sep"></div>
-
-        <span class="t-title">{{ $scene->title }}</span>
-
+        <span style="font-size:14px;font-weight:600;color:#e2e8f0;flex:1;">{{ $scene->title }}</span>
         <div class="t-sep"></div>
 
-        <button class="t-btn" id="btn-step-back" title="Hapi i mëparshëm">⏮</button>
-        <button class="t-btn active" id="btn-play" title="Ludo animacionin">▶ Ludo</button>
-        <button class="t-btn" id="btn-step-fwd" title="Hapi tjetër">⏭</button>
-        <button class="t-btn" id="btn-stop" title="Ndalo">⏹</button>
+        <button class="t-btn" id="btn-step-back">⏮</button>
+        <button class="t-btn active" id="btn-play">▶ Ludo</button>
+        <button class="t-btn" id="btn-step-fwd">⏭</button>
+        <button class="t-btn" id="btn-stop">⏹</button>
         <select class="speed-select" id="speed-select">
             <option value="0.5">0.5×</option>
             <option value="1" selected>1×</option>
             <option value="1.5">1.5×</option>
             <option value="2">2×</option>
         </select>
-
         <div class="t-sep"></div>
-        <button class="t-btn" id="btn-loop" title="Cikël">🔁 Cikël</button>
-
+        <button class="t-btn" id="btn-loop">🔁 Cikël</button>
         <div class="t-sep"></div>
         <a href="{{ route('trainer.tactical.edit', $scene) }}" class="t-btn" style="background:#185fa5;border-color:#185fa5;color:#fff">✏ Edito</a>
     </div>
@@ -79,7 +69,6 @@
     {{-- Canvas --}}
     <div class="show-canvas-wrap" id="canvas-wrap">
         <canvas id="show-canvas"></canvas>
-        <div class="playhead-bar" id="playhead" style="width:0"></div>
     </div>
 
     {{-- Timeline --}}
@@ -93,299 +82,204 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
 (function(){
-/* ─── Scene Data ─── */
-const SCENE_DATA = @json($scene->data);
-const parsed = (typeof SCENE_DATA === 'string') ? JSON.parse(SCENE_DATA) : SCENE_DATA;
-const keyframes = parsed.keyframes || [];
 
-/* ─── Canvas setup ─── */
-const PITCH_W = 680, PITCH_H = 1050;
+/* ── Scene data (same format editor saves) ── */
+const RAW = @json($scene->data);
+const data = (typeof RAW === 'string') ? JSON.parse(RAW) : (RAW || {});
+const sceneObjects = data.objects  || [];
+const keyframes    = data.keyframes || [];
+
+/* ── Canvas — always horizontal (TV view) ── */
+const CANVAS_W = 800;
+const CANVAS_H = 560;
 const wrap = document.getElementById('canvas-wrap');
-let scale = 1;
 
 const canvas = new fabric.Canvas('show-canvas', {
-    width: PITCH_W, height: PITCH_H,
+    width: CANVAS_W, height: CANVAS_H,
     selection: false,
     hoverCursor: 'default',
-    moveCursor: 'default',
 });
-canvas.getObjects().forEach(o => { o.selectable = false; o.evented = false; });
 
 function resizeCanvas() {
     const maxW = wrap.clientWidth  - 20;
     const maxH = wrap.clientHeight - 20;
-    scale = Math.min(maxW / PITCH_W, maxH / PITCH_H, 1);
-    canvas.setWidth(PITCH_W * scale);
-    canvas.setHeight(PITCH_H * scale);
-    canvas.setZoom(scale);
+    const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H, 1);
+    canvas.setWidth(CANVAS_W * s);
+    canvas.setHeight(CANVAS_H * s);
+    canvas.viewportTransform = [s, 0, 0, s, 0, 0];
     canvas.renderAll();
 }
 window.addEventListener('resize', resizeCanvas);
 
-/* ─── Draw Pitch ─── */
-function drawPitch() {
-    const W = PITCH_W, H = PITCH_H;
-    const add = obj => { obj.selectable = false; obj.evented = false; canvas.add(obj); };
+/* ── Draw pitch horizontal (TV view) — dimensione FIFA proporcionale ── */
+// Scale: 750×510 px = 105×68 m
+function drawPitchHorizontal() {
+    const W = CANVAS_W, H = CANVAS_H;
+    const opts = { selectable:false, evented:false };
+    const pad = 25, cx = W/2, cy = H/2;
 
-    // Grass stripes
-    for (let i = 0; i < 14; i++) {
-        add(new fabric.Rect({ left:0, top: i*(H/14), width:W, height:H/14,
-            fill: i%2===0 ? '#2d7a3a' : '#267a34', selectable:false }));
+    const sx = (W - pad*2) / 105;
+    const sy = (H - pad*2) / 68;
+
+    const line = (x1,y1,x2,y2) => new fabric.Line([x1,y1,x2,y2], {...opts, stroke:'rgba(255,255,255,.9)', strokeWidth:2});
+    const rect = (l,t,w,h)      => new fabric.Rect({...opts, left:l, top:t, width:w, height:h, fill:'transparent', stroke:'rgba(255,255,255,.9)', strokeWidth:2});
+    const dot  = (x,y,r=3)      => new fabric.Circle({...opts, left:x-r, top:y-r, radius:r, fill:'rgba(255,255,255,.9)'});
+    const arc  = (d)             => new fabric.Path(d, {...opts, fill:'transparent', stroke:'rgba(255,255,255,.85)', strokeWidth:2});
+
+    canvas.add(new fabric.Rect({...opts, left:0, top:0, width:W, height:H, fill:'#2d7a3a'}));
+    for (let i = 0; i < 12; i++) {
+        const x = pad + i*((W-pad*2)/12), sw = (W-pad*2)/12;
+        if (i%2===0) canvas.add(new fabric.Rect({...opts, left:x, top:pad, width:sw, height:H-pad*2, fill:'rgba(0,0,0,.06)'}));
     }
-    // Outline
-    add(new fabric.Rect({ left:30, top:30, width:W-60, height:H-60,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2, rx:2 }));
-    // Half-way line
-    add(new fabric.Line([30, H/2, W-30, H/2],
-        { stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    // Centre circle
-    add(new fabric.Circle({ left:W/2-60, top:H/2-60, radius:60,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    add(new fabric.Circle({ left:W/2-3, top:H/2-3, radius:3, fill:'rgba(255,255,255,.7)' }));
-    // Penalty areas
-    const paW = 320, paH = 120;
-    add(new fabric.Rect({ left:(W-paW)/2, top:30, width:paW, height:paH,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    add(new fabric.Rect({ left:(W-paW)/2, top:H-30-paH, width:paW, height:paH,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    // Goal areas
-    const gaW = 180, gaH = 55;
-    add(new fabric.Rect({ left:(W-gaW)/2, top:30, width:gaW, height:gaH,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    add(new fabric.Rect({ left:(W-gaW)/2, top:H-30-gaH, width:gaW, height:gaH,
-        fill:'transparent', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    // Goals
-    const goalW = 100, goalD = 22;
-    add(new fabric.Rect({ left:(W-goalW)/2, top:30-goalD, width:goalW, height:goalD,
-        fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    add(new fabric.Rect({ left:(W-goalW)/2, top:H-30, width:goalW, height:goalD,
-        fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.7)', strokeWidth:2 }));
-    // Penalty spots
-    add(new fabric.Circle({ left:W/2-4, top:30+paH-45, radius:4, fill:'rgba(255,255,255,.8)' }));
-    add(new fabric.Circle({ left:W/2-4, top:H-30-paH+38, radius:4, fill:'rgba(255,255,255,.8)' }));
-    // Penalty arcs
-    add(new fabric.Circle({ left:W/2-50, top:30+paH-50, radius:50,
-        fill:'transparent', stroke:'rgba(255,255,255,.5)', strokeWidth:2,
-        clipPath: new fabric.Rect({ left:-50, top:-60, width:100, height:60 }) }));
-    add(new fabric.Circle({ left:W/2-50, top:H-30-paH, radius:50,
-        fill:'transparent', stroke:'rgba(255,255,255,.5)', strokeWidth:2,
-        clipPath: new fabric.Rect({ left:-50, top:0, width:100, height:60 }) }));
-    // Corner arcs
-    [30,30, W-30,30, 30,H-30, W-30,H-30].reduce((a,v,i,arr) => {
-        if (i%2===0) {
-            const cx=arr[i], cy=arr[i+1];
-            add(new fabric.Circle({ left:cx-10, top:cy-10, radius:10,
-                fill:'transparent', stroke:'rgba(255,255,255,.6)', strokeWidth:2 }));
-        }
-    }, null);
+
+    canvas.add(rect(pad, pad, W-pad*2, H-pad*2));
+    canvas.add(line(cx, pad, cx, H-pad));
+
+    const ccRx = 9.15*sx, ccRy = 9.15*sy;
+    canvas.add(new fabric.Ellipse({...opts, left:cx-ccRx, top:cy-ccRy, rx:ccRx, ry:ccRy, fill:'transparent', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+    canvas.add(dot(cx, cy));
+
+    const penD = 16.5*sx, penHH = 20.16*sy;
+    canvas.add(rect(pad,        cy-penHH, penD, penHH*2));
+    canvas.add(rect(W-pad-penD, cy-penHH, penD, penHH*2));
+
+    const gaD = 5.5*sx, gaHH = 9.16*sy;
+    canvas.add(rect(pad,       cy-gaHH, gaD, gaHH*2));
+    canvas.add(rect(W-pad-gaD, cy-gaHH, gaD, gaHH*2));
+
+    const sX = 11*sx;
+    canvas.add(dot(pad+sX, cy));
+    canvas.add(dot(W-pad-sX, cy));
+
+    const aRx = 9.15*sx, aRy = 9.15*sy;
+    const dh  = penD - sX;
+    const aHY = aRy * Math.sqrt(Math.max(0, 1 - (dh/aRx)**2));
+    if (aHY > 0) {
+        const lE = pad+penD, rE = W-pad-penD;
+        canvas.add(arc(`M ${lE} ${cy-aHY} A ${aRx} ${aRy} 0 0 1 ${lE} ${cy+aHY}`));
+        canvas.add(arc(`M ${rE} ${cy-aHY} A ${aRx} ${aRy} 0 0 0 ${rE} ${cy+aHY}`));
+    }
+
+    const gHH = 3.66*sy, gD = 2.44*sx;
+    canvas.add(new fabric.Rect({...opts, left:pad-gD, top:cy-gHH, width:gD, height:gHH*2, fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+    canvas.add(new fabric.Rect({...opts, left:W-pad,  top:cy-gHH, width:gD, height:gHH*2, fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+
+    const crx = 1*sx, cry = 1*sy;
+    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));
+    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 1 ${W-pad} ${pad+cry}`));
+    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));
+    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${W-pad-crx} ${H-pad}`));
+
+    canvas.renderAll();
 }
 
-/* ─── Rebuild objects from keyframe data ─── */
-const objMap = {}; // id → fabric object
+/* ── Build movable objects from saved list ── */
+const objMap = {}; // kfId → fabric object
 
 function buildObjects() {
-    if (!keyframes.length) return;
-    const kf0 = keyframes[0];
-    if (!kf0 || !kf0.objects) return;
-
-    kf0.objects.forEach(od => {
+    sceneObjects.forEach(od => {
         let obj = null;
-        const common = {
-            left: od.left, top: od.top,
-            angle: od.angle || 0,
-            selectable: false, evented: false,
-            opacity: od.opacity !== undefined ? od.opacity : 1,
-            _tacId: od.id, _tacType: od.type,
-        };
 
         if (od.type === 'player') {
-            const g = buildPlayer(od.color || '#e24b4a', od.label || '', od.radius || 22);
-            Object.assign(g, common);
-            obj = g;
+            const colors  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
+            const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
+            const col = colors[od.team]  || '#e24b4a';
+            const brd = borders[od.team] || '#8b1a1a';
+            const circle = new fabric.Circle({ radius:18, fill:col, stroke:brd, strokeWidth:2.5, originX:'center', originY:'center' });
+            const text   = new fabric.Text(String(od.num || ''), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
+            obj = new fabric.Group([circle, text], { selectable:false, evented:false });
+
         } else if (od.type === 'ball') {
-            obj = buildBall(od);
-            Object.assign(obj, common);
+            const outer = new fabric.Circle({ radius:13, fill:'white', stroke:'#333', strokeWidth:1.5, originX:'center', originY:'center' });
+            const inner = new fabric.Circle({ radius:5,  fill:'#333', originX:'center', originY:'center' });
+            obj = new fabric.Group([outer, inner], { selectable:false, evented:false });
+
         } else if (od.type === 'cone') {
-            obj = buildCone(od);
-            Object.assign(obj, common);
+            const tri = new fabric.Triangle({ width:26, height:30, fill:'#f5a623', stroke:'#c75c00', strokeWidth:1.5, originX:'center', originY:'center' });
+            obj = new fabric.Group([tri], { selectable:false, evented:false });
+
         } else if (od.type === 'goal') {
-            obj = buildGoalPost(od);
-            Object.assign(obj, common);
-        } else if (od.type === 'arrow' || od.type === 'arrow-dashed') {
-            obj = buildArrow(od);
-        } else if (od.type === 'zone') {
-            obj = buildZone(od);
-            Object.assign(obj, common);
-        } else if (od.type === 'text') {
-            obj = new fabric.Text(od.text || '', {
-                ...common,
-                fontSize: od.fontSize || 18,
-                fill: od.fill || '#fff',
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 'bold',
-            });
+            const rect = new fabric.Rect({ width:70, height:14, fill:'rgba(255,255,255,.15)', stroke:'white', strokeWidth:2.5, originX:'center', originY:'center' });
+            obj = new fabric.Group([rect], { selectable:false, evented:false });
         }
+
         if (obj) {
             canvas.add(obj);
-            objMap[od.id] = obj;
+            objMap[od.kfId] = obj;
         }
     });
 }
 
-function buildPlayer(color, label, radius) {
-    radius = radius || 22;
-    const circle = new fabric.Circle({ radius, fill:color, stroke:'#fff', strokeWidth:2, left:-radius, top:-radius });
-    const body = new fabric.Ellipse({ rx:radius*0.55, ry:radius*0.35, fill:color, stroke:'#fff', strokeWidth:1.5,
-        left:-radius*0.55, top:radius*0.3 });
-    const head = new fabric.Circle({ radius:radius*0.35, fill:'#f5cba7', stroke:'#fff', strokeWidth:1.5,
-        left:-radius*0.35, top:-radius*0.05 });
-    const txt = new fabric.Text(String(label), { fontSize:radius*0.7, fill:'#fff', fontWeight:'bold',
-        fontFamily:'Inter,sans-serif', originX:'center', originY:'center', left:0, top:radius*0.15 });
-    return new fabric.Group([circle, body, head, txt], { originX:'center', originY:'center' });
-}
-function buildBall(od) {
-    const r = od.radius || 14;
-    const c = new fabric.Circle({ radius:r, fill:'#fff', stroke:'#333', strokeWidth:2, left:-r, top:-r });
-    const p1 = new fabric.Circle({ radius:r*0.3, fill:'#222', left:-r*0.3, top:-r*0.3 });
-    return new fabric.Group([c, p1], { originX:'center', originY:'center' });
-}
-function buildCone(od) {
-    const tri = new fabric.Triangle({ width:22, height:22, fill:'#f5a623', stroke:'#c0720d', strokeWidth:1.5 });
-    return new fabric.Group([tri], { originX:'center', originY:'center' });
-}
-function buildGoalPost(od) {
-    const bar = new fabric.Rect({ width:80, height:10, fill:'#fff', stroke:'#ccc', strokeWidth:1, left:-40, top:-5 });
-    const lp  = new fabric.Rect({ width:8,  height:30, fill:'#fff', stroke:'#ccc', strokeWidth:1, left:-44, top:0 });
-    const rp  = new fabric.Rect({ width:8,  height:30, fill:'#fff', stroke:'#ccc', strokeWidth:1, left:36,  top:0 });
-    return new fabric.Group([bar, lp, rp], { originX:'center', originY:'center' });
-}
-function buildArrow(od) {
-    const line = new fabric.Line([od.x1||0, od.y1||0, od.x2||100, od.y2||100], {
-        stroke: od.stroke || '#fff',
-        strokeWidth: od.strokeWidth || 2,
-        strokeDashArray: od.dashed ? [6,4] : null,
-        selectable: false, evented: false,
-    });
-    return line;
-}
-function buildZone(od) {
-    if (od.shape === 'circle') {
-        return new fabric.Circle({
-            left: od.left, top: od.top,
-            radius: od.radius || 60,
-            fill: od.fill || 'rgba(26,158,92,.25)',
-            stroke: od.stroke || '#1a9e5c',
-            strokeWidth: od.strokeWidth || 2,
-            selectable: false, evented: false,
-        });
-    }
-    return new fabric.Rect({
-        left: od.left, top: od.top,
-        width: od.width || 120, height: od.height || 80,
-        fill: od.fill || 'rgba(26,158,92,.25)',
-        stroke: od.stroke || '#1a9e5c',
-        strokeWidth: od.strokeWidth || 2,
-        selectable: false, evented: false,
-    });
-}
-
-/* ─── Keyframe state restore ─── */
-function restoreState(kfIndex) {
-    if (!keyframes[kfIndex]) return;
-    const kf = keyframes[kfIndex];
-    if (!kf.objects) return;
-    kf.objects.forEach(od => {
-        const obj = objMap[od.id];
+/* ── Restore positions from keyframe state ── */
+function restoreKF(idx) {
+    const kf = keyframes[idx];
+    if (!kf || !kf.state) return;
+    Object.entries(kf.state).forEach(([kfId, s]) => {
+        const obj = objMap[kfId];
         if (!obj) return;
-        obj.set({ left: od.left, top: od.top, angle: od.angle || 0,
-                   opacity: od.opacity !== undefined ? od.opacity : 1 });
+        obj.set({ left: s.left, top: s.top, angle: s.angle || 0, scaleX: s.scaleX || 1, scaleY: s.scaleY || 1 });
         obj.setCoords();
     });
     canvas.renderAll();
 }
 
-/* ─── Timeline render ─── */
-const tl = document.getElementById('timeline-wrap');
+/* ── Timeline ── */
+let currentKF = 0;
+
 function renderTimeline() {
+    const tl = document.getElementById('timeline-wrap');
     tl.innerHTML = '';
     keyframes.forEach((kf, i) => {
         const item = document.createElement('div');
         item.className = 'kf-item';
         item.innerHTML = `
-            <div class="kf-thumb ${i===currentKF?'active-kf':''}">
-                ${kf.thumb ? `<img src="${kf.thumb}">` : ''}
+            <div class="kf-thumb ${i === currentKF ? 'active-kf' : ''}">
+                ${kf.thumbnail ? `<img src="${kf.thumbnail}" style="width:100%;height:100%;object-fit:cover">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#4a5568;font-size:11px">${i+1}</div>`}
             </div>
-            <span class="kf-label">KF ${i+1}</span>`;
-        item.addEventListener('click', () => { stopAnimation(); gotoKF(i); });
+            <span class="kf-label">${kf.label || ('Hapi ' + (i+1))}</span>`;
+        item.querySelector('.kf-thumb').addEventListener('click', () => {
+            stopAnimation();
+            currentKF = i;
+            restoreKF(i);
+            renderTimeline();
+        });
         tl.appendChild(item);
     });
 }
 
-/* ─── Playback ─── */
-let currentKF = 0;
+/* ── Animation ── */
 let isPlaying = false;
-let loopMode = false;
-let animTimeout = null;
-
-function gotoKF(idx) {
-    currentKF = Math.max(0, Math.min(idx, keyframes.length - 1));
-    restoreState(currentKF);
-    updatePlayhead();
-    renderTimeline();
-}
-
-function updatePlayhead() {
-    const ph = document.getElementById('playhead');
-    const pct = keyframes.length > 1 ? (currentKF / (keyframes.length-1)) * 100 : 0;
-    ph.style.width = pct + '%';
-}
+let isLooping = false;
 
 function animateToKF(fromIdx, toIdx) {
     return new Promise(resolve => {
-        if (!keyframes[fromIdx] || !keyframes[toIdx]) { resolve(); return; }
         const from = keyframes[fromIdx];
         const to   = keyframes[toIdx];
-        if (!from.objects || !to.objects) { resolve(); return; }
+        if (!from || !to || !from.state || !to.state) { resolve(); return; }
 
         const speed = parseFloat(document.getElementById('speed-select').value) || 1;
-        const dur   = ((to.duration || 1000) / 1000) / speed;
+        const dur   = (to.duration || 800) / 1000 / speed;
+        const tl    = gsap.timeline({ onComplete: resolve });
 
-        const tween = { t: 0 };
-        gsap.to(tween, {
-            t: 1,
-            duration: dur,
-            ease: 'power1.inOut',
-            onUpdate: function() {
-                const p = tween.t;
-                to.objects.forEach(tod => {
-                    const fod = from.objects.find(o => o.id === tod.id);
-                    if (!fod) return;
-                    const obj = objMap[tod.id];
-                    if (!obj) return;
-                    obj.set({
-                        left:  fod.left  + (tod.left  - fod.left)  * p,
-                        top:   fod.top   + (tod.top   - fod.top)   * p,
-                        angle: (fod.angle||0) + ((tod.angle||0) - (fod.angle||0)) * p,
-                        opacity: ((fod.opacity!==undefined?fod.opacity:1)) +
-                                 (((tod.opacity!==undefined?tod.opacity:1)) -
-                                  ((fod.opacity!==undefined?fod.opacity:1))) * p,
-                    });
-                    obj.setCoords();
-                });
-                canvas.renderAll();
-                const totalPct = ((fromIdx + p) / Math.max(keyframes.length-1, 1)) * 100;
-                document.getElementById('playhead').style.width = totalPct + '%';
-            },
-            onComplete: resolve,
+        Object.entries(to.state).forEach(([kfId, toS]) => {
+            const fromS = from.state[kfId];
+            const obj   = objMap[kfId];
+            if (!obj || !fromS) return;
+            tl.to(obj, {
+                left: toS.left, top: toS.top, angle: toS.angle || 0,
+                duration: dur, ease: 'power1.inOut',
+                onUpdate: () => { obj.setCoords(); canvas.renderAll(); }
+            }, 0);
         });
+
+        if (Object.keys(to.state).length === 0) setTimeout(resolve, (to.duration || 800) / speed);
     });
 }
 
 async function playAnimation() {
-    if (keyframes.length < 2) { isPlaying = false; return; }
+    if (keyframes.length < 2) return;
     isPlaying = true;
-    document.getElementById('btn-play').textContent = '⏸ Ndalo';
-    document.getElementById('btn-play').classList.add('active');
+    document.getElementById('btn-play').innerHTML = '⏸ Pauzë';
 
     do {
         for (let i = currentKF; i < keyframes.length - 1; i++) {
@@ -396,57 +290,52 @@ async function playAnimation() {
             if (!isPlaying) break;
             currentKF = i + 1;
         }
-        if (!loopMode) break;
-        if (isPlaying) { currentKF = 0; restoreState(0); renderTimeline(); }
-    } while (loopMode && isPlaying);
+        if (!isLooping) break;
+        if (isPlaying) { currentKF = 0; restoreKF(0); renderTimeline(); }
+    } while (isLooping && isPlaying);
 
     isPlaying = false;
     document.getElementById('btn-play').innerHTML = '▶ Ludo';
-    document.getElementById('btn-play').classList.add('active');
 }
 
 function stopAnimation() {
     isPlaying = false;
     gsap.killTweensOf('*');
     document.getElementById('btn-play').innerHTML = '▶ Ludo';
-    document.getElementById('btn-play').classList.add('active');
 }
 
-/* ─── Controls ─── */
+function gotoKF(idx) {
+    stopAnimation();
+    currentKF = Math.max(0, Math.min(idx, keyframes.length - 1));
+    restoreKF(currentKF);
+    renderTimeline();
+}
+
+/* ── Controls ── */
 document.getElementById('btn-play').addEventListener('click', () => {
-    if (isPlaying) { stopAnimation(); }
+    if (isPlaying) stopAnimation();
     else { if (currentKF >= keyframes.length - 1) currentKF = 0; playAnimation(); }
 });
-document.getElementById('btn-stop').addEventListener('click', () => {
-    stopAnimation(); gotoKF(0);
-});
-document.getElementById('btn-step-back').addEventListener('click', () => {
-    stopAnimation(); gotoKF(currentKF - 1);
-});
-document.getElementById('btn-step-fwd').addEventListener('click', () => {
-    stopAnimation(); gotoKF(currentKF + 1);
-});
+document.getElementById('btn-stop').addEventListener('click', () => { stopAnimation(); gotoKF(0); });
+document.getElementById('btn-step-back').addEventListener('click', () => gotoKF(currentKF - 1));
+document.getElementById('btn-step-fwd').addEventListener('click',  () => gotoKF(currentKF + 1));
 document.getElementById('btn-loop').addEventListener('click', function() {
-    loopMode = !loopMode;
-    this.classList.toggle('active', loopMode);
+    isLooping = !isLooping;
+    this.classList.toggle('active', isLooping);
 });
-
-/* ─── Keyboard ─── */
 document.addEventListener('keydown', e => {
-    if (e.code === 'Space') {
-        e.preventDefault();
-        if (isPlaying) stopAnimation();
-        else { if (currentKF >= keyframes.length - 1) currentKF = 0; playAnimation(); }
-    }
-    if (e.code === 'ArrowLeft')  { stopAnimation(); gotoKF(currentKF - 1); }
-    if (e.code === 'ArrowRight') { stopAnimation(); gotoKF(currentKF + 1); }
+    if (e.code === 'Space')      { e.preventDefault(); if (isPlaying) stopAnimation(); else { if (currentKF >= keyframes.length-1) currentKF=0; playAnimation(); } }
+    if (e.code === 'ArrowLeft')  gotoKF(currentKF - 1);
+    if (e.code === 'ArrowRight') gotoKF(currentKF + 1);
 });
 
-/* ─── Init ─── */
-drawPitch();
+/* ── Init ── */
+drawPitchHorizontal();
 buildObjects();
-restoreState(0);
+restoreKF(0);
 renderTimeline();
 resizeCanvas();
+
+})();
 </script>
 @endpush

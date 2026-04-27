@@ -66,16 +66,15 @@ class FeeService
                 }
             }
 
-            // Proration for partial periods
-            $daysInMonth  = $periodStart->daysInMonth;
+            // Proration for partial periods — always divide by 30
             $daysInPeriod = $periodStart->diffInDays($periodEnd);
             $discount     = 0;
             $note         = null;
 
-            if ($daysInPeriod < $daysInMonth) {
-                $prorated = round(($amount / $daysInMonth) * $daysInPeriod, 2);
+            if ($daysInPeriod < 30) {
+                $prorated = round(($amount / 30) * $daysInPeriod, 2);
                 $discount = round($amount - $prorated, 2);
-                $note     = "{$daysInPeriod}/{$daysInMonth} ditë";
+                $note     = "{$daysInPeriod}/30 ditë";
             }
 
             $periods[] = [
@@ -127,12 +126,11 @@ class FeeService
             $discount = 0;
             $note     = null;
 
-            // Proration: if period is shorter than a full month
+            // Proration: if period is shorter than 30 days — always divide by 30
             $daysInPeriod = $periodStart->diffInDays($periodEnd);
-            $daysInMonth  = $periodStart->daysInMonth;
 
-            if ($daysInPeriod < $daysInMonth && $periodStart->day > 1) {
-                $prorated = round(($amount / $daysInMonth) * $daysInPeriod, 2);
+            if ($daysInPeriod < 30 && $periodStart->day > 1) {
+                $prorated = round(($amount / 30) * $daysInPeriod, 2);
                 $discount = round($amount - $prorated, 2);
                 $note     = "Periudhë e shkurtër {$periodStart->format('d/m/Y')}–{$periodEnd->format('d/m/Y')}";
             }
@@ -290,21 +288,20 @@ class FeeService
      */
     public function proratedAmount(float $monthly, Carbon $startDate): array
     {
-        $month       = $startDate->copy()->startOfMonth();
-        $daysInMonth = $month->daysInMonth;
+        $daysInMonth = $startDate->daysInMonth;
         $daysActive  = $daysInMonth - $startDate->day + 1;
 
-        if ($daysActive >= $daysInMonth) {
+        if ($daysActive >= 30) {
             return ['amount' => $monthly, 'discount' => 0, 'note' => null];
         }
 
-        $prorated = round(($monthly / $daysInMonth) * $daysActive, 2);
+        $prorated = round(($monthly / 30) * $daysActive, 2);
         $discount = round($monthly - $prorated, 2);
 
         return [
             'amount'   => $monthly,
             'discount' => $discount,
-            'note'     => "Fillim {$startDate->format('d/m/Y')} ({$daysActive}/{$daysInMonth} ditë)",
+            'note'     => "Fillim {$startDate->format('d/m/Y')} ({$daysActive}/30 ditë)",
         ];
     }
 }

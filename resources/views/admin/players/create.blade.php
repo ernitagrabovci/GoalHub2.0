@@ -28,7 +28,7 @@
 </div>
 @endif
 
-<form method="POST" action="{{ route('admin.players.store') }}" id="playerForm">
+<form method="POST" action="{{ route('admin.players.store') }}" id="playerForm" enctype="multipart/form-data">
 @csrf
 
 {{-- STEP 1 --}}
@@ -38,6 +38,23 @@
         <div class="card">
             <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+
+                {{-- Avatar upload --}}
+                <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f0f0f0;">
+                    <div id="av-wrap" style="flex-shrink:0;">
+                        <div id="av-placeholder" style="width:52px;height:52px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="#b0b0b0" stroke-width="1.5"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="#b0b0b0" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display:inline-block;padding:5px 12px;border-radius:7px;font-size:11px;font-weight:500;border:1px solid #d0d0d0;color:#6b6b6b;cursor:pointer;background:#fff;">
+                            Ngarko foto
+                            <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="previewAvCreate(this)">
+                        </label>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">JPG, PNG ose WEBP · max 2 MB · Opsionale</div>
+                    </div>
+                </div>
+
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i plotë *</label>
@@ -171,6 +188,17 @@
     </div>
 
 <script>
+var _avDataUrl = null;
+function previewAvCreate(input) {
+    if (!input.files || !input.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        _avDataUrl = e.target.result;
+        document.getElementById('av-wrap').innerHTML =
+            '<img src="'+e.target.result+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">';
+    };
+    reader.readAsDataURL(input.files[0]);
+}
 function updateContractType() {
     var isKontraktual = document.querySelector('[name="contract_type"]:checked').value === 'kontraktual';
     document.getElementById('lbl-amount').textContent = isKontraktual ? 'Paga mujore (€) *' : 'Kuota mujore (€) *';
@@ -235,7 +263,12 @@ function goStep2() {
     var cycleVal  = document.querySelector('[name="billing_cycle"]:checked')?.value || 'anniversary';
     var cycleLabel = cycleVal === 'calendar_month' ? 'Fillimi i muajit' : 'Nga data e fillimit';
 
+    var avHtml = _avDataUrl
+        ? '<img src="'+_avDataUrl+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;">foto e ngarkuar'
+        : '<span style="color:#9a9a9a;">—</span>';
+
     document.getElementById('confirm-content').innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;"><span style="font-size:11px;color:#6b6b6b;">Foto profili</span><span style="font-size:12px;font-weight:500;color:#1a1a1a;">'+avHtml+'</span></div>' +
         row('Emri i plotë', name) + row('Email', email) +
         row('Nr. fanellës', nr) + row('Pozicioni', pos) +
         row('Ekipi', teamName) + row('Data e lindjes', dob || '—') +

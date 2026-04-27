@@ -48,10 +48,18 @@
                     <span style="color:#6b6b6b">/{{ $t->attendances_count }}</span>
                 </td>
                 <td class="px-4 py-3">
-                    <div class="flex gap-2">
-                        <a href="{{ route('trainer.trainings.show', $t) }}"
-                           class="text-xs px-3 py-1 rounded"
-                           style="background:#e8f7f0;color:#1a9e5c">Shiko</a>
+                    <div class="flex gap-2 items-center">
+                        <div class="relative">
+                            <a href="{{ route('trainer.trainings.show', $t) }}"
+                               class="text-xs px-3 py-1 rounded"
+                               style="background:#e8f7f0;color:#1a9e5c">Shiko</a>
+                            @if($t->reported_absences_count > 0 && $t->scheduled_at->isFuture())
+                            <span class="absolute -top-2 -right-2 text-white text-xs font-bold rounded-full flex items-center justify-center"
+                                  style="background:#ea580c;min-width:17px;height:17px;font-size:10px;padding:0 4px;line-height:1;">
+                                {{ $t->reported_absences_count }}
+                            </span>
+                            @endif
+                        </div>
                         @if(!$t->attendance_finalized && now()->gte($t->scheduled_at))
                         <a href="{{ route('trainer.trainings.show', $t) }}"
                            class="text-xs px-3 py-1 rounded font-medium"

@@ -1,125 +1,310 @@
 @extends('layouts.parent')
-
 @section('title', 'Profili — ' . ($child->user->name ?? ''))
 
+@push('styles')
+<style>
+.scard{background:#fff;border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #f3f4f6;}
+.scard .sv{font-size:20px;font-weight:700;line-height:1;}
+.scard .sl{font-size:9.5px;color:#9ca3af;margin-top:4px;letter-spacing:.3px;text-transform:uppercase;}
+.pbar{height:7px;border-radius:4px;background:#f3f4f6;overflow:hidden;margin-top:5px;}
+.pfill{height:100%;border-radius:4px;background:#1a9e5c;}
+</style>
+@endpush
+
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('parent.dashboard') }}" class="text-sm text-gray-500 hover:text-gray-700">← Dashboard</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">{{ $child->user->name ?? '—' }}</h1>
-    <p class="text-gray-500 text-sm">Profili i fëmijës — vetëm lexim</p>
+
+@php
+$posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
+$posLabels    = ['PO'=>'Portier','MB'=>'Mbrojtës','ML'=>'Mesfushor','SU'=>'Sulmues'];
+$posColor     = $posColors[$child->position] ?? '#6b6b6b';
+$statusColors = ['active'=>'#1a9e5c','injured'=>'#e24b4a','rehabilitation'=>'#185fa5','suspended'=>'#d97706'];
+$statusLabels = ['active'=>'Aktiv','injured'=>'I Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
+$praniaColor  = $attendanceRate >= 75 ? '#1a9e5c' : ($attendanceRate >= 50 ? '#d97706' : '#dc2626');
+$attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
+@endphp
+
+<div class="mb-4">
+    <a href="{{ route('parent.dashboard') }}" class="text-sm" style="color:#1a9e5c;">← Kthehu</a>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
-    {{-- Info + tabs --}}
-    <div class="lg:col-span-2 space-y-6">
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <h2 class="font-semibold text-gray-700 mb-4 pb-2 border-b">Të dhënat personale</h2>
-            <div class="grid grid-cols-2 gap-4 text-sm">
-                <div><div class="text-xs text-gray-400 uppercase">Pozicioni</div><div class="font-medium mt-0.5">{{ $child->position }}</div></div>
-                <div><div class="text-xs text-gray-400 uppercase">Nr. Fanellës</div><div class="font-medium mt-0.5">{{ $child->jersey_number }}</div></div>
-                <div><div class="text-xs text-gray-400 uppercase">Ekipi</div><div class="font-medium mt-0.5">{{ $child->team->name ?? '—' }}</div></div>
-                <div><div class="text-xs text-gray-400 uppercase">Datëlindja</div><div class="font-medium mt-0.5">{{ $child->date_of_birth?->format('d.m.Y') ?? '—' }}</div></div>
-                <div><div class="text-xs text-gray-400 uppercase">Kombësia</div><div class="font-medium mt-0.5">{{ $child->nationality ?? '—' }}</div></div>
-                <div>
-                    <div class="text-xs text-gray-400 uppercase">Statusi</div>
-                    @php
-                        $hc = ['active'=>'#1a9e5c','injured'=>'#e24b4a','suspended'=>'#f5a623','resting'=>'#185fa5'];
-                        $hl = ['active'=>'Aktiv','injured'=>'I lënduar','suspended'=>'I pezulluar','resting'=>'Duke pushuar'];
-                    @endphp
-                    <span class="mt-0.5 inline-block px-2 py-0.5 rounded-full text-xs text-white font-semibold"
-                          style="background:{{ $hc[$child->health_status] ?? '#6b6b6b' }};">
-                        {{ $hl[$child->health_status] ?? $child->health_status }}
+    {{-- ══ LEFT COLUMN ══ --}}
+    <div class="space-y-4">
+
+        {{-- Hero card --}}
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="relative flex items-end justify-center pt-5 pb-3"
+                 style="background:linear-gradient(170deg,{{ $posColor }}30 0%,{{ $posColor }}08 60%,#fff 100%);min-height:185px;">
+                @if($child->user->avatar)
+                    <img src="{{ asset('storage/'.$child->user->avatar) }}"
+                         alt="{{ $child->user->name }}"
+                         class="rounded-full object-cover border-4 border-white shadow-md"
+                         style="width:110px;height:110px;object-position:center top;">
+                @else
+                    <div class="relative" style="width:130px;height:150px;">
+                        <img src="{{ asset('images/player-placeholder.jpg') }}"
+                             alt="Player"
+                             style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:10px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));">
+                        <div class="absolute inset-0 rounded-lg" style="background:linear-gradient(to bottom,transparent 50%,{{ $posColor }}40 100%);"></div>
+                        <div class="absolute top-1.5 left-1.5 text-white text-xs font-bold px-2 py-0.5 rounded-full"
+                             style="background:{{ $posColor }};font-size:10px;letter-spacing:.4px;">{{ $child->position }}</div>
+                        <div class="absolute bottom-2 right-2 text-white font-black"
+                             style="font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.5);line-height:1;">{{ $child->jersey_number }}</div>
+                    </div>
+                @endif
+            </div>
+            <div class="px-5 pb-5">
+                <div class="text-center mb-4">
+                    <div class="font-bold text-base" style="color:#111827;">{{ $child->user->name }}</div>
+                    <div class="text-xs mt-0.5" style="color:#9ca3af;">
+                        Nr.{{ $child->jersey_number ?? '—' }} · {{ $posLabels[$child->position] ?? $child->position }} · {{ $child->team->name ?? '—' }}
+                    </div>
+                </div>
+                <div class="text-center">
+                    <span class="inline-flex items-center rounded-full text-xs font-semibold px-3 py-1"
+                          style="background:{{ ($statusColors[$child->health_status] ?? '#9ca3af') }}18;color:{{ $statusColors[$child->health_status] ?? '#9ca3af' }};">
+                        {{ $statusLabels[$child->health_status] ?? $child->health_status }}
                     </span>
                 </div>
             </div>
         </div>
 
-        {{-- Quick nav --}}
-        <div class="grid grid-cols-3 gap-3">
-            <a href="{{ route('parent.child.attendance', $child->id) }}"
-               class="bg-white rounded-xl p-4 shadow-sm text-center hover:shadow-md transition-shadow">
-                <div class="text-2xl mb-1">🏃</div>
-                <div class="text-sm font-medium text-gray-700">Prezenca</div>
-                <div class="text-xs text-gray-400">{{ $attendancePresent }}/{{ $attendanceTotal }}</div>
-            </a>
-            <a href="{{ route('parent.child.ratings', $child->id) }}"
-               class="bg-white rounded-xl p-4 shadow-sm text-center hover:shadow-md transition-shadow">
-                <div class="text-2xl mb-1">⭐</div>
-                <div class="text-sm font-medium text-gray-700">Vlerësimet</div>
-                <div class="text-xs text-gray-400">{{ $child->ratings->count() }} vlerësime</div>
-            </a>
-            <a href="{{ route('parent.child.fees', $child->id) }}"
-               class="bg-white rounded-xl p-4 shadow-sm text-center hover:shadow-md transition-shadow">
-                <div class="text-2xl mb-1">💳</div>
-                <div class="text-sm font-medium text-gray-700">Kuotat</div>
-                <div class="text-xs" style="color:#e24b4a;">{{ $child->fees->where('status','!=','paid')->count() }} pa paguar</div>
-            </a>
+        {{-- Stat cards 2×3 --}}
+        <div class="grid grid-cols-2 gap-2">
+            <div class="scard"><div class="sv" style="color:#111827;">{{ $totalMatches }}</div><div class="sl">Ndeshjet</div></div>
+            <div class="scard"><div class="sv" style="color:#1a9e5c;">{{ $totalGoals }}</div><div class="sl">Golat</div></div>
+            <div class="scard"><div class="sv" style="color:#185fa5;">{{ $totalAssists }}</div><div class="sl">Asiste</div></div>
+            <div class="scard"><div class="sv" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</div><div class="sl">Prani</div></div>
+            <div class="scard"><div class="sv" style="color:#d97706;">{{ $totalYellow }}</div><div class="sl">K. Verdha</div></div>
+            <div class="scard"><div class="sv" style="color:#dc2626;">{{ $totalRed }}</div><div class="sl">K. Kuq</div></div>
         </div>
 
-        {{-- Recent ratings --}}
-        @if($child->ratings->count())
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="font-semibold text-gray-700">Vlerësimet e fundit</h2>
-                <a href="{{ route('parent.child.ratings', $child->id) }}" class="text-sm" style="color:#534ab7;">Të gjitha →</a>
+        {{-- Minutes --}}
+        <div class="scard" style="text-align:left;">
+            <div class="sl">Minutat e luajtura</div>
+            <div class="sv mt-1" style="color:#111827;font-size:22px;">{{ number_format($totalMinutes) }}'</div>
+        </div>
+
+        {{-- Attendance breakdown --}}
+        <div class="bg-white rounded-xl p-4 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-semibold tracking-wide uppercase" style="color:#6b7280;">Prezenca</span>
+                <span class="text-lg font-bold" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</span>
             </div>
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b">
-                        <th class="text-left py-2 text-gray-400 font-medium">Data</th>
-                        <th class="text-center py-2 text-gray-400 font-medium">Teknikë</th>
-                        <th class="text-center py-2 text-gray-400 font-medium">Fizik</th>
-                        <th class="text-center py-2 text-gray-400 font-medium">Mesatare</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($child->ratings->take(3) as $r)
-                    <tr class="border-b">
-                        <td class="py-2 text-gray-600">{{ $r->rated_at ?? $r->created_at->format('d.m.Y') }}</td>
-                        <td class="py-2 text-center">{{ $r->technique }}</td>
-                        <td class="py-2 text-center">{{ $r->physical }}</td>
-                        <td class="py-2 text-center font-bold" style="color:#534ab7;">{{ number_format($r->average, 1) }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div style="height:6px;background:#f3f4f6;border-radius:4px;overflow:hidden;margin-bottom:12px;">
+                <div style="height:100%;width:{{ $attendanceRate }}%;background:{{ $praniaColor }};border-radius:4px;"></div>
+            </div>
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-1.5">
+                        <span style="width:7px;height:7px;border-radius:50%;background:#1a9e5c;display:inline-block;"></span>
+                        <span class="text-xs" style="color:#6b7280;">Prezent</span>
+                    </div>
+                    <span class="text-xs font-semibold" style="color:#111827;">{{ $attendancePresent }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-1.5">
+                        <span style="width:7px;height:7px;border-radius:50%;background:#dc2626;display:inline-block;"></span>
+                        <span class="text-xs" style="color:#6b7280;">Mungues</span>
+                    </div>
+                    <span class="text-xs font-semibold" style="color:#111827;">{{ $attendanceAbsent }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-1.5">
+                        <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block;"></span>
+                        <span class="text-xs" style="color:#6b7280;">Pa status</span>
+                    </div>
+                    <span class="text-xs font-semibold" style="color:#111827;">{{ $attUnconfirmed }}</span>
+                </div>
+                <div class="flex justify-between items-center pt-2" style="border-top:1px solid #f3f4f6;">
+                    <span class="text-xs" style="color:#9ca3af;">Total stërvitje</span>
+                    <span class="text-xs font-semibold" style="color:#111827;">{{ $attendanceTotal }}</span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Bio info --}}
+        <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-1.5">
+            @if($child->date_of_birth)
+            <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
+                <span style="color:#9ca3af;">Mosha</span>
+                <span class="font-medium" style="color:#111827;">{{ $child->date_of_birth->age }} vjeç</span>
+            </div>
+            @endif
+            @if($child->nationality)
+            <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
+                <span style="color:#9ca3af;">Kombësia</span>
+                <span class="font-medium" style="color:#111827;">{{ $child->nationality }}</span>
+            </div>
+            @endif
+            @if($child->ffk_license)
+            <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
+                <span style="color:#9ca3af;">Licenca FFK</span>
+                <span class="font-medium" style="color:#111827;">{{ $child->ffk_license }}</span>
+            </div>
+            @endif
+            @if($child->contract_end)
+            <div class="flex justify-between py-1">
+                <span style="color:#9ca3af;">Kontrata deri</span>
+                <span class="font-medium" style="color:{{ $child->contract_end->isPast() ? '#dc2626' : '#111827' }};">
+                    {{ $child->contract_end->format('d M Y') }}
+                </span>
+            </div>
+            @endif
+        </div>
+
+    </div>{{-- /LEFT --}}
+
+    {{-- ══ RIGHT COLUMN ══ --}}
+    <div class="md:col-span-2 space-y-4">
+
+        {{-- Financial summary --}}
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-4" style="color:#111827;">Gjendja Financiare</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                <div class="rounded-xl p-3 text-center" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#065f46;">Paguar</div>
+                    <div class="text-2xl font-bold" style="color:#1a9e5c;">{{ $feeSummary['paid'] }}</div>
+                </div>
+                <div class="rounded-xl p-3 text-center" style="background:#fffbeb;border:1px solid #fde68a;">
+                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#92400e;">Pa paguar</div>
+                    <div class="text-2xl font-bold" style="color:#d97706;">{{ $feeSummary['unpaid'] }}</div>
+                </div>
+                <div class="rounded-xl p-3 text-center" style="background:#fff7ed;border:1px solid #fed7aa;">
+                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#9a3412;">Me vonesë</div>
+                    <div class="text-2xl font-bold" style="color:#ea580c;">{{ $feeSummary['delayed'] }}</div>
+                </div>
+                <div class="rounded-xl p-3 text-center" style="background:#fef2f2;border:1px solid #fecaca;">
+                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#991b1b;">Kritike</div>
+                    <div class="text-2xl font-bold" style="color:#dc2626;">{{ $feeSummary['critical'] }}</div>
+                </div>
+            </div>
+            <div class="rounded-lg px-4 py-3 flex justify-between items-center" style="background:#f9fafb;">
+                <span class="text-sm" style="color:#6b7280;">Totali i paguar</span>
+                <span class="text-lg font-bold" style="color:#1a9e5c;">€{{ number_format($feeSummary['total_paid'], 2) }}</span>
+            </div>
+        </div>
+
+        {{-- Latest ratings --}}
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-semibold" style="color:#111827;">Vlerësimet e fundit</h3>
+                @if($lastRating)
+                <span class="text-3xl font-bold" style="color:#1a9e5c;">{{ number_format($lastRating->average, 1) }}</span>
+                @endif
+            </div>
+            @if($lastRating)
+            @php
+                $criteria = ['technique'=>'Teknika','physical'=>'Fiziku','tactics'=>'Taktika','consistency'=>'Qëndrueshmëria','teamwork'=>'Puna ekipore'];
+            @endphp
+            <div class="space-y-4">
+                @foreach($criteria as $key => $label)
+                @php $val = $lastRating->$key; @endphp
+                <div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm" style="color:#111827;">{{ $label }}</span>
+                        <span class="text-sm font-bold" style="color:#1a9e5c;">{{ number_format($val, 1) }}</span>
+                    </div>
+                    <div class="pbar"><div class="pfill" style="width:{{ ($val/10)*100 }}%;"></div></div>
+                </div>
+                @endforeach
+            </div>
+            <div class="mt-4 pt-3 text-xs" style="border-top:1px solid #f3f4f6;color:#9ca3af;">
+                {{ $child->ratings->count() }} vlerësime gjithsej · I fundit: {{ $lastRating->rated_at->format('d M Y') }}
+            </div>
+            @else
+            <div class="text-center py-8" style="color:#9ca3af;">
+                <div class="text-3xl mb-2">⭐</div>
+                <p class="text-sm">Nuk ka vlerësime akoma.</p>
+            </div>
+            @endif
+        </div>
+
+        {{-- Ratings chart --}}
+        @if($child->ratings->count() >= 2)
+        @php $ratingsChart = $child->ratings->sortBy('rated_at')->values(); @endphp
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold" style="color:#111827;">Progresi i vlerësimeve</h3>
+                <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#ecfdf5;color:#1a9e5c;">
+                    {{ $ratingsChart->count() }} vlerësime
+                </span>
+            </div>
+            <canvas id="ratingsChart" height="120"></canvas>
         </div>
         @endif
-    </div>
 
-    {{-- Stats sidebar --}}
-    <div class="space-y-4">
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <h2 class="font-semibold text-gray-700 mb-4">Statistikat</h2>
-            <div class="space-y-3">
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-500">Prezenca</span>
-                    <span class="font-bold" style="color:#1a9e5c;">{{ $attendanceRate }}%</span>
+        {{-- Injury history --}}
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-4" style="color:#111827;">Historiku i Lëndimeve</h3>
+            @forelse($child->injuries->sortByDesc('injury_date') as $inj)
+            <div class="flex items-center justify-between py-2.5 text-sm" style="border-bottom:1px solid #f9fafb;">
+                <div>
+                    <div class="font-medium" style="color:#111827;">{{ $inj->injury_type }}</div>
+                    <div class="text-xs mt-0.5" style="color:#9ca3af;">
+                        Lënduar: {{ $inj->injury_date->format('d M Y') }}
+                        @if($inj->expected_return)
+                            · Kthim i pritshëm: {{ $inj->expected_return->format('d M Y') }}
+                        @endif
+                    </div>
                 </div>
-                <div class="w-full rounded-full h-2" style="background:#e8f7f0;">
-                    <div class="h-2 rounded-full" style="width:{{ $attendanceRate }}%;background:#1a9e5c;"></div>
-                </div>
-                <div class="pt-2 border-t space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-gray-500">Ndeshje</span><span class="font-semibold">{{ $totalMatches }}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-500">Gola</span><span class="font-semibold" style="color:#f5a623;">{{ $totalGoals }}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-500">Asiste</span><span class="font-semibold" style="color:#185fa5;">{{ $totalAssists }}</span></div>
-                </div>
+                <span class="text-xs font-semibold px-2 py-1 rounded-full ml-3"
+                      style="background:{{ $inj->status==='recovered'?'#ecfdf5':'#fef2f2' }};color:{{ $inj->status==='recovered'?'#1a9e5c':'#dc2626' }};">
+                    {{ $inj->status==='recovered' ? 'I shëruar' : ($inj->status==='injured' ? 'I lënduar' : 'Rehabilitim') }}
+                </span>
             </div>
+            @empty
+            <p class="text-sm text-center py-4" style="color:#9ca3af;">Nuk ka lëndime të regjistruara.</p>
+            @endforelse
         </div>
 
-        @if($child->injuries->count())
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <h2 class="font-semibold text-gray-700 mb-3">🏥 Lëndimet</h2>
-            @foreach($child->injuries->take(3) as $inj)
-            <div class="text-sm p-3 rounded-lg mb-2 {{ $inj->status !== 'recovered' ? 'bg-red-50 border border-red-200' : 'bg-gray-50' }}">
-                <div class="font-medium">{{ $inj->injury_type }}</div>
-                <div class="text-xs text-gray-400 mt-0.5">{{ $inj->injury_date }}</div>
-            </div>
-            @endforeach
-        </div>
-        @endif
-    </div>
+    </div>{{-- /RIGHT --}}
 
 </div>
+
 @endsection
+
+@if($child->ratings->count() >= 2)
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+@php
+    $rc          = $child->ratings->sortBy('rated_at')->values();
+    $rcLabels    = $rc->map(fn($r) => $r->rated_at->format('M Y'))->toJson();
+    $rcAverages  = $rc->map(fn($r) => round((float)$r->average,    1))->toJson();
+    $rcTechnique = $rc->map(fn($r) => round((float)$r->technique,  1))->toJson();
+    $rcPhysical  = $rc->map(fn($r) => round((float)$r->physical,   1))->toJson();
+    $rcTactics   = $rc->map(fn($r) => round((float)$r->tactics,    1))->toJson();
+    $rcConsist   = $rc->map(fn($r) => round((float)$r->consistency,1))->toJson();
+    $rcTeamwork  = $rc->map(fn($r) => round((float)$r->teamwork,   1))->toJson();
+@endphp
+new Chart(document.getElementById('ratingsChart'), {
+    type: 'line',
+    data: {
+        labels: {!! $rcLabels !!},
+        datasets: [
+            { label:'Mesatarja',      data:{!! $rcAverages !!},  borderColor:'#1a9e5c', backgroundColor:'rgba(26,158,92,.08)', borderWidth:2.5, pointBackgroundColor:'#1a9e5c', pointRadius:4, pointHoverRadius:6, tension:.35, fill:true },
+            { label:'Teknika',        data:{!! $rcTechnique !!}, borderColor:'#185fa5', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Fiziku',         data:{!! $rcPhysical !!},  borderColor:'#d97706', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Taktika',        data:{!! $rcTactics !!},   borderColor:'#534ab7', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Qëndrueshmëria', data:{!! $rcConsist !!},   borderColor:'#dc2626', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Puna ekipore',   data:{!! $rcTeamwork !!},  borderColor:'#9ca3af', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+        ]
+    },
+    options: {
+        responsive:true,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+            legend:{ position:'bottom', labels:{ font:{size:11}, boxWidth:12, padding:12 } },
+            tooltip:{ callbacks:{ label: ctx => ' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1) } }
+        },
+        scales:{
+            y:{ min:1, max:10, ticks:{ stepSize:1, font:{size:11} }, grid:{ color:'#f3f4f6' } },
+            x:{ ticks:{ font:{size:11} }, grid:{ display:false } }
+        }
+    }
+});
+</script>
+@endpush
+@endif

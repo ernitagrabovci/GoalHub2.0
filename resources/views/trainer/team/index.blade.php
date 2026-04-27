@@ -47,7 +47,7 @@
     $injuredPlayers  = $team->players->where('health_status', 'injured')->count();
     $suspendedPlayers = $team->players->where('health_status', 'suspended')->count();
 @endphp
-<div class="grid grid-cols-4 gap-3 my-5">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5">
     <div class="bg-white rounded-xl p-4 shadow-sm text-center">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $totalPlayers }}</div>
         <div class="text-xs mt-1" style="color:#9b9b9b">GJITHSEJ</div>
@@ -96,7 +96,8 @@
 
 {{-- Tabela --}}
 <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-    <table class="w-full text-sm">
+    <div style="overflow-x:auto;">
+    <table class="w-full text-sm" style="min-width:560px;">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:2px solid #f0f0f0">
                 <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">NR</th>
@@ -138,10 +139,13 @@
             {{-- EMRI --}}
             <td class="px-4 py-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                         style="background:{{ $posColor }}">
+                    @if($p->user->avatar)
+                    <img src="{{ Storage::url($p->user->avatar) }}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+                    @else
+                    <div style="width:36px;height:36px;border-radius:50%;background:{{ $posColor }}22;color:{{ $posColor }};font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                         {{ strtoupper(substr($p->user->name, 0, 2)) }}
                     </div>
+                    @endif
                     <span class="font-medium" style="color:#1a1a1a">{{ $p->user->name }}</span>
                 </div>
             </td>
@@ -185,6 +189,7 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 
     <div id="no-results" style="display:none" class="text-center py-10">
         <div class="text-2xl mb-2">🔍</div>

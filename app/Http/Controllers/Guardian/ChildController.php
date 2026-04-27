@@ -20,15 +20,30 @@ class ChildController extends Controller
 
         $attendanceTotal   = $child->attendances()->count();
         $attendancePresent = $child->attendances()->where('status', 'present')->count();
+        $attendanceAbsent  = $child->attendances()->where('status', 'absent')->count();
         $attendanceRate    = $attendanceTotal > 0 ? round($attendancePresent / $attendanceTotal * 100) : 0;
 
         $totalGoals   = $child->matchStats()->sum('goals');
         $totalAssists = $child->matchStats()->sum('assists');
         $totalMatches = $child->matchStats()->count();
+        $totalMinutes = $child->matchStats()->sum('minutes_played');
+        $totalYellow  = $child->matchStats()->sum('yellow_cards');
+        $totalRed     = $child->matchStats()->sum('red_cards');
+
+        $lastRating = $child->ratings->first();
+
+        $feeSummary = [
+            'paid'       => $child->fees->where('status', 'paid')->count(),
+            'unpaid'     => $child->fees->where('status', 'unpaid')->count(),
+            'delayed'    => $child->fees->where('status', 'delayed')->count(),
+            'critical'   => $child->fees->where('status', 'critical')->count(),
+            'total_paid' => $child->fees->where('status', 'paid')->sum('amount'),
+        ];
 
         return view('parent.child.show', compact(
-            'child', 'attendanceRate', 'attendanceTotal', 'attendancePresent',
-            'totalGoals', 'totalAssists', 'totalMatches'
+            'child', 'attendanceRate', 'attendanceTotal', 'attendancePresent', 'attendanceAbsent',
+            'totalGoals', 'totalAssists', 'totalMatches', 'totalMinutes', 'totalYellow', 'totalRed',
+            'lastRating', 'feeSummary'
         ));
     }
 

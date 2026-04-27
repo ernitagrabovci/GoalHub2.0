@@ -48,14 +48,14 @@
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card">
-        <div class="stat-label">Kuota të mbledhura</div>
-        <div class="stat-val" style="color:#1a9e5c;">€{{ number_format($stats['collected'],0) }}</div>
-        <div class="stat-sub">{{ $stats['paid'] }} pagesa të kryera</div>
+        <div class="stat-label">{{ $isDrillDown ? 'Paguar' : 'Kuota të mbledhura' }}</div>
+        <div class="stat-val" style="color:#1a9e5c;">{{ $isDrillDown ? $stats['paid'].' kuota' : '€'.number_format($stats['collected'],0) }}</div>
+        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['collected'],2).' gjithsej' : $stats['paid'].' pagesa të kryera' }}</div>
     </div>
     <div class="stat-card">
         <div class="stat-label">Pa paguar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['unpaid'] }}</div>
-        <div class="stat-sub">brenda afatit</div>
+        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['pending'],2).' në pritje' : 'brenda afatit' }}</div>
     </div>
     <div class="stat-card">
         <div class="stat-label">Skaduar</div>
@@ -65,25 +65,35 @@
 </div>
 
 {{-- Filtrat --}}
+@if($isDrillDown)
+<div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+    @php $activeStatus = request('status'); @endphp
+    @foreach(['' => 'Të gjitha', 'paid' => 'Paguar', 'unpaid' => 'Pa paguar', 'overdue' => 'Skaduar'] as $val => $label)
+    <a href="{{ route('admin.finance.fees', ['player_id' => $player->id, 'status' => $val]) }}"
+       style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:500;text-decoration:none;
+              border:1px solid {{ $activeStatus === $val ? '#1a9e5c' : '#e0e0e0' }};
+              background:{{ $activeStatus === $val ? '#1a9e5c' : '#fff' }};
+              color:{{ $activeStatus === $val ? '#fff' : '#6b6b6b' }};">
+        {{ $label }}
+    </a>
+    @endforeach
+</div>
+@else
 <form method="GET" action="{{ route('admin.finance.fees') }}" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-    @if($isDrillDown)
-    <input type="hidden" name="player_id" value="{{ $player->id }}">
-    @endif
     <select name="team_id" class="select" onchange="this.form.submit()">
         <option value="">Të gjitha ekipet</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
     </select>
-    @if(!$isDrillDown)
     <input type="text" name="search" class="input" placeholder="Kërko me emër lojtari..."
            value="{{ request('search') }}" style="min-width:200px;">
     <button type="submit" class="btn-o">Kërko</button>
-    @endif
     @if(request('team_id') || request('search'))
-    <a href="{{ route('admin.finance.fees', $isDrillDown ? ['player_id'=>$player->id] : []) }}" class="btn-o">Pastro</a>
+    <a href="{{ route('admin.finance.fees') }}" class="btn-o">Pastro</a>
     @endif
 </form>
+@endif
 
 {{-- ════════════════════════════════════════════════════════════
      MËNYRA KRYESORE: Lista e lojtarëve (1 rresht = 1 lojtar)

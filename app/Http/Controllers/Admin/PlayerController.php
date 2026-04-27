@@ -16,6 +16,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class PlayerController extends Controller
 {
@@ -55,6 +56,10 @@ class PlayerController extends Controller
                 'password' => Hash::make($request->password),
                 'role'     => 'player',
             ]);
+
+            if ($request->hasFile('avatar')) {
+                $user->update(['avatar' => $request->file('avatar')->store('avatars', 'public')]);
+            }
 
             $deadlineDays = (int) ($request->payment_deadline_days ?? 7);
 
@@ -151,25 +156,56 @@ class PlayerController extends Controller
 
     public function show(Player $player)
     {
-        $player->load(['user', 'team', 'injuries' => fn($q) => $q->latest(),
-            'ratings' => fn($q) => $q->latest(), 'fees']);
-        $stats = $this->buildStats();
+        $player->load([
+            'user', 'team',
+            'injuries'    => fn($q) => $q->latest(),
+            'ratings'     => fn($q) => $q->latest(),
+            'fees',
+            'attendances',
+        ]);
 
-        // Attendance rate
-        $totalTrainings  = $player->team
+        $filterTeamId = request('team_id') ?: $player->team_id;
+        $teamPlayers  = $filterTeamId
+            ? Player::with('user')->where('team_id', $filterTeamId)->orderBy('jersey_number')->get()
+            : collect();
+
+        $totalTrainings = $player->team
             ? \App\Models\Training::where('team_id', $player->team_id)->count()
             : 0;
-        $attended = $player->attendances()->where('status', 'present')->count();
+
+        $attended      = $player->attendances->where('status', 'present')->count();
         $attendancePct = $totalTrainings > 0 ? round($attended / $totalTrainings * 100) : 0;
 
-        // Match stats
         $matchStats = MatchPlayerStat::where('player_id', $player->id)
             ->selectRaw('SUM(goals) as goals, SUM(assists) as assists,
                          SUM(minutes_played) as minutes, SUM(yellow_cards) as yellow,
                          SUM(red_cards) as red, COUNT(*) as matches')
             ->first();
 
-        return view('admin.players.show', compact('player', 'stats', 'attendancePct', 'matchStats'));
+        $playerStats = [
+            'prani'        => $attendancePct,
+            'matches'      => $matchStats->matches ?? 0,
+            'goals'        => $matchStats->goals   ?? 0,
+            'assists'      => $matchStats->assists  ?? 0,
+            'yellow_cards' => $matchStats->yellow  ?? 0,
+            'red_cards'    => $matchStats->red      ?? 0,
+            'minutes'      => $matchStats->minutes  ?? 0,
+        ];
+
+        $lastRating = $player->ratings->first();
+
+        $feeSummary = [
+            'paid'       => $player->fees->where('status', 'paid')->count(),
+            'unpaid'     => $player->fees->where('status', 'unpaid')->count(),
+            'delayed'    => $player->fees->where('status', 'delayed')->count(),
+            'critical'   => $player->fees->where('status', 'critical')->count(),
+            'total_paid' => $player->fees->where('status', 'paid')->sum('amount'),
+        ];
+
+        return view('admin.players.show', compact(
+            'player', 'teamPlayers', 'totalTrainings',
+            'playerStats', 'lastRating', 'feeSummary', 'attendancePct'
+        ));
     }
 
     public function edit(Player $player)
@@ -183,10 +219,21 @@ class PlayerController extends Controller
     public function update(UpdatePlayerRequest $request, Player $player)
     {
         DB::transaction(function () use ($request, $player) {
-            $player->user->update([
-                'name'  => $request->name,
-                'email' => $request->email,
-            ]);
+            $userData = ['name' => $request->name, 'email' => $request->email];
+
+            if ($request->hasFile('avatar')) {
+                if ($player->user->avatar) {
+                    Storage::disk('public')->delete($player->user->avatar);
+                }
+                $userData['avatar'] = $request->file('avatar')->store('avatars', 'public');
+            } elseif ($request->input('remove_avatar') === '1') {
+                if ($player->user->avatar) {
+                    Storage::disk('public')->delete($player->user->avatar);
+                }
+                $userData['avatar'] = null;
+            }
+
+            $player->user->update($userData);
             $player->update([
                 'team_id'               => $request->team_id,
                 'jersey_number'         => $request->jersey_number,

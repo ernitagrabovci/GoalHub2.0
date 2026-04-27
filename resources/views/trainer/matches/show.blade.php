@@ -10,8 +10,8 @@
         <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
         <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ $homeTeam }} — {{ $awayTeam }}</h1>
     </div>
-    @if($match->status !== 'upcoming' && auth()->user()->role !== 'assistant_trainer')
-    <a href="{{ route('trainer.matches.stats', $match) }}" class="px-4 py-2 rounded-lg text-sm font-medium" style="background:#e8f7f0;color:#1a9e5c">📊 Statistikat</a>
+    @if($match->scheduled_at->isPast() && auth()->user()->role !== 'assistant_trainer')
+    <a href="{{ route('trainer.matches.stats', $match) }}" class="px-4 py-2 rounded-lg text-sm font-medium" style="background:#e8f7f0;color:#1a9e5c">📊 {{ $match->status === 'played' ? 'Edito statistikat' : 'Fut rezultatin' }}</a>
     @endif
 </div>
 

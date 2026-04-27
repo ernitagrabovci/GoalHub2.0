@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Trainer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\Notification;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -77,6 +78,19 @@ class CommunicationController extends Controller
         $contacts = $this->buildContacts($me);
 
         return view('trainer.communication.index', compact('messages', 'contacts', 'user'));
+    }
+
+    public function notifications()
+    {
+        $notifications = Notification::where('user_id', auth()->id())
+            ->latest('created_at')
+            ->paginate(20);
+
+        Notification::where('user_id', auth()->id())
+            ->where('is_read', false)
+            ->update(['is_read' => true, 'read_at' => now()]);
+
+        return view('trainer.communication.notifications', compact('notifications'));
     }
 
     private function buildContacts(int $me): \Illuminate\Support\Collection

@@ -16,7 +16,8 @@ Route::get('/profile', [ProfileController::class, 'show'])->name('player.profile
 /* ── Trainings ── */
 Route::get('/trainings', [TrainingMatchController::class, 'trainings'])->name('player.trainings.index');
 Route::get('/trainings/{training}', [TrainingMatchController::class, 'showTraining'])->name('player.trainings.show');
-Route::post('/trainings/{training}/confirm', [TrainingMatchController::class, 'confirmAttendance'])->name('player.trainings.confirm');
+Route::post('/trainings/{training}/absence', [TrainingMatchController::class, 'reportAbsence'])->name('player.trainings.absence');
+Route::post('/trainings/{training}/absence/cancel', [TrainingMatchController::class, 'cancelAbsence'])->name('player.trainings.absence.cancel');
 
 /* ── Matches ── */
 Route::get('/matches', [TrainingMatchController::class, 'matches'])->name('player.matches.index');

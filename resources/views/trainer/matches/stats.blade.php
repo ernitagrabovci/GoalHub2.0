@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Statistikat — vs {{ $match->opponent }}</h1>
 </div>
 
-@if($match->status === 'upcoming')
+@if(!$match->scheduled_at->isPast())
 <div class="bg-white rounded-xl p-8 shadow-sm text-center">
     <p class="text-sm font-medium" style="color:#9b9b9b">Statistikat nuk mund të regjistrohen para se ndeshja të luhet.</p>
     <a href="{{ route('trainer.matches.show', $match) }}" class="inline-block mt-3 text-sm" style="color:#1a9e5c">← Kthehu te ndeshja</a>
@@ -16,12 +16,40 @@
 @if(session('success'))
 <div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
 @endif
+@if($errors->any())
+<div class="mb-4 p-3 rounded-lg text-sm" style="background:#fff0f0;color:#e24b4a">{{ $errors->first() }}</div>
+@endif
 
-<form method="POST" action="{{ route('trainer.matches.stats.save', $match) }}" class="bg-white rounded-xl shadow-sm overflow-hidden">
+<form method="POST" action="{{ route('trainer.matches.stats.save', $match) }}" class="space-y-4">
     @csrf
+
+    {{-- Rezultati final --}}
+    <div class="bg-white rounded-xl shadow-sm p-5">
+        <h2 class="text-sm font-semibold mb-4" style="color:#1a1a1a">Rezultati Final</h2>
+        <div class="flex items-center justify-center gap-6">
+            <div class="text-center">
+                <div class="text-xs mb-1 font-medium" style="color:#6b6b6b">{{ $club?->name ?? $match->team->name }}</div>
+                <input type="number" name="goals_for" value="{{ old('goals_for', $match->goals_for ?? '') }}"
+                       min="0" max="99" required
+                       class="w-20 text-center text-2xl font-bold px-2 py-2 border-2 rounded-lg focus:outline-none"
+                       style="border-color:#1a9e5c;color:#1a1a1a">
+            </div>
+            <div class="text-2xl font-bold" style="color:#9b9b9b">—</div>
+            <div class="text-center">
+                <div class="text-xs mb-1 font-medium" style="color:#6b6b6b">{{ $match->opponent }}</div>
+                <input type="number" name="goals_against" value="{{ old('goals_against', $match->goals_against ?? '') }}"
+                       min="0" max="99" required
+                       class="w-20 text-center text-2xl font-bold px-2 py-2 border-2 rounded-lg focus:outline-none"
+                       style="border-color:#e24b4a;color:#1a1a1a">
+            </div>
+        </div>
+    </div>
+
+    {{-- Statistikat e lojtarëve --}}
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
     <div class="p-4 border-b flex justify-between items-center">
-        <span class="text-sm font-medium" style="color:#6b6b6b">Plotëso statistikat për secilin lojtar</span>
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj Statistikat</button>
+        <span class="text-sm font-medium" style="color:#6b6b6b">Statistikat e lojtarëve</span>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj</button>
     </div>
     <div class="overflow-x-auto">
     <table class="w-full text-sm">
@@ -73,6 +101,7 @@
     </div>
     <div class="p-4 border-t flex justify-end">
         <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj Statistikat</button>
+    </div>
     </div>
 </form>
 @endif

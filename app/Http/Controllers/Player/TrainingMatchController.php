@@ -31,11 +31,11 @@ class TrainingMatchController extends Controller
             ->orderBy('scheduled_at', 'desc')
             ->paginate(15);
 
-        $attendedIds = $player
-            ? $player->attendances()->pluck('training_id')->toArray()
+        $attendanceMap = $player
+            ? $player->attendances()->pluck('status', 'training_id')->toArray()
             : [];
 
-        return view('player.trainings.index', compact('trainings', 'attendedIds'));
+        return view('player.trainings.index', compact('trainings', 'attendanceMap'));
     }
 
     public function showTraining(Training $training)
@@ -52,18 +52,35 @@ class TrainingMatchController extends Controller
         return view('player.trainings.show', compact('training', 'attendance'));
     }
 
-    public function confirmAttendance(Training $training)
+    public function reportAbsence(Training $training, \Illuminate\Http\Request $request)
     {
         abort_if($training->team_id !== $this->playerTeamId(), 403);
+        abort_if($training->scheduled_at->isPast(), 403);
+
+        $request->validate(['reason' => ['required', 'string', 'max:300']]);
 
         $player = auth()->user()->player()->firstOrFail();
 
         TrainingAttendance::updateOrCreate(
             ['training_id' => $training->id, 'player_id' => $player->id],
-            ['status' => 'present']
+            ['status' => 'absent', 'reason' => $request->reason, 'confirmed_at' => now()]
         );
 
-        return back()->with('success', 'Prezenca u konfirmua me sukses.');
+        return back()->with('success', 'Mungesa u lajmërua me sukses.');
+    }
+
+    public function cancelAbsence(Training $training)
+    {
+        abort_if($training->team_id !== $this->playerTeamId(), 403);
+        abort_if($training->scheduled_at->isPast(), 403);
+
+        $player = auth()->user()->player()->firstOrFail();
+
+        TrainingAttendance::where('training_id', $training->id)
+            ->where('player_id', $player->id)
+            ->update(['status' => 'unconfirmed', 'reason' => null, 'confirmed_at' => null]);
+
+        return back()->with('success', 'Lajmërimi i mungesës u anulua.');
     }
 
     /* ───── Academy (view shared only) ───── */

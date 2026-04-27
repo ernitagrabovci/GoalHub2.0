@@ -22,6 +22,7 @@ class StorePlayerRequest extends FormRequest
             'contract_start' => ['required', 'date', 'after_or_equal:today'],
             'contract_end'   => ['nullable', 'date', 'after:contract_start'],
             'ffk_license'    => ['nullable', 'string', 'max:100'],
+            'avatar'                  => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'contract_type'           => ['required', 'in:anetare,kontraktual'],
             'monthly_amount'          => ['required', 'numeric', 'min:0'],
             'payment_deadline_days'   => ['required', 'integer', 'min:1', 'max:90'],

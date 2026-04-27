@@ -41,36 +41,68 @@
 
     <div class="bg-white rounded-xl shadow-sm p-6">
         <h2 class="font-semibold text-gray-700 mb-4">Prezenca ime</h2>
+
         @if($attendance && $attendance->status === 'present')
-            <div class="p-4 rounded-lg text-center" style="background:#e8f7f0;">
-                <div class="text-3xl mb-2">✅</div>
+            {{-- Trajneri e konfirmoi prezencën --}}
+            <div class="p-4 rounded-lg text-center" style="background:#ecfdf5;border:1px solid #bbf7d0;">
+                <div class="text-2xl mb-2">✓</div>
                 <div class="font-semibold" style="color:#1a9e5c;">Prezent</div>
+                <div class="text-xs mt-1" style="color:#6b7280;">Konfirmuar nga trajneri</div>
+            </div>
+
+        @elseif($attendance && $attendance->status === 'absent' && $training->scheduled_at->isFuture())
+            {{-- Lojtari lajmëroi mungesën, stërvitja ende nuk ka ndodhur --}}
+            <div class="p-4 rounded-lg mb-4" style="background:#fff7ed;border:1px solid #fed7aa;">
+                <div class="font-semibold text-sm mb-1" style="color:#ea580c;">Mungesa lajmëruar</div>
+                <div class="text-xs" style="color:#6b7280;">Arsyeja: {{ $attendance->reason }}</div>
+            </div>
+            <form method="POST" action="{{ route('player.trainings.absence.cancel', $training) }}">
+                @csrf
+                <button type="submit" class="w-full py-2 px-4 rounded-lg text-sm font-medium border" style="border-color:#d1d5db;color:#6b7280;background:#fff;">
+                    Anulo lajmërimin
+                </button>
+            </form>
+
+        @elseif($attendance && $attendance->status === 'absent')
+            {{-- Mungues — finalizuar nga trajneri --}}
+            <div class="p-4 rounded-lg text-center" style="background:#fef2f2;border:1px solid #fecaca;">
+                <div class="text-2xl mb-2">✗</div>
+                <div class="font-semibold" style="color:#dc2626;">Munguar</div>
                 @if($attendance->reason)
-                    <div class="text-xs text-gray-500 mt-1">{{ $attendance->reason }}</div>
+                <div class="text-xs mt-1" style="color:#6b7280;">{{ $attendance->reason }}</div>
                 @endif
             </div>
-        @elseif($attendance && $attendance->status === 'absent')
-            <div class="p-4 rounded-lg text-center" style="background:#fde8e8;">
-                <div class="text-3xl mb-2">❌</div>
-                <div class="font-semibold" style="color:#e24b4a;">Munguar</div>
-            </div>
+
         @elseif($training->scheduled_at->isFuture())
-            <div class="p-4 rounded-lg text-center" style="background:#fff8f0;">
-                <div class="text-3xl mb-2">📋</div>
-                <div class="text-sm text-gray-600 mb-3">Konfirmo prezencën tënde për këtë stërvitje.</div>
-                <form method="POST" action="{{ route('player.trainings.confirm', $training) }}">
-                    @csrf
-                    <button type="submit"
-                            class="w-full py-2 px-4 rounded-lg text-white text-sm font-semibold"
-                            style="background:#1a9e5c;">
-                        ✓ Konfirmo Prezencën
-                    </button>
-                </form>
+            {{-- Stërvitje e ardhshme — mund të lajmërojë mungesën --}}
+            <div class="text-sm mb-4" style="color:#6b7280;">
+                Nëse nuk mund të vish, lajmëro mungesën dhe shkruaj arsyen.
             </div>
+            @if(session('success'))
+            <div class="mb-3 p-3 rounded-lg text-xs font-medium" style="background:#ecfdf5;color:#065f46;">
+                {{ session('success') }}
+            </div>
+            @endif
+            @if($errors->any())
+            <div class="mb-3 p-3 rounded-lg text-xs" style="background:#fef2f2;color:#dc2626;">
+                {{ $errors->first() }}
+            </div>
+            @endif
+            <form method="POST" action="{{ route('player.trainings.absence', $training) }}">
+                @csrf
+                <textarea name="reason" rows="3" placeholder="Arsyeja e mungesës..."
+                          class="w-full rounded-lg border text-sm p-3 mb-3"
+                          style="border-color:#d1d5db;resize:none;outline:none;font-family:inherit;">{{ old('reason') }}</textarea>
+                <button type="submit" class="w-full py-2 px-4 rounded-lg text-white text-sm font-semibold"
+                        style="background:#e24b4a;">
+                    Lajmëro mungesën
+                </button>
+            </form>
+
         @else
-            <div class="p-4 rounded-lg text-center" style="background:#fde8e8;">
-                <div class="text-3xl mb-2">⚠️</div>
-                <div class="text-sm" style="color:#e24b4a;">Prezenca nuk u regjistrua.</div>
+            {{-- Stërvitje e kaluar, pa finalizim --}}
+            <div class="p-4 rounded-lg text-center" style="background:#f9fafb;border:1px solid #e5e7eb;">
+                <div class="text-sm" style="color:#9ca3af;">Pa finalizuar nga trajneri.</div>
             </div>
         @endif
     </div>

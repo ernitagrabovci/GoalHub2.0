@@ -23,10 +23,24 @@ class ProfileController extends Controller
         $totalGoals   = $player->matchStats()->sum('goals');
         $totalAssists = $player->matchStats()->sum('assists');
         $totalMatches = $player->matchStats()->count();
+        $totalMinutes = $player->matchStats()->sum('minutes_played');
+        $totalYellow  = $player->matchStats()->sum('yellow_cards');
+        $totalRed     = $player->matchStats()->sum('red_cards');
+
+        $lastRating = $player->ratings->first();
+
+        $feeSummary = [
+            'paid'       => $player->fees->where('status', 'paid')->count(),
+            'unpaid'     => $player->fees->where('status', 'unpaid')->count(),
+            'delayed'    => $player->fees->where('status', 'delayed')->count(),
+            'critical'   => $player->fees->where('status', 'critical')->count(),
+            'total_paid' => $player->fees->where('status', 'paid')->sum('amount'),
+        ];
 
         return view('player.profile.show', compact(
             'player', 'attendanceRate', 'attendanceTotal', 'attendancePresent', 'attendanceAbsent',
-            'totalGoals', 'totalAssists', 'totalMatches'
+            'totalGoals', 'totalAssists', 'totalMatches', 'totalMinutes', 'totalYellow', 'totalRed',
+            'lastRating', 'feeSummary'
         ));
     }
 }

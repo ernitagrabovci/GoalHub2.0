@@ -45,12 +45,6 @@
     <div class="card">
         <div class="card-head">
             <span class="card-title">Njoftimet e fundit</span>
-            @if($stats['unread'] > 0)
-            <form method="POST" action="{{ route('admin.communication.notify') }}" style="display:inline;">
-                @csrf
-                <button type="button" class="btn-o" style="font-size:11px;padding:3px 9px;">Shëno të gjitha si të lexuara</button>
-            </form>
-            @endif
         </div>
         <div style="padding:6px 14px;">
             @forelse($recentNotifs->take(6) as $n)

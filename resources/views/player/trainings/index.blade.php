@@ -24,21 +24,26 @@
             </thead>
             <tbody>
                 @foreach($trainings as $training)
-                @php $attended = in_array($training->id, $attendedIds); @endphp
+                @php
+                    $typeLabels = ['tactical'=>'Taktike','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'E rregullt'];
+                    $status     = $attendanceMap[$training->id] ?? 'unconfirmed';
+                    $isFuture   = $training->scheduled_at->isFuture();
+                @endphp
                 <tr class="border-t hover:bg-gray-50">
-                    @php
-                        $typeLabels = ['tactical'=>'Taktike','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'E rregullt'];
-                    @endphp
                     <td class="px-5 py-3 font-medium text-gray-800">{{ $typeLabels[$training->type] ?? $training->type }}</td>
                     <td class="px-5 py-3 text-gray-600">{{ $training->scheduled_at->format('d.m.Y H:i') }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $training->field ?? '—' }}</td>
                     <td class="px-5 py-3 text-center">
-                        @if($attended)
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold text-white" style="background:#1a9e5c;">✓ Prezent</span>
-                        @elseif($training->scheduled_at->isFuture())
-                            <span class="text-xs text-gray-400">E ardhshme</span>
+                        @if($status === 'present')
+                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#ecfdf5;color:#1a9e5c;">✓ Prezent</span>
+                        @elseif($status === 'absent' && $isFuture)
+                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#fff7ed;color:#ea580c;">Mungesa lajmëruar</span>
+                        @elseif($status === 'absent')
+                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#fef2f2;color:#dc2626;">Munguar</span>
+                        @elseif($isFuture)
+                            <span class="text-xs" style="color:#9ca3af;">E ardhshme</span>
                         @else
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold text-white" style="background:#e24b4a;">Munguar</span>
+                            <span class="text-xs" style="color:#9ca3af;">Pa finalizuar</span>
                         @endif
                     </td>
                     <td class="px-5 py-3 text-right">

@@ -61,7 +61,8 @@
     @if($fees->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë rekord për periudhën e zgjedhur.</div>
     @else
-        <table class="w-full text-sm">
+    <div style="overflow-x:auto;">
+        <table class="w-full text-sm" style="min-width:580px;">
             <thead style="background:#e8f0fb;">
                 <tr>
                     <th class="text-left px-5 py-3 font-semibold text-gray-600">Lojtari</th>
@@ -102,6 +103,7 @@
                 </tr>
             </tfoot>
         </table>
+    </div>
     @endif
 </div>
 @endsection

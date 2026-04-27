@@ -105,7 +105,6 @@
 
         {{-- Loop toggle --}}
         <button class="t-btn" id="btn-loop" title="Cikël">🔁 Cikël</button>
-        <button class="t-btn" id="btn-rotate-pitch" title="Rrotullo fushën">⇄ Horizontale</button>
         <div class="t-sep"></div>
 
         {{-- Export --}}
@@ -115,6 +114,8 @@
         {{-- Save --}}
         <button class="t-btn primary" id="btn-save" title="Ruaj">💾 Ruaj</button>
         <span id="save-status" style="font-size:10px;color:#1a9e5c;display:none">✓ Ruajtur</span>
+        <div class="t-sep"></div>
+        <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë">⛶</button>
     </div>
 
     {{-- ══ MAIN ══ --}}
@@ -288,8 +289,8 @@
    ════════════════════════════════════════════════════════════════ */
 
 // ── Config ────────────────────────────────────────────────────
-let CANVAS_W = 560;
-let CANVAS_H = 800;
+let CANVAS_W = 800;
+let CANVAS_H = 560;
 const SCENE_ID = @json($scene?->id);
 const SAVE_URL = SCENE_ID
     ? '/trainer/tactical/' + SCENE_ID
@@ -306,9 +307,9 @@ let isLooping     = false;
 let playerCounter = { red: 1, blue: 1, yellow: 1 };
 let undoStack     = [];
 let activeObj     = null;
+let hasUnsavedChanges = false;
 
 // Arrow drawing state
-let isPortrait    = true;
 let isDrawing     = false;
 let drawStart     = null;
 let previewObj    = null;
@@ -317,7 +318,7 @@ let arrowColor    = '#ffffff';
 // ── Init ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     initCanvas();
-    drawPitch();
+    drawPitchHorizontal();
     initKeyframes();
     bindToolbar();
     bindTools();
@@ -327,6 +328,15 @@ document.addEventListener('DOMContentLoaded', () => {
     loadScene();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+    document.addEventListener('fullscreenchange', () => {
+        setTimeout(resizeCanvas, 50);
+        const btn = document.getElementById('btn-fullscreen');
+        btn.textContent = document.fullscreenElement ? '✕' : '⛶';
+        btn.title = document.fullscreenElement ? 'Dil nga ekrani i plotë (ESC)' : 'Ekran i plotë';
+    });
+    window.addEventListener('beforeunload', e => {
+        if (hasUnsavedChanges) { e.preventDefault(); e.returnValue = ''; }
+    });
 });
 
 // ── Canvas Init ───────────────────────────────────────────────
@@ -363,21 +373,10 @@ function resizeCanvas() {
     const wrap = document.getElementById('canvas-wrap');
     const maxW = wrap.clientWidth  - 20;
     const maxH = wrap.clientHeight - 20;
-
-    if (isPortrait) {
-        // Normale — pa rotacion
-        const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H, 1);
-        canvas.setWidth(CANVAS_W * s);
-        canvas.setHeight(CANVAS_H * s);
-        canvas.viewportTransform = [s, 0, 0, s, 0, 0];
-    } else {
-        // 90° CW — bota 560×800, shfaqja 800×560
-        const s = Math.min(maxW / CANVAS_H, maxH / CANVAS_W, 1);
-        canvas.setWidth(CANVAS_H * s);
-        canvas.setHeight(CANVAS_W * s);
-        // 90° CW: x' = -s*y + CANVAS_H*s,  y' = s*x
-        canvas.viewportTransform = [0, s, -s, 0, CANVAS_H * s, 0];
-    }
+    const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H, 1);
+    canvas.setWidth(CANVAS_W * s);
+    canvas.setHeight(CANVAS_H * s);
+    canvas.viewportTransform = [s, 0, 0, s, 0, 0];
     canvas.renderAll();
 }
 
@@ -457,6 +456,94 @@ function drawPitch() {
     });
 
     canvas.renderAll();
+}
+
+// ── Draw Pitch Horizontal (TV view — goals left & right) ──────
+// Scale: inner area 750×510 px = 105×68 m (FIFA standard)
+function drawPitchHorizontal() {
+    const W = CANVAS_W, H = CANVAS_H;
+    const opts = { selectable:false, evented:false, _isPitch:true };
+    const pad = 25, cx = W/2, cy = H/2;
+
+    const sx = (W - pad*2) / 105;  // 7.143 px/m — horizontal
+    const sy = (H - pad*2) / 68;   // 7.500 px/m — vertical
+
+    const line = (x1,y1,x2,y2) => new fabric.Line([x1,y1,x2,y2], {...opts, stroke:'rgba(255,255,255,.9)', strokeWidth:2});
+    const rect = (l,t,w,h)      => new fabric.Rect({...opts, left:l, top:t, width:w, height:h, fill:'transparent', stroke:'rgba(255,255,255,.9)', strokeWidth:2});
+    const dot  = (x,y,r=3)      => new fabric.Circle({...opts, left:x-r, top:y-r, radius:r, fill:'rgba(255,255,255,.9)'});
+    const arc  = (d)             => new fabric.Path(d, {...opts, fill:'transparent', stroke:'rgba(255,255,255,.85)', strokeWidth:2});
+
+    // Background
+    canvas.add(new fabric.Rect({...opts, left:0, top:0, width:W, height:H, fill:'#2d7a3a'}));
+    for (let i = 0; i < 12; i++) {
+        const x = pad + i*((W-pad*2)/12), sw = (W-pad*2)/12;
+        if (i%2===0) canvas.add(new fabric.Rect({...opts, left:x, top:pad, width:sw, height:H-pad*2, fill:'rgba(0,0,0,.06)'}));
+    }
+
+    // Boundary + center line
+    canvas.add(rect(pad, pad, W-pad*2, H-pad*2));
+    canvas.add(line(cx, pad, cx, H-pad));
+
+    // Center circle — ellipse proporcionale + dot qendror
+    const ccRx = 9.15*sx, ccRy = 9.15*sy;
+    canvas.add(new fabric.Ellipse({...opts, left:cx-ccRx, top:cy-ccRy, rx:ccRx, ry:ccRy, fill:'transparent', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+    canvas.add(dot(cx, cy));
+
+    // Penalty areas — 16.5m deep × 40.32m wide
+    const penD = 16.5*sx, penHH = 20.16*sy;
+    canvas.add(rect(pad,           cy-penHH, penD,  penHH*2));
+    canvas.add(rect(W-pad-penD,    cy-penHH, penD,  penHH*2));
+
+    // Goal areas — 5.5m deep × 18.32m wide
+    const gaD = 5.5*sx, gaHH = 9.16*sy;
+    canvas.add(rect(pad,           cy-gaHH,  gaD,   gaHH*2));
+    canvas.add(rect(W-pad-gaD,     cy-gaHH,  gaD,   gaHH*2));
+
+    // Penalty spots — 11m from goal line
+    const sX = 11*sx;
+    canvas.add(dot(pad+sX, cy));
+    canvas.add(dot(W-pad-sX, cy));
+
+    // Penalty arcs — 9.15m radius, vetëm pjesa jashtë zonës 16m
+    const aRx = 9.15*sx, aRy = 9.15*sy;
+    const dh  = penD - sX;
+    const aHY = aRy * Math.sqrt(Math.max(0, 1 - (dh/aRx)**2));
+    if (aHY > 0) {
+        const lE = pad+penD, rE = W-pad-penD;
+        canvas.add(arc(`M ${lE} ${cy-aHY} A ${aRx} ${aRy} 0 0 1 ${lE} ${cy+aHY}`));
+        canvas.add(arc(`M ${rE} ${cy-aHY} A ${aRx} ${aRy} 0 0 0 ${rE} ${cy+aHY}`));
+    }
+
+    // Goals — 7.32m wide (gjysmë: 3.66m), ~2.44m thellësi vizuale
+    const gHH = 3.66*sy, gD = 2.44*sx;
+    canvas.add(new fabric.Rect({...opts, left:pad-gD, top:cy-gHH, width:gD, height:gHH*2, fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+    canvas.add(new fabric.Rect({...opts, left:W-pad,  top:cy-gHH, width:gD, height:gHH*2, fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
+
+    // Corner arcs — 1m radius
+    const crx = 1*sx, cry = 1*sy;
+    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));
+    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 1 ${W-pad} ${pad+cry}`));
+    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));
+    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${W-pad-crx} ${H-pad}`));
+
+    canvas.renderAll();
+}
+
+// ── Place player with specific jersey number (for init) ───────
+function placePlayer(team, num, x, y) {
+    const colors  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
+    const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
+    const circle  = new fabric.Circle({ radius:18, fill:colors[team], stroke:borders[team], strokeWidth:2.5, originX:'center', originY:'center' });
+    const text    = new fabric.Text(String(num), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
+    const group   = new fabric.Group([circle, text], {
+        left: x - 18, top: y - 18,
+        hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+        _kfId: uid(), _type:'player', _team:team, _num:num,
+        lockScalingX:true, lockScalingY:true,
+    });
+    canvas.add(group);
+    addToAllKeyframes(group);
+    return group;
 }
 
 // ── Unique ID ─────────────────────────────────────────────────
@@ -718,7 +805,7 @@ function onMouseUp(e) {
     canvas.renderAll();
 }
 
-function onObjectModified() { captureKF(); }
+function onObjectModified() { hasUnsavedChanges = true; captureKF(); }
 
 // ── Tool Selection ────────────────────────────────────────────
 function setTool(name) {
@@ -956,18 +1043,10 @@ function togglePlay() {
 function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 // ── Rotate Pitch ──────────────────────────────────────────────
-function rotatePitch() {
-    isPortrait = !isPortrait;
-    // Asgjë tjetër nuk ndryshon — vetëm viewport-i rrotullohet
-    resizeCanvas();
-    renderTimeline();
-    keyframes.forEach((_, i) => updateKFThumb(i));
-    document.getElementById('btn-rotate-pitch').textContent =
-        isPortrait ? '⇄ Horizontale' : '⇄ Vertikale';
-}
 
 // ── Undo ─────────────────────────────────────────────────────
 function pushUndo() {
+    hasUnsavedChanges = true;
     undoStack.push(JSON.stringify(canvas.toJSON(['_isPitch','_kfId','_type','_team','_num','_style','_color'])));
     if (undoStack.length > 30) undoStack.shift();
 }
@@ -980,6 +1059,16 @@ function undo() {
         canvas.renderAll();
         captureKF();
     });
+}
+
+// ── Fullscreen ────────────────────────────────────────────────
+function toggleFullscreen() {
+    const el = document.getElementById('tac-editor');
+    if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen();
+    }
 }
 
 // ── Delete ────────────────────────────────────────────────────
@@ -1079,12 +1168,12 @@ function bindToolbar() {
         isLooping = !isLooping;
         this.classList.toggle('active', isLooping);
     });
-    document.getElementById('btn-rotate-pitch').addEventListener('click', rotatePitch);
     document.getElementById('btn-export').addEventListener('click', () => {
         document.getElementById('export-modal').style.display = 'flex';
     });
     document.getElementById('btn-save').addEventListener('click', saveScene);
     document.getElementById('btn-del').addEventListener('click', deleteSelected);
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 }
 
 // ── Save / Load ───────────────────────────────────────────────
@@ -1094,17 +1183,12 @@ async function saveScene() {
     const desc   = document.getElementById('scene-desc').value  || '';
     const thumb  = canvas.toDataURL({ format:'jpeg', quality:0.5, multiplier:0.25 });
 
-    // Build objects list
-    const objsList = getMovableObjects().map(o => ({
-        kfId:  o._kfId,
-        type:  o._type,
-        team:  o._team   || null,
-        num:   o._num    || null,
-        style: o._style  || null,
-        color: o._color  || null,
-    }));
+    // Build objects list — full fabric.js JSON so arrows/zones/text survive reload
+    const objsList = getMovableObjects().map(o =>
+        o.toJSON(['_kfId', '_type', '_team', '_num', '_style', '_color'])
+    );
 
-    const sceneData = JSON.stringify({ version:'1.1', objects: objsList, keyframes });
+    const sceneData = JSON.stringify({ version:'1.2', isHorizontal: true, objects: objsList, keyframes });
 
     const method = SCENE_ID ? 'PUT' : 'POST';
     const url    = SCENE_ID ? `/trainer/tactical/${SCENE_ID}` : '/trainer/tactical';
@@ -1118,6 +1202,7 @@ async function saveScene() {
     if (res.ok) {
         const data = await res.json();
         if (data.success) {
+            hasUnsavedChanges = false;
             const status = document.getElementById('save-status');
             status.style.display = 'inline';
             setTimeout(() => status.style.display = 'none', 2000);
@@ -1131,58 +1216,117 @@ async function saveScene() {
 }
 
 function initDemo() {
-    // 3 lojtarë demo + 3 frames
-    const p1 = addPlayer('red',  195, 560);   // sulmuesi majtas
-    const p2 = addPlayer('red',  365, 560);   // sulmuesi djathtas
-    const p3 = addPlayer('blue', 280, 390);   // mbrojtësi
+    // Të njëjtat shkallë si fusha: 750px=105m, 510px=68m
+    const sx = (CANVAS_W - 50) / 105;
+    const sy = (CANVAS_H - 50) / 68;
+    const L  = 25, R = CANVAS_W - 25, cy = CANVAS_H / 2;
+    const p  = (v) => Math.round(v);
 
-    // Frame 1 është kapur nga addPlayer — vendos titullin demo
+    // ── Home (kuq) — sulmon djathtas, porta e vet majtas ──
+    placePlayer('yellow', 1,  p(L + 5*sx),  p(cy));           // PO
+    placePlayer('red',    2,  p(L + 22*sx), p(cy - 26*sy));   // MB djathtas
+    placePlayer('red',    5,  p(L + 22*sx), p(cy - 10*sy));   // MB qendror
+    placePlayer('red',    6,  p(L + 22*sx), p(cy + 10*sy));   // MB qendror
+    placePlayer('red',    3,  p(L + 22*sx), p(cy + 26*sy));   // MB majtas
+    placePlayer('red',    8,  p(L + 38*sx), p(cy - 14*sy));   // ML djathtas
+    placePlayer('red',    4,  p(L + 36*sx), p(cy));           // ML qendror
+    placePlayer('red',    10, p(L + 38*sx), p(cy + 14*sy));   // ML majtas
+    placePlayer('red',    7,  p(L + 62*sx), p(cy - 28*sy));   // SU djathtas
+    placePlayer('red',    9,  p(L + 60*sx), p(cy));           // SU qendror
+    placePlayer('red',    11, p(L + 62*sx), p(cy + 28*sy));   // SU majtas
+
+    // ── Away (blu) — sulmon majtas, porta e vet djathtas ──
+    placePlayer('yellow', 1,  p(R - 5*sx),  p(cy));           // PO
+    placePlayer('blue',   2,  p(R - 22*sx), p(cy - 26*sy));   // MB djathtas
+    placePlayer('blue',   5,  p(R - 22*sx), p(cy - 10*sy));   // MB qendror
+    placePlayer('blue',   6,  p(R - 22*sx), p(cy + 10*sy));   // MB qendror
+    placePlayer('blue',   3,  p(R - 22*sx), p(cy + 26*sy));   // MB majtas
+    placePlayer('blue',   8,  p(R - 38*sx), p(cy - 14*sy));   // ML djathtas
+    placePlayer('blue',   4,  p(R - 36*sx), p(cy));           // ML qendror
+    placePlayer('blue',   10, p(R - 38*sx), p(cy + 14*sy));   // ML majtas
+    placePlayer('blue',   7,  p(R - 62*sx), p(cy - 28*sy));   // SU djathtas
+    placePlayer('blue',   9,  p(R - 60*sx), p(cy));           // SU qendror
+    placePlayer('blue',   11, p(R - 62*sx), p(cy + 28*sy));   // SU majtas
+
+    addBall(CANVAS_W / 2, cy);
+
     document.getElementById('scene-title').value = 'Skenë e re';
-
-    // Frame 2 — lëvizja e parë
-    addKeyframe();
-    p1.set({ left: 165, top: 495 }); p1.setCoords();
-    p2.set({ left: 350, top: 490 }); p2.setCoords();
-    p3.set({ left: 265, top: 355 }); p3.setCoords();
     canvas.renderAll();
     captureKF();
-
-    // Frame 3 — lëvizja e dytë
-    addKeyframe();
-    p1.set({ left: 145, top: 425 }); p1.setCoords();
-    p2.set({ left: 335, top: 415 }); p2.setCoords();
-    p3.set({ left: 255, top: 315 }); p3.setCoords();
-    canvas.renderAll();
-    captureKF();
-
-    // Kthehu te frame 1
-    restoreKF(0);
 }
 
 function loadScene() {
     const raw = @json($scene?->data);
     if (!raw) { initDemo(); return; }
     try {
-        const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
-        if (!data.keyframes) return;
+        const data    = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (!data.keyframes || !data.keyframes.length) return;
 
-        // Clear any existing movable objects
         getMovableObjects().forEach(o => canvas.remove(o));
 
-        // Rebuild objects
-        (data.objects || []).forEach(od => {
-            let obj = null;
-            if (od.type === 'player')  obj = addPlayer(od.team, 100, 100);
-            else if (od.type === 'ball')   obj = addBall(100, 100);
-            else if (od.type === 'cone')   obj = addCone(100, 100);
-            else if (od.type === 'goal')   obj = addGoalPost(100, 100);
-            if (obj) { obj._kfId = od.kfId; }
-        });
+        const version = data.version || '1.0';
+        const objects = data.objects || [];
 
-        keyframes  = data.keyframes;
-        currentKF  = 0;
-        restoreKF(0);
-        renderTimeline();
+        if (version >= '1.2') {
+            // v1.2+ — full fabric.js JSON, restore with enlivenObjects
+            fabric.util.enlivenObjects(objects, function(enlivedObjs) {
+                enlivedObjs.forEach(obj => {
+                    obj.set({
+                        selectable: true, evented: true,
+                        hasControls: true, hasBorders: true,
+                        cornerSize: 7, cornerStyle: 'circle', cornerColor: '#1a9e5c',
+                    });
+                    canvas.add(obj);
+                });
+                keyframes = data.keyframes;
+                currentKF = 0;
+                restoreKF(0);
+                renderTimeline();
+                resizeCanvas();
+            });
+        } else {
+            // v1.1 legacy — rebuild player/ball/cone/goal only (arrows were not saved)
+            objects.forEach(od => {
+                let obj = null;
+                if (od.type === 'player') {
+                    const colors  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
+                    const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
+                    const col = colors[od.team]  || '#e24b4a';
+                    const brd = borders[od.team] || '#8b1a1a';
+                    const circle = new fabric.Circle({ radius:18, fill:col, stroke:brd, strokeWidth:2.5, originX:'center', originY:'center' });
+                    const text   = new fabric.Text(String(od.num || ''), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
+                    obj = new fabric.Group([circle, text], {
+                        hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+                        _kfId: od.kfId, _type:'player', _team: od.team, _num: od.num,
+                    });
+                } else if (od.type === 'ball') {
+                    const outer = new fabric.Circle({ radius:13, fill:'white', stroke:'#333', strokeWidth:1.5, originX:'center', originY:'center' });
+                    const inner = new fabric.Circle({ radius:5, fill:'#333', originX:'center', originY:'center' });
+                    obj = new fabric.Group([outer, inner], {
+                        hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+                        _kfId: od.kfId, _type:'ball',
+                    });
+                } else if (od.type === 'cone') {
+                    const tri = new fabric.Triangle({ width:26, height:30, fill:'#f5a623', stroke:'#c75c00', strokeWidth:1.5, originX:'center', originY:'center' });
+                    obj = new fabric.Group([tri], {
+                        hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+                        _kfId: od.kfId, _type:'cone',
+                    });
+                } else if (od.type === 'goal') {
+                    const rect = new fabric.Rect({ width:70, height:14, fill:'rgba(255,255,255,.15)', stroke:'white', strokeWidth:2.5, originX:'center', originY:'center' });
+                    obj = new fabric.Group([rect], {
+                        hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+                        _kfId: od.kfId, _type:'goal',
+                    });
+                }
+                if (obj) canvas.add(obj);
+            });
+            keyframes = data.keyframes;
+            currentKF = 0;
+            restoreKF(0);
+            renderTimeline();
+            canvas.renderAll();
+        }
     } catch(e) { console.error('Load error:', e); }
 }
 

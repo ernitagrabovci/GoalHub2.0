@@ -2,7 +2,7 @@
 @section('title', 'Vlerëso Lojtarin')
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.team.show', $player) }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+    <a href="{{ route('trainer.team.ratings') }}" class="text-sm" style="color:#1a9e5c">← Kthehu te Vlerësimet</a>
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Vlerëso: {{ $player->user->name }}</h1>
 </div>
 
@@ -43,7 +43,7 @@
         </div>
     </div>
     <div class="mt-6 flex gap-3 justify-end">
-        <a href="{{ route('trainer.team.show', $player) }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
+        <a href="{{ route('trainer.team.ratings') }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
         <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">⭐ Ruaj Vlerësimin</button>
     </div>
 </form>

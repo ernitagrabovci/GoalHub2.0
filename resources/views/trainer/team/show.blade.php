@@ -31,7 +31,7 @@
 </div>
 
 {{-- Dropdown lojtar --}}
-<div class="mb-5">
+<div class="mb-5" style="max-width:320px;">
     <select class="player-select" onchange="window.location.href='/trainer/team/'+this.value">
         @foreach($teamPlayers as $tp)
             <option value="{{ $tp->id }}" {{ $tp->id === $player->id ? 'selected' : '' }}>
@@ -85,16 +85,11 @@
                         Nr.{{ $player->jersey_number }} · {{ $player->position }} · {{ $player->team->name ?? '' }}
                     </div>
                 </div>
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-center">
                 <span class="text-xs font-medium px-3 py-1 rounded-full"
                       style="background:{{ ($statusColors[$player->health_status] ?? '#9a9a9a') }}18;color:{{ $statusColors[$player->health_status] ?? '#9a9a9a' }}">
                     {{ $statusLabels[$player->health_status] ?? $player->health_status }}
                 </span>
-                @if(auth()->user()->role !== 'assistant_trainer')
-                <a href="{{ route('trainer.team.rate', $player) }}"
-                   class="text-xs px-3 py-1.5 rounded-lg font-medium"
-                   style="background:#1a9e5c;color:#fff">⭐ Vlerëso</a>
-                @endif
             </div>
             </div>{{-- /px-5 pb-5 --}}
         </div>
@@ -250,11 +245,6 @@
             <div class="text-center py-8" style="color:#9b9b9b">
                 <div class="text-3xl mb-2">⭐</div>
                 <p class="text-sm">Nuk ka vlerësime akoma.</p>
-                @if(auth()->user()->role !== 'assistant_trainer')
-                <a href="{{ route('trainer.team.rate', $player) }}"
-                   class="inline-block mt-3 text-xs px-4 py-2 rounded-lg font-medium"
-                   style="background:#1a9e5c;color:#fff">Shto vlerësim</a>
-                @endif
             </div>
             @endif
         </div>

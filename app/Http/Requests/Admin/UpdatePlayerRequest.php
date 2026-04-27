@@ -24,6 +24,8 @@ class UpdatePlayerRequest extends FormRequest
             'contract_start' => ['nullable', 'date'],
             'contract_end'   => ['nullable', 'date'],
             'ffk_license'    => ['nullable', 'string', 'max:100'],
+            'avatar'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_avatar'          => ['nullable', 'in:1'],
             'health_status'          => ['nullable', 'in:active,injured,rehabilitation,suspended'],
             'contract_type'          => ['required', 'in:anetare,kontraktual'],
             'monthly_amount'         => ['required', 'numeric', 'min:0'],

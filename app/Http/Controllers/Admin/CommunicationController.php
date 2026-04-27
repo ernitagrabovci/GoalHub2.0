@@ -26,6 +26,11 @@ class CommunicationController extends Controller
             ->limit(12)
             ->get();
 
+        // Shëno njoftimet e adminit si të lexuara
+        Notification::where('user_id', $me)
+            ->where('is_read', false)
+            ->update(['is_read' => true, 'read_at' => now()]);
+
         $stats = [
             'today'   => Notification::whereDate('created_at', today())->count(),
             'unread'  => Notification::where('is_read', false)->count(),
@@ -92,28 +97,24 @@ class CommunicationController extends Controller
     {
         $me = auth()->id();
 
-        // Build unique conversation list
-        $convUserIds = Message::whereNull('team_id')
-            ->where(fn($q) => $q->where('sender_id', $me)->orWhere('receiver_id', $me))
-            ->select(DB::raw("IF(sender_id = {$me}, receiver_id, sender_id) as other_id"), DB::raw('MAX(created_at) as last_at'))
-            ->groupBy('other_id')
-            ->orderByDesc('last_at')
-            ->pluck('other_id');
-
-        $conversations = User::whereIn('id', $convUserIds)->get()
+        $contacts = User::where('id', '!=', $me)
+            ->whereIn('role', ['trainer', 'assistant_trainer', 'technical_staff', 'financier'])
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get()
             ->map(function ($user) use ($me) {
-                $last = Message::whereNull('team_id')
-                    ->where(fn($q) => $q->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $user->id))
+                $user->last_message = Message::whereNull('team_id')
+                    ->where(fn($q) => $q
+                        ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $user->id))
                         ->orWhere(fn($q2) => $q2->where('sender_id', $user->id)->where('receiver_id', $me)))
                     ->latest()->first();
-                $user->last_message = $last;
-                $user->unread_count = Message::where('sender_id', $user->id)->where('receiver_id', $me)->where('is_read', false)->count();
+                $user->unread_count = Message::where('sender_id', $user->id)
+                    ->where('receiver_id', $me)->where('is_read', false)->count();
                 return $user;
-            })
-            ->sortByDesc(fn($u) => $u->last_message?->created_at);
+            });
 
-        $activeUser    = null;
-        $thread        = collect();
+        $activeUser = null;
+        $thread     = collect();
 
         if ($request->with) {
             $activeUser = User::find($request->with);
@@ -125,17 +126,12 @@ class CommunicationController extends Controller
                     ->orderBy('created_at')
                     ->get();
 
-                // Mark as read
                 Message::where('sender_id', $activeUser->id)->where('receiver_id', $me)->where('is_read', false)
                     ->update(['is_read' => true, 'read_at' => now()]);
             }
         }
 
-        $users = User::where('id', '!=', $me)
-            ->whereIn('role', ['administrator', 'trainer', 'assistant_trainer'])
-            ->orderBy('name')->get();
-
-        return view('admin.communication.messages', compact('conversations', 'activeUser', 'thread', 'users'));
+        return view('admin.communication.messages', compact('contacts', 'activeUser', 'thread'));
     }
 
     public function sendMessage(Request $request)

@@ -99,7 +99,33 @@
         .sbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
         .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
         .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
+        /* ── Hamburger & Overlay ── */
+        .hamburger{display:none;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--gray-200);background:var(--gray-50);border-radius:var(--radius-sm);cursor:pointer;flex-shrink:0;padding:0;color:var(--gray-600);}
+        .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:190;}
+        .sidebar-overlay.open{display:block;}
+        @media(max-width:768px){
+            .hamburger{display:flex;}
+            .topnav{padding:0 14px;gap:8px;}
+            .ntab{display:none;}
+            .role-badge{display:none;}
+            .layout{display:block;}
+            .sidebar{position:fixed;left:0;top:52px;height:calc(100vh - 52px);z-index:200;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 20px rgba(0,0,0,.12);}
+            .sidebar.open{transform:translateX(0);}
+            .content{padding:14px;}
+            .card{overflow-x:auto;}
+            .modal{width:calc(100vw - 32px);max-width:440px;}
+            .field-row{flex-direction:column;gap:0;}
+            [style*="repeat(3"],[style*="repeat(4"],[style*="repeat(5"],[style*="1fr 1fr 1fr"]{grid-template-columns:repeat(2,1fr)!important;}
+            .tbl{min-width:500px;}
+        }
+        @media(max-width:480px){
+            .content{padding:10px;}
+            .topnav{padding:0 12px;}
+            .stat-val{font-size:22px;}
+            [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
+        }
     </style>
+@stack('styles')
 </head>
 <body>
 
@@ -126,6 +152,9 @@ $parentChildren = auth()->user()->children()->with('user')->get();
         </div>
         GoalHub
     </a>
+    <button class="hamburger" id="sidebarToggle" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
     <span class="role-badge">Prind</span>
     <a href="{{ route('parent.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
@@ -147,7 +176,8 @@ $parentChildren = auth()->user()->children()->with('user')->get();
     </div>
 
     @php
-        $unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->count();
+        $unreadM     = \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->count();
+        $unreadNotif = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
     @endphp
 
     {{-- Fëmija im --}}
@@ -174,13 +204,17 @@ $parentChildren = auth()->user()->children()->with('user')->get();
     <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
         Komunikimet
-        @if($unreadM > 0)<span class="sbadge">{{ $unreadM }}</span>@endif
+        @if($unreadM + $unreadNotif > 0)<span class="sbadge">{{ $unreadM + $unreadNotif }}</span>@endif
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
-        <a href="{{ route('parent.communication.index') }}" class="acc-sub {{ request()->routeIs('parent.communication.*') ? 'act':'' }}">
+        <a href="{{ route('parent.communication.index') }}" class="acc-sub {{ request()->routeIs('parent.communication.index','parent.communication.show') ? 'act':'' }}">
             Mesazhet
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
+        </a>
+        <a href="{{ route('parent.communication.notifications') }}" class="acc-sub {{ request()->routeIs('parent.communication.notifications') ? 'act':'' }}">
+            Njoftimet
+            @if($unreadNotif > 0)<span class="sbadge" style="background:#e24b4a;">{{ $unreadNotif }}</span>@endif
         </a>
     </div>
 
@@ -251,5 +285,18 @@ document.querySelectorAll('.acc-head[data-key]').forEach(btn => {
     });
 });
 </script>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script>
+(function(){
+    var sb=document.querySelector('.sidebar'),
+        ov=document.getElementById('sidebarOverlay'),
+        tg=document.getElementById('sidebarToggle');
+    if(tg&&sb&&ov){
+        tg.addEventListener('click',function(){ sb.classList.toggle('open'); ov.classList.toggle('open'); });
+        ov.addEventListener('click',function(){ sb.classList.remove('open'); ov.classList.remove('open'); });
+    }
+})();
+</script>
+@stack('scripts')
 </body>
 </html>

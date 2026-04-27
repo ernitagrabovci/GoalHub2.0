@@ -93,10 +93,18 @@
                       style="background:#e6f0ff;color:#185fa5">
                     {{ $daysLeft === 0 ? 'Sot' : ($daysLeft === 1 ? 'Nesër' : 'Pas ' . $daysLeft . ' ditëve') }}
                 </span>
+                @else
+                <span class="text-xs px-2 py-1 rounded-full font-medium"
+                      style="background:#fff0f0;color:#e24b4a">Pa rezultat</span>
                 @endif
                 <a href="{{ route('trainer.matches.show', $m) }}"
                    class="text-xs px-3 py-1.5 rounded-lg font-medium"
                    style="background:#e6f0ff;color:#185fa5">Shiko →</a>
+                @if($daysLeft < 0 && auth()->user()->role !== 'assistant_trainer')
+                <a href="{{ route('trainer.matches.stats', $m) }}"
+                   class="text-xs px-3 py-1.5 rounded-lg font-medium"
+                   style="background:#fff0f0;color:#e24b4a">Fut rezultatin</a>
+                @endif
             </div>
         </div>
     </div>

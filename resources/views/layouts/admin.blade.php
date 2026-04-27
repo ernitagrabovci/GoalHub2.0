@@ -808,6 +808,32 @@
         .btn-back:hover { background: #d0f0e2; color: #0d5c36; }
 
         /* ── Print ────────────────────────────────────── */
+        /* ── Hamburger & Overlay ── */
+        .hamburger{display:none;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--gray-200);background:var(--gray-50);border-radius:var(--radius-sm);cursor:pointer;flex-shrink:0;padding:0;color:var(--gray-600);}
+        .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:190;}
+        .sidebar-overlay.open{display:block;}
+        @media(max-width:768px){
+            .hamburger{display:flex;}
+            .topnav{padding:0 14px;gap:8px;}
+            .ntab{display:none;}
+            .role-badge{display:none;}
+            .layout{display:block;}
+            .sidebar{position:fixed;left:0;top:52px;height:calc(100vh - 52px);z-index:200;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 20px rgba(0,0,0,.12);}
+            .sidebar.open{transform:translateX(0);}
+            .content{padding:14px;}
+            .card{overflow-x:auto;}
+            .modal{width:calc(100vw - 32px);max-width:440px;}
+            .field-row{flex-direction:column;gap:0;}
+            [style*="repeat(3"],[style*="repeat(4"],[style*="repeat(5"],[style*="1fr 1fr 1fr"]{grid-template-columns:repeat(2,1fr)!important;}
+            [style*="height:calc(100vh"]{height:auto!important;min-height:300px;}
+            .tbl{min-width:500px;}
+        }
+        @media(max-width:480px){
+            .content{padding:10px;}
+            .topnav{padding:0 12px;}
+            .stat-val{font-size:22px;}
+            [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
+        }
         @media print {
             .topnav,
             .sidebar,
@@ -840,6 +866,7 @@
             a { color: inherit !important; text-decoration: none !important; }
         }
     </style>
+@stack('styles')
 </head>
 <body>
 
@@ -874,6 +901,9 @@ $club = \App\Models\Club::first();
         </div>
         GoalHub
     </a>
+    <button class="hamburger" id="sidebarToggle" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
 
     <a href="{{ route('admin.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
@@ -915,23 +945,6 @@ $club = \App\Models\Club::first();
 
     {{-- Accordion modules --}}
 
-    {{-- Përdoruesit --}}
-    <button class="acc-head {{ $mod==='perdoruesit' ? 'active open' : '' }}" id="head-perdoruesit" data-key="perdoruesit">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1 11c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M10 4v4M12 6h-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-        Përdoruesit
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="acc-body {{ $mod==='perdoruesit' ? 'open' : '' }}" id="acc-perdoruesit">
-        <a href="{{ route('admin.users.index') }}"    class="acc-sub {{ request()->routeIs('admin.users.index','admin.users.edit') ? 'act':'' }}">Lista e përdoruesve</a>
-        <a href="{{ route('admin.users.create') }}"   class="acc-sub {{ request()->routeIs('admin.users.create') ? 'act':'' }}">Krijo llogari</a>
-        <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
-        <a href="{{ route('admin.users.activity') }}" class="acc-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
-    </div>
-
     {{-- Klubi --}}
     <button class="acc-head {{ $mod==='klubi' ? 'active open' : '' }}" id="head-klubi" data-key="klubi">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
@@ -947,17 +960,6 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.club.fushat') }}"         class="acc-sub {{ request()->routeIs('admin.club.fushat') ? 'act':'' }}">Fushat e stërvitjes</a>
         <a href="{{ route('admin.competitions.index') }}"  class="acc-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
     </div>
-
-    {{-- Ndeshjet --}}
-    <a href="{{ route('admin.matches.index') }}"
-       class="acc-head {{ $mod==='ndeshjet' ? 'active' : '' }}"
-       style="text-decoration:none;display:flex;align-items:center;gap:8px;">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-        Ndeshjet
-    </a>
 
     {{-- Ekipet --}}
     <button class="acc-head {{ $mod==='ekipet' ? 'active open' : '' }}" id="head-ekipet" data-key="ekipet">
@@ -985,13 +987,24 @@ $club = \App\Models\Club::first();
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='lojtaret' ? 'open' : '' }}" id="acc-lojtaret">
-        <a href="{{ route('admin.players.create') }}"    class="acc-sub {{ request()->routeIs('admin.players.create') ? 'act':'' }}">Regjistro lojtar</a>
-        <a href="{{ route('admin.players.index') }}"     class="acc-sub {{ request()->routeIs('admin.players.index','admin.players.show','admin.players.edit') ? 'act':'' }}">Lista e lojtarëve</a>
+        <a href="{{ route('admin.players.create') }}"     class="acc-sub {{ request()->routeIs('admin.players.create') ? 'act':'' }}">Regjistro lojtar</a>
+        <a href="{{ route('admin.players.index') }}"      class="acc-sub {{ request()->routeIs('admin.players.index','admin.players.show','admin.players.edit') ? 'act':'' }}">Lista e lojtarëve</a>
         <a href="{{ route('admin.players.statistics') }}" class="acc-sub {{ request()->routeIs('admin.players.statistics') ? 'act':'' }}">Statistikat</a>
-        <a href="{{ route('admin.players.ratings') }}"   class="acc-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
+        <a href="{{ route('admin.players.ratings') }}"    class="acc-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
     </div>
 
-    {{-- Mjeku --}}
+    {{-- Ndeshjet --}}
+    <a href="{{ route('admin.matches.index') }}"
+       class="acc-head {{ $mod==='ndeshjet' ? 'active' : '' }}"
+       style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
+            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Ndeshjet
+    </a>
+
+    {{-- Kartela mjekësore --}}
     <a href="{{ route('admin.players.medical') }}"
        class="acc-head {{ $mod==='mjeku' ? 'active' : '' }}"
        style="text-decoration:none;display:flex;align-items:center;gap:8px;">
@@ -1056,6 +1069,23 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.reports.matches') }}"  class="acc-sub {{ request()->routeIs('admin.reports.matches') ? 'act':'' }}">Raportet e ndeshjeve</a>
         <a href="{{ route('admin.reports.finance') }}"  class="acc-sub {{ request()->routeIs('admin.reports.finance') ? 'act':'' }}">Raportet financiare</a>
         <a href="{{ route('admin.reports.activity') }}" class="acc-sub {{ request()->routeIs('admin.reports.activity') ? 'act':'' }}">Aktiviteti i platformës</a>
+    </div>
+
+    {{-- Përdoruesit --}}
+    <button class="acc-head {{ $mod==='perdoruesit' ? 'active open' : '' }}" id="head-perdoruesit" data-key="perdoruesit">
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
+            <circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 11c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M10 4v4M12 6h-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Përdoruesit
+        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="acc-body {{ $mod==='perdoruesit' ? 'open' : '' }}" id="acc-perdoruesit">
+        <a href="{{ route('admin.users.index') }}"    class="acc-sub {{ request()->routeIs('admin.users.index','admin.users.edit') ? 'act':'' }}">Lista e përdoruesve</a>
+        <a href="{{ route('admin.users.create') }}"   class="acc-sub {{ request()->routeIs('admin.users.create') ? 'act':'' }}">Krijo llogari</a>
+        <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
+        <a href="{{ route('admin.users.activity') }}" class="acc-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
     </div>
 
     {{-- Cilësimet --}}
@@ -1145,5 +1175,18 @@ $club = \App\Models\Club::first();
     });
 })();
 </script>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script>
+(function(){
+    var sb=document.querySelector('.sidebar'),
+        ov=document.getElementById('sidebarOverlay'),
+        tg=document.getElementById('sidebarToggle');
+    if(tg&&sb&&ov){
+        tg.addEventListener('click',function(){ sb.classList.toggle('open'); ov.classList.toggle('open'); });
+        ov.addEventListener('click',function(){ sb.classList.remove('open'); ov.classList.remove('open'); });
+    }
+})();
+</script>
+@stack('scripts')
 </body>
 </html>

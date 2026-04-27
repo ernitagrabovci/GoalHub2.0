@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trainer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trainer\StoreTrainingRequest;
 use App\Http\Requests\Trainer\UpdateTrainingRequest;
+use App\Models\Notification;
 use App\Models\Team;
 use App\Models\Training;
 use App\Services\AttendanceService;
@@ -25,7 +26,11 @@ class TrainingController extends Controller
     {
         $team      = $this->trainerTeam();
         $trainings = Training::where('team_id', $team->id)
-            ->withCount(['attendances', 'attendances as present_count' => fn($q) => $q->where('status', 'present')])
+            ->withCount([
+                'attendances',
+                'attendances as present_count'           => fn($q) => $q->where('status', 'present'),
+                'attendances as reported_absences_count' => fn($q) => $q->where('status', 'absent')->whereNotNull('reason'),
+            ])
             ->orderByDesc('scheduled_at')
             ->paginate(20);
         return view('trainer.trainings.index', compact('trainings', 'team'));
@@ -47,6 +52,18 @@ class TrainingController extends Controller
             'trainer_id' => auth()->id(),
         ]);
         $this->attendanceService->initializeForTraining($training);
+
+        $when = \Carbon\Carbon::parse($training->scheduled_at)->format('d/m/Y H:i');
+        $team->players->each(function ($player) use ($training, $when) {
+            Notification::create([
+                'user_id' => $player->user_id,
+                'type'    => 'training_scheduled',
+                'source'  => 'trainer',
+                'title'   => 'Stërvitje e re e planifikuar',
+                'body'    => "Stërvitja e radhës: {$when}" . ($training->field ? " · {$training->field}" : '') . ". Lloji: {$training->type}.",
+            ]);
+        });
+
         return redirect()->route('trainer.trainings.show', $training)->with('success', 'Stërvitja u shtua.');
     }
 

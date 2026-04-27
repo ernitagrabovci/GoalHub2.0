@@ -41,8 +41,17 @@ class FinanceController extends Controller
         if ($request->player_id) {
             $player = Player::with(['user', 'team'])->findOrFail($request->player_id);
             $fees   = MembershipFee::where('player_id', $player->id)
+                ->when($request->status, fn($q) => $q->where('status', $request->status))
                 ->orderBy('month', 'desc')
                 ->get();
+
+            $stats = [
+                'paid'      => MembershipFee::where('player_id', $player->id)->where('status', 'paid')->count(),
+                'unpaid'    => MembershipFee::where('player_id', $player->id)->where('status', 'unpaid')->count(),
+                'overdue'   => MembershipFee::where('player_id', $player->id)->where('status', 'overdue')->count(),
+                'collected' => MembershipFee::where('player_id', $player->id)->where('status', 'paid')->selectRaw('SUM(amount - COALESCE(discount,0)) as total')->value('total') ?? 0,
+                'pending'   => MembershipFee::where('player_id', $player->id)->whereIn('status', ['unpaid', 'overdue'])->sum('amount'),
+            ];
 
             return view('admin.finance.fees', compact(
                 'fees', 'player', 'stats', 'teams', 'allPlayers', 'graceDays'

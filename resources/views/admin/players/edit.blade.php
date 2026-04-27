@@ -11,9 +11,14 @@
 <a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div style="display:flex;align-items:center;gap:10px;">
-        <div style="width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#6b6b6b;">
+        @php $pcH = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'][$player->position] ?? '#6b6b6b'; @endphp
+        @if($player->user->avatar)
+        <img src="{{ Storage::url($player->user->avatar) }}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+        @else
+        <div style="width:36px;height:36px;border-radius:50%;background:{{ $pcH }}22;color:{{ $pcH }};font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             {{ strtoupper(substr($player->user->name,0,2)) }}
         </div>
+        @endif
         <div>
             <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $player->user->name }}</div>
             <div style="font-size:11px;color:#9a9a9a;">{{ $player->team?->name }} · Nr. {{ $player->jersey_number ?? '—' }}</div>
@@ -27,13 +32,39 @@
 </div>
 @endif
 
-<form method="POST" action="{{ route('admin.players.update', $player) }}">
+<form method="POST" action="{{ route('admin.players.update', $player) }}" enctype="multipart/form-data">
 @csrf @method('PUT')
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
 
     <div class="card">
         <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+
+            {{-- Avatar upload --}}
+            @php $pc = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'][$player->position] ?? '#6b6b6b'; @endphp
+            <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f0f0f0;">
+                <div id="av-wrap" style="flex-shrink:0;">
+                    @if($player->user->avatar)
+                    <img id="av-img" src="{{ Storage::url($player->user->avatar) }}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">
+                    @else
+                    <div id="av-initials" style="width:52px;height:52px;border-radius:50%;background:{{ $pc }}22;color:{{ $pc }};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;">
+                        {{ strtoupper(substr($player->user->name,0,2)) }}
+                    </div>
+                    @endif
+                </div>
+                <div>
+                    <label style="display:inline-block;padding:5px 12px;border-radius:7px;font-size:11px;font-weight:500;border:1px solid #d0d0d0;color:#6b6b6b;cursor:pointer;background:#fff;">
+                        Ndrysho foton
+                        <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="previewAv(this)">
+                    </label>
+                    @if($player->user->avatar)
+                    <button type="button" onclick="removeAv()" style="margin-left:6px;font-size:11px;color:#e24b4a;background:none;border:none;cursor:pointer;padding:0;">Hiq foton</button>
+                    @endif
+                    <input type="hidden" name="remove_avatar" id="remove-av" value="">
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">JPG, PNG ose WEBP · max 2 MB</div>
+                </div>
+            </div>
+
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i plotë *</label>
@@ -187,6 +218,21 @@
 </div>
 
 <script>
+function previewAv(input) {
+    if (!input.files || !input.files[0]) return;
+    document.getElementById('remove-av').value = '';
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById('av-wrap').innerHTML =
+            '<img id="av-img" src="'+e.target.result+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">';
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+function removeAv() {
+    document.getElementById('remove-av').value = '1';
+    document.getElementById('av-wrap').innerHTML =
+        '<div style="width:52px;height:52px;border-radius:50%;background:#f0f0f0;color:#9a9a9a;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;">{{ strtoupper(substr($player->user->name,0,2)) }}</div>';
+}
 function updateCtLabels() {
     var isK = document.querySelector('[name="contract_type"]:checked')?.value === 'kontraktual';
     document.getElementById('lbl-amount-edit').textContent = isK ? 'Paga mujore (€) *' : 'Kuota mujore (€) *';

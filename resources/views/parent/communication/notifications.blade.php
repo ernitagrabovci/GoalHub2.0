@@ -1,0 +1,43 @@
+@extends('layouts.parent')
+@section('title', 'Njoftimet')
+
+@section('content')
+<div class="mb-5 flex items-center justify-between">
+    <div>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Njoftimet</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">Të gjitha njoftimet e marra</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    @if($notifications->isEmpty())
+    <div class="p-10 text-center">
+        <div style="font-size:32px;margin-bottom:10px;">🔔</div>
+        <p class="text-sm" style="color:#9b9b9b">Nuk ka njoftime.</p>
+    </div>
+    @else
+    <div>
+        @foreach($notifications as $n)
+        @php
+            $srcLabel = ['admin'=>'Admin','trainer'=>'Trajner','platform'=>'Sistem'][$n->source] ?? $n->source;
+            $srcColor = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#6b6b6b'][$n->source] ?? '#6b6b6b';
+        @endphp
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid #f5f5f5;">
+            <span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;background:#d0d0d0;"></span>
+            <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:500;color:#1a1a1a;line-height:1.4;">{{ $n->title }}</div>
+                @if($n->body)
+                <div style="font-size:12px;color:#6b6b6b;margin-top:3px;line-height:1.5;">{{ $n->body }}</div>
+                @endif
+                <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+                    <span style="font-size:10px;color:{{ $srcColor }};background:{{ $srcColor }}18;padding:1px 8px;border-radius:20px;font-weight:500;">{{ $srcLabel }}</span>
+                    <span style="font-size:10px;color:#9b9b9b;">{{ $n->created_at?->format('d/m/Y H:i') ?? '—' }}</span>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+    <div class="p-4">{{ $notifications->links() }}</div>
+    @endif
+</div>
+@endsection

@@ -58,6 +58,7 @@ Route::get('communication', [CommunicationController::class, 'index'])->name('tr
 Route::post('communication/messages', [CommunicationController::class, 'sendMessage'])->name('trainer.communication.message');
 Route::get('communication/channel', [CommunicationController::class, 'channel'])->name('trainer.communication.channel');
 Route::post('communication/channel', [CommunicationController::class, 'sendToChannel'])->name('trainer.communication.channel.send');
+Route::get('communication/notifications', [CommunicationController::class, 'notifications'])->name('trainer.communication.notifications');
 Route::get('communication/{user}', [CommunicationController::class, 'conversation'])->name('trainer.communication.conversation');
 
 // Tactical Board

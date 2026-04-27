@@ -207,6 +207,6 @@ class TeamController extends Controller
             'trainer_id' => auth()->id(),
         ]);
 
-        return redirect()->route('trainer.team.index')->with('success', 'Vlerësimi u ruajt me sukses.');
+        return redirect()->route('trainer.team.ratings')->with('success', 'Vlerësimi i ' . $player->user->name . ' u ruajt.');
     }
 }

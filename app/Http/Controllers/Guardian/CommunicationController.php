@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Guardian;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Guardian\SendMessageRequest;
 use App\Models\Message;
+use App\Models\Notification;
 use App\Models\User;
 
 class CommunicationController extends Controller
@@ -52,6 +53,19 @@ class CommunicationController extends Controller
         })->orderBy('created_at')->get();
 
         return view('parent.communication.show', compact('contact', 'messages'));
+    }
+
+    public function notifications()
+    {
+        $notifications = Notification::where('user_id', auth()->id())
+            ->latest('created_at')
+            ->paginate(20);
+
+        Notification::where('user_id', auth()->id())
+            ->where('is_read', false)
+            ->update(['is_read' => true, 'read_at' => now()]);
+
+        return view('parent.communication.notifications', compact('notifications'));
     }
 
     public function send(SendMessageRequest $request, User $contact)

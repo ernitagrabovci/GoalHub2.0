@@ -47,6 +47,7 @@
     $posColor = $posColors[$player->position] ?? '#6b6b6b';
     $avg      = $r ? $r->average : null;
     $avgColor = $avg >= 7 ? '#1a9e5c' : ($avg >= 5 ? '#f5a623' : '#e24b4a');
+    $needsRating = !$r || $r->rated_at->diffInDays(now()) > 30;
 @endphp
 <div class="bg-white rounded-xl shadow-sm overflow-hidden">
 
@@ -102,6 +103,19 @@
     </div>
     @endif
 
+    {{-- Footer: butoni Vlerëso + badge --}}
+    <div class="px-4 py-3 border-t flex items-center justify-between" style="border-color:#f5f5f5">
+        @if($needsRating)
+        <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#fff7ed;color:#ea580c;">
+            {{ $r ? 'Kërkon vlerësim' : 'Ende pa vlerësim' }}
+        </span>
+        @else
+        <span class="text-xs" style="color:#c0c0c0;">I përditësuar</span>
+        @endif
+        <a href="{{ route('trainer.team.rate', $player) }}"
+           class="text-xs px-4 py-1.5 rounded-lg font-medium text-white"
+           style="background:#1a9e5c;">⭐ Vlerëso</a>
+    </div>
 
 </div>
 @empty

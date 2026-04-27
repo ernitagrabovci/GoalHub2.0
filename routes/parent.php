@@ -15,9 +15,10 @@ Route::get('/child/{player}/ratings',     [ChildController::class, 'ratings'])->
 Route::get('/child/{player}/fees',        [ChildController::class, 'fees'])->name('parent.child.fees');
 
 /* ── Communication ── */
-Route::get('/messages',           [CommunicationController::class, 'index'])->name('parent.communication.index');
-Route::get('/messages/{contact}', [CommunicationController::class, 'show'])->name('parent.communication.show');
-Route::post('/messages/{contact}',[CommunicationController::class, 'send'])->name('parent.communication.send');
+Route::get('/messages',                [CommunicationController::class, 'index'])->name('parent.communication.index');
+Route::get('/messages/{contact}',      [CommunicationController::class, 'show'])->name('parent.communication.show');
+Route::post('/messages/{contact}',     [CommunicationController::class, 'send'])->name('parent.communication.send');
+Route::get('/notifications',           [CommunicationController::class, 'notifications'])->name('parent.communication.notifications');
 
 /* ── Settings ── */
 Route::get('/settings',            [SettingsController::class, 'index'])->name('parent.settings');
