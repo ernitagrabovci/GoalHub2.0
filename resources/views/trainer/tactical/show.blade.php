@@ -52,6 +52,7 @@
         <button class="t-btn" id="btn-loop">🔁 Cikël</button>
         <div class="t-sep"></div>
         <a href="{{ route('trainer.tactical.edit', $scene) }}" class="t-btn" style="background:#185fa5;border-color:#185fa5;color:#fff">✏ Edito</a>
+        <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë">⛶</button>
     </div>
 
     {{-- Info bar --}}
@@ -165,48 +166,26 @@ function drawPitchHorizontal() {
     canvas.add(new fabric.Rect({...opts, left:W-pad,  top:cy-gHH, width:gD, height:gHH*2, fill:'rgba(255,255,255,.15)', stroke:'rgba(255,255,255,.9)', strokeWidth:2}));
 
     const crx = 1*sx, cry = 1*sy;
-    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));
-    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 1 ${W-pad} ${pad+cry}`));
-    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));
-    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${W-pad-crx} ${H-pad}`));
+    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));           // majtas-lart
+    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 0 ${W-pad} ${pad+cry}`));       // djathtas-lart
+    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));       // majtas-poshtë
+    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 0 ${W-pad-crx} ${H-pad}`));  // djathtas-poshtë
 
     canvas.renderAll();
 }
 
-/* ── Build movable objects from saved list ── */
+/* ── Build movable objects from saved fabric JSON (v1.2) ── */
 const objMap = {}; // kfId → fabric object
 
-function buildObjects() {
-    sceneObjects.forEach(od => {
-        let obj = null;
-
-        if (od.type === 'player') {
-            const colors  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
-            const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
-            const col = colors[od.team]  || '#e24b4a';
-            const brd = borders[od.team] || '#8b1a1a';
-            const circle = new fabric.Circle({ radius:18, fill:col, stroke:brd, strokeWidth:2.5, originX:'center', originY:'center' });
-            const text   = new fabric.Text(String(od.num || ''), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
-            obj = new fabric.Group([circle, text], { selectable:false, evented:false });
-
-        } else if (od.type === 'ball') {
-            const outer = new fabric.Circle({ radius:13, fill:'white', stroke:'#333', strokeWidth:1.5, originX:'center', originY:'center' });
-            const inner = new fabric.Circle({ radius:5,  fill:'#333', originX:'center', originY:'center' });
-            obj = new fabric.Group([outer, inner], { selectable:false, evented:false });
-
-        } else if (od.type === 'cone') {
-            const tri = new fabric.Triangle({ width:26, height:30, fill:'#f5a623', stroke:'#c75c00', strokeWidth:1.5, originX:'center', originY:'center' });
-            obj = new fabric.Group([tri], { selectable:false, evented:false });
-
-        } else if (od.type === 'goal') {
-            const rect = new fabric.Rect({ width:70, height:14, fill:'rgba(255,255,255,.15)', stroke:'white', strokeWidth:2.5, originX:'center', originY:'center' });
-            obj = new fabric.Group([rect], { selectable:false, evented:false });
-        }
-
-        if (obj) {
+function buildObjects(callback) {
+    if (!sceneObjects.length) { callback(); return; }
+    fabric.util.enlivenObjects(sceneObjects, function(objects) {
+        objects.forEach(obj => {
+            obj.set({ selectable:false, evented:false });
             canvas.add(obj);
-            objMap[od.kfId] = obj;
-        }
+            if (obj._kfId) objMap[obj._kfId] = obj;
+        });
+        callback();
     });
 }
 
@@ -329,12 +308,30 @@ document.addEventListener('keydown', e => {
     if (e.code === 'ArrowRight') gotoKF(currentKF + 1);
 });
 
+/* ── Fullscreen ── */
+function toggleFullscreen() {
+    const el = document.querySelector('.show-wrap');
+    if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen();
+    }
+}
+document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', () => {
+    setTimeout(resizeCanvas, 50);
+    const btn = document.getElementById('btn-fullscreen');
+    btn.textContent = document.fullscreenElement ? '✕' : '⛶';
+    btn.title = document.fullscreenElement ? 'Dil nga ekrani i plotë (ESC)' : 'Ekran i plotë';
+});
+
 /* ── Init ── */
 drawPitchHorizontal();
-buildObjects();
-restoreKF(0);
-renderTimeline();
-resizeCanvas();
+buildObjects(function() {
+    restoreKF(0);
+    renderTimeline();
+    resizeCanvas();
+});
 
 })();
 </script>

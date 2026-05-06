@@ -77,7 +77,12 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
             <option value="{{ $val }}" {{ request('health_status')===$val?'selected':'' }}>{{ $lbl }}</option>
             @endforeach
         </select>
-        @if(request()->hasAny(['search','team_id','position','health_status']))
+        <select name="account_status" class="select" onchange="this.form.submit()">
+            <option value="">Të gjitha llogaritë</option>
+            <option value="active"   {{ request('account_status')==='active'   ? 'selected' : '' }}>Aktiv</option>
+            <option value="inactive" {{ request('account_status')==='inactive' ? 'selected' : '' }}>Çaktivizuar</option>
+        </select>
+        @if(request()->hasAny(['search','team_id','position','health_status','account_status']))
         <a href="{{ route('admin.players.index') }}" class="btn-o">Pastro</a>
         @endif
     </form>
@@ -91,7 +96,7 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
             <tbody>
                 @forelse($players as $p)
                 @php $pc = $posColors[$p->position] ?? '#6b6b6b'; @endphp
-                <tr>
+                <tr style="{{ !$p->user->is_active ? 'background:#fff5f5;' : '' }}">
                     <td style="padding-left:14px;font-size:12px;font-weight:600;color:#1a1a1a;">{{ $p->jersey_number ?? '—' }}</td>
                     <td class="name">
                         <div style="display:flex;align-items:center;gap:9px;">
@@ -102,7 +107,12 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                                 {{ strtoupper(substr($p->user->name,0,2)) }}
                             </div>
                             @endif
-                            <span>{{ $p->user->name }}</span>
+                            <div>
+                                <span>{{ $p->user->name }}</span>
+                                @if(!$p->user->is_active)
+                                <span style="display:inline-block;margin-left:5px;font-size:9px;font-weight:600;padding:1px 6px;border-radius:10px;background:#fee2e2;color:#dc2626;">Çaktivizuar</span>
+                                @endif
+                            </div>
                         </div>
                     </td>
                     <td><span class="pill {{ $posPills[$p->position] ?? 'pill-gr' }}">{{ $p->position }}</span></td>

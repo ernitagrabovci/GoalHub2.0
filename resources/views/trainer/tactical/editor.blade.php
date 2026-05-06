@@ -43,6 +43,12 @@
 .color-row { display:flex;flex-wrap:wrap;gap:5px; }
 .color-swatch { width:20px;height:20px;border-radius:4px;cursor:pointer;border:2px solid transparent; }
 .color-swatch.selected { border-color:#fff; }
+.color-palette { display:flex;flex-wrap:wrap;gap:4px;margin-top:4px; }
+.pal-swatch { width:24px;height:24px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:border-color .1s,box-shadow .1s;flex-shrink:0; }
+.pal-swatch:hover { border-color:rgba(255,255,255,.7); }
+.pal-swatch.pal-active { border-color:#fff;box-shadow:0 0 0 1px #1a9e5c; }
+.pal-custom { background:#1a1a2e!important;border:1px dashed #4a5568!important;color:#718096;font-size:16px;display:flex;align-items:center;justify-content:center;line-height:1; }
+.pal-custom:hover { border-color:#fff!important;color:#fff; }
 
 /* ── Timeline ── */
 .tac-timeline { height:90px;background:#16213e;border-top:1px solid #0f3460;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;overflow-x:auto; }
@@ -83,11 +89,18 @@
 
     {{-- ══ TOOLBAR ══ --}}
     <div class="tac-toolbar">
-        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" style="padding:5px 8px;">←</a>
+        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" id="btn-back" style="padding:5px 8px;">←</a>
         <div class="t-sep"></div>
 
         <input type="text" class="t-title" id="scene-title"
                value="{{ $scene?->title ?? 'Skenë e re' }}" placeholder="Titulli i skenës..." maxlength="100">
+        <div class="t-sep"></div>
+
+        {{-- Edit actions --}}
+        <button class="t-btn" id="btn-undo" title="Mbrapa (Ctrl+Z)">↩ Mbrapa</button>
+        <button class="t-btn" id="btn-redo" title="Para (Ctrl+Y)">↪ Para</button>
+        <button class="t-btn" data-tool="text" title="Shto tekst">T Tekst</button>
+        <button class="t-btn" id="btn-del" title="Fshi të zgjedhurën" style="color:#e24b4a">🗑 Fshi</button>
         <div class="t-sep"></div>
 
         {{-- Playback --}}
@@ -130,13 +143,28 @@
 
             <div class="tool-group">LOJTARËT</div>
             <button class="tool-btn" data-tool="player-red" title="Lojtar (të kuqtë)">
-                <span class="icon">🔴</span>Shtëpi
+                <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#8b1a1a" stroke="#c0392b" stroke-width="1"/>
+                    <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#e24b4a" stroke="#c0392b" stroke-width="1.5"/>
+                    <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
+                </svg>
+                Shtëpi
             </button>
             <button class="tool-btn" data-tool="player-blue" title="Lojtar (kundërshtarët)">
-                <span class="icon">🔵</span>Mysafir
+                <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#0d3d7a" stroke="#0d3d7a" stroke-width="1"/>
+                    <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#185fa5" stroke="#0d3d7a" stroke-width="1.5"/>
+                    <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
+                </svg>
+                Mysafir
             </button>
             <button class="tool-btn" data-tool="player-yellow" title="Portier">
-                <span class="icon">🟡</span>Portier
+                <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#5a3e00" stroke="#b7860b" stroke-width="1"/>
+                    <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#f5a623" stroke="#b7860b" stroke-width="1.5"/>
+                    <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
+                </svg>
+                Portier
             </button>
 
             <div class="tool-group">OBJEKTET</div>
@@ -169,14 +197,6 @@
             <button class="tool-btn" data-tool="text" title="Tekst">
                 <span class="icon">T</span>Tekst
             </button>
-
-            <div class="tool-group">VEPRIME</div>
-            <button class="tool-btn" id="btn-undo" title="Zhbëj">
-                <span class="icon">↩</span>Zhbëj
-            </button>
-            <button class="tool-btn" id="btn-del" title="Fshi të zgjedhurën" style="color:#e24b4a">
-                <span class="icon">🗑</span>Fshi
-            </button>
         </div>
 
         {{-- ── Canvas ── --}}
@@ -197,6 +217,16 @@
                     <div class="prop-label">Numri</div>
                     <input type="number" class="prop-input" id="prop-number" min="1" max="99" value="1">
                 </div>
+                <div class="prop-row" id="prop-jersey-color-row" style="display:none">
+                    <div class="prop-label">Fanellja</div>
+                    <div class="color-palette" id="prop-jersey-palette"></div>
+                    <input type="color" id="prop-jersey-color" style="display:none">
+                </div>
+                <div class="prop-row" id="prop-shorts-color-row" style="display:none">
+                    <div class="prop-label">Pantallona</div>
+                    <div class="color-palette" id="prop-shorts-palette"></div>
+                    <input type="color" id="prop-shorts-color" style="display:none">
+                </div>
                 <div class="prop-row" id="prop-color-row">
                     <div class="prop-label">Ngjyra</div>
                     <div class="color-row" id="color-swatches">
@@ -215,7 +245,10 @@
                     <input type="range" class="prop-input" id="prop-opacity" min="10" max="100" value="100" style="padding:0">
                 </div>
                 <div class="prop-row" id="prop-size-row">
-                    <div class="prop-label">Madhësia</div>
+                    <div class="prop-label" style="display:flex;justify-content:space-between;align-items:center">
+                        <span>Madhësia</span>
+                        <span id="prop-size-val" style="font-size:10px;font-weight:600;color:#1a9e5c;background:#1a9e5c18;padding:1px 5px;border-radius:3px">100%</span>
+                    </div>
                     <input type="range" class="prop-input" id="prop-size" min="50" max="200" value="100" style="padding:0">
                 </div>
                 <div class="prop-row" id="prop-stroke-row">
@@ -275,6 +308,19 @@
     </div>
 </div>
 
+{{-- Modal: largim pa ruajtur --}}
+<div id="modal-unsaved" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:#1e2a3a;border:1px solid #0f3460;border-radius:12px;padding:28px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.5);">
+        <div style="font-size:28px;margin-bottom:12px;">⚠️</div>
+        <h3 style="color:#e2e8f0;font-size:16px;margin:0 0 8px">Ndryshime të paruajtura</h3>
+        <p style="color:#718096;font-size:13px;margin:0 0 24px;line-height:1.5">Keni ndryshime që nuk janë ruajtur.<br>Dëshironi të largoheni pa i ruajtur?</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+            <button id="modal-stay" style="padding:8px 20px;border-radius:7px;border:1px solid #4a5568;background:transparent;color:#a0aec0;font-size:13px;cursor:pointer;">Mbetem këtu</button>
+            <button id="modal-leave" style="padding:8px 20px;border-radius:7px;border:none;background:#e24b4a;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Largohem pa ruajtur</button>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @push('scripts')
@@ -305,7 +351,9 @@ let keyframes     = [];
 let isPlaying     = false;
 let isLooping     = false;
 let playerCounter = { red: 1, blue: 1, yellow: 1 };
-let undoStack     = [];
+let undoStack  = [];
+let redoStack  = [];
+let _lastState = null;
 let activeObj     = null;
 let hasUnsavedChanges = false;
 
@@ -334,6 +382,29 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.textContent = document.fullscreenElement ? '✕' : '⛶';
         btn.title = document.fullscreenElement ? 'Dil nga ekrani i plotë (ESC)' : 'Ekran i plotë';
     });
+    // Modal për largim pa ruajtur — kap të gjitha lidhjet e navigimit
+    const modalUnsaved = document.getElementById('modal-unsaved');
+    let pendingNavUrl  = null;
+
+    document.addEventListener('click', e => {
+        if (!hasUnsavedChanges) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+        e.preventDefault();
+        pendingNavUrl = link.href;
+        modalUnsaved.style.display = 'flex';
+    });
+    document.getElementById('modal-stay').addEventListener('click', () => {
+        modalUnsaved.style.display = 'none';
+        pendingNavUrl = null;
+    });
+    document.getElementById('modal-leave').addEventListener('click', () => {
+        if (pendingNavUrl) window.location.href = pendingNavUrl;
+    });
+
+    // Fallback për mbyllje/reload të faqes (browser default — nuk mund të personalizohet)
     window.addEventListener('beforeunload', e => {
         if (hasUnsavedChanges) { e.preventDefault(); e.returnValue = ''; }
     });
@@ -351,9 +422,7 @@ function initCanvas() {
     canvas.on('mouse:down',   onMouseDown);
     canvas.on('mouse:move',   onMouseMove);
     canvas.on('mouse:up',     onMouseUp);
-    canvas.on('object:moved', onObjectModified);
-    canvas.on('object:scaled', onObjectModified);
-    canvas.on('object:rotated', onObjectModified);
+    canvas.on('object:modified', onObjectModified);
     canvas.on('selection:created',  onSelectionChange);
     canvas.on('selection:updated',  onSelectionChange);
     canvas.on('selection:cleared',  onSelectionCleared);
@@ -362,22 +431,46 @@ function initCanvas() {
     document.addEventListener('keydown', e => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         if (e.key === 'Delete' || e.key === 'Backspace') deleteSelected();
-        if (e.key === 'z' && (e.ctrlKey || e.metaKey)) undo();
+        if (e.key === 'z' && (e.ctrlKey || e.metaKey) && !e.shiftKey) undo();
+        if ((e.key === 'y' && (e.ctrlKey || e.metaKey)) || (e.key === 'z' && (e.ctrlKey || e.metaKey) && e.shiftKey)) redo();
         if (e.key === 'Escape') setTool('select');
         if (e.key === ' ') { e.preventDefault(); togglePlay(); }
     });
 }
 
 // ── Resize + Viewport ────────────────────────────────────────
+let baseScale       = 1; // shkalla kur NUK jemi fullscreen
+let objCounterScale = 1; // = baseScale/s_fullscreen (kundër-shkallëzon objektet)
+
 function resizeCanvas() {
     const wrap = document.getElementById('canvas-wrap');
     const maxW = wrap.clientWidth  - 20;
     const maxH = wrap.clientHeight - 20;
-    const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H, 1);
+    const s    = Math.min(maxW / CANVAS_W, maxH / CANVAS_H);
+
+    const prevObjCounterScale = objCounterScale;
+
+    if (!document.fullscreenElement) {
+        baseScale       = s;
+        objCounterScale = 1;
+    } else {
+        objCounterScale = baseScale / s; // objektet zvogëlohen në canvas → madhësia pixel mbetet e njëjtë
+    }
+
     canvas.setWidth(CANVAS_W * s);
     canvas.setHeight(CANVAS_H * s);
-    canvas.viewportTransform = [s, 0, 0, s, 0, 0];
-    canvas.renderAll();
+    canvas.setZoom(s);
+
+    const f = objCounterScale / prevObjCounterScale;
+    if (Math.abs(f - 1) > 0.001) {
+        canvas.getObjects().forEach(obj => {
+            if (!obj._isPitch) {
+                obj.set({ scaleX: (obj.scaleX||1) * f, scaleY: (obj.scaleY||1) * f });
+                obj.setCoords();
+            }
+        });
+        canvas.renderAll();
+    }
 }
 
 // ── Draw Pitch (portrait / vertical) ─────────────────────────
@@ -521,24 +614,57 @@ function drawPitchHorizontal() {
 
     // Corner arcs — 1m radius
     const crx = 1*sx, cry = 1*sy;
-    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));
-    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 1 ${W-pad} ${pad+cry}`));
-    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));
-    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${W-pad-crx} ${H-pad}`));
+    canvas.add(arc(`M ${pad+crx} ${pad} A ${crx} ${cry} 0 0 1 ${pad} ${pad+cry}`));           // majtas-lart  sweep=1
+    canvas.add(arc(`M ${W-pad-crx} ${pad} A ${crx} ${cry} 0 0 0 ${W-pad} ${pad+cry}`));       // djathtas-lart sweep=0
+    canvas.add(arc(`M ${pad} ${H-pad-cry} A ${crx} ${cry} 0 0 1 ${pad+crx} ${H-pad}`));       // majtas-poshtë sweep=1
+    canvas.add(arc(`M ${W-pad} ${H-pad-cry} A ${crx} ${cry} 0 0 0 ${W-pad-crx} ${H-pad}`));  // djathtas-poshtë sweep=0
 
     canvas.renderAll();
 }
 
+// ── Player silhouette: head + jersey (arms low) + shorts + number ──
+function playerShapeObjects(team, num, jerseyColor, shortsColor) {
+    const defJersey  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
+    const defShorts  = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#5a3e00' };
+    const jerseyStroke = { red:'#c0392b', blue:'#0d3d7a', yellow:'#b7860b' };
+    const jerseyFill = jerseyColor || defJersey[team];
+    const shortsFill = shortsColor || defShorts[team];
+
+    // Jersey: slim fit — narrow at shoulder, tapers to waist, arms hang low
+    const jerseyD = 'M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z';
+
+    // Shorts: proportional to slim jersey, gap separating two legs
+    const shortsD = 'M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z';
+
+    const shorts = new fabric.Path(shortsD, {
+        fill: shortsFill, stroke: jerseyStroke[team], strokeWidth: 1,
+        originX: 'center', originY: 'center', left: 0, top: 18,
+    });
+    const jersey = new fabric.Path(jerseyD, {
+        fill: jerseyFill, stroke: jerseyStroke[team], strokeWidth: 1.5,
+        originX: 'center', originY: 'center', left: 0, top: 0,
+    });
+    const head = new fabric.Circle({
+        radius: 6, fill: '#f0c8a0', stroke: '#c8a070', strokeWidth: 1,
+        originX: 'center', originY: 'center', left: 0, top: -17,
+    });
+    const numStr   = String(num);
+    const fontSize = numStr.length === 1 ? 14 : 10;
+    const text = new fabric.Text(numStr, {
+        fontSize, fontWeight: 'bold', fill: '#fff', fontFamily: 'Arial',
+        originX: 'center', originY: 'center', left: 0, top: 3,
+    });
+    return [shorts, jersey, head, text];
+}
+
 // ── Place player with specific jersey number (for init) ───────
 function placePlayer(team, num, x, y) {
-    const colors  = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
-    const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
-    const circle  = new fabric.Circle({ radius:18, fill:colors[team], stroke:borders[team], strokeWidth:2.5, originX:'center', originY:'center' });
-    const text    = new fabric.Text(String(num), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
-    const group   = new fabric.Group([circle, text], {
-        left: x - 18, top: y - 18,
+    const c = loadPlayerColors(team, num);
+    const group = new fabric.Group(playerShapeObjects(team, num, c.jersey, c.shorts), {
+        left: x, top: y, originX:'center', originY:'center',
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'player', _team:team, _num:num,
+        _jerseyColor: c.jersey, _shortsColor: c.shorts,
         lockScalingX:true, lockScalingY:true,
     });
     canvas.add(group);
@@ -552,24 +678,24 @@ function uid() { return 'o' + (++_idCnt) + '_' + Date.now(); }
 
 // ── Object Creation ───────────────────────────────────────────
 function addPlayer(team, cx, cy) {
-    const colors = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
-    const borders = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#8b5e00' };
     const num = playerCounter[team]++;
     if (num > 11) { playerCounter[team] = 2; }
 
-    const circle = new fabric.Circle({ radius:18, fill:colors[team], stroke:borders[team], strokeWidth:2.5, originX:'center', originY:'center' });
-    const text   = new fabric.Text(String(num), { fontSize:12, fontWeight:'bold', fill:'#fff', fontFamily:'Arial', originX:'center', originY:'center' });
-    const group  = new fabric.Group([circle, text], {
-        left: cx - 18, top: cy - 18,
+    const c = loadPlayerColors(team, num);
+
+    const group = new fabric.Group(playerShapeObjects(team, num, c.jersey, c.shorts), {
+        left: cx, top: cy, originX:'center', originY:'center',
         hasControls: true, hasBorders: true,
         cornerSize: 7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'player', _team:team, _num:num,
+        _jerseyColor: c.jersey, _shortsColor: c.shorts,
         lockScalingX:true, lockScalingY:true,
     });
 
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
     canvas.setActiveObject(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -577,16 +703,31 @@ function addPlayer(team, cx, cy) {
 }
 
 function addBall(cx, cy) {
-    const outer = new fabric.Circle({ radius:13, fill:'white', stroke:'#333', strokeWidth:1.5, originX:'center', originY:'center' });
-    const inner = new fabric.Circle({ radius:5, fill:'#333', originX:'center', originY:'center' });
-    const group = new fabric.Group([outer, inner], {
-        left: cx-13, top: cy-13,
+    const outer = new fabric.Circle({
+        radius: 9, fill: '#f5f5f5', stroke: '#2a2a2a', strokeWidth: 1.5,
+        originX: 'center', originY: 'center',
+    });
+    // Center pentagon (pointing up) at radius 3.4
+    const pentagon = new fabric.Path('M 0 -3.4 L 3.2 -1.1 L 2 2.7 L -2 2.7 L -3.2 -1.1 Z', {
+        fill: '#2a2a2a', originX: 'center', originY: 'center',
+    });
+    // 5 side patches at radius 6 — angles 270°,342°,54°,126°,198°
+    const mk = (l, t) => new fabric.Circle({ radius:1.6, fill:'#2a2a2a', originX:'center', originY:'center', left:l, top:t });
+    const p1 = mk(  0,   -6);
+    const p2 = mk(5.7, -1.9);
+    const p3 = mk(3.5,  4.9);
+    const p4 = mk(-3.5, 4.9);
+    const p5 = mk(-5.7,-1.9);
+
+    const group = new fabric.Group([outer, p1, p2, p3, p4, p5, pentagon], {
+        left: cx, top: cy, originX:'center', originY:'center',
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'ball',
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
     canvas.setActiveObject(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -596,13 +737,14 @@ function addBall(cx, cy) {
 function addCone(cx, cy) {
     const tri = new fabric.Triangle({ width:26, height:30, fill:'#f5a623', stroke:'#c75c00', strokeWidth:1.5, originX:'center', originY:'center' });
     const group = new fabric.Group([tri], {
-        left:cx-13, top:cy-15,
+        left: cx, top: cy, originX:'center', originY:'center',
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'cone',
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
     canvas.setActiveObject(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -612,13 +754,14 @@ function addCone(cx, cy) {
 function addGoalPost(cx, cy) {
     const rect = new fabric.Rect({ width:70, height:14, fill:'rgba(255,255,255,.15)', stroke:'white', strokeWidth:2.5, originX:'center', originY:'center' });
     const group = new fabric.Group([rect], {
-        left:cx-35, top:cy-7,
+        left: cx, top: cy, originX:'center', originY:'center',
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'goal',
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
     canvas.setActiveObject(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -647,8 +790,9 @@ function addArrow(x1, y1, x2, y2, style) {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'arrow', _style:style, _color:color,
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -669,8 +813,9 @@ function addCurvedArrow(x1, y1, x2, y2) {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'arrow', _style:'curved', _color:color,
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -691,8 +836,9 @@ function addZone(x, y, w, h, type) {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
         _kfId: uid(), _type:'zone',
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(group);
+    commitChange();
     captureKF();
     addToAllKeyframes(group);
     canvas.renderAll();
@@ -707,10 +853,11 @@ function addText(cx, cy) {
         hasControls:true, hasBorders:true, cornerSize:7,
         _kfId: uid(), _type:'text',
     });
-    pushUndo();
+    pushToUndo();
     canvas.add(t);
     canvas.setActiveObject(t);
     t.enterEditing();
+    commitChange();
     captureKF();
     addToAllKeyframes(t);
     canvas.renderAll();
@@ -805,12 +952,16 @@ function onMouseUp(e) {
     canvas.renderAll();
 }
 
-function onObjectModified() { hasUnsavedChanges = true; captureKF(); }
+function onObjectModified() {
+    pushToUndo();
+    commitChange();
+    captureKF();
+}
 
 // ── Tool Selection ────────────────────────────────────────────
 function setTool(name) {
     currentTool = name;
-    document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
+    document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
     const isDrawingTool = ['arrow-solid','arrow-dashed','arrow-curved','zone-rect','zone-circle'].includes(name);
     canvas.isDrawingMode = false;
     canvas.selection     = !isDrawingTool;
@@ -822,11 +973,13 @@ function setTool(name) {
 }
 
 function bindTools() {
-    document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+    document.querySelectorAll('[data-tool]').forEach(btn => {
         btn.addEventListener('click', () => setTool(btn.dataset.tool));
     });
     document.getElementById('btn-undo').addEventListener('click', undo);
+    document.getElementById('btn-redo').addEventListener('click', redo);
     document.getElementById('btn-del').addEventListener('click', deleteSelected);
+    updateUndoRedoBtns();
 }
 
 // ── Keyframe System ────────────────────────────────────────────
@@ -841,7 +994,13 @@ function getMovableObjects() {
 }
 
 function captureObjectState(obj) {
-    return { left: obj.left, top: obj.top, angle: obj.angle||0, scaleX: obj.scaleX||1, scaleY: obj.scaleY||1 };
+    return {
+        left:   obj.left,
+        top:    obj.top,
+        angle:  obj.angle  || 0,
+        scaleX: (obj.scaleX||1) / objCounterScale, // normalizon — heq kundër-shkallëzimin
+        scaleY: (obj.scaleY||1) / objCounterScale,
+    };
 }
 
 function captureKF() {
@@ -857,7 +1016,16 @@ function restoreKF(idx) {
     const kf = keyframes[idx];
     getMovableObjects().forEach(obj => {
         const s = kf.state[obj._kfId];
-        if (s) { obj.set({ left:s.left, top:s.top, angle:s.angle||0, scaleX:s.scaleX||1, scaleY:s.scaleY||1 }); obj.setCoords(); }
+        if (s) {
+            obj.set({
+                left:   s.left,
+                top:    s.top,
+                angle:  s.angle  || 0,
+                scaleX: (s.scaleX||1) * objCounterScale, // aplikon kundër-shkallëzimin aktual
+                scaleY: (s.scaleY||1) * objCounterScale,
+            });
+            obj.setCoords();
+        }
     });
     canvas.discardActiveObject();
     canvas.renderAll();
@@ -1044,21 +1212,118 @@ function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 // ── Rotate Pitch ──────────────────────────────────────────────
 
-// ── Undo ─────────────────────────────────────────────────────
-function pushUndo() {
-    hasUnsavedChanges = true;
-    undoStack.push(JSON.stringify(canvas.toJSON(['_isPitch','_kfId','_type','_team','_num','_style','_color'])));
+// ── Undo / Redo ───────────────────────────────────────────────
+const _UNDO_PROPS = ['_kfId','_type','_team','_num','_style','_color','_jerseyColor','_shortsColor'];
+
+function snapshotCanvas() {
+    return JSON.stringify(
+        getMovableObjects().map(o => o.toJSON(_UNDO_PROPS))
+    );
+}
+
+function pushToUndo() {
+    if (_lastState === null) return;
+    undoStack.push(_lastState);
     if (undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+    hasUnsavedChanges = true;
+    updateUndoRedoBtns();
+}
+
+function commitChange() {
+    _lastState = snapshotCanvas();
+}
+
+function _applyState(stateJson, done) {
+    const saved = JSON.parse(stateJson);
+
+    const curMap = {};
+    getMovableObjects().forEach(o => { if (o._kfId) curMap[o._kfId] = o; });
+
+    const savMap = {};
+    saved.forEach(s => { if (s._kfId) savMap[s._kfId] = s; });
+
+    // Fshi objektet që nuk janë në gjendjen e ruajtur
+    Object.values(curMap).forEach(o => {
+        if (!savMap[o._kfId]) { removeFromAllKeyframes(o._kfId); canvas.remove(o); }
+    });
+
+    // Përditëso objektet ekzistuese; grumbullo ato që duhen shtuar
+    const toAdd = [];
+    saved.forEach(s => {
+        const obj = curMap[s._kfId];
+        if (obj) {
+            obj.set({
+                left:    s.left,
+                top:     s.top,
+                angle:   s.angle   || 0,
+                scaleX:  s.scaleX  || 1,
+                scaleY:  s.scaleY  || 1,
+                opacity: s.opacity !== undefined ? s.opacity : 1,
+            });
+            if (s._type === 'player' && obj.getObjects) {
+                const ch = obj.getObjects();
+                if (s._shortsColor) { obj._shortsColor = s._shortsColor; ch[0]?.set('fill', s._shortsColor); }
+                if (s._jerseyColor) { obj._jerseyColor = s._jerseyColor; ch[1]?.set('fill', s._jerseyColor); }
+                if (s._num !== undefined && obj._num !== s._num) {
+                    obj._num = s._num;
+                    const ns = String(s._num);
+                    ch[3]?.set({ text: ns, fontSize: ns.length === 1 ? 14 : 10 });
+                }
+            } else if (s._color) {
+                obj._color = s._color;
+                obj.getObjects?.().forEach(c => {
+                    if (c.stroke) c.set('stroke', s._color);
+                    if (c.fill && c.fill !== 'transparent') c.set('fill', s._color);
+                });
+            }
+            obj.setCoords();
+        } else {
+            toAdd.push(s);
+        }
+    });
+
+    const finish = () => {
+        canvas.discardActiveObject();
+        canvas.renderAll();
+        captureKF();
+        if (done) done();
+    };
+
+    if (toAdd.length) {
+        fabric.util.enlivenObjects(toAdd, enlivedObjs => {
+            enlivedObjs.forEach(o => {
+                o.set({ selectable:true, evented:true, hasControls:true, hasBorders:true,
+                        cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c' });
+                canvas.add(o);
+                addToAllKeyframes(o);
+            });
+            finish();
+        });
+    } else {
+        finish();
+    }
 }
 
 function undo() {
     if (!undoStack.length) return;
+    redoStack.push(_lastState);
     const prev = undoStack.pop();
-    const pitchCount = canvas.getObjects().filter(o=>o._isPitch).length;
-    canvas.loadFromJSON(prev, () => {
-        canvas.renderAll();
-        captureKF();
-    });
+    _applyState(prev, () => { _lastState = prev; updateUndoRedoBtns(); });
+}
+
+function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(_lastState);
+    const next = redoStack.pop();
+    _applyState(next, () => { _lastState = next; updateUndoRedoBtns(); });
+}
+
+function updateUndoRedoBtns() {
+    const u = document.getElementById('btn-undo');
+    const r = document.getElementById('btn-redo');
+    if (u) u.style.opacity = undoStack.length ? '1' : '0.35';
+    if (r) r.style.opacity = redoStack.length ? '1' : '0.35';
 }
 
 // ── Fullscreen ────────────────────────────────────────────────
@@ -1075,11 +1340,12 @@ function toggleFullscreen() {
 function deleteSelected() {
     const obj = canvas.getActiveObject();
     if (!obj) return;
-    pushUndo();
+    pushToUndo();
     const objs = obj.type === 'activeSelection' ? obj.getObjects() : [obj];
     objs.forEach(o => { if (o._kfId) removeFromAllKeyframes(o._kfId); canvas.remove(o); });
     canvas.discardActiveObject();
     canvas.renderAll();
+    commitChange();
     captureKF();
 }
 
@@ -1087,14 +1353,42 @@ function deleteSelected() {
 function onSelectionChange(e) {
     activeObj = canvas.getActiveObject();
     if (!activeObj || activeObj._isPitch) { onSelectionCleared(); return; }
-    document.getElementById('prop-no-sel').style.display  = 'none';
+    document.getElementById('prop-no-sel').style.display   = 'none';
     document.getElementById('prop-selected').style.display = 'block';
 
-    const isPlayer = activeObj._type === 'player';
-    document.getElementById('prop-number-row').style.display = isPlayer ? 'block' : 'none';
-    if (isPlayer) document.getElementById('prop-number').value = activeObj._num || 1;
+    const defJersey = { red:'#e24b4a', blue:'#185fa5', yellow:'#f5a623' };
+    const defShorts = { red:'#8b1a1a', blue:'#0d3d7a', yellow:'#5a3e00' };
+
+    const isMulti   = activeObj.type === 'activeSelection';
+    const allObjs   = isMulti ? activeObj.getObjects() : [activeObj];
+    const players   = allObjs.filter(o => o._type === 'player');
+    const hasPlayer = players.length > 0;
+    const isPlayer  = !isMulti && activeObj._type === 'player';
+
+    // Numri vetëm për selektim të vetëm
+    document.getElementById('prop-number-row').style.display       = isPlayer ? 'block' : 'none';
+    document.getElementById('prop-jersey-color-row').style.display = hasPlayer ? 'block' : 'none';
+    document.getElementById('prop-shorts-color-row').style.display = hasPlayer ? 'block' : 'none';
+    document.getElementById('prop-color-row').style.display        = hasPlayer ? 'none'  : 'block';
+
+    if (hasPlayer) {
+        const first = players[0];
+        const jc = (first._jerseyColor || defJersey[first._team] || '#e24b4a').toLowerCase();
+        const sc = (first._shortsColor || defShorts[first._team] || '#8b1a1a').toLowerCase();
+        document.getElementById('prop-jersey-color').value = jc;
+        document.getElementById('prop-shorts-color').value = sc;
+        document.querySelectorAll('#prop-jersey-palette .pal-swatch').forEach(s =>
+            s.classList.toggle('pal-active', s.dataset.color === jc));
+        document.querySelectorAll('#prop-shorts-palette .pal-swatch').forEach(s =>
+            s.classList.toggle('pal-active', s.dataset.color === sc));
+    }
+    if (isPlayer) {
+        document.getElementById('prop-number').value = activeObj._num || 1;
+    }
     document.getElementById('prop-opacity').value = Math.round((activeObj.opacity || 1) * 100);
-    document.getElementById('prop-size').value = Math.round((activeObj.scaleX || 1) * 100);
+    const sizeVal = Math.round(((activeObj.scaleX || 1) / objCounterScale) * 100);
+    document.getElementById('prop-size').value = sizeVal;
+    document.getElementById('prop-size-val').textContent = sizeVal + '%';
 }
 
 function onSelectionCleared() {
@@ -1110,28 +1404,116 @@ function bindProperties() {
         if (!obj) return;
         obj.clone(clone => {
             clone.set({ left: obj.left+30, top: obj.top+30, _kfId: uid() });
-            pushUndo();
+            pushToUndo();
             canvas.add(clone);
             canvas.setActiveObject(clone);
+            commitChange();
             captureKF();
             addToAllKeyframes(clone);
             canvas.renderAll();
         }, ['_kfId','_type','_team','_num','_style','_color']);
     });
     document.getElementById('prop-number').addEventListener('change', e => {
-        if (activeObj && activeObj._type === 'player') {
-            activeObj._num = parseInt(e.target.value);
-            const textObj = activeObj.getObjects().find(o => o.type === 'text');
-            if (textObj) { textObj.set('text', String(activeObj._num)); canvas.renderAll(); }
+        if (!activeObj || activeObj._type !== 'player') return;
+        pushToUndo();
+        const num    = parseInt(e.target.value);
+        const numStr = String(num);
+        activeObj._num = num;
+        const textObj = activeObj.getObjects().find(o => o.type === 'text');
+        if (textObj) {
+            textObj.set({ text: numStr, fontSize: numStr.length === 1 ? 14 : 10 });
+            canvas.renderAll();
+            commitChange();
+            captureKF();
         }
     });
+    const JERSEY_PALETTE = [
+        '#e24b4a','#c0392b','#8b0000','#ff6b6b',
+        '#ff8c00','#f5a623','#ffd700','#e67e22',
+        '#185fa5','#003087','#001f5b','#1e90ff',
+        '#87ceeb','#1a9e5c','#006400','#2ecc71',
+        '#534ab7','#800080','#1a1a1a','#4a4a4a',
+        '#c0c0c0','#ffffff',
+    ];
+
+    function applyJerseyColor(color) {
+        if (!activeObj) return;
+        const targets = activeObj.type === 'activeSelection'
+            ? activeObj.getObjects().filter(o => o._type === 'player')
+            : (activeObj._type === 'player' ? [activeObj] : []);
+        if (!targets.length) return;
+        pushToUndo();
+        targets.forEach(obj => {
+            obj._jerseyColor = color;
+            const jerseyObj = obj.getObjects()[1];
+            if (jerseyObj) jerseyObj.set('fill', color);
+            saveTeamColor(obj._team, obj._num, 'jersey', color);
+        });
+        canvas.renderAll(); commitChange(); captureKF();
+    }
+
+    function applyShortsColor(color) {
+        if (!activeObj) return;
+        const targets = activeObj.type === 'activeSelection'
+            ? activeObj.getObjects().filter(o => o._type === 'player')
+            : (activeObj._type === 'player' ? [activeObj] : []);
+        if (!targets.length) return;
+        pushToUndo();
+        targets.forEach(obj => {
+            obj._shortsColor = color;
+            const shortsObj = obj.getObjects()[0];
+            if (shortsObj) shortsObj.set('fill', color);
+            saveTeamColor(obj._team, obj._num, 'shorts', color);
+        });
+        canvas.renderAll(); commitChange(); captureKF();
+    }
+
+    function buildPalette(paletteId, inputId, onColorChange) {
+        const palette = document.getElementById(paletteId);
+        const input   = document.getElementById(inputId);
+        JERSEY_PALETTE.forEach(color => {
+            const sw = document.createElement('div');
+            sw.className = 'pal-swatch';
+            sw.style.background = color;
+            sw.dataset.color = color;
+            sw.title = color;
+            if (color === '#ffffff') sw.style.border = '2px solid #4a5568';
+            sw.addEventListener('click', () => {
+                palette.querySelectorAll('.pal-swatch').forEach(s => s.classList.remove('pal-active'));
+                sw.classList.add('pal-active');
+                input.value = color;
+                onColorChange(color);
+            });
+            palette.appendChild(sw);
+        });
+        const custom = document.createElement('div');
+        custom.className = 'pal-swatch pal-custom';
+        custom.title = 'Ngjyrë tjetër';
+        custom.textContent = '+';
+        custom.addEventListener('click', () => input.click());
+        palette.appendChild(custom);
+        input.addEventListener('input', e => {
+            palette.querySelectorAll('.pal-swatch:not(.pal-custom)').forEach(s => s.classList.remove('pal-active'));
+            onColorChange(e.target.value);
+        });
+    }
+
+    buildPalette('prop-jersey-palette', 'prop-jersey-color', applyJerseyColor);
+    buildPalette('prop-shorts-palette', 'prop-shorts-color', applyShortsColor);
     document.getElementById('prop-opacity').addEventListener('input', e => {
         if (activeObj) { activeObj.set('opacity', parseInt(e.target.value)/100); canvas.renderAll(); captureKF(); }
     });
+    document.getElementById('prop-size').addEventListener('mousedown', () => {
+        if (activeObj) pushToUndo();
+    });
+    document.getElementById('prop-size').addEventListener('change', () => {
+        if (activeObj) commitChange();
+    });
     document.getElementById('prop-size').addEventListener('input', e => {
+        document.getElementById('prop-size-val').textContent = e.target.value + '%';
         if (activeObj) {
             const s = parseInt(e.target.value)/100;
-            activeObj.set({ scaleX:s, scaleY:s });
+            activeObj.set({ scaleX:s * objCounterScale, scaleY:s * objCounterScale });
             activeObj.setCoords();
             canvas.renderAll();
             captureKF();
@@ -1185,7 +1567,7 @@ async function saveScene() {
 
     // Build objects list — full fabric.js JSON so arrows/zones/text survive reload
     const objsList = getMovableObjects().map(o =>
-        o.toJSON(['_kfId', '_type', '_team', '_num', '_style', '_color'])
+        o.toJSON(['_kfId', '_type', '_team', '_num', '_style', '_color', '_jerseyColor', '_shortsColor'])
     );
 
     const sceneData = JSON.stringify({ version:'1.2', isHorizontal: true, objects: objsList, keyframes });
@@ -1215,44 +1597,75 @@ async function saveScene() {
     }
 }
 
+const _colorDefaults = {
+    red:    { jersey:'#e24b4a', shorts:'#8b1a1a' },
+    blue:   { jersey:'#185fa5', shorts:'#0d3d7a' },
+    yellow: { jersey:'#f5a623', shorts:'#5a3e00' },
+};
+
+function saveTeamColor(team, num, part, value) {
+    try {
+        const key = 'goalhub_colors_' + team + '_' + num;
+        const stored = JSON.parse(localStorage.getItem(key) || '{}');
+        stored[part] = value;
+        localStorage.setItem(key, JSON.stringify(stored));
+    } catch(e) {}
+}
+
+function loadPlayerColors(team, num) {
+    try {
+        const stored = JSON.parse(localStorage.getItem('goalhub_colors_' + team + '_' + num) || '{}');
+        return {
+            jersey: stored.jersey || _colorDefaults[team].jersey,
+            shorts: stored.shorts || _colorDefaults[team].shorts,
+        };
+    } catch(e) {
+        return { ..._colorDefaults[team] };
+    }
+}
+
 function initDemo() {
-    // Të njëjtat shkallë si fusha: 750px=105m, 510px=68m
-    const sx = (CANVAS_W - 50) / 105;
-    const sy = (CANVAS_H - 50) / 68;
+    const sx = (CANVAS_W - 50) / 105;  // 7.143 px/m
+    const sy = (CANVAS_H - 50) / 68;   // 7.500 px/m
     const L  = 25, R = CANVAS_W - 25, cy = CANVAS_H / 2;
     const p  = (v) => Math.round(v);
+    // ── Formacioni 1-4-3-3 ─────────────────────────────────────
+    // Home (kuq) — sulmon djathtas
+    placePlayer('red',  1,  p(L + 4*sx),  p(cy));             // Portier
+    placePlayer('red',  2,  p(L + 25*sx), p(cy - 23*sy));     // Mbrojtës djathtas
+    placePlayer('red',  5,  p(L + 23*sx), p(cy -  9*sy));     // Qendërmbrojtës djathtas
+    placePlayer('red',  6,  p(L + 23*sx), p(cy +  9*sy));     // Qendërmbrojtës majtas
+    placePlayer('red',  3,  p(L + 25*sx), p(cy + 23*sy));     // Mbrojtës majtas
+    placePlayer('red',  8,  p(L + 35*sx), p(cy - 18*sy));     // Mesfushor djathtas
+    placePlayer('red',  4,  p(L + 36*sx), p(cy));             // Mesfushor qendror
+    placePlayer('red',  10, p(L + 35*sx), p(cy + 18*sy));     // Mesfushor majtas
+    placePlayer('red',  7,  p(L + 43*sx), p(cy - 22*sy));     // Krahësor djathtas
+    placePlayer('red',  9,  p(L + 46*sx), p(cy));             // Sulmues qendror
+    placePlayer('red',  11, p(L + 43*sx), p(cy + 22*sy));     // Krahësor majtas
 
-    // ── Home (kuq) — sulmon djathtas, porta e vet majtas ──
-    placePlayer('yellow', 1,  p(L + 5*sx),  p(cy));           // PO
-    placePlayer('red',    2,  p(L + 22*sx), p(cy - 26*sy));   // MB djathtas
-    placePlayer('red',    5,  p(L + 22*sx), p(cy - 10*sy));   // MB qendror
-    placePlayer('red',    6,  p(L + 22*sx), p(cy + 10*sy));   // MB qendror
-    placePlayer('red',    3,  p(L + 22*sx), p(cy + 26*sy));   // MB majtas
-    placePlayer('red',    8,  p(L + 38*sx), p(cy - 14*sy));   // ML djathtas
-    placePlayer('red',    4,  p(L + 36*sx), p(cy));           // ML qendror
-    placePlayer('red',    10, p(L + 38*sx), p(cy + 14*sy));   // ML majtas
-    placePlayer('red',    7,  p(L + 62*sx), p(cy - 28*sy));   // SU djathtas
-    placePlayer('red',    9,  p(L + 60*sx), p(cy));           // SU qendror
-    placePlayer('red',    11, p(L + 62*sx), p(cy + 28*sy));   // SU majtas
-
-    // ── Away (blu) — sulmon majtas, porta e vet djathtas ──
-    placePlayer('yellow', 1,  p(R - 5*sx),  p(cy));           // PO
-    placePlayer('blue',   2,  p(R - 22*sx), p(cy - 26*sy));   // MB djathtas
-    placePlayer('blue',   5,  p(R - 22*sx), p(cy - 10*sy));   // MB qendror
-    placePlayer('blue',   6,  p(R - 22*sx), p(cy + 10*sy));   // MB qendror
-    placePlayer('blue',   3,  p(R - 22*sx), p(cy + 26*sy));   // MB majtas
-    placePlayer('blue',   8,  p(R - 38*sx), p(cy - 14*sy));   // ML djathtas
-    placePlayer('blue',   4,  p(R - 36*sx), p(cy));           // ML qendror
-    placePlayer('blue',   10, p(R - 38*sx), p(cy + 14*sy));   // ML majtas
-    placePlayer('blue',   7,  p(R - 62*sx), p(cy - 28*sy));   // SU djathtas
-    placePlayer('blue',   9,  p(R - 60*sx), p(cy));           // SU qendror
-    placePlayer('blue',   11, p(R - 62*sx), p(cy + 28*sy));   // SU majtas
+    // Away (blu) — sulmon majtas (pasqyrë e saktë)
+    placePlayer('blue', 1,  p(R - 4*sx),  p(cy));             // Portier
+    placePlayer('blue', 2,  p(R - 25*sx), p(cy - 23*sy));     // Mbrojtës djathtas
+    placePlayer('blue', 5,  p(R - 23*sx), p(cy -  9*sy));     // Qendërmbrojtës djathtas
+    placePlayer('blue', 6,  p(R - 23*sx), p(cy +  9*sy));     // Qendërmbrojtës majtas
+    placePlayer('blue', 3,  p(R - 25*sx), p(cy + 23*sy));     // Mbrojtës majtas
+    placePlayer('blue', 8,  p(R - 35*sx), p(cy - 18*sy));     // Mesfushor djathtas
+    placePlayer('blue', 4,  p(R - 36*sx), p(cy));             // Mesfushor qendror
+    placePlayer('blue', 10, p(R - 35*sx), p(cy + 18*sy));     // Mesfushor majtas
+    placePlayer('blue', 7,  p(R - 43*sx), p(cy - 22*sy));     // Krahësor djathtas
+    placePlayer('blue', 9,  p(R - 46*sx), p(cy));             // Sulmues qendror
+    placePlayer('blue', 11, p(R - 43*sx), p(cy + 22*sy));     // Krahësor majtas
 
     addBall(CANVAS_W / 2, cy);
 
     document.getElementById('scene-title').value = 'Skenë e re';
     canvas.renderAll();
     captureKF();
+
+    undoStack  = [];
+    redoStack  = [];
+    _lastState = snapshotCanvas();
+    updateUndoRedoBtns();
 }
 
 function loadScene() {
@@ -1283,6 +1696,10 @@ function loadScene() {
                 restoreKF(0);
                 renderTimeline();
                 resizeCanvas();
+                undoStack  = [];
+                redoStack  = [];
+                _lastState = snapshotCanvas();
+                updateUndoRedoBtns();
             });
         } else {
             // v1.1 legacy — rebuild player/ball/cone/goal only (arrows were not saved)
@@ -1326,6 +1743,10 @@ function loadScene() {
             restoreKF(0);
             renderTimeline();
             canvas.renderAll();
+            undoStack  = [];
+            redoStack  = [];
+            _lastState = snapshotCanvas();
+            updateUndoRedoBtns();
         }
     } catch(e) { console.error('Load error:', e); }
 }

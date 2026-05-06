@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Trainer;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trainer\StoreRatingRequest;
+use App\Models\GameMatch;
 use App\Models\MembershipFee;
 use App\Models\Player;
 use App\Models\PlayerRating;
@@ -28,6 +29,7 @@ class TeamController extends Controller
     {
         $team = $this->trainerTeam();
         $team->load([
+            'players' => fn($q) => $q->whereHas('user', fn($u) => $u->where('is_active', true)),
             'players.user',
             'players.ratings',
             'players.injuries',
@@ -76,13 +78,27 @@ class TeamController extends Controller
         $team = $this->trainerTeam();
         abort_if($player->team_id !== $team->id, 403);
         $player->load('user');
-        return view('trainer.team.rate', compact('player'));
+
+        $contextType  = request('context_type', 'general');
+        $contextId    = request('context_id');
+        $contextLabel = null;
+
+        if ($contextType === 'training' && $contextId) {
+            $ctx = Training::find($contextId);
+            $contextLabel = $ctx ? 'Stërvitja — ' . $ctx->scheduled_at->format('d M Y') : null;
+        } elseif ($contextType === 'match' && $contextId) {
+            $ctx = GameMatch::find($contextId);
+            $contextLabel = $ctx ? 'Ndeshja — ' . $ctx->opponent : null;
+        }
+
+        return view('trainer.team.rate', compact('player', 'contextType', 'contextId', 'contextLabel'));
     }
 
     public function ratings()
     {
         $team    = $this->trainerTeam();
         $players = $team->players()
+            ->whereHas('user', fn($u) => $u->where('is_active', true))
             ->with(['user', 'ratings' => fn($q) => $q->latest('rated_at')])
             ->orderBy('jersey_number')
             ->get();
@@ -201,11 +217,27 @@ class TeamController extends Controller
         $team = $this->trainerTeam();
         abort_if($player->team_id !== $team->id, 403);
 
+        $validated = $request->validated();
+
         PlayerRating::create([
-            ...$request->validated(),
-            'player_id'  => $player->id,
-            'trainer_id' => auth()->id(),
+            ...$validated,
+            'player_id'    => $player->id,
+            'trainer_id'   => auth()->id(),
+            'context_type' => $validated['context_type'] ?? 'general',
+            'context_id'   => $validated['context_id'] ?? null,
         ]);
+
+        $contextType = $validated['context_type'] ?? 'general';
+        $contextId   = $validated['context_id'] ?? null;
+
+        if ($contextType === 'training' && $contextId) {
+            return redirect()->route('trainer.trainings.show', $contextId)
+                ->with('success', 'Vlerësimi i ' . $player->user->name . ' u ruajt.');
+        }
+        if ($contextType === 'match' && $contextId) {
+            return redirect()->route('trainer.matches.show', $contextId)
+                ->with('success', 'Vlerësimi i ' . $player->user->name . ' u ruajt.');
+        }
 
         return redirect()->route('trainer.team.ratings')->with('success', 'Vlerësimi i ' . $player->user->name . ' u ruajt.');
     }

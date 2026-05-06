@@ -65,7 +65,7 @@
         <div style="overflow-x:auto;">
             <table class="tbl">
                 <thead><tr>
-                    <th style="padding-left:14px;">Kundërshtari</th>
+                    <th style="padding-left:14px;">Ndeshja</th>
                     <th>Kompeticion</th><th>Rez</th>
                     <th style="color:#1a9e5c;">+</th>
                     <th style="color:#e24b4a;">-</th>
@@ -79,9 +79,11 @@
                         $rColor = $isWin ? '#1a9e5c' : ($isDraw ? '#f5a623' : '#e24b4a');
                         $rLabel = $isWin ? 'Fitore' : ($isDraw ? 'Barazim' : 'Humbje');
                         $rPill  = $isWin ? 'pill-g' : ($isDraw ? 'pill-y' : 'pill-r');
+                        $home   = $m->venue === 'home' ? $m->team->name : $m->opponent;
+                        $away   = $m->venue === 'home' ? $m->opponent   : $m->team->name;
                     @endphp
                     <tr>
-                        <td style="padding-left:14px;" class="name">{{ $m->opponent }}</td>
+                        <td style="padding-left:14px;" class="name">{{ $home }} — {{ $away }}</td>
                         <td style="font-size:11px;">{{ $m->competition }}</td>
                         <td style="font-size:13px;font-weight:700;color:{{ $rColor }};">
                             {{ $m->goals_for }}:{{ $m->goals_against }}

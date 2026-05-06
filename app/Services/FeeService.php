@@ -71,7 +71,7 @@ class FeeService
             $discount     = 0;
             $note         = null;
 
-            if ($daysInPeriod < 30) {
+            if ($i === 0 && $daysInPeriod < 30) {
                 $prorated = round(($amount / 30) * $daysInPeriod, 2);
                 $discount = round($amount - $prorated, 2);
                 $note     = "{$daysInPeriod}/30 ditë";

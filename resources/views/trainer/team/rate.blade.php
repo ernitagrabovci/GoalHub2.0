@@ -1,10 +1,33 @@
 @extends('layouts.trainer')
 @section('title', 'Vlerëso Lojtarin')
 @section('content')
+@php
+    $contextType  = $contextType  ?? 'general';
+    $contextId    = $contextId    ?? null;
+    $contextLabel = $contextLabel ?? null;
+
+    $backRoute = match($contextType) {
+        'training' => $contextId ? route('trainer.trainings.show', $contextId) : route('trainer.team.ratings'),
+        'match'    => $contextId ? route('trainer.matches.show',   $contextId) : route('trainer.team.ratings'),
+        default    => route('trainer.team.ratings'),
+    };
+
+    $backLabel = match($contextType) {
+        'training' => '← Kthehu te Stërvitja',
+        'match'    => '← Kthehu te Ndeshja',
+        default    => '← Kthehu te Vlerësimet',
+    };
+@endphp
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.team.ratings') }}" class="text-sm" style="color:#1a9e5c">← Kthehu te Vlerësimet</a>
+    <a href="{{ $backRoute }}" class="text-sm" style="color:#1a9e5c">{{ $backLabel }}</a>
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Vlerëso: {{ $player->user->name }}</h1>
 </div>
+
+@if($contextLabel)
+<div class="mb-4 px-4 py-2 rounded-lg inline-flex items-center gap-2 text-sm font-medium" style="background:#e8f7f0;color:#0d5c36">
+    {{ $contextType === 'training' ? '🏃' : '⚽' }} {{ $contextLabel }}
+</div>
+@endif
 
 @if($errors->any())
 <div class="mb-4 p-4 rounded-lg" style="background:#fff0f0"><p class="text-sm" style="color:#e24b4a">{{ $errors->first() }}</p></div>
@@ -19,6 +42,10 @@
           teamwork:    {{ old('teamwork',    5) }}
       }">
     @csrf
+    <input type="hidden" name="context_type" value="{{ $contextType }}">
+    @if($contextId)
+    <input type="hidden" name="context_id" value="{{ $contextId }}">
+    @endif
     <div class="space-y-5">
         @foreach(['technique'=>'Teknikë','physical'=>'Fizik','tactics'=>'Taktikë','consistency'=>'Vazhdimësi','teamwork'=>'Punë Ekipi'] as $field => $label)
         <div>
@@ -43,7 +70,7 @@
         </div>
     </div>
     <div class="mt-6 flex gap-3 justify-end">
-        <a href="{{ route('trainer.team.ratings') }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
+        <a href="{{ $backRoute }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
         <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">⭐ Ruaj Vlerësimin</button>
     </div>
 </form>

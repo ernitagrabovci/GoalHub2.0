@@ -90,7 +90,7 @@ $roleAvatarColors = [
         <div class="stat-sub" style="color:#1a9e5c;">në platformë</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">Bllokuar</div>
+        <div class="stat-label">Çaktivizuar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['blocked'] }}</div>
         <div class="stat-sub" style="color:#e24b4a;">akses i ndaluar</div>
     </div>
@@ -197,7 +197,7 @@ $roleAvatarColors = [
                         @if($user->is_active)
                             <span class="pill pill-g">Aktiv</span>
                         @else
-                            <span class="pill pill-r">Bllokuar</span>
+                            <span class="pill pill-r">Çaktivizuar</span>
                         @endif
                     </td>
                     <td style="font-size:11px;">{{ $user->last_login_at?->diffForHumans() ?? '—' }}</td>
@@ -208,7 +208,7 @@ $roleAvatarColors = [
                             <form method="POST" action="{{ route('admin.users.toggle', $user) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="btn-o" style="font-size:11px;padding:3px 9px;{{ !$user->is_active ? 'color:#1a9e5c;border-color:#1a9e5c44;' : 'color:#e24b4a;border-color:#e24b4a44;' }}">
-                                    {{ $user->is_active ? 'Blloko' : 'Aktivizo' }}
+                                    {{ $user->is_active ? 'Çaktivizo' : 'Aktivizo' }}
                                 </button>
                             </form>
                             @endif

@@ -28,11 +28,25 @@
         </p>
     </div>
     @if(auth()->user()->role !== 'assistant_trainer')
-    <a href="{{ route('trainer.trainings.edit', $training) }}"
-       class="text-xs px-4 py-2 rounded-lg font-medium border"
-       style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
-        ✎ Edito stërvitjen
-    </a>
+    <div class="flex items-center gap-2">
+        <a href="{{ route('trainer.trainings.edit', $training) }}"
+           class="text-xs px-4 py-2 rounded-lg font-medium border"
+           style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
+            ✎ Edito stërvitjen
+        </a>
+        @if(!$finalized)
+        <form method="POST" action="{{ route('trainer.trainings.destroy', $training) }}"
+              onsubmit="return confirm('Je i sigurt që dëshiron ta fshish këtë stërvitje?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                    class="text-xs px-4 py-2 rounded-lg font-medium border"
+                    style="border-color:#e24b4a;color:#e24b4a;background:#fff">
+                🗑 Fshi
+            </button>
+        </form>
+        @endif
+    </div>
     @endif
 </div>
 
@@ -291,10 +305,19 @@
                 <div class="text-xs" style="color:#9b9b9b">{{ $att->player->position }} · Nr.{{ $att->player->jersey_number }}</div>
             </div>
         </div>
-        <span class="text-xs font-medium px-3 py-1.5 rounded-lg"
-              style="background:{{ ($statusColors[$att->status] ?? '#9b9b9b') }}18;color:{{ $statusColors[$att->status] ?? '#9b9b9b' }}">
-            {{ $statusLabels[$att->status] ?? $att->status }}
-        </span>
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-medium px-3 py-1.5 rounded-lg"
+                  style="background:{{ ($statusColors[$att->status] ?? '#9b9b9b') }}18;color:{{ $statusColors[$att->status] ?? '#9b9b9b' }}">
+                {{ $statusLabels[$att->status] ?? $att->status }}
+            </span>
+            @if(auth()->user()->role !== 'assistant_trainer' && $att->status === 'present')
+            <a href="{{ route('trainer.team.rate', $att->player) }}?context_type=training&context_id={{ $training->id }}"
+               class="text-xs px-3 py-1.5 rounded-lg font-medium border"
+               style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
+                ⭐ Vlerëso
+            </a>
+            @endif
+        </div>
     </div>
     @endforeach
 </div>

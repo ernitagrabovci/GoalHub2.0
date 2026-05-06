@@ -9,7 +9,7 @@ class AttendanceService
 {
     public function initializeForTraining(Training $training): void
     {
-        $training->team->players->each(function ($player) use ($training) {
+        $training->team->players()->whereHas('user', fn($u) => $u->where('is_active', true))->get()->each(function ($player) use ($training) {
             TrainingAttendance::firstOrCreate([
                 'training_id' => $training->id,
                 'player_id'   => $player->id,

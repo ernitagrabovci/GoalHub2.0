@@ -1,5 +1,5 @@
 @extends('layouts.trainer')
-@section('title', 'Vlerësimi i Ekipit')
+@section('title', 'Vlerësimet e Lojtarëve')
 @section('content')
 
 @php
@@ -14,7 +14,7 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">Vlerësimi i ekipit</h1>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Vlerësimet e Lojtarëve</h1>
         <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ $team->name }} · {{ $players->count() }} lojtarë</p>
     </div>
 </div>
@@ -114,7 +114,7 @@
         @endif
         <a href="{{ route('trainer.team.rate', $player) }}"
            class="text-xs px-4 py-1.5 rounded-lg font-medium text-white"
-           style="background:#1a9e5c;">⭐ Vlerëso</a>
+           style="background:#1a9e5c;">⭐ Vlerësim i Përgjithshëm</a>
     </div>
 
 </div>

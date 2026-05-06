@@ -14,7 +14,7 @@
         body{
             font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
             font-size: 13px;
-            background: #f4f5f7;
+            background: #EEEEEE;
             color: #111827;
             line-height: 1.5;
         }
@@ -56,8 +56,9 @@
 
         /* ── Top Navigation ───────────────────────────── */
         .topnav {
-            background: #fff;
+            background: rgba(26,158,92,.08);
             border-bottom: 1px solid var(--gray-200);
+            border-radius: 0 0 12px 12px;
             padding: 0 20px;
             display: flex;
             align-items: center;
@@ -182,8 +183,7 @@
 
         /* ── Sidebar ──────────────────────────────────── */
         .sidebar {
-            background: #fff;
-            border-right: 1px solid var(--gray-200);
+            background: #055E68;
             padding: 12px 10px;
             display: flex;
             flex-direction: column;
@@ -194,15 +194,15 @@
             overflow-x: hidden;
         }
         .sidebar::-webkit-scrollbar { width: 3px; }
-        .sidebar::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 10px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(26,158,92,.2); border-radius: 10px; }
 
         .club-block {
             display: flex;
             align-items: center;
             gap: 9px;
-            padding: 10px 10px 12px;
-            margin-bottom: 6px;
-            border-bottom: 1px solid var(--gray-100);
+            padding: 10px 10px 8px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid rgba(255,255,255,.4);
         }
         .club-logo {
             width: 34px; height: 34px;
@@ -217,8 +217,8 @@
             color: var(--green-dark);
             flex-shrink: 0;
         }
-        .club-name { font-size: 12px; font-weight: 700; color: var(--gray-900); }
-        .module-label { font-size: 10px; color: var(--gray-400); margin-top: 1px; }
+        .club-name { font-size: 12px; font-weight: 700; color: #f1f5f9; }
+        .module-label { font-size: 10px; color: #a8c5c9; margin-top: 1px; }
 
         .shead {
             font-size: 9.5px;
@@ -290,7 +290,7 @@
 
         /* User block at bottom of sidebar */
         .user-block {
-            border-top: 1px solid var(--gray-100);
+            border-top: 1px solid rgba(26,158,92,.12);
             padding-top: 10px;
             margin-top: 8px;
         }
@@ -304,18 +304,18 @@
         .user-av {
             width: 28px; height: 28px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--green-light), var(--green-mid));
-            color: var(--green-dark);
+            background: linear-gradient(135deg, #1a9e5c, #0d6b3e);
+            color: #fff;
             font-size: 9.5px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 1.5px solid var(--green-mid);
+            box-shadow: 0 2px 6px rgba(26,158,92,.3);
         }
-        .user-name { font-size: 11.5px; font-weight: 600; color: var(--gray-700); }
-        .user-role { font-size: 10px; color: var(--gray-400); }
+        .user-name { font-size: 11.5px; font-weight: 600; color: #e2e8f0; }
+        .user-role { font-size: 10px; color: #a8c5c9; }
         .logout-btn {
             display: flex;
             align-items: center;
@@ -323,7 +323,7 @@
             padding: 6px 10px;
             border-radius: var(--radius-sm);
             font-size: 12px;
-            color: var(--red);
+            color: #a8c5c9;
             cursor: pointer;
             border: none;
             background: none;
@@ -332,8 +332,8 @@
             transition: background .14s;
             font-family: inherit;
         }
-        .logout-btn:hover { background: var(--red-light); }
-        .logout-btn svg { width: 13px; height: 13px; opacity: .8; }
+        .logout-btn:hover { background: rgba(220,38,38,.15); color: #fca5a5; }
+        .logout-btn svg { width: 13px; height: 13px; opacity: .7; }
 
         /* ── Main Content ─────────────────────────────── */
         .content {
@@ -769,16 +769,16 @@
         .acc-head {
             display: flex; align-items: center; gap: 8px;
             padding: 7px 10px; border-radius: var(--radius-sm);
-            font-size: 12.5px; font-weight: 500; color: var(--gray-500);
+            font-size: 12.5px; font-weight: 500; color: #4b5563;
             cursor: pointer; border: none; background: none;
             width: 100%; text-align: left; transition: all .14s ease;
         }
-        .acc-head:hover { background: var(--gray-50); color: var(--gray-700); }
-        .acc-head.open  { color: var(--gray-800); }
-        .acc-head.active { background: var(--green-light); color: var(--green); font-weight: 600; }
-        .acc-head.active:hover { background: #d1fae5; }
-        .acc-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: .45; transition: opacity .14s; }
-        .acc-head:hover .acc-icon, .acc-head.open .acc-icon, .acc-head.active .acc-icon { opacity: .85; }
+        .acc-head:hover { background: rgba(26,158,92,.08); color: #111827; }
+        .acc-head.open  { color: #111827; }
+        .acc-head.active { background: rgba(26,158,92,.08); color: #111827; font-weight: 600; border-left: 3px solid #1a9e5c; }
+        .acc-head.active:hover { background: rgba(26,158,92,.08); }
+        .acc-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: .85; transition: opacity .14s; }
+        .acc-head:hover .acc-icon, .acc-head.open .acc-icon, .acc-head.active .acc-icon { opacity: 1; }
         .acc-arrow {
             margin-left: auto; width: 10px; height: 10px; flex-shrink: 0;
             opacity: .35; transition: transform .18s ease, opacity .14s;
@@ -789,13 +789,17 @@
         .acc-sub {
             display: flex; align-items: center; gap: 6px;
             padding: 5px 10px; border-radius: var(--radius-sm);
-            font-size: 12px; color: var(--gray-400);
+            font-size: 12px; color: #4b5563;
             text-decoration: none; transition: all .12s; white-space: nowrap;
         }
-        .acc-sub:hover { background: var(--gray-50); color: var(--gray-700); }
-        .acc-sub.act { background: var(--gray-900); color: #fff; font-weight: 600; }
+        .acc-sub:hover { background: rgba(26,158,92,.1); color: #0d5c36; }
+        .acc-sub.act { background: rgba(26,158,92,.1); color: #0d5c36; font-weight: 600; }
         .acc-sub .sbadge, .acc-sub .sbadge-y { margin-left: auto; }
-        .acc-divider { height: 1px; background: var(--gray-100); margin: 4px 0; }
+        .acc-divider { height: 1px; background: rgba(26,158,92,.1); margin: 4px 0; }
+        .nav-group { border: 1px solid rgba(26,158,92,.15); border-radius: 8px; overflow: hidden; margin-bottom: 5px; background: #ffffff; }
+        .nav-group:has(.acc-head.active) { border-color: rgba(26,158,92,.35); background: #ffffff; }
+        .nav-group .acc-head { border-radius: 0; }
+        .nav-group .acc-body { background: #EEEEEE; margin: 0 5px 5px; border-radius: 0 0 6px 6px; }
 
         /* ── Back Button ──────────────────────────────── */
         .btn-back {
@@ -908,15 +912,14 @@ $club = \App\Models\Club::first();
     <a href="{{ route('admin.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
     <div class="nav-right">
+        <img src="/images/foto9.png" aria-hidden="true"
+             style="height:52px;width:auto;object-fit:cover;object-position:center;display:block;pointer-events:none;">
         <a href="{{ route('admin.communication.index') }}" class="nav-icon-btn" data-tip="Njoftimet">
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                 <path d="M7.5 1.5a4.5 4.5 0 014.5 4.5v2l1 2H2L3 8V6A4.5 4.5 0 017.5 1.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
                 <path d="M6 12a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
             </svg>
             <div class="notif-dot"></div>
-        </a>
-        <a href="{{ route('admin.settings.llogaria') }}" class="av-nav" data-tip="{{ auth()->user()->name }}">
-            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
         </a>
     </div>
 </nav>
@@ -935,6 +938,11 @@ $club = \App\Models\Club::first();
         </div>
     </div>
 
+    <div style="padding:0 0 8px;flex-shrink:0;margin-top:-12px;">
+        <img src="/images/foto9.png" alt="" aria-hidden="true"
+             style="width:100%;height:115px;object-fit:contain;object-position:center top;border-radius:8px;display:block;pointer-events:none;">
+    </div>
+
     @php
         $delayed       = \App\Models\MembershipFee::whereIn('status',['delayed','critical'])->count();
         $unreadN       = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
@@ -946,6 +954,7 @@ $club = \App\Models\Club::first();
     {{-- Accordion modules --}}
 
     {{-- Klubi --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='klubi' ? 'active open' : '' }}" id="head-klubi" data-key="klubi">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <path d="M2 11V5.5L6.5 2l4.5 3.5V11" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
@@ -960,8 +969,10 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.club.fushat') }}"         class="acc-sub {{ request()->routeIs('admin.club.fushat') ? 'act':'' }}">Fushat e stërvitjes</a>
         <a href="{{ route('admin.competitions.index') }}"  class="acc-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
     </div>
+    </div>
 
     {{-- Ekipet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='ekipet' ? 'active open' : '' }}" id="head-ekipet" data-key="ekipet">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <circle cx="3.5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.2"/>
@@ -976,8 +987,10 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.teams.statistics') }}" class="acc-sub {{ request()->routeIs('admin.teams.statistics') ? 'act':'' }}">Statistikat</a>
         <a href="{{ route('admin.teams.transfers') }}"  class="acc-sub {{ request()->routeIs('admin.teams.transfers') ? 'act':'' }}">Transferimet</a>
     </div>
+    </div>
 
     {{-- Lojtarët --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='lojtaret' ? 'active open' : '' }}" id="head-lojtaret" data-key="lojtaret">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <circle cx="6.5" cy="4" r="2.3" stroke="currentColor" stroke-width="1.2"/>
@@ -992,8 +1005,10 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.players.statistics') }}" class="acc-sub {{ request()->routeIs('admin.players.statistics') ? 'act':'' }}">Statistikat</a>
         <a href="{{ route('admin.players.ratings') }}"    class="acc-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
     </div>
+    </div>
 
     {{-- Ndeshjet --}}
+    <div class="nav-group">
     <a href="{{ route('admin.matches.index') }}"
        class="acc-head {{ $mod==='ndeshjet' ? 'active' : '' }}"
        style="text-decoration:none;display:flex;align-items:center;gap:8px;">
@@ -1003,8 +1018,10 @@ $club = \App\Models\Club::first();
         </svg>
         Ndeshjet
     </a>
+    </div>
 
     {{-- Kartela mjekësore --}}
+    <div class="nav-group">
     <a href="{{ route('admin.players.medical') }}"
        class="acc-head {{ $mod==='mjeku' ? 'active' : '' }}"
        style="text-decoration:none;display:flex;align-items:center;gap:8px;">
@@ -1015,8 +1032,10 @@ $club = \App\Models\Club::first();
         Kartela mjekësore
         @if($injuryNotifs > 0)<span class="sbadge" style="background:#e24b4a;">{{ $injuryNotifs }}</span>@endif
     </a>
+    </div>
 
     {{-- Pagesat --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='financat' ? 'active open' : '' }}" id="head-financat" data-key="financat">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
@@ -1034,8 +1053,10 @@ $club = \App\Models\Club::first();
         </a>
         <a href="{{ route('admin.finance.reports') }}" class="acc-sub {{ request()->routeIs('admin.finance.reports') ? 'act':'' }}">Raporti</a>
     </div>
+    </div>
 
     {{-- Komunikimet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
@@ -1055,8 +1076,10 @@ $club = \App\Models\Club::first();
         </a>
         <a href="{{ route('admin.communication.emails') }}"   class="acc-sub {{ request()->routeIs('admin.communication.emails') ? 'act':'' }}">Emailet automatike</a>
     </div>
+    </div>
 
     {{-- Raportet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='raportet' ? 'active open' : '' }}" id="head-raportet" data-key="raportet">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <path d="M2 11V7M4.5 11V4M7 11V6M9.5 11V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
@@ -1070,8 +1093,10 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.reports.finance') }}"  class="acc-sub {{ request()->routeIs('admin.reports.finance') ? 'act':'' }}">Raportet financiare</a>
         <a href="{{ route('admin.reports.activity') }}" class="acc-sub {{ request()->routeIs('admin.reports.activity') ? 'act':'' }}">Aktiviteti i platformës</a>
     </div>
+    </div>
 
     {{-- Përdoruesit --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='perdoruesit' ? 'active open' : '' }}" id="head-perdoruesit" data-key="perdoruesit">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.2"/>
@@ -1087,8 +1112,10 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
         <a href="{{ route('admin.users.activity') }}" class="acc-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
     </div>
+    </div>
 
     {{-- Cilësimet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='cilesimet' ? 'active open' : '' }}" id="head-cilesimet" data-key="cilesimet">
         <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
             <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/>
@@ -1103,6 +1130,7 @@ $club = \App\Models\Club::first();
         <a href="{{ route('admin.settings.sezoni') }}"    class="acc-sub {{ request()->routeIs('admin.settings.sezoni') ? 'act':'' }}">Cilësimet e sezonit</a>
         <a href="{{ route('admin.settings.njoftimet') }}" class="acc-sub {{ request()->routeIs('admin.settings.njoftimet') ? 'act':'' }}">Njoftimet</a>
         <a href="{{ route('admin.settings.siguria') }}"   class="acc-sub {{ request()->routeIs('admin.settings.siguria') ? 'act':'' }}">Siguria</a>
+    </div>
     </div>
 
     <div class="sidebar-spacer"></div>

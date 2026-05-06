@@ -12,8 +12,10 @@ class StoreRatingRequest extends FormRequest
             'tactics'     => ['required', 'numeric', 'min:1', 'max:10'],
             'consistency' => ['required', 'numeric', 'min:1', 'max:10'],
             'teamwork'    => ['required', 'numeric', 'min:1', 'max:10'],
-            'comment'     => ['nullable', 'string', 'max:1000'],
-            'rated_at'    => ['required', 'date', 'before_or_equal:today'],
+            'comment'      => ['nullable', 'string', 'max:1000'],
+            'rated_at'     => ['required', 'date', 'before_or_equal:today'],
+            'context_type' => ['nullable', 'string', 'in:general,training,match'],
+            'context_id'   => ['nullable', 'integer'],
         ];
     }
 }

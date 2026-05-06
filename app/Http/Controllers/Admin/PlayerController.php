@@ -22,11 +22,15 @@ class PlayerController extends Controller
 {
     public function index(Request $request)
     {
+        $accountStatus = $request->account_status ?? 'active';
+
         $query = Player::with(['user', 'team'])
-            ->when($request->team_id,      fn($q) => $q->where('team_id', $request->team_id))
-            ->when($request->position,     fn($q) => $q->where('position', $request->position))
-            ->when($request->health_status,fn($q) => $q->where('health_status', $request->health_status))
-            ->when($request->search,       fn($q) => $q->whereHas('user',
+            ->when($accountStatus === 'inactive', fn($q) => $q->whereHas('user', fn($u) => $u->where('is_active', false)))
+            ->when($accountStatus !== 'inactive', fn($q) => $q->whereHas('user', fn($u) => $u->where('is_active', true)))
+            ->when($request->team_id,       fn($q) => $q->where('team_id', $request->team_id))
+            ->when($request->position,      fn($q) => $q->where('position', $request->position))
+            ->when($request->health_status, fn($q) => $q->where('health_status', $request->health_status))
+            ->when($request->search,        fn($q) => $q->whereHas('user',
                 fn($u) => $u->where('name', 'like', '%'.$request->search.'%')
                     ->orWhere('email', 'like', '%'.$request->search.'%')
             ));

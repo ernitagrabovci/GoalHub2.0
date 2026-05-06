@@ -23,7 +23,7 @@ Route::get('players/ratings',          [PlayerController::class, 'ratings'])->na
 Route::post('players/{player}/injury', [PlayerController::class, 'storeInjury'])->name('admin.players.storeInjury');
 Route::post('players/{player}/rating', [PlayerController::class, 'storeRating'])->name('admin.players.storeRating');
 Route::resource('players', PlayerController::class)->names('admin.players');
-Route::patch('players/{player}/health', [PlayerController::class, 'updateHealth'])->name('admin.players.health');
+Route::patch('players/{player}/health',        [PlayerController::class, 'updateHealth'])->name('admin.players.health');
 
 // Teams
 Route::get('teams/transfers',  [TeamController::class, 'transfers'])->name('admin.teams.transfers');

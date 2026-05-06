@@ -56,6 +56,9 @@
                 <th class="px-3 py-2 text-center font-medium" style="color:#6b6b6b">🟨</th>
                 <th class="px-3 py-2 text-center font-medium" style="color:#6b6b6b">🟥</th>
                 <th class="px-3 py-2 text-center font-medium" style="color:#6b6b6b">Nota</th>
+                @if($match->status === 'played' && auth()->user()->role !== 'assistant_trainer')
+                <th class="px-3 py-2 text-center font-medium" style="color:#6b6b6b">Vlerëso</th>
+                @endif
             </tr></thead>
             <tbody>
                 @foreach($match->playerStats as $s)
@@ -67,6 +70,15 @@
                     <td class="px-3 py-2 text-center">{{ $s->yellow_cards ?: '—' }}</td>
                     <td class="px-3 py-2 text-center">{{ $s->red_cards ?: '—' }}</td>
                     <td class="px-3 py-2 text-center font-bold" style="color:#1a9e5c">{{ $s->rating ?? '—' }}</td>
+                    @if($match->status === 'played' && auth()->user()->role !== 'assistant_trainer')
+                    <td class="px-3 py-2 text-center">
+                        <a href="{{ route('trainer.team.rate', $s->player) }}?context_type=match&context_id={{ $match->id }}"
+                           class="text-xs px-3 py-1.5 rounded-lg font-medium border"
+                           style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
+                            ⭐ Vlerëso
+                        </a>
+                    </td>
+                    @endif
                 </tr>
                 @endforeach
             </tbody>

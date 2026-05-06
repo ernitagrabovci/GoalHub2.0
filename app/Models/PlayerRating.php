@@ -14,6 +14,7 @@ class PlayerRating extends Model
     protected $fillable = [
         'player_id', 'trainer_id', 'technique', 'physical',
         'tactics', 'consistency', 'teamwork', 'comment', 'rated_at',
+        'context_type', 'context_id',
     ];
 
     protected function casts(): array

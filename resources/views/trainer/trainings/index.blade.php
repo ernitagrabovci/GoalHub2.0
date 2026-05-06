@@ -65,6 +65,15 @@
                            class="text-xs px-3 py-1 rounded font-medium"
                            style="background:#fff8e6;color:#f5a623">Regjistro</a>
                         @endif
+                        @if(!$t->attendance_finalized && auth()->user()->role !== 'assistant_trainer')
+                        <form method="POST" action="{{ route('trainer.trainings.destroy', $t) }}"
+                              onsubmit="return confirm('Je i sigurt që dëshiron ta fshish këtë stërvitje?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-xs px-3 py-1 rounded font-medium"
+                                    style="background:#fff0f0;color:#e24b4a">Fshi</button>
+                        </form>
+                        @endif
                     </div>
                 </td>
             </tr>
