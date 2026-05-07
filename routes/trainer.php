@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('trainer.dashboard');
 
 // Trainings
+Route::get('trainings/field-availability', [TrainingController::class, 'fieldAvailability'])->name('trainer.trainings.field-availability');
 Route::resource('trainings', TrainingController::class)->names('trainer.trainings');
 Route::get('trainings/{training}/attendance', [TrainingController::class, 'attendance'])->name('trainer.trainings.attendance');
 Route::post('trainings/{training}/attendance', [TrainingController::class, 'saveAttendance'])->name('trainer.trainings.attendance.save');

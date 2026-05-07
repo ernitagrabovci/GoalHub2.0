@@ -80,8 +80,8 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
     @forelse($teams as $team)
     @php $color = $team->color_hex ?: '#1a9e5c'; @endphp
-    <div style="background:#fff;border:0.5px solid #ebebeb;border-radius:10px;padding:14px;transition:border-color .15s;"
-         onmouseover="this.style.borderColor='#d0d0d0'" onmouseout="this.style.borderColor='#ebebeb'">
+    <div style="background:#fff;border:1.5px solid {{ $color }};border-left:4px solid {{ $color }};border-radius:10px;padding:14px;transition:box-shadow .15s;"
+         onmouseover="this.style.boxShadow='0 4px 12px {{ $color }}33'" onmouseout="this.style.boxShadow='none'">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <div style="width:38px;height:38px;border-radius:9px;background:{{ $color }}22;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:{{ $color }};border:1px solid {{ $color }}44;flex-shrink:0;">
                 {{ strtoupper(substr($team->name,0,3)) }}
@@ -103,8 +103,14 @@
             </div>
         </div>
         <div style="margin-top:10px;display:flex;gap:6px;">
-            <a href="{{ route('admin.teams.edit', $team) }}" class="btn-o" style="flex:1;text-align:center;font-size:11px;padding:4px 8px;">Edito</a>
-            <a href="{{ route('admin.teams.show', $team) }}" class="btn" style="flex:1;text-align:center;font-size:11px;padding:4px 8px;">Menaxho</a>
+            <a href="{{ route('admin.teams.edit', $team) }}"
+               style="flex:1;text-align:center;font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid #d0d0d0;background:#e8e8e8;color:#374151;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:all .15s;"
+               onmouseover="this.style.background='#e8f7f0';this.style.borderColor='#1a9e5c';this.style.color='#1a9e5c'"
+               onmouseout="this.style.background='#e8e8e8';this.style.borderColor='#d0d0d0';this.style.color='#374151'">Edito</a>
+            <a href="{{ route('admin.teams.show', $team) }}"
+               style="flex:1;text-align:center;font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid #d0d0d0;background:#e8e8e8;color:#374151;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:all .15s;"
+               onmouseover="this.style.background='#e8f7f0';this.style.borderColor='#1a9e5c';this.style.color='#1a9e5c'"
+               onmouseout="this.style.background='#e8e8e8';this.style.borderColor='#d0d0d0';this.style.color='#374151'">Shiko ekipin</a>
         </div>
     </div>
     @empty

@@ -21,6 +21,7 @@ class StoreTrainingRequest extends FormRequest
         return [
             'type'             => ['required', 'in:tactical,physical,recovery,regular'],
             'field'            => ['nullable', 'string', 'max:100'],
+            'training_field_id'=> ['nullable', 'integer', 'exists:training_fields,id'],
             'scheduled_at'     => ['required', 'date', 'after:now'],
             'duration_minutes' => ['required', 'integer', 'min:15', 'max:300'],
             'notes'            => ['nullable', 'string', 'max:1000'],

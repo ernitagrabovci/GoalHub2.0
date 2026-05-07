@@ -9,7 +9,7 @@ class Training extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['team_id', 'trainer_id', 'type', 'field', 'scheduled_at', 'duration_minutes', 'notes', 'attendance_finalized'];
+    protected $fillable = ['team_id', 'trainer_id', 'type', 'field', 'training_field_id', 'scheduled_at', 'duration_minutes', 'notes', 'attendance_finalized'];
 
     protected function casts(): array
     {

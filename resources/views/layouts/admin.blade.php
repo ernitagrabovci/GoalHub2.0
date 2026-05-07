@@ -788,18 +788,19 @@
         .acc-body.open { display: block; }
         .acc-sub {
             display: flex; align-items: center; gap: 6px;
-            padding: 5px 10px; border-radius: var(--radius-sm);
-            font-size: 12px; color: #4b5563;
+            padding: 4px 8px; border-radius: var(--radius-sm);
+            font-size: 11px; color: #4b5563;
             text-decoration: none; transition: all .12s; white-space: nowrap;
         }
         .acc-sub:hover { background: rgba(26,158,92,.1); color: #0d5c36; }
         .acc-sub.act { background: rgba(26,158,92,.1); color: #0d5c36; font-weight: 600; }
         .acc-sub .sbadge, .acc-sub .sbadge-y { margin-left: auto; }
         .acc-divider { height: 1px; background: rgba(26,158,92,.1); margin: 4px 0; }
-        .nav-group { border: 1px solid rgba(26,158,92,.15); border-radius: 8px; overflow: hidden; margin-bottom: 5px; background: #ffffff; }
-        .nav-group:has(.acc-head.active) { border-color: rgba(26,158,92,.35); background: #ffffff; }
-        .nav-group .acc-head { border-radius: 0; }
-        .nav-group .acc-body { background: #EEEEEE; margin: 0 5px 5px; border-radius: 0 0 6px 6px; }
+        .nav-group { border: 1px solid rgba(26,158,92,.15); border-radius: 8px; overflow: visible; margin-bottom: 5px; background: #ffffff; position: relative; }
+        .nav-group:has(.acc-head.active) { border-color: rgba(26,158,92,.35); }
+        .nav-group .acc-head { border-radius: 8px; }
+        .nav-group .acc-head.active { border-radius: 8px 8px 0 0; }
+        .nav-group .acc-body { position: absolute; top: 100%; left: 0; right: 0; z-index: 50; background: #EEEEEE; border-radius: 0 0 8px 8px; border: 1px solid rgba(26,158,92,.35); border-top: none; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
 
         /* ── Back Button ──────────────────────────────── */
         .btn-back {
@@ -929,9 +930,14 @@ $club = \App\Models\Club::first();
 {{-- SIDEBAR --}}
 <aside class="sidebar">
     <div class="club-block">
-        <div class="club-logo">
-            {{ strtoupper(substr($club?->abbreviation ?? $club?->name ?? 'FC', 0, 2)) }}
-        </div>
+        @if($club?->logo)
+            <img src="{{ Storage::url($club->logo) }}" alt="{{ $club->name }}"
+                 style="width:38px;height:38px;border-radius:6px;object-fit:contain;flex-shrink:0;">
+        @else
+            <div class="club-logo">
+                {{ strtoupper(substr($club?->abbreviation ?? $club?->name ?? 'FC', 0, 2)) }}
+            </div>
+        @endif
         <div>
             <div class="club-name">{{ $club?->name ?? 'GoalHub' }}</div>
             <div class="module-label">@yield('module-label', 'Dashboard')</div>

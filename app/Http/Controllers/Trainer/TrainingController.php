@@ -7,7 +7,10 @@ use App\Http\Requests\Trainer\UpdateTrainingRequest;
 use App\Models\Notification;
 use App\Models\Team;
 use App\Models\Training;
+use App\Models\TrainingField;
 use App\Services\AttendanceService;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class TrainingController extends Controller
 {
@@ -38,8 +41,57 @@ class TrainingController extends Controller
 
     public function create()
     {
-        $team = $this->trainerTeam();
-        return view('trainer.trainings.create', compact('team'));
+        $team   = $this->trainerTeam();
+        $fields = TrainingField::where('status', 'active')->orderBy('name')->get();
+        return view('trainer.trainings.create', compact('team', 'fields'));
+    }
+
+    public function fieldAvailability(Request $request)
+    {
+        $date     = $request->date;
+        $hour     = $request->hour;
+        $minute   = $request->minute;
+        $duration = (int) $request->duration;
+
+        if (!$date || $hour === null || $minute === null || !$duration) {
+            return response()->json([]);
+        }
+
+        $start = Carbon::createFromFormat('Y-m-d H:i', $date . ' ' . str_pad($hour, 2, '0', STR_PAD_LEFT) . ':' . str_pad($minute, 2, '0', STR_PAD_LEFT));
+        $end   = $start->copy()->addMinutes($duration);
+
+        $dayMap = [0=>'e_diele',1=>'e_hene',2=>'e_marte',3=>'e_merkure',4=>'e_enjte',5=>'e_premte',6=>'e_shtune'];
+        $dayKey = $dayMap[$start->dayOfWeek];
+
+        $fields = TrainingField::where('status', 'active')->orderBy('name')->get();
+
+        $result = $fields->map(function ($field) use ($start, $end, $dayKey) {
+            $avail = $field->availability[$dayKey] ?? null;
+
+            if (!$avail || !($avail['open'] ?? false)) {
+                return ['id'=>$field->id,'name'=>$field->name,'status'=>'closed','reason'=>'Mbyllur këtë ditë'];
+            }
+
+            $from = Carbon::createFromFormat('Y-m-d H:i', $start->format('Y-m-d').' '.$avail['from']);
+            $to   = Carbon::createFromFormat('Y-m-d H:i', $start->format('Y-m-d').' '.$avail['to']);
+
+            if ($start->lt($from) || $end->gt($to)) {
+                return ['id'=>$field->id,'name'=>$field->name,'status'=>'closed','reason'=>'Orari: '.$avail['from'].'–'.$avail['to']];
+            }
+
+            $busy = Training::where('training_field_id', $field->id)
+                ->where('scheduled_at', '<', $end)
+                ->whereRaw('DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) > ?', [$start])
+                ->exists();
+
+            if ($busy) {
+                return ['id'=>$field->id,'name'=>$field->name,'status'=>'busy','reason'=>'E zënë në këtë orë'];
+            }
+
+            return ['id'=>$field->id,'name'=>$field->name,'status'=>'available','reason'=>null];
+        });
+
+        return response()->json($result);
     }
 
     public function store(StoreTrainingRequest $request)

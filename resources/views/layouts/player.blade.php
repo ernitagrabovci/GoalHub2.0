@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Lojtar') — GoalHub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -10,103 +11,145 @@
         [x-cloak]{display:none!important;}
         *{box-sizing:border-box;margin:0;padding:0;}
         html{-webkit-font-smoothing:antialiased;}
-        body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;font-size:13px;background:#f4f5f7;color:#111827;line-height:1.5;}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;font-size:13px;background:#EEEEEE;color:#111827;line-height:1.5;}
         :root{
-            --green:#1a9e5c;--green-dark:#0d6b3e;--green-light:#ecfdf5;--green-mid:#d1fae5;
+            --green:#1a9e5c;--green-dark:#0d6b3e;--green-light:#ecfdf5;--green-mid:#d1fae5;--green-glow:rgba(26,158,92,.2);
             --blue:#185fa5;--blue-light:#eff6ff;--red:#dc2626;--red-light:#fef2f2;
             --orange:#d97706;--orange-light:#fffbeb;--purple:#534ab7;--purple-light:#f0f0ff;
             --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
             --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;
+            --sidebar-bg:#055E68;
+            --sidebar-border:rgba(26,158,92,.12);
+            --sidebar-hover:rgba(26,158,92,.08);
             --shadow-xs:0 1px 2px rgba(0,0,0,.05);
             --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
-            --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
-            --radius-sm:6px;--radius:8px;--radius-md:10px;--radius-lg:12px;
+            --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+            --radius-sm:6px;--radius:8px;--radius-md:10px;--radius-lg:14px;
         }
-        .topnav{background:#fff;border-bottom:1px solid var(--gray-200);padding:0 20px;display:flex;align-items:center;gap:2px;height:52px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-xs);}
-        .logo{font-size:15px;font-weight:700;color:var(--gray-900);display:flex;align-items:center;gap:8px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.3px;}
-        .logo-box{width:28px;height:28px;background:linear-gradient(135deg,#f5a623,#c97d0a);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 4px rgba(245,166,35,.3);}
-        .logo-box svg{width:15px;height:15px;}
-        .role-badge{padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:600;background:#fff8ec;color:#7a4f00;border:1px solid #fde8b4;flex-shrink:0;margin-right:8px;}
-        .ntab{padding:5px 11px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
+
+        /* ══ TOPNAV ══════════════════════════════════════════════════════ */
+        .topnav{background:rgba(26,158,92,.08);border-bottom:1px solid var(--gray-200);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
+        .logo{font-size:15px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
+        .logo-box{width:32px;height:32px;background:linear-gradient(135deg,#1a9e5c,#0b5c34);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(26,158,92,.4);}
+        .logo-box svg{width:17px;height:17px;}
+        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:#fff8ec;color:#7a4f00;border:1px solid #fde8b4;flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
+        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
         .ntab:hover{background:var(--gray-100);color:var(--gray-700);}
         .ntab.act{background:#fff8ec;color:#c97d0a;font-weight:600;}
-        .ntab.act::after{content:'';position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#f5a623;border-radius:2px 2px 0 0;}
-        .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;}
-        .av-nav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#fff8ec,#fde8b4);color:#7a4f00;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fde8b4;cursor:pointer;flex-shrink:0;text-decoration:none;transition:box-shadow .15s;}
-        .av-nav:hover{box-shadow:0 0 0 3px #fde8b4;}
-        .layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 52px);}
-        .sidebar{background:#fff;border-right:1px solid var(--gray-200);padding:12px 10px;display:flex;flex-direction:column;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;}
+        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#f5a623;border-radius:2px 2px 0 0;}
+        .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+        /* ══ LAYOUT ══════════════════════════════════════════════════════ */
+        .layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 54px);}
+
+        /* ══ SIDEBAR (DARK) ══════════════════════════════════════════════ */
+        .sidebar{background:var(--sidebar-bg);padding:14px 10px;display:flex;flex-direction:column;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto;}
         .sidebar::-webkit-scrollbar{width:3px;}
-        .sidebar::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:10px;}
-        .club-block{display:flex;align-items:center;gap:9px;padding:10px 10px 12px;margin-bottom:6px;border-bottom:1px solid var(--gray-100);}
-        .club-logo{width:34px;height:34px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#fff8ec,#fde8b4);border:1px solid #fde8b4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#7a4f00;flex-shrink:0;}
-        .club-name{font-size:12px;font-weight:700;color:var(--gray-900);}
-        .module-label{font-size:10px;color:var(--gray-400);margin-top:1px;}
+        .sidebar::-webkit-scrollbar-thumb{background:rgba(26,158,92,.2);border-radius:10px;}
+
+        .club-block{display:flex;align-items:center;gap:10px;padding:10px 10px 14px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.4);}
+        .club-logo{width:38px;height:38px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 2px 10px rgba(26,158,92,.35);}
+        .club-name{font-size:12.5px;font-weight:700;color:#f1f5f9;}
+        .module-label{font-size:10px;color:#a8c5c9;margin-top:1px;}
+
+        .sitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12.5px;color:#c8d8da;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s;text-decoration:none;position:relative;}
+        .sitem:hover{background:var(--sidebar-hover);color:#fff;}
+        .sitem.act{background:var(--sidebar-hover);color:#fff;font-weight:600;border-left:3px solid #1a9e5c;}
+        .sitem svg{width:14px;height:14px;flex-shrink:0;opacity:.6;}
+
+        .sbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
+        .sbadge-g{margin-left:auto;background:var(--green);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
+
         .sidebar-spacer{flex:1;}
-        .user-block{border-top:1px solid var(--gray-100);padding-top:10px;margin-top:8px;}
+
+        .user-block{border-top:1px solid var(--sidebar-border);padding-top:10px;margin-top:8px;}
         .user-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:var(--radius-sm);}
-        .user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#fff8ec,#fde8b4);color:#7a4f00;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid #fde8b4;}
-        .user-name{font-size:11.5px;font-weight:600;color:var(--gray-700);}
-        .user-role{font-size:10px;color:var(--gray-400);}
-        .logout-btn{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-sm);font-size:12px;color:var(--red);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:background .14s;font-family:inherit;}
-        .logout-btn:hover{background:var(--red-light);}
-        .logout-btn svg{width:13px;height:13px;opacity:.8;}
-        .content{padding:22px 24px;min-width:0;}
-        .flash-ok{display:flex;align-items:center;gap:8px;background:var(--green-light);border:1px solid var(--green-mid);border-left:3px solid var(--green);border-radius:var(--radius);padding:10px 14px;font-size:12.5px;color:var(--green-dark);margin-bottom:16px;}
-        .flash-err{display:flex;align-items:flex-start;gap:8px;background:var(--red-light);border:1px solid #fecaca;border-left:3px solid var(--red);border-radius:var(--radius);padding:10px 14px;font-size:12.5px;color:#991b1b;margin-bottom:16px;}
-        .card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-xs);}
-        .card-head{padding:12px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;background:var(--gray-50);}
-        .card-title{font-size:12.5px;font-weight:600;color:var(--gray-700);}
-        .stat-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px 16px;box-shadow:var(--shadow-xs);}
-        .stat-label{font-size:10.5px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;font-weight:600;}
-        .stat-val{font-size:26px;font-weight:700;color:var(--gray-900);line-height:1;letter-spacing:-.5px;}
-        .stat-sub{font-size:11px;margin-top:5px;color:var(--gray-400);}
+        .user-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(26,158,92,.3);}
+        .user-name{font-size:11.5px;font-weight:600;color:#e2e8f0;}
+        .user-role{font-size:10px;color:#a8c5c9;}
+        .logout-btn{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-sm);font-size:12px;color:#a8c5c9;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s;font-family:inherit;}
+        .logout-btn:hover{background:rgba(220,38,38,.15);color:#fca5a5;}
+        .logout-btn svg{width:13px;height:13px;opacity:.7;}
+
+        /* ══ ACCORDION ═══════════════════════════════════════════════════ */
+        .acc-head{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:#4b5563;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s ease;}
+        .acc-head:hover{background:var(--sidebar-hover);color:#111827;}
+        .acc-head.open{color:#111827;}
+        .acc-head.active{background:var(--sidebar-hover);color:#111827;font-weight:600;border-left:3px solid #1a9e5c;}
+        .acc-head.active:hover{background:var(--sidebar-hover);}
+        .acc-icon{width:14px;height:14px;flex-shrink:0;opacity:.7;transition:opacity .14s;}
+        .acc-head:hover .acc-icon,.acc-head.open .acc-icon,.acc-head.active .acc-icon{opacity:1;}
+        .acc-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.4;transition:transform .18s ease,opacity .14s;}
+        .acc-head.open .acc-arrow,.acc-head.active .acc-arrow{transform:rotate(180deg);opacity:.7;}
+        .acc-body{display:none;padding:2px 0 4px 22px;}
+        .acc-body.open{display:block;}
+        .acc-sub{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:var(--radius-sm);font-size:11px;color:#4b5563;text-decoration:none;transition:all .12s;white-space:nowrap;}
+        .acc-sub:hover{background:rgba(26,158,92,.1);color:#0d5c36;}
+        .acc-sub.act{background:rgba(26,158,92,.1);color:#0d5c36;font-weight:600;}
+        .nav-group{border:1px solid rgba(26,158,92,.15);border-radius:8px;overflow:visible;margin-bottom:5px;background:#ffffff;position:relative;}
+        .nav-group:has(.acc-head.active){border-color:rgba(26,158,92,.35);}
+        .nav-group .acc-head{border-radius:8px;}
+        .nav-group .acc-head.open,.nav-group .acc-head.active{border-radius:8px 8px 0 0;}
+        .nav-group .acc-body{position:absolute;top:100%;left:0;right:0;z-index:50;background:#EEEEEE;border-radius:0 0 8px 8px;border:1px solid rgba(26,158,92,.35);border-top:none;box-shadow:0 4px 12px rgba(0,0,0,.12);}
+
+        /* ══ CONTENT ═════════════════════════════════════════════════════ */
+        .content{padding:22px 26px;min-width:0;}
+
+        /* ══ FLASH ═══════════════════════════════════════════════════════ */
+        .flash-ok{display:flex;align-items:center;gap:10px;background:var(--green-light);border:1px solid rgba(26,158,92,.2);border-left:3px solid var(--green);border-radius:var(--radius);padding:11px 16px;font-size:12.5px;color:var(--green-dark);margin-bottom:16px;animation:slideDown .2s ease;}
+        .flash-err{display:flex;align-items:flex-start;gap:10px;background:var(--red-light);border:1px solid #fecaca;border-left:3px solid var(--red);border-radius:var(--radius);padding:11px 16px;font-size:12.5px;color:#991b1b;margin-bottom:16px;animation:slideDown .2s ease;}
+        @keyframes slideDown{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+
+        /* ══ CARDS ═══════════════════════════════════════════════════════ */
+        .card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+        .card-head{padding:13px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;background:var(--gray-50);}
+        .card-title{font-size:12.5px;font-weight:700;color:var(--gray-700);}
+        .stat-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+        .stat-label{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:700;}
+        .stat-val{font-size:28px;font-weight:800;color:var(--gray-900);line-height:1;letter-spacing:-.8px;}
+        .stat-sub{font-size:11px;margin-top:6px;color:var(--gray-400);}
+
+        /* ══ TABLE ═══════════════════════════════════════════════════════ */
         .tbl{width:100%;border-collapse:collapse;}
         .tbl thead{background:var(--gray-50);}
-        .tbl th{font-size:10.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;padding:9px 14px;border-bottom:1px solid var(--gray-200);text-align:left;font-weight:600;white-space:nowrap;}
-        .tbl td{padding:10px 14px;border-bottom:1px solid var(--gray-100);font-size:12.5px;color:var(--gray-500);vertical-align:middle;}
+        .tbl th{font-size:10px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;border-bottom:1px solid var(--gray-200);text-align:left;font-weight:700;white-space:nowrap;}
+        .tbl td{padding:11px 14px;border-bottom:1px solid var(--gray-100);font-size:12.5px;color:var(--gray-500);vertical-align:middle;}
         .tbl tr:last-child td{border-bottom:none;}
-        .tbl tbody tr:hover td{background:var(--gray-50);color:var(--gray-700);}
+        .tbl tbody tr:hover td{background:#f8fafc;color:var(--gray-700);}
         .tbl td.name{color:var(--gray-900);font-weight:600;}
-        .pill{display:inline-flex;align-items:center;border-radius:20px;font-size:10.5px;font-weight:600;padding:2px 9px;white-space:nowrap;}
+
+        /* ══ PILLS ═══════════════════════════════════════════════════════ */
+        .pill{display:inline-flex;align-items:center;border-radius:20px;font-size:10px;font-weight:700;padding:2px 10px;white-space:nowrap;}
         .pill-g{background:var(--green-light);color:var(--green-dark);}
         .pill-r{background:var(--red-light);color:#991b1b;}
         .pill-y{background:var(--orange-light);color:#92400e;}
         .pill-b{background:var(--blue-light);color:#1e40af;}
         .pill-p{background:var(--purple-light);color:#3730a3;}
         .pill-gr{background:var(--gray-100);color:var(--gray-600);}
-        .btn{padding:7px 16px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;background:var(--green);color:#fff;border:none;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;font-family:inherit;}
+
+        /* ══ BUTTONS ═════════════════════════════════════════════════════ */
+        .btn{padding:8px 18px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;background:var(--green);color:#fff;border:none;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s;font-family:inherit;}
         .btn:hover{background:var(--green-dark);}
-        .btn-o{padding:6px 13px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;background:#fff;color:var(--gray-600);border:1px solid var(--gray-300);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;font-family:inherit;}
+        .btn-o{padding:7px 15px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;background:#fff;color:var(--gray-600);border:1px solid var(--gray-300);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;font-family:inherit;}
         .btn-o:hover{background:var(--gray-50);border-color:var(--gray-400);}
-        .input{width:100%;padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--gray-300);background:#fff;color:var(--gray-900);font-size:12.5px;font-family:inherit;transition:all .15s;}
+        .btn-back{display:inline-flex;align-items:center;gap:5px;margin-bottom:12px;font-size:11px;font-weight:600;color:var(--green-dark);background:var(--green-light);border:1px solid rgba(26,158,92,.2);border-radius:var(--radius-sm);padding:5px 12px;text-decoration:none;transition:all .15s;}
+        .btn-back:hover{background:var(--green-mid);}
+
+        /* ══ INPUTS ══════════════════════════════════════════════════════ */
+        .input{width:100%;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--gray-300);background:#fff;color:var(--gray-900);font-size:12.5px;font-family:inherit;transition:all .15s;}
         .input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(26,158,92,.1);}
         .input::placeholder{color:var(--gray-400);}
-        .select{padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--gray-300);background:#fff;color:var(--gray-900);font-size:12.5px;font-family:inherit;transition:all .15s;cursor:pointer;}
+        .select{padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--gray-300);background:#fff;color:var(--gray-900);font-size:12.5px;font-family:inherit;cursor:pointer;}
         .select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(26,158,92,.1);}
+
+        /* ══ SCROLLBAR ═══════════════════════════════════════════════════ */
         ::-webkit-scrollbar{width:5px;height:5px;}
         ::-webkit-scrollbar-track{background:transparent;}
         ::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:10px;}
-        .acc-head{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s ease;}
-        .acc-head:hover{background:var(--gray-50);color:var(--gray-700);}
-        .acc-head.open{color:var(--gray-800);}
-        .acc-head.active{background:#fff8ec;color:#c97d0a;font-weight:600;}
-        .acc-head.active:hover{background:#fde8b4;}
-        .acc-icon{width:14px;height:14px;flex-shrink:0;opacity:.45;transition:opacity .14s;}
-        .acc-head:hover .acc-icon,.acc-head.open .acc-icon,.acc-head.active .acc-icon{opacity:.85;}
-        .acc-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.35;transition:transform .18s ease,opacity .14s;}
-        .acc-head.open .acc-arrow,.acc-head.active .acc-arrow{transform:rotate(180deg);opacity:.6;}
-        .acc-body{display:none;padding:2px 0 4px 22px;}
-        .acc-body.open{display:block;}
-        .acc-sub{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--radius-sm);font-size:12px;color:var(--gray-400);text-decoration:none;transition:all .12s;white-space:nowrap;}
-        .acc-sub:hover{background:var(--gray-50);color:var(--gray-700);}
-        .acc-sub.act{background:var(--gray-900);color:#fff;font-weight:600;}
-        .sbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:20px;padding:1px 6px;font-weight:700;flex-shrink:0;}
-        .btn-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-size:11px;font-weight:500;color:#0d5c36;background:#e8f7f0;border:1px solid #a8dfc4;border-radius:var(--radius-sm);padding:4px 10px;text-decoration:none;transition:background .12s,color .12s;}
-        .btn-back:hover{background:#d0f0e2;color:#0d5c36;}
-        /* ── Hamburger & Overlay ── */
-        .hamburger{display:none;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--gray-200);background:var(--gray-50);border-radius:var(--radius-sm);cursor:pointer;flex-shrink:0;padding:0;color:var(--gray-600);}
-        .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:190;}
+
+        /* ══ MOBILE ══════════════════════════════════════════════════════ */
+        .hamburger{display:none;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--gray-200);background:var(--gray-50);border-radius:var(--radius-sm);cursor:pointer;flex-shrink:0;padding:0;color:var(--gray-600);}
+        .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;}
         .sidebar-overlay.open{display:block;}
         @media(max-width:768px){
             .hamburger{display:flex;}
@@ -114,21 +157,16 @@
             .ntab{display:none;}
             .role-badge{display:none;}
             .layout{display:block;}
-            .sidebar{position:fixed;left:0;top:52px;height:calc(100vh - 52px);z-index:200;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 20px rgba(0,0,0,.12);}
+            .sidebar{position:fixed;left:0;top:54px;height:calc(100vh - 54px);z-index:200;transform:translateX(-100%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.25);}
             .sidebar.open{transform:translateX(0);}
             .content{padding:14px;}
             .card{overflow-x:auto;}
-            .modal{width:calc(100vw - 32px);max-width:440px;}
-            .field-row{flex-direction:column;gap:0;}
-            [style*="repeat(3"],[style*="repeat(4"],[style*="repeat(5"],[style*="1fr 1fr 1fr"]{grid-template-columns:repeat(2,1fr)!important;}
-            [style*="height:calc(100vh"]{height:auto!important;min-height:300px;}
             .tbl{min-width:500px;}
         }
         @media(max-width:480px){
             .content{padding:10px;}
             .topnav{padding:0 12px;}
             .stat-val{font-size:22px;}
-            [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
         }
     </style>
 @stack('styles')
@@ -143,8 +181,8 @@ $mod = match(true) {
     request()->routeIs('player.matches.*')        => 'ndeshjet',
     request()->routeIs('player.academy.*')        => 'akademia',
     request()->routeIs('player.tactical.*')       => 'akademia',
-    request()->routeIs('player.communication.*')   => 'komunikimet',
-    request()->routeIs('player.groups.*')          => 'komunikimet',
+    request()->routeIs('player.communication.*')  => 'komunikimet',
+    request()->routeIs('player.groups.*')         => 'komunikimet',
     request()->routeIs('player.settings*')        => 'cilesimet',
     default                                       => 'dashboard',
 };
@@ -185,8 +223,6 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
                 <span style="position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#e24b4a;border:1.5px solid #fff;"></span>
                 @endif
             </button>
-
-            {{-- Dropdown --}}
             <div x-show="open" x-transition
                  style="position:absolute;right:0;top:42px;width:300px;background:#fff;border:1px solid var(--gray-200);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:999;overflow:hidden;">
                 <div style="padding:10px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;">
@@ -215,16 +251,20 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
             </div>
         </div>
 
-        <a href="{{ route('player.settings') }}" class="av-nav">
-            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-        </a>
+        <img src="/images/foto9.png" aria-hidden="true"
+             style="height:54px;width:auto;object-fit:cover;object-position:center;display:block;pointer-events:none;">
     </div>
 </nav>
 
 <div class="layout">
 <aside class="sidebar">
     <div class="club-block">
-        <div class="club-logo">{{ strtoupper(substr($club?->name ?? 'FC', 0, 2)) }}</div>
+        @if($club?->logo)
+            <img src="{{ Storage::url($club->logo) }}" alt="{{ $club->name }}"
+                 style="width:38px;height:38px;border-radius:6px;object-fit:contain;flex-shrink:0;">
+        @else
+            <div class="club-logo">{{ strtoupper(substr($club?->abbreviation ?? $club?->name ?? 'FC', 0, 2)) }}</div>
+        @endif
         <div>
             <div class="club-name">{{ $club?->name ?? 'GoalHub' }}</div>
             <div class="module-label">Lojtar</div>
@@ -237,39 +277,51 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
         $unreadG  = \App\Models\Message::whereHas('group', fn($q) => $q->whereHas('members', fn($q2) => $q2->where('user_id', auth()->id())))->where('sender_id', '!=', auth()->id())->where('is_read', false)->count();
     @endphp
 
+    <div style="padding:0 0 8px;flex-shrink:0;margin-top:-12px;">
+        <img src="/images/foto9.png" alt="" aria-hidden="true"
+             style="width:100%;height:115px;object-fit:contain;object-position:center top;border-radius:8px;display:block;pointer-events:none;">
+    </div>
+
     {{-- Profili --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='profili' ? 'active open' : '' }}" id="head-profili" data-key="profili">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="#6b7280" stroke-width="1.2"/><path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
         Profili im
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='profili' ? 'open' : '' }}" id="acc-profili">
         <a href="{{ route('player.profile') }}" class="acc-sub {{ request()->routeIs('player.profile') ? 'act':'' }}">Profili im</a>
     </div>
+    </div>
 
     {{-- Stërvitjet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='stervitjet' ? 'active open' : '' }}" id="head-stervitjet" data-key="stervitjet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="3" width="10" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 3V2M8.5 3V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4 7l1.5 1.5L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="3" width="10" height="7.5" rx="1.5" stroke="#185fa5" stroke-width="1.2"/><path d="M4.5 3V2M8.5 3V2" stroke="#185fa5" stroke-width="1.2" stroke-linecap="round"/><path d="M4 7l1.5 1.5L9 5" stroke="#185fa5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Stërvitjet
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='stervitjet' ? 'open' : '' }}" id="acc-stervitjet">
         <a href="{{ route('player.trainings.index') }}" class="acc-sub {{ request()->routeIs('player.trainings.*') ? 'act':'' }}">Stërvitjet e mia</a>
     </div>
+    </div>
 
     {{-- Ndeshjet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='ndeshjet' ? 'active open' : '' }}" id="head-ndeshjet" data-key="ndeshjet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4l1.5 2.5L4 9M9 4L7.5 6.5 9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#d97706" stroke-width="1.2"/><path d="M4 4l1.5 2.5L4 9M9 4L7.5 6.5 9 9" stroke="#d97706" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Ndeshjet
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='ndeshjet' ? 'open' : '' }}" id="acc-ndeshjet">
         <a href="{{ route('player.matches.index') }}" class="acc-sub {{ request()->routeIs('player.matches.*') ? 'act':'' }}">Ndeshjet e ekipit</a>
     </div>
+    </div>
 
     {{-- Akademia --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='akademia' ? 'active open' : '' }}" id="head-akademia" data-key="akademia">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="#534ab7" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="#534ab7" stroke-width="1.2" stroke-linecap="round"/></svg>
         Akademia
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -277,10 +329,12 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
         <a href="{{ route('player.academy.index') }}" class="acc-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">Materialet</a>
         <a href="{{ route('player.tactical.index') }}" class="acc-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">⚽ Tavola Taktike</a>
     </div>
+    </div>
 
     {{-- Komunikimet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="#0891b2" stroke-width="1.2" stroke-linejoin="round"/></svg>
         Komunikimet
         @if($unreadM + $unreadCh + $unreadG > 0)<span class="sbadge">{{ $unreadM + $unreadCh + $unreadG }}</span>@endif
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -303,15 +357,18 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
             @if($unreadG > 0)<span class="sbadge">{{ $unreadG }}</span>@endif
         </a>
     </div>
+    </div>
 
     {{-- Cilësimet --}}
+    <div class="nav-group">
     <button class="acc-head {{ $mod==='cilesimet' ? 'active open' : '' }}" id="head-cilesimet" data-key="cilesimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="2" stroke="#6b7280" stroke-width="1.2"/><path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
         Cilësimet
         <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="acc-body {{ $mod==='cilesimet' ? 'open' : '' }}" id="acc-cilesimet">
         <a href="{{ route('player.settings') }}" class="acc-sub {{ request()->routeIs('player.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
+    </div>
     </div>
 
     <div class="sidebar-spacer"></div>
@@ -336,10 +393,10 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
 
 <main class="content">
     @if(auth()->user()->role === 'administrator')
-    <div style="display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #f5d87a;border-left:3px solid #f5a623;border-radius:8px;padding:8px 14px;margin-bottom:14px;font-size:11.5px;color:#7a4f00;">
+    <div style="display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #f5d87a;border-left:3px solid #f5a623;border-radius:8px;padding:9px 14px;margin-bottom:16px;font-size:11.5px;color:#7a4f00;">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><circle cx="7" cy="7" r="6" fill="#f5a623"/><path d="M7 4v3M7 9.5v.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span>Duke parë si <strong>Lojtar</strong> — jeni i kyçur si Administrator.</span>
-        <a href="{{ route('admin.dashboard') }}" style="margin-left:auto;font-size:11px;font-weight:600;color:#f5a623;text-decoration:none;white-space:nowrap;">← Kthehu te Admin</a>
+        <a href="{{ route('admin.dashboard') }}" style="margin-left:auto;font-size:11px;font-weight:700;color:#f5a623;text-decoration:none;white-space:nowrap;">← Kthehu te Admin</a>
     </div>
     @endif
     @if(session('success'))
@@ -368,18 +425,18 @@ document.querySelectorAll('.acc-head[data-key]').forEach(btn => {
         document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
         document.querySelectorAll('.acc-head').forEach(h => h.classList.remove('open'));
         if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
+        document.querySelectorAll('.acc-head[data-key]').forEach(h => h.classList.remove('active'));
+        btn.classList.add('active');
     });
 });
 </script>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <script>
 (function(){
-    var sb=document.querySelector('.sidebar'),
-        ov=document.getElementById('sidebarOverlay'),
-        tg=document.getElementById('sidebarToggle');
+    var sb=document.querySelector('.sidebar'),ov=document.getElementById('sidebarOverlay'),tg=document.getElementById('sidebarToggle');
     if(tg&&sb&&ov){
-        tg.addEventListener('click',function(){ sb.classList.toggle('open'); ov.classList.toggle('open'); });
-        ov.addEventListener('click',function(){ sb.classList.remove('open'); ov.classList.remove('open'); });
+        tg.addEventListener('click',function(){sb.classList.toggle('open');ov.classList.toggle('open');});
+        ov.addEventListener('click',function(){sb.classList.remove('open');ov.classList.remove('open');});
     }
 })();
 </script>

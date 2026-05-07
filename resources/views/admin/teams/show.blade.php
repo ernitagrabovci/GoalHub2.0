@@ -81,14 +81,6 @@
                     </div>
                 </div>
             </div>
-            <div style="padding:10px 14px;border-top:1px solid #f5f5f5;display:flex;gap:6px;">
-                <a href="{{ route('admin.teams.edit', $team) }}" class="btn-o" style="flex:1;text-align:center;font-size:11px;padding:4px 8px;">Edito</a>
-                <form method="POST" action="{{ route('admin.teams.destroy', $team) }}"
-                      onsubmit="return confirm('Fshi ekipin {{ $team->name }}?')" style="flex:1;">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn-o" style="width:100%;font-size:11px;padding:4px 8px;color:#e24b4a;border-color:#e24b4a44;">Fshi</button>
-                </form>
-            </div>
         </div>
 
         {{-- Season stats mini --}}
@@ -130,7 +122,6 @@
                         <th>Nr.</th>
                         <th>Pozicioni</th>
                         <th>Statusi</th>
-                        <th style="padding-right:14px;"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -154,14 +145,11 @@
                         <td class="name">{{ $p->user->name }}</td>
                         <td style="font-size:12px;color:#1a1a1a;font-weight:500;">{{ $p->jersey_number ?? '—' }}</td>
                         <td><span class="pill {{ $posPills[$p->position] ?? 'pill-gr' }}">{{ $p->position }}</span></td>
-                        <td><span class="pill {{ $hPill }}">{{ $hLabel }}</span></td>
-                        <td style="padding-right:14px;">
-                            <a href="{{ route('admin.players.show', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Profili</a>
-                        </td>
+                        <td style="padding-right:14px;"><span class="pill {{ $hPill }}">{{ $hLabel }}</span></td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
+                        <td colspan="5" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
                             Nuk ka lojtarë në këtë ekip.
                             <a href="{{ route('admin.players.create') }}" style="color:#1a9e5c;">Shto tani →</a>
                         </td>
