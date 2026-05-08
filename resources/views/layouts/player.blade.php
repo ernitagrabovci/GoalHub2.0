@@ -28,16 +28,18 @@
         }
 
         /* ══ TOPNAV ══════════════════════════════════════════════════════ */
-        .topnav{background:rgba(26,158,92,.08);border-bottom:1px solid var(--gray-200);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
-        .logo{font-size:15px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
-        .logo-box{width:32px;height:32px;background:linear-gradient(135deg,#1a9e5c,#0b5c34);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(26,158,92,.4);}
+        .topnav{background:#055E68;border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
+        .logo{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
+        .logo-box{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2);}
         .logo-box svg{width:17px;height:17px;}
-        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:#fff8ec;color:#7a4f00;border:1px solid #fde8b4;flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
-        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
-        .ntab:hover{background:var(--gray-100);color:var(--gray-700);}
-        .ntab.act{background:#fff8ec;color:#c97d0a;font-weight:600;}
-        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#f5a623;border-radius:2px 2px 0 0;}
+        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
+        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
+        .ntab:hover{background:rgba(255,255,255,.12);color:#fff;}
+        .ntab.act{background:rgba(255,255,255,.18);color:#fff;font-weight:600;}
+        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#fff;border-radius:2px 2px 0 0;}
         .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+        .nav-icon-btn{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none;transition:all .15s;color:rgba(255,255,255,.8);}
+        .nav-icon-btn:hover{background:rgba(255,255,255,.2);color:#fff;}
 
         /* ══ LAYOUT ══════════════════════════════════════════════════════ */
         .layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 54px);}
@@ -186,9 +188,11 @@ $mod = match(true) {
     request()->routeIs('player.settings*')        => 'cilesimet',
     default                                       => 'dashboard',
 };
-$club            = \App\Models\Club::first();
-$unreadNotif     = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->whereNotIn('type', ['team_channel'])->count();
+$club             = \App\Models\Club::first();
+$unreadNotif      = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->whereNotIn('type', ['team_channel'])->count();
 $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->whereNotIn('type', ['team_channel'])->latest('created_at')->limit(6)->get();
+$_unreadN         = $unreadNotif;
+$_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->whereNull('group_id')->count();
 @endphp
 
 <nav class="topnav">
@@ -208,49 +212,27 @@ $recentNotifsList = \App\Models\Notification::where('user_id', auth()->id())->wh
     <span class="role-badge">Lojtar</span>
     <a href="{{ route('player.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
-    <div class="nav-right">
-        {{-- Bell --}}
-        <div style="position:relative;" x-data="{ open: false }" @click.outside="open = false">
-            <button @click="open = !open"
-                    style="position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--gray-200);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .14s;"
-                    :style="open ? 'background:var(--gray-100);' : ''"
-                    title="Njoftimet">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M8 2a4.5 4.5 0 00-4.5 4.5c0 2-.8 3-1.5 3.5h12c-.7-.5-1.5-1.5-1.5-3.5A4.5 4.5 0 008 2z" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"/>
-                    <path d="M6.5 10.5a1.5 1.5 0 003 0" stroke="#6b7280" stroke-width="1.3" stroke-linecap="round"/>
-                </svg>
-                @if($unreadNotif > 0)
-                <span style="position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#e24b4a;border:1.5px solid #fff;"></span>
-                @endif
-            </button>
-            <div x-show="open" x-transition
-                 style="position:absolute;right:0;top:42px;width:300px;background:#fff;border:1px solid var(--gray-200);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:999;overflow:hidden;">
-                <div style="padding:10px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Njoftimet</span>
-                    @if($unreadNotif > 0)
-                    <form method="POST" action="{{ route('player.notifications.read') }}" style="display:inline;">
-                        @csrf
-                        <button type="submit" style="font-size:10px;color:#185fa5;background:none;border:none;cursor:pointer;padding:0;">Shëno të gjitha si lexuar</button>
-                    </form>
-                    @endif
-                </div>
-                @forelse($recentNotifsList as $notif)
-                <div style="padding:10px 14px;border-bottom:1px solid #f5f5f5;display:flex;gap:9px;align-items:flex-start;background:{{ $notif->is_read ? '#fff' : '#f8fff9' }};">
-                    <span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;background:{{ $notif->is_read ? '#d0d0d0' : '#1a9e5c' }};"></span>
-                    <div style="flex:1;min-width:0;">
-                        <div style="font-size:11.5px;font-weight:{{ $notif->is_read ? '400' : '500' }};color:#1a1a1a;line-height:1.4;">{{ $notif->title }}</div>
-                        @if($notif->body)
-                        <div style="font-size:10.5px;color:#6b6b6b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ $notif->body }}</div>
-                        @endif
-                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ $notif->created_at?->diffForHumans() ?? '—' }}</div>
-                    </div>
-                </div>
-                @empty
-                <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">Nuk ka njoftime.</div>
-                @endforelse
-            </div>
-        </div>
+    <a href="{{ route('player.communication.notifications') }}" class="nav-icon-btn" style="position:relative;margin-left:10px;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <path d="M7.5 1.5a4.5 4.5 0 014.5 4.5v2l1 2H2L3 8V6A4.5 4.5 0 017.5 1.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+            <path d="M6 12a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadN > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadN }}</span>
+        @endif
+    </a>
 
+    <a href="{{ route('player.communication.index') }}" class="nav-icon-btn" style="position:relative;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <path d="M2 2.5h11a1 1 0 011 1v7a1 1 0 01-1 1H2a1 1 0 01-1-1v-7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <path d="M1.5 3l6 4.5L13.5 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadM > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadM }}</span>
+        @endif
+    </a>
+
+    <div class="nav-right">
         <img src="/images/foto9.png" aria-hidden="true"
              style="height:54px;width:auto;object-fit:cover;object-position:center;display:block;pointer-events:none;">
     </div>

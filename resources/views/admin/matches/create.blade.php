@@ -58,14 +58,28 @@
                 </select>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data & Ora *</label>
-                    <input type="datetime-local" name="scheduled_at" value="{{ old('scheduled_at') }}" required class="input" style="width:100%;">
-                </div>
-                <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Transporti (nisja)</label>
-                    <input type="datetime-local" name="transport_at" value="{{ old('transport_at') }}" class="input" style="width:100%;">
+            @php
+                $sa = old('scheduled_at') ? \Carbon\Carbon::parse(old('scheduled_at')) : null;
+            @endphp
+            <input type="hidden" name="scheduled_at" id="scheduled_at">
+
+            <div>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data & Ora *</label>
+                <div style="display:flex;align-items:center;gap:4px;">
+                    <input type="text" inputmode="numeric" id="sa_d" maxlength="2" placeholder="DD" value="{{ $sa?->format('d') }}"
+                           class="input" style="width:52px;text-align:center;padding:8px 4px;">
+                    <span style="color:#9a9a9a;">/</span>
+                    <input type="text" inputmode="numeric" id="sa_m" maxlength="2" placeholder="MM" value="{{ $sa?->format('m') }}"
+                           class="input" style="width:52px;text-align:center;padding:8px 4px;">
+                    <span style="color:#9a9a9a;">/</span>
+                    <input type="text" inputmode="numeric" id="sa_y" maxlength="4" placeholder="YYYY" value="{{ $sa?->format('Y') }}"
+                           class="input" style="width:72px;text-align:center;padding:8px 4px;">
+                    <span style="color:#9a9a9a;margin-left:4px;">—</span>
+                    <input type="text" inputmode="numeric" id="sa_h" maxlength="2" placeholder="HH" value="{{ $sa?->format('H') }}"
+                           class="input" style="width:52px;text-align:center;padding:8px 4px;margin-left:4px;">
+                    <span style="color:#9a9a9a;">:</span>
+                    <input type="text" inputmode="numeric" id="sa_min" maxlength="2" placeholder="MM" value="{{ $sa?->format('i') }}"
+                           class="input" style="width:52px;text-align:center;padding:8px 4px;">
                 </div>
             </div>
 
@@ -90,5 +104,57 @@ function updatePreview() {
     const away = venue === 'home' ? opponent : clubName;
     document.getElementById('match-preview').textContent = home + ' — ' + away;
 }
+
+function pad(v){ return String(v).padStart(2,'0'); }
+
+function buildDatetime(d,m,y,h,min){
+    if(!d||!m||!y||h===''||min==='') return '';
+    return y+'-'+pad(m)+'-'+pad(d)+' '+pad(h)+':'+pad(min)+':00';
+}
+
+document.querySelector('form').addEventListener('submit', function(e){
+    var saVal = buildDatetime(
+        document.getElementById('sa_d').value,
+        document.getElementById('sa_m').value,
+        document.getElementById('sa_y').value,
+        document.getElementById('sa_h').value,
+        document.getElementById('sa_min').value
+    );
+    if(!saVal){
+        e.preventDefault();
+        alert('Plotëso datën dhe orën e ndeshjes.');
+        return;
+    }
+    document.getElementById('scheduled_at').value = saVal;
+});
+
+(function(){
+    var fields = [
+        {id:'sa_d',   len:2, max:31,  next:'sa_m'},
+        {id:'sa_m',   len:2, max:12,  next:'sa_y'},
+        {id:'sa_y',   len:4, max:null,next:'sa_h'},
+        {id:'sa_h',   len:2, max:23,  next:'sa_min'},
+        {id:'sa_min', len:2, max:59,  next:null},
+    ];
+    fields.forEach(function(f, idx){
+        var el = document.getElementById(f.id);
+        el.addEventListener('input', function(){
+            var v = this.value.replace(/\D/g,'').slice(0, f.len);
+            if(f.max !== null && v.length > 0 && parseInt(v) > f.max) v = String(f.max);
+            this.value = v;
+            if(f.len === 2 && v.length === 1 && f.max !== null && parseInt(v) * 10 > f.max){
+                this.value = '0' + v;
+                if(f.next) document.getElementById(f.next).focus();
+                return;
+            }
+            if(v.length === f.len && f.next) document.getElementById(f.next).focus();
+        });
+        el.addEventListener('keydown', function(e){
+            if(e.key === 'Backspace' && this.value === '' && idx > 0){
+                document.getElementById(fields[idx - 1].id).focus();
+            }
+        });
+    });
+})();
 </script>
 @endsection

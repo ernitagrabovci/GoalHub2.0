@@ -127,6 +127,11 @@
         {{-- Save --}}
         <button class="t-btn primary" id="btn-save" title="Ruaj">💾 Ruaj</button>
         <span id="save-status" style="font-size:10px;color:#1a9e5c;display:none">✓ Ruajtur</span>
+        @if($scene)
+        <a href="{{ route('trainer.tactical.show', $scene) }}" id="btn-view" class="t-btn" title="Shiko skenën">👁 Shiko</a>
+        @else
+        <a href="#" id="btn-view" class="t-btn" style="display:none" title="Shiko skenën">👁 Shiko</a>
+        @endif
         <div class="t-sep"></div>
         <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë">⛶</button>
     </div>
@@ -1588,6 +1593,13 @@ async function saveScene() {
             const status = document.getElementById('save-status');
             status.style.display = 'inline';
             setTimeout(() => status.style.display = 'none', 2000);
+            if (data.id) {
+                const viewBtn = document.getElementById('btn-view');
+                if (viewBtn) {
+                    viewBtn.href = `/trainer/tactical/${data.id}`;
+                    viewBtn.style.display = 'inline-flex';
+                }
+            }
             if (!SCENE_ID && data.id) {
                 history.replaceState({}, '', `/trainer/tactical/${data.id}/edit`);
             }

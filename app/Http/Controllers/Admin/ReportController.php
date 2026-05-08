@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Expense;
 use App\Models\GameMatch;
 use App\Models\MatchPlayerStat;
 use App\Models\MembershipFee;
@@ -41,14 +40,21 @@ class ReportController extends Controller
         $teams = Team::orderBy('name')->get();
 
         // Attendance by team for chart
-        $attendanceByTeam = Team::with('players')->get()->map(fn($t) => [
-            'name'    => $t->name,
-            'present' => TrainingAttendance::whereIn('player_id', $t->players->pluck('id'))->where('status','present')->count(),
-            'absent'  => TrainingAttendance::whereIn('player_id', $t->players->pluck('id'))->where('status','absent')->count(),
-        ]);
+        $attendanceByTeam = Team::with(['players' => function ($q) use ($request) {
+                $q->when($request->position, fn($q2) => $q2->where('position', $request->position));
+            }])
+            ->when($request->team_id, fn($q) => $q->where('id', $request->team_id))
+            ->get()
+            ->map(fn($t) => [
+                'name'    => $t->name,
+                'present' => TrainingAttendance::whereIn('player_id', $t->players->pluck('id'))->where('status','present')->count(),
+                'absent'  => TrainingAttendance::whereIn('player_id', $t->players->pluck('id'))->where('status','absent')->count(),
+            ]);
 
         // Goals by position
         $goalsByPosition = Player::join('match_player_stats','players.id','=','match_player_stats.player_id')
+            ->when($request->team_id, fn($q) => $q->where('players.team_id', $request->team_id))
+            ->when($request->position, fn($q) => $q->where('players.position', $request->position))
             ->select('players.position', DB::raw('SUM(match_player_stats.goals) as total'))
             ->groupBy('players.position')
             ->pluck('total','position');
@@ -86,6 +92,7 @@ class ReportController extends Controller
 
         // Results by competition
         $byComp = GameMatch::where('status','played')
+            ->when($request->team_id, fn($q) => $q->where('team_id', $request->team_id))
             ->select('competition',
                 DB::raw('SUM(CASE WHEN goals_for > goals_against THEN 1 ELSE 0 END) as wins'),
                 DB::raw('SUM(CASE WHEN goals_for = goals_against THEN 1 ELSE 0 END) as draws'),
@@ -99,41 +106,43 @@ class ReportController extends Controller
         return view('admin.reports.matches', compact('matches','stats','byComp','teams'));
     }
 
-    // ── Raportet financiare ───────────────────────────────────────────
+    // ── Raporti i pagesave ────────────────────────────────────────────
     public function finance()
     {
-        $seasonIncome  = MembershipFee::where('status','paid')->sum('amount');
-        $seasonExpense = Expense::sum('amount');
-
         $feeStats = [
-            'paid'     => MembershipFee::where('status','paid')->sum('amount'),
-            'delayed'  => MembershipFee::whereIn('status',['delayed','critical'])->sum('amount'),
-            'unpaid'   => MembershipFee::where('status','unpaid')->sum('amount'),
-            'rate'     => MembershipFee::count() > 0
+            'paid'    => MembershipFee::where('status','paid')->sum('amount'),
+            'delayed' => MembershipFee::whereIn('status',['delayed','critical'])->sum('amount'),
+            'unpaid'  => MembershipFee::where('status','unpaid')->sum('amount'),
+            'rate'    => MembershipFee::count() > 0
                 ? round(MembershipFee::where('status','paid')->count() / MembershipFee::count() * 100) : 0,
         ];
-
-        $expByCategory = Expense::select('category', DB::raw('SUM(amount) as total'))
-            ->groupBy('category')
-            ->pluck('total','category');
-
-        $totalExp = $expByCategory->sum() ?: 1;
 
         // 12-month trend
         $trend = collect(range(11,0))->map(function ($i) {
             $m = now()->subMonths($i);
             return [
-                'label'   => $m->format('M Y'),
-                'income'  => MembershipFee::where('status','paid')
+                'label'  => $m->format('M Y'),
+                'income' => MembershipFee::where('status','paid')
                     ->whereMonth('paid_at',$m->month)->whereYear('paid_at',$m->year)->sum('amount'),
-                'expense' => Expense::whereMonth('expense_date',$m->month)
-                    ->whereYear('expense_date',$m->year)->sum('amount'),
+                'count'  => MembershipFee::where('status','paid')
+                    ->whereMonth('paid_at',$m->month)->whereYear('paid_at',$m->year)->count(),
             ];
         });
 
-        return view('admin.reports.finance', compact(
-            'seasonIncome','seasonExpense','feeStats','expByCategory','totalExp','trend'
-        ));
+        // Fees by team
+        $feesByTeam = DB::table('membership_fees')
+            ->join('players','membership_fees.player_id','=','players.id')
+            ->join('teams','players.team_id','=','teams.id')
+            ->select(
+                'teams.name as team_name',
+                DB::raw('SUM(membership_fees.amount) as total'),
+                DB::raw('SUM(CASE WHEN membership_fees.status = "paid" THEN membership_fees.amount ELSE 0 END) as paid')
+            )
+            ->groupBy('teams.id','teams.name')
+            ->orderBy('teams.name')
+            ->get();
+
+        return view('admin.reports.finance', compact('feeStats','trend','feesByTeam'));
     }
 
     // ── Aktiviteti i platformës ───────────────────────────────────────

@@ -6,11 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class MessageGroup extends Model
 {
-    protected $fillable = ['trainer_id', 'team_id', 'name'];
+    protected $fillable = ['trainer_id', 'team_id', 'name', 'created_by'];
 
     public function trainer()
     {
         return $this->belongsTo(User::class, 'trainer_id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function team()

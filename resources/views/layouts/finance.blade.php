@@ -28,16 +28,18 @@
         }
 
         /* ══ TOPNAV ══════════════════════════════════════════════════════ */
-        .topnav{background:rgba(26,158,92,.08);border-bottom:1px solid var(--gray-200);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
-        .logo{font-size:15px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
-        .logo-box{width:32px;height:32px;background:linear-gradient(135deg,#185fa5,#1e40af);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(24,95,165,.4);}
+        .topnav{background:#055E68;border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
+        .logo{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
+        .logo-box{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2);}
         .logo-box svg{width:17px;height:17px;}
-        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:var(--blue-light);color:#1e40af;border:1px solid #bfdbfe;flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
-        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
-        .ntab:hover{background:var(--gray-100);color:var(--gray-700);}
-        .ntab.act{background:var(--blue-light);color:#185fa5;font-weight:600;}
-        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#185fa5;border-radius:2px 2px 0 0;}
+        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
+        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
+        .ntab:hover{background:rgba(255,255,255,.12);color:#fff;}
+        .ntab.act{background:rgba(255,255,255,.18);color:#fff;font-weight:600;}
+        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#fff;border-radius:2px 2px 0 0;}
         .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+        .nav-icon-btn{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none;transition:all .15s;color:rgba(255,255,255,.8);}
+        .nav-icon-btn:hover{background:rgba(255,255,255,.2);color:#fff;}
 
         /* ══ LAYOUT ══════════════════════════════════════════════════════ */
         .layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 54px);}
@@ -188,13 +190,16 @@
 
 @php
 $mod = match(true) {
-    request()->routeIs('finance.dashboard')   => 'dashboard',
-    request()->routeIs('finance.fees.*')      => 'kuotat',
-    request()->routeIs('finance.reports.*')   => 'raportet',
-    request()->routeIs('finance.settings*')   => 'cilesimet',
-    default                                   => 'dashboard',
+    request()->routeIs('finance.dashboard')        => 'dashboard',
+    request()->routeIs('finance.fees.*')           => 'kuotat',
+    request()->routeIs('finance.reports.*')        => 'raportet',
+    request()->routeIs('finance.communication.*')  => 'komunikimet',
+    request()->routeIs('finance.settings*')        => 'cilesimet',
+    default                                        => 'dashboard',
 };
-$club = \App\Models\Club::first();
+$club     = \App\Models\Club::first();
+$_unreadN = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
+$_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->count();
 @endphp
 
 <nav class="topnav">
@@ -213,6 +218,25 @@ $club = \App\Models\Club::first();
     </button>
     <span class="role-badge">Financier</span>
     <a href="{{ route('finance.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
+
+    <a href="{{ route('finance.communication.notifications') }}" class="nav-icon-btn" style="position:relative;margin-left:10px;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <path d="M7.5 1.5a4.5 4.5 0 014.5 4.5v2l1 2H2L3 8V6A4.5 4.5 0 017.5 1.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+            <path d="M6 12a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadN > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadN }}</span>
+        @endif
+    </a>
+    <a href="{{ route('finance.communication.messages') }}" class="nav-icon-btn" style="position:relative;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <rect x="1.5" y="3" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <path d="M1.5 5l6 4 6-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadM > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadM }}</span>
+        @endif
+    </a>
 
     <div class="nav-right">
         <img src="/images/foto9.png" aria-hidden="true"
@@ -269,6 +293,26 @@ $club = \App\Models\Club::first();
     </button>
     <div class="acc-body {{ $mod==='raportet' ? 'open' : '' }}" id="acc-raportet">
         <a href="{{ route('finance.reports.index') }}" class="acc-sub {{ request()->routeIs('finance.reports.*') ? 'act':'' }}">Raportet financiare</a>
+    </div>
+    </div>
+
+    {{-- Komunikimet --}}
+    <div class="nav-group">
+    <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
+        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M1.5 2.5h10a.5.5 0 01.5.5v6a.5.5 0 01-.5.5H8l-2 2-2-2H1.5a.5.5 0 01-.5-.5V3a.5.5 0 01.5-.5z" stroke="#534ab7" stroke-width="1.2" fill="none"/></svg>
+        Komunikimet
+        @if($_unreadN + $_unreadM > 0)<span class="sbadge">{{ $_unreadN + $_unreadM }}</span>@endif
+        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
+        <a href="{{ route('finance.communication.notifications') }}" class="acc-sub {{ request()->routeIs('finance.communication.notifications') ? 'act':'' }}">
+            Njoftimet
+            @if($_unreadN > 0)<span class="sbadge">{{ $_unreadN }}</span>@endif
+        </a>
+        <a href="{{ route('finance.communication.messages') }}" class="acc-sub {{ request()->routeIs('finance.communication.messages','finance.communication.conversation') ? 'act':'' }}">
+            Mesazhet
+            @if($_unreadM > 0)<span class="sbadge">{{ $_unreadM }}</span>@endif
+        </a>
     </div>
     </div>
 

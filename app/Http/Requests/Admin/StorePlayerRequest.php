@@ -16,7 +16,7 @@ class StorePlayerRequest extends FormRequest
             'password'       => ['required', 'string', 'min:8'],
             'team_id'        => ['required', 'exists:teams,id'],
             'jersey_number'  => ['nullable', 'integer', 'min:1', 'max:99'],
-            'position'       => ['required', 'in:PO,MB,ML,SU'],
+            'position'       => ['required', 'string', 'max:50'],
             'date_of_birth'  => ['nullable', 'date'],
             'nationality'    => ['nullable', 'string', 'max:100'],
             'contract_start' => ['required', 'date', 'after_or_equal:today'],

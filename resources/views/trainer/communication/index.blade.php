@@ -8,11 +8,12 @@ $roleLabels = [
     'trainer'          => ['label' => 'Trajner',       'color' => '#1a9e5c'],
     'assistant_trainer'=> ['label' => 'Asistent',      'color' => '#185fa5'],
     'technical_staff'  => ['label' => 'Staf Teknik',   'color' => '#534ab7'],
-    'player'           => ['label' => 'Lojtar',         'color' => '#f5a623'],
-    'parent'           => ['label' => 'Prind',          'color' => '#993556'],
+    'financier'        => ['label' => 'Financier',     'color' => '#185fa5'],
+    'player'           => ['label' => 'Lojtar',        'color' => '#f5a623'],
+    'parent'           => ['label' => 'Prind',         'color' => '#993556'],
 ];
 $groups = $contacts->groupBy('role');
-$groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','player','parent'];
+$groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','financier','player','parent'];
 @endphp
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -53,6 +54,8 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
                         style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Admin</button>
                 <button onclick="setFilter('trainer')" id="filter-trainer" class="filter-btn"
                         style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Trajner</button>
+                <button onclick="setFilter('financier')" id="filter-financier" class="filter-btn"
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Financier</button>
                 <button onclick="setFilter('player')" id="filter-player" class="filter-btn"
                         style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Lojtar</button>
                 <button onclick="setFilter('parent')" id="filter-parent" class="filter-btn"

@@ -26,72 +26,79 @@
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card">
-        <div class="stat-label">Dërguar sot</div>
-        <div class="stat-val">{{ $stats['today'] }}</div>
-    </div>
-    <div class="stat-card">
         <div class="stat-label">Të palexuara</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['unread'] }}</div>
+        <div class="stat-sub" style="color:#9a9a9a;">nga sistemi</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">Gjithsej këtë muaj</div>
-        <div class="stat-val">{{ $stats['month'] }}</div>
+        <div class="stat-label">Dërguar sot</div>
+        <div class="stat-val" style="color:#1a9e5c;">{{ $stats['sent_today'] }}</div>
+        <div class="stat-sub" style="color:#9a9a9a;">njoftime</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Këtë muaj</div>
+        <div class="stat-val">{{ $stats['sent_month'] }}</div>
+        <div class="stat-sub" style="color:#9a9a9a;">dërgime</div>
     </div>
 </div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
-    {{-- Njoftimet e fundit --}}
+    {{-- Njoftime nga sistemi --}}
     <div class="card">
         <div class="card-head">
-            <span class="card-title">Njoftimet e fundit</span>
+            <span class="card-title">Njoftime nga sistemi</span>
+            @if($stats['unread'] > 0)
+            <span style="font-size:10px;background:#fef2f2;color:#e24b4a;padding:2px 8px;border-radius:20px;font-weight:600;">{{ $stats['unread'] }} të reja</span>
+            @endif
         </div>
         <div style="padding:6px 14px;">
-            @forelse($recentNotifs->take(6) as $n)
-            <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5;">
+            @forelse($received as $n)
+            @php
+                $srcColor = $n->source === 'trainer' ? '#185fa5' : '#f5a623';
+                $srcLabel = $n->source === 'trainer' ? 'Trajner' : 'Platforma';
+            @endphp
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f5f5f5;">
                 <div style="width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;background:{{ $n->is_read ? '#d0d0d0' : '#1a9e5c' }};"></div>
                 <div style="flex:1;min-width:0;">
-                    <div style="font-size:12px;font-weight:{{ $n->is_read ? '400' : '500' }};color:{{ $n->is_read ? '#6b6b6b' : '#1a1a1a' }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $n->title }}</div>
-                    @if($n->user)
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">{{ $n->user->name }}</div>
-                    @endif
+                    <div style="font-size:12px;font-weight:{{ $n->is_read ? '400' : '600' }};color:{{ $n->is_read ? '#6b6b6b' : '#1a1a1a' }};">{{ $n->title }}</div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:2px;">
+                        <span style="color:{{ $srcColor }};font-weight:500;">{{ $srcLabel }}</span>
+                        @if($n->user) · {{ $n->user->name }} @endif
+                    </div>
                 </div>
                 <div style="font-size:10px;color:#9a9a9a;white-space:nowrap;">{{ $n->created_at?->diffForHumans() ?? '—' }}</div>
             </div>
             @empty
-            <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">Nuk ka njoftime.</div>
+            <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">Nuk ka njoftime nga sistemi.</div>
             @endforelse
         </div>
     </div>
 
-    {{-- Historia --}}
+    {{-- Log i dërgimeve --}}
     <div class="card">
         <div class="card-head">
-            <span class="card-title">Historia e njoftimeve</span>
-            <span style="font-size:11px;color:#9a9a9a;">{{ $recentNotifs->count() }} rekorde</span>
+            <span class="card-title">Log i dërgimeve</span>
+            <span style="font-size:11px;color:#9a9a9a;">{{ $sent->count() }} rekorde</span>
         </div>
         <div style="overflow-x:auto;">
             <table class="tbl">
                 <thead><tr>
                     <th style="padding-left:14px;">Titulli</th>
-                    <th>Marrësi</th><th>Statusi</th><th>Data</th>
+                    <th>Marrësi</th>
+                    <th>Data</th>
                 </tr></thead>
                 <tbody>
-                    @forelse($recentNotifs as $n)
+                    @forelse($sent as $n)
                     <tr>
-                        <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                            {{ Str::limit($n->title, 40) }}
+                        <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                            {{ Str::limit($n->title, 38) }}
                         </td>
-                        <td style="font-size:11px;">{{ $n->user?->name ?? '—' }}</td>
-                        <td>
-                            <span class="pill {{ $n->is_read ? 'pill-g' : 'pill-gr' }}">
-                                {{ $n->is_read ? 'Lexuar' : 'Palexuar' }}
-                            </span>
-                        </td>
-                        <td style="font-size:10px;color:#9a9a9a;">{{ $n->created_at?->format('d/m H:i') ?? '—' }}</td>
+                        <td style="font-size:11px;color:#6b6b6b;">{{ $n->user?->name ?? '—' }}</td>
+                        <td style="font-size:10px;color:#9a9a9a;white-space:nowrap;">{{ $n->created_at?->format('d/m H:i') ?? '—' }}</td>
                     </tr>
                     @empty
-                    <tr><td colspan="4" style="text-align:center;padding:20px;color:#9a9a9a;font-size:12px;">Nuk ka njoftime.</td></tr>
+                    <tr><td colspan="3" style="text-align:center;padding:20px;color:#9a9a9a;font-size:12px;">Nuk ka dërgime ende.</td></tr>
                     @endforelse
                 </tbody>
             </table>

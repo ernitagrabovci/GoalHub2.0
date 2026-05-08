@@ -9,12 +9,9 @@
 @section('content')
 
 <a href="javascript:history.back()" class="btn-back">← Kthehu</a>
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet e ndeshjeve</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statistikat dhe rezultatet e ndeshjeve</div>
-    </div>
-    <a href="{{ route('admin.players.statistics') }}" class="btn-o">Statistikat e lojtarëve</a>
+<div style="margin-bottom:14px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet e ndeshjeve</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statistikat dhe rezultatet e ndeshjeve</div>
 </div>
 
 {{-- 4 stat cards --}}
@@ -54,6 +51,12 @@
         <div class="card-head">
             <span class="card-title">Rezultatet e ndeshjeve</span>
             <form method="GET" action="{{ route('admin.reports.matches') }}" style="display:flex;gap:6px;">
+                <select name="team_id" class="select" style="font-size:11px;padding:3px 8px;" onchange="this.form.submit()">
+                    <option value="">Të gjitha ekipet</option>
+                    @foreach($teams as $t)
+                    <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
+                    @endforeach
+                </select>
                 <select name="result" class="select" style="font-size:11px;padding:3px 8px;" onchange="this.form.submit()">
                     <option value="">Të gjitha</option>
                     <option value="win"  {{ request('result')==='win'?'selected':'' }}>Fitore</option>

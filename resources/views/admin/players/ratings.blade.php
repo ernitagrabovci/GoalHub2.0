@@ -28,9 +28,6 @@
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
     </select>
-    @if(request('team_id'))
-    <a href="{{ route('admin.players.ratings') }}" class="btn-o">Pastro</a>
-    @endif
 </form>
 
 {{-- Ratings grid --}}

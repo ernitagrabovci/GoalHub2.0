@@ -21,26 +21,36 @@ class CommunicationController extends Controller
     {
         $me = auth()->id();
 
-        $recentNotifs = Notification::with('user')
+        // Njoftime të marra nga sistemi/trajneri për adminë
+        $received = Notification::with('user')
+            ->where('user_id', $me)
+            ->whereIn('source', ['trainer', 'platform'])
             ->latest('created_at')
-            ->limit(12)
+            ->limit(10)
             ->get();
 
-        // Shëno njoftimet e adminit si të lexuara
+        // Log i njoftimeve të dërguara nga admini
+        $sent = Notification::with('user')
+            ->where('source', 'admin')
+            ->latest('created_at')
+            ->limit(15)
+            ->get();
+
+        // Shëno njoftime të marra si të lexuara
         Notification::where('user_id', $me)
             ->where('is_read', false)
             ->update(['is_read' => true, 'read_at' => now()]);
 
         $stats = [
-            'today'   => Notification::whereDate('created_at', today())->count(),
-            'unread'  => Notification::where('is_read', false)->count(),
-            'month'   => Notification::whereMonth('created_at', now()->month)->count(),
+            'unread'     => Notification::where('user_id', $me)->where('source', '!=', 'admin')->where('is_read', false)->count(),
+            'sent_today' => Notification::where('source', 'admin')->whereDate('created_at', today())->count(),
+            'sent_month' => Notification::where('source', 'admin')->whereMonth('created_at', now()->month)->count(),
         ];
 
         $users = User::where('id', '!=', $me)->orderBy('name')->get();
         $teams = Team::orderBy('name')->get();
 
-        return view('admin.communication.index', compact('recentNotifs', 'stats', 'users', 'teams'));
+        return view('admin.communication.index', compact('received', 'sent', 'stats', 'users', 'teams'));
     }
 
     public function sendNotification(Request $request)
@@ -103,35 +113,62 @@ class CommunicationController extends Controller
             ->orderBy('name')
             ->get()
             ->map(function ($user) use ($me) {
-                $user->last_message = Message::whereNull('team_id')
+                $user->last_message = Message::whereNull('team_id')->whereNull('group_id')
                     ->where(fn($q) => $q
                         ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $user->id))
                         ->orWhere(fn($q2) => $q2->where('sender_id', $user->id)->where('receiver_id', $me)))
                     ->latest()->first();
-                $user->unread_count = Message::where('sender_id', $user->id)
+                $user->unread_count = Message::whereNull('group_id')
+                    ->where('sender_id', $user->id)
                     ->where('receiver_id', $me)->where('is_read', false)->count();
                 return $user;
             });
 
-        $activeUser = null;
-        $thread     = collect();
+        $groups = \App\Models\MessageGroup::with(['members', 'lastMessage'])
+            ->whereNull('team_id')
+            ->where(fn($q) => $q
+                ->where('created_by', $me)
+                ->orWhereHas('members', fn($q2) => $q2->where('user_id', $me)))
+            ->latest()
+            ->get()
+            ->map(function ($group) use ($me) {
+                $group->unread_count = Message::where('group_id', $group->id)
+                    ->where('sender_id', '!=', $me)->where('is_read', false)->count();
+                return $group;
+            });
+
+        $activeUser  = null;
+        $activeGroup = null;
+        $thread      = collect();
 
         if ($request->with) {
             $activeUser = User::find($request->with);
             if ($activeUser) {
-                $thread = Message::whereNull('team_id')
+                $thread = Message::with('sender')->whereNull('team_id')->whereNull('group_id')
                     ->where(fn($q) => $q
                         ->where(fn($q2) => $q2->where('sender_id', $me)->where('receiver_id', $activeUser->id))
                         ->orWhere(fn($q2) => $q2->where('sender_id', $activeUser->id)->where('receiver_id', $me)))
-                    ->orderBy('created_at')
-                    ->get();
+                    ->orderBy('created_at')->get();
 
-                Message::where('sender_id', $activeUser->id)->where('receiver_id', $me)->where('is_read', false)
+                Message::whereNull('group_id')->where('sender_id', $activeUser->id)
+                    ->where('receiver_id', $me)->where('is_read', false)
+                    ->update(['is_read' => true, 'read_at' => now()]);
+            }
+        } elseif ($request->group) {
+            $activeGroup = \App\Models\MessageGroup::with('members')->find($request->group);
+            if ($activeGroup) {
+                $thread = Message::with('sender')->where('group_id', $activeGroup->id)
+                    ->orderBy('created_at')->get();
+
+                Message::where('group_id', $activeGroup->id)
+                    ->where('sender_id', '!=', $me)->where('is_read', false)
                     ->update(['is_read' => true, 'read_at' => now()]);
             }
         }
 
-        return view('admin.communication.messages', compact('contacts', 'activeUser', 'thread'));
+        $allUsers = User::where('id', '!=', $me)->where('is_active', true)->orderBy('name')->get();
+
+        return view('admin.communication.messages', compact('contacts', 'groups', 'activeUser', 'activeGroup', 'thread', 'allUsers'));
     }
 
     public function sendMessage(Request $request)
@@ -141,11 +178,6 @@ class CommunicationController extends Controller
             'body'        => 'required|string|max:2000',
         ]);
 
-        abort_if(
-            !in_array(optional(\App\Models\User::find($request->receiver_id))->role, ['administrator','trainer','assistant_trainer']),
-            403, 'Admini mund të dërgojë mesazhe vetëm tek trajnerët dhe administratorët.'
-        );
-
         Message::create([
             'sender_id'   => auth()->id(),
             'receiver_id' => $request->receiver_id,
@@ -154,6 +186,43 @@ class CommunicationController extends Controller
 
         $redirect = $request->redirect_to ?? route('admin.communication.messages', ['with' => $request->receiver_id]);
         return redirect($redirect)->with('success', 'Mesazhi u dërgua.');
+    }
+
+    public function createGroup(Request $request)
+    {
+        $request->validate([
+            'name'       => 'required|string|max:100',
+            'member_ids' => 'required|array|min:1',
+            'member_ids.*' => 'exists:users,id',
+        ]);
+
+        $me    = auth()->id();
+        $group = \App\Models\MessageGroup::create([
+            'name'       => $request->name,
+            'created_by' => $me,
+        ]);
+
+        $members = array_unique(array_merge([$me], $request->member_ids));
+        $group->members()->attach($members);
+
+        return redirect()->route('admin.communication.messages', ['group' => $group->id])
+            ->with('success', 'Grupi "' . $group->name . '" u krijua.');
+    }
+
+    public function sendGroupMessage(Request $request, \App\Models\MessageGroup $group)
+    {
+        $request->validate(['body' => 'required|string|max:2000']);
+
+        $me = auth()->id();
+        abort_unless($group->members()->where('user_id', $me)->exists(), 403);
+
+        Message::create([
+            'sender_id' => $me,
+            'group_id'  => $group->id,
+            'body'      => $request->body,
+        ]);
+
+        return redirect()->route('admin.communication.messages', ['group' => $group->id]);
     }
 
     // ── Kanalet e ekipit ──────────────────────────────────────────────

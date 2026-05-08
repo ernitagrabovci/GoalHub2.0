@@ -16,11 +16,6 @@
     </div>
 </div>
 
-{{-- Progress bar --}}
-<div style="display:flex;gap:6px;margin-bottom:16px;">
-    <div id="prog-1" style="flex:1;height:3px;border-radius:2px;background:#1a9e5c;"></div>
-    <div id="prog-2" style="flex:1;height:3px;border-radius:2px;background:#e0e0e0;"></div>
-</div>
 
 @if($errors->any())
 <div style="background:#fff0f0;border:1px solid #f5c0c0;border-radius:8px;padding:10px 14px;font-size:12px;color:#a32d2d;margin-bottom:14px;">
@@ -35,7 +30,7 @@
 <div id="step1">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
 
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
 
@@ -68,7 +63,22 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e lindjes</label>
-                        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" class="input" style="width:100%;">
+                        @php $dp = old('date_of_birth') ? \Carbon\Carbon::parse(old('date_of_birth')) : null; @endphp
+                        <input type="hidden" name="date_of_birth" id="dob-val" value="{{ old('date_of_birth') }}">
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            <input type="text" inputmode="numeric" id="dob_d" maxlength="2" placeholder="DD"
+                                   value="{{ $dp?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="dob_m" maxlength="2" placeholder="MM"
+                                   value="{{ $dp?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="dob_y" maxlength="4" placeholder="YYYY"
+                                   value="{{ $dp?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+                            <button type="button" onclick="document.getElementById('dob-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                            <input type="date" id="dob-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
+                        </div>
                     </div>
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nacionaliteti</label>
@@ -88,7 +98,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Të dhënat sportive</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div style="display:grid;grid-template-columns:80px 1fr;gap:10px;">
@@ -98,12 +108,31 @@
                     </div>
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Pozicioni *</label>
-                        <select name="position" required class="select" style="width:100%;">
+                        @php
+                        $stdPositions = ['PO'=>'Portier (PO)','BDJ'=>'Bek Djathtas (BDJ)','QBM'=>'Qendërmbrojtës (QBM)','BSI'=>'Bek Sinistër (BSI)','MMB'=>'Mesfushor Mbrojtës (MMB)','MQ'=>'Mesfushor Qendror (MQ)','MO'=>'Mesfushor Ofensiv (MO)','KDJ'=>'Krahësor Djathtas (KDJ)','KSI'=>'Krahësor Sinistër (KSI)','SU'=>'Sulmues (SU)','SS'=>'Sulmues i Dytë (SS)'];
+                        $oldPos  = old('position');
+                        $isCustom = $oldPos && !array_key_exists($oldPos, $stdPositions);
+                        @endphp
+                        <input type="hidden" name="position" id="pos-hidden" value="{{ $oldPos }}">
+                        <select id="pos-select" class="select" style="width:100%;" onchange="posChange(this.value)">
                             <option value="">— Zgjidh —</option>
-                            @foreach(['PO'=>'Portier (PO)','MB'=>'Mbrojtës (MB)','ML'=>'Mesfushor (ML)','SU'=>'Sulmues (SU)'] as $v=>$l)
-                            <option value="{{ $v }}" {{ old('position')===$v?'selected':'' }}>{{ $l }}</option>
+                            @foreach($stdPositions as $v=>$l)
+                            <option value="{{ $v }}" {{ (!$isCustom && $oldPos===$v) ? 'selected' : '' }}>{{ $l }}</option>
                             @endforeach
+                            <option value="tjeter" {{ $isCustom ? 'selected' : '' }}>Tjetër...</option>
                         </select>
+                        <input type="text" id="pos-custom" class="input" style="margin-top:6px;{{ $isCustom ? '' : 'display:none;' }}"
+                               placeholder="Shkruaj pozicionin..." value="{{ $isCustom ? $oldPos : '' }}"
+                               oninput="document.getElementById('pos-hidden').value=this.value.trim()"
+                               maxlength="50">
+                        <script>
+                        function posChange(val){
+                            var h=document.getElementById('pos-hidden');
+                            var c=document.getElementById('pos-custom');
+                            if(val==='tjeter'){c.style.display='';c.focus();h.value=c.value.trim();}
+                            else{c.style.display='none';h.value=val;}
+                        }
+                        </script>
                     </div>
                 </div>
                 <div>
@@ -118,14 +147,44 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fillimi kontratës *</label>
-                        <input type="date" name="contract_start" value="{{ old('contract_start') }}" min="{{ date('Y-m-d') }}" class="input" style="width:100%;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
+                        @php $cs = old('contract_start') ? \Carbon\Carbon::parse(old('contract_start')) : null; @endphp
+                        <input type="hidden" name="contract_start" id="cs-val" value="{{ old('contract_start') }}">
+                        <div style="display:flex;align-items:center;gap:4px;" class="{{ $errors->has('contract_start') ? 'has-error' : '' }}">
+                            <input type="text" inputmode="numeric" id="cs_d" maxlength="2" placeholder="DD"
+                                   value="{{ $cs?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="cs_m" maxlength="2" placeholder="MM"
+                                   value="{{ $cs?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="cs_y" maxlength="4" placeholder="YYYY"
+                                   value="{{ $cs?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
+                            <button type="button" onclick="document.getElementById('cs-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                            <input type="date" id="cs-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
+                        </div>
                         @error('contract_start')
                         <div style="font-size:10px;color:#e24b4a;margin-top:3px;">{{ $message }}</div>
                         @enderror
                     </div>
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Mbarimi kontratës</label>
-                        <input type="date" name="contract_end" value="{{ old('contract_end') }}" class="input" style="width:100%;">
+                        @php $ce = old('contract_end') ? \Carbon\Carbon::parse(old('contract_end')) : null; @endphp
+                        <input type="hidden" name="contract_end" id="ce-val" value="{{ old('contract_end') }}">
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            <input type="text" inputmode="numeric" id="ce_d" maxlength="2" placeholder="DD"
+                                   value="{{ $ce?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="ce_m" maxlength="2" placeholder="MM"
+                                   value="{{ $ce?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                            <span style="color:#9a9a9a;">/</span>
+                            <input type="text" inputmode="numeric" id="ce_y" maxlength="4" placeholder="YYYY"
+                                   value="{{ $ce?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+                            <button type="button" onclick="document.getElementById('ce-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                            <input type="date" id="ce-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -249,7 +308,6 @@ function goStep2() {
 
     document.getElementById('step1').style.display = 'none';
     document.getElementById('step2').style.display = 'block';
-    document.getElementById('prog-2').style.background = '#1a9e5c';
     document.getElementById('step-sub').textContent = 'Hapi 2 nga 2 — Konfirmimi';
 
     var dob = document.querySelector('[name="date_of_birth"]').value;
@@ -285,9 +343,50 @@ function row(label, val) {
 function backStep1() {
     document.getElementById('step2').style.display = 'none';
     document.getElementById('step1').style.display = 'block';
-    document.getElementById('prog-2').style.background = '#e0e0e0';
     document.getElementById('step-sub').textContent = 'Hapi 1 nga 2 — Të dhënat personale & sportive';
 }
+
+// ── Date auto-advance helper ────────────────────────────
+function _dateFields(prefix, hiddenId){
+    var fields=[
+        {id:prefix+'_d',len:2,max:31,next:prefix+'_m'},
+        {id:prefix+'_m',len:2,max:12,next:prefix+'_y'},
+        {id:prefix+'_y',len:4,max:null,next:null},
+    ];
+    function build(){
+        var d=document.getElementById(prefix+'_d').value,
+            m=document.getElementById(prefix+'_m').value,
+            y=document.getElementById(prefix+'_y').value,
+            p=function(n){return String(n).padStart(2,'0');};
+        document.getElementById(hiddenId).value=(d&&m&&y)?y+'-'+p(m)+'-'+p(d):'';
+    }
+    fields.forEach(function(f,idx){
+        var el=document.getElementById(f.id);
+        el.addEventListener('input',function(){
+            var v=this.value.replace(/\D/g,'').slice(0,f.len);
+            if(f.max!==null&&v.length>0&&parseInt(v)>f.max) v=String(f.max);
+            this.value=v;
+            if(f.len===2&&v.length===1&&f.max!==null&&parseInt(v)*10>f.max){
+                this.value='0'+v;
+                if(f.next) document.getElementById(f.next).focus();
+                build(); return;
+            }
+            if(v.length===f.len&&f.next) document.getElementById(f.next).focus();
+            build();
+        });
+        el.addEventListener('keydown',function(e){
+            if(e.key==='Backspace'&&this.value===''&&idx>0)
+                document.getElementById(fields[idx-1].id).focus();
+        });
+    });
+}
+_dateFields('cs','cs-val');
+_dateFields('ce','ce-val');
+_dateFields('dob','dob-val');
+
+document.getElementById('dob-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('dob_d').value=p[2];document.getElementById('dob_m').value=p[1];document.getElementById('dob_y').value=p[0];document.getElementById('dob-val').value=this.value;});
+document.getElementById('cs-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('cs_d').value=p[2];document.getElementById('cs_m').value=p[1];document.getElementById('cs_y').value=p[0];document.getElementById('cs-val').value=this.value;});
+document.getElementById('ce-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('ce_d').value=p[2];document.getElementById('ce_m').value=p[1];document.getElementById('ce_y').value=p[0];document.getElementById('ce-val').value=this.value;});
 </script>
 
 @endsection

@@ -409,11 +409,33 @@
             <div style="display:flex;gap:10px;margin-bottom:10px;">
                 <div style="flex:1;">
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e fillimit</label>
-                    <input type="date" name="start_date" required style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;">
+                    <input type="hidden" name="start_date" id="s-val">
+                    <div style="display:flex;align-items:center;gap:3px;">
+                        <input type="text" inputmode="numeric" id="s_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <span style="color:#9a9a9a;font-size:12px;">/</span>
+                        <input type="text" inputmode="numeric" id="s_m" maxlength="2" placeholder="MM" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <span style="color:#9a9a9a;font-size:12px;">/</span>
+                        <input type="text" inputmode="numeric" id="s_y" maxlength="4" placeholder="YYYY" style="width:50px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <button type="button" onclick="document.getElementById('s-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <input type="date" id="s-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
+                    </div>
                 </div>
                 <div style="flex:1;">
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e mbarimit</label>
-                    <input type="date" name="end_date" required style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;">
+                    <input type="hidden" name="end_date" id="e-val">
+                    <div style="display:flex;align-items:center;gap:3px;">
+                        <input type="text" inputmode="numeric" id="e_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <span style="color:#9a9a9a;font-size:12px;">/</span>
+                        <input type="text" inputmode="numeric" id="e_m" maxlength="2" placeholder="MM" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <span style="color:#9a9a9a;font-size:12px;">/</span>
+                        <input type="text" inputmode="numeric" id="e_y" maxlength="4" placeholder="YYYY" style="width:50px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
+                        <button type="button" onclick="document.getElementById('e-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <input type="date" id="e-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
+                    </div>
                 </div>
             </div>
             <div style="margin-bottom:14px;">
@@ -527,5 +549,16 @@ function closeFieldModal() {
     document.getElementById('modal-fusha-method').innerHTML = '';
     document.getElementById('modal-fusha-form').reset();
 }
+
+(function(){
+    function df(prefix, hiddenId) {
+        var f=[{id:prefix+'_d',len:2,max:31,next:prefix+'_m'},{id:prefix+'_m',len:2,max:12,next:prefix+'_y'},{id:prefix+'_y',len:4,max:null,next:null}];
+        function build(){var d=document.getElementById(prefix+'_d').value,m=document.getElementById(prefix+'_m').value,y=document.getElementById(prefix+'_y').value,p=function(n){return String(n).padStart(2,'0');};document.getElementById(hiddenId).value=(d&&m&&y)?y+'-'+p(m)+'-'+p(d):'';}
+        f.forEach(function(fi,idx){var el=document.getElementById(fi.id);if(!el)return;el.addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,fi.len);if(fi.max!==null&&v.length>0&&parseInt(v)>fi.max)v=String(fi.max);this.value=v;if(fi.len===2&&v.length===1&&fi.max!==null&&parseInt(v)*10>fi.max){this.value='0'+v;if(fi.next)document.getElementById(fi.next).focus();build();return;}if(v.length===fi.len&&fi.next)document.getElementById(fi.next).focus();build();});el.addEventListener('keydown',function(e){if(e.key==='Backspace'&&this.value===''&&idx>0)document.getElementById(f[idx-1].id).focus();});});
+    }
+    df('s','s-val'); df('e','e-val');
+    document.getElementById('s-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('s_d').value=p[2];document.getElementById('s_m').value=p[1];document.getElementById('s_y').value=p[0];document.getElementById('s-val').value=this.value;});
+    document.getElementById('e-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('e_d').value=p[2];document.getElementById('e_m').value=p[1];document.getElementById('e_y').value=p[0];document.getElementById('e-val').value=this.value;});
+})();
 </script>
 @endsection

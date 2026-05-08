@@ -75,10 +75,21 @@
                     <input type="email" name="email" value="{{ old('email',$player->user->email) }}" required class="input" style="width:100%;">
                 </div>
             </div>
+            @php
+            $dobRaw = old('date_of_birth', $player->date_of_birth?->format('Y-m-d'));
+            $dobP   = $dobRaw ? \Carbon\Carbon::parse($dobRaw) : null;
+            @endphp
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e lindjes</label>
-                    <input type="date" name="date_of_birth" value="{{ old('date_of_birth',$player->date_of_birth?->format('Y-m-d')) }}" class="input" style="width:100%;">
+                    <input type="hidden" name="date_of_birth" id="dob-val" value="{{ $dobRaw }}">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                        <input type="text" inputmode="numeric" id="dob_d" maxlength="2" placeholder="DD" value="{{ $dobP?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="dob_m" maxlength="2" placeholder="MM" value="{{ $dobP?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="dob_y" maxlength="4" placeholder="YYYY" value="{{ $dobP?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+                    </div>
                 </div>
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nacionaliteti</label>
@@ -98,11 +109,30 @@
                 </div>
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Pozicioni *</label>
-                    <select name="position" required class="select" style="width:100%;">
-                        @foreach(['PO'=>'Portier (PO)','MB'=>'Mbrojtës (MB)','ML'=>'Mesfushor (ML)','SU'=>'Sulmues (SU)'] as $v=>$l)
-                        <option value="{{ $v }}" {{ old('position',$player->position)===$v?'selected':'' }}>{{ $l }}</option>
+                    @php
+                    $stdPositions = ['PO'=>'Portier (PO)','BDJ'=>'Bek Djathtas (BDJ)','QBM'=>'Qendërmbrojtës (QBM)','BSI'=>'Bek Sinistër (BSI)','MMB'=>'Mesfushor Mbrojtës (MMB)','MQ'=>'Mesfushor Qendror (MQ)','MO'=>'Mesfushor Ofensiv (MO)','KDJ'=>'Krahësor Djathtas (KDJ)','KSI'=>'Krahësor Sinistër (KSI)','SU'=>'Sulmues (SU)','SS'=>'Sulmues i Dytë (SS)'];
+                    $curPos   = old('position', $player->position);
+                    $isCustom = $curPos && !array_key_exists($curPos, $stdPositions);
+                    @endphp
+                    <input type="hidden" name="position" id="pos-hidden" value="{{ $curPos }}">
+                    <select id="pos-select" class="select" style="width:100%;" onchange="posChange(this.value)">
+                        @foreach($stdPositions as $v=>$l)
+                        <option value="{{ $v }}" {{ (!$isCustom && $curPos===$v) ? 'selected' : '' }}>{{ $l }}</option>
                         @endforeach
+                        <option value="tjeter" {{ $isCustom ? 'selected' : '' }}>Tjetër...</option>
                     </select>
+                    <input type="text" id="pos-custom" class="input" style="margin-top:6px;{{ $isCustom ? '' : 'display:none;' }}"
+                           placeholder="Shkruaj pozicionin..." value="{{ $isCustom ? $curPos : '' }}"
+                           oninput="document.getElementById('pos-hidden').value=this.value.trim()"
+                           maxlength="50">
+                    <script>
+                    function posChange(val){
+                        var h=document.getElementById('pos-hidden');
+                        var c=document.getElementById('pos-custom');
+                        if(val==='tjeter'){c.style.display='';c.focus();h.value=c.value.trim();}
+                        else{c.style.display='none';h.value=val;}
+                    }
+                    </script>
                 </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -124,13 +154,33 @@
                 </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                @php
+                $csRaw = old('contract_start', $player->contract_start?->format('Y-m-d'));
+                $ceRaw = old('contract_end',   $player->contract_end?->format('Y-m-d'));
+                $csP   = $csRaw ? \Carbon\Carbon::parse($csRaw) : null;
+                $ceP   = $ceRaw ? \Carbon\Carbon::parse($ceRaw) : null;
+                @endphp
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fillimi kontratës</label>
-                    <input type="date" name="contract_start" value="{{ old('contract_start',$player->contract_start?->format('Y-m-d')) }}" class="input" style="width:100%;">
+                    <input type="hidden" name="contract_start" id="cs-val" value="{{ $csRaw }}">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                        <input type="text" inputmode="numeric" id="cs_d" maxlength="2" placeholder="DD" value="{{ $csP?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="cs_m" maxlength="2" placeholder="MM" value="{{ $csP?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="cs_y" maxlength="4" placeholder="YYYY" value="{{ $csP?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+                    </div>
                 </div>
                 <div>
                     <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Mbarimi kontratës</label>
-                    <input type="date" name="contract_end" value="{{ old('contract_end',$player->contract_end?->format('Y-m-d')) }}" class="input" style="width:100%;">
+                    <input type="hidden" name="contract_end" id="ce-val" value="{{ $ceRaw }}">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                        <input type="text" inputmode="numeric" id="ce_d" maxlength="2" placeholder="DD" value="{{ $ceP?->format('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="ce_m" maxlength="2" placeholder="MM" value="{{ $ceP?->format('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                        <span style="color:#9a9a9a;">/</span>
+                        <input type="text" inputmode="numeric" id="ce_y" maxlength="4" placeholder="YYYY" value="{{ $ceP?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+                    </div>
                 </div>
             </div>
             <div>
@@ -245,5 +295,44 @@ updateCtLabels();
     <button type="submit" class="btn">Ruaj ndryshimet</button>
 </div>
 </form>
+
+<script>
+function _dateFields(prefix,hiddenId){
+    var fields=[
+        {id:prefix+'_d',len:2,max:31,next:prefix+'_m'},
+        {id:prefix+'_m',len:2,max:12,next:prefix+'_y'},
+        {id:prefix+'_y',len:4,max:null,next:null},
+    ];
+    function build(){
+        var d=document.getElementById(prefix+'_d').value,
+            m=document.getElementById(prefix+'_m').value,
+            y=document.getElementById(prefix+'_y').value,
+            p=function(n){return String(n).padStart(2,'0');};
+        document.getElementById(hiddenId).value=(d&&m&&y)?y+'-'+p(m)+'-'+p(d):'';
+    }
+    fields.forEach(function(f,idx){
+        var el=document.getElementById(f.id);
+        el.addEventListener('input',function(){
+            var v=this.value.replace(/\D/g,'').slice(0,f.len);
+            if(f.max!==null&&v.length>0&&parseInt(v)>f.max) v=String(f.max);
+            this.value=v;
+            if(f.len===2&&v.length===1&&f.max!==null&&parseInt(v)*10>f.max){
+                this.value='0'+v;
+                if(f.next) document.getElementById(f.next).focus();
+                build(); return;
+            }
+            if(v.length===f.len&&f.next) document.getElementById(f.next).focus();
+            build();
+        });
+        el.addEventListener('keydown',function(e){
+            if(e.key==='Backspace'&&this.value===''&&idx>0)
+                document.getElementById(fields[idx-1].id).focus();
+        });
+    });
+}
+_dateFields('dob','dob-val');
+_dateFields('cs','cs-val');
+_dateFields('ce','ce-val');
+</script>
 
 @endsection

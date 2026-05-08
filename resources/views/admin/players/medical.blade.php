@@ -99,9 +99,6 @@
             <option value="rehabilitation" {{ request('status')==='rehabilitation' ?'selected':'' }}>Rehabilitim</option>
             <option value="recovered"      {{ request('status')==='recovered'      ?'selected':'' }}>Shëruar</option>
         </select>
-        @if(request('team_id') || request('status'))
-        <a href="{{ route('admin.players.medical') }}" class="btn-o">Pastro</a>
-        @endif
     </form>
     @if($injuries->isEmpty())
     <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">Asnjë lëndim i regjistruar.</div>

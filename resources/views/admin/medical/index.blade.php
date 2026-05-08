@@ -25,9 +25,6 @@
         <option value="rehabilitation" {{ request('status') === 'rehabilitation' ? 'selected' : '' }}>Rehabilitim</option>
         <option value="recovered"      {{ request('status') === 'recovered'      ? 'selected' : '' }}>Shëruar</option>
     </select>
-    @if(request('team_id') || request('status'))
-    <a href="{{ route('admin.medical.index') }}" class="btn-o" style="font-size:11px;padding:5px 12px;">✕ Pastro</a>
-    @endif
 </form>
 
 <div class="card" style="padding:0;">

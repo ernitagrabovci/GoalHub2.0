@@ -9,12 +9,9 @@
 @section('content')
 
 <a href="javascript:history.back()" class="btn-back">← Kthehu</a>
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet e lojtarëve</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statistikat individuale dhe prezenca</div>
-    </div>
-    <a href="{{ route('admin.players.statistics') }}" class="btn-o">Shiko statistikat</a>
+<div style="margin-bottom:14px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet e lojtarëve</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statistikat individuale dhe prezenca</div>
 </div>
 
 {{-- Filters --}}
@@ -31,9 +28,6 @@
         <option value="{{ $v }}" {{ request('position')===$v?'selected':'' }}>{{ $l }} ({{ $v }})</option>
         @endforeach
     </select>
-    @if(request('team_id') || request('position'))
-    <a href="{{ route('admin.reports.index') }}" class="btn-o">Pastro</a>
-    @endif
 </form>
 
 {{-- Players table --}}

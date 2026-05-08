@@ -67,7 +67,7 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
         </select>
         <select name="position" class="select" onchange="this.form.submit()">
             <option value="">Të gjitha pozicionet</option>
-            @foreach(['PO','MB','ML','SU'] as $pos)
+            @foreach($positions as $pos)
             <option value="{{ $pos }}" {{ request('position')===$pos?'selected':'' }}>{{ $pos }}</option>
             @endforeach
         </select>

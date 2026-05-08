@@ -35,11 +35,12 @@ class PlayerController extends Controller
                     ->orWhere('email', 'like', '%'.$request->search.'%')
             ));
 
-        $players = $query->orderBy('created_at', 'desc')->paginate(20)->withQueryString();
-        $teams   = Team::orderBy('name')->get();
-        $stats   = $this->buildStats();
+        $players   = $query->orderBy('created_at', 'desc')->paginate(20)->withQueryString();
+        $teams     = Team::orderBy('name')->get();
+        $positions = Player::distinct()->orderBy('position')->pluck('position')->filter()->values();
+        $stats     = $this->buildStats();
 
-        return view('admin.players.index', compact('players', 'teams', 'stats'));
+        return view('admin.players.index', compact('players', 'teams', 'positions', 'stats'));
     }
 
     public function create()

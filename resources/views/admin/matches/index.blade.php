@@ -24,9 +24,6 @@
         <option value="{{ $t->id }}" {{ request('team_id') == $t->id ? 'selected' : '' }}>{{ $t->name }}</option>
         @endforeach
     </select>
-    @if(request('team_id'))
-    <a href="{{ route('admin.matches.index') }}" class="btn-o" style="font-size:11px;padding:5px 12px;">✕ Pastro</a>
-    @endif
 </form>
 
 {{-- Upcoming --}}

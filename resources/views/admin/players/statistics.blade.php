@@ -60,8 +60,7 @@
                 <th style="color:#1a9e5c;">Gola</th>
                 <th>Asiste</th>
                 <th style="color:#f5a623;">KV</th>
-                <th style="color:#e24b4a;">KK</th>
-                <th style="padding-right:14px;"></th>
+                <th style="color:#e24b4a;padding-right:14px;">KK</th>
             </tr></thead>
             <tbody>
                 @forelse($players as $p)
@@ -82,13 +81,10 @@
                     <td style="font-size:13px;font-weight:600;color:#1a9e5c;">{{ $ms->goals ?? 0 }}</td>
                     <td style="font-size:12px;">{{ $ms->assists ?? 0 }}</td>
                     <td style="font-size:12px;color:{{ ($ms->yellow ?? 0) > 3 ? '#e24b4a' : '#f5a623' }};">{{ $ms->yellow ?? 0 }}</td>
-                    <td style="font-size:12px;color:#e24b4a;">{{ $ms->red ?? 0 }}</td>
-                    <td style="padding-right:14px;">
-                        <a href="{{ route('admin.players.show', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Profili</a>
-                    </td>
+                    <td style="font-size:12px;color:#e24b4a;padding-right:14px;">{{ $ms->red ?? 0 }}</td>
                 </tr>
                 @empty
-                <tr><td colspan="10" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
+                <tr><td colspan="9" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
                     Nuk ka lojtarë të regjistruar.
                 </td></tr>
                 @endforelse

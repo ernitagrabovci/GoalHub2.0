@@ -275,7 +275,17 @@
 
         <div style="margin-bottom:10px;">
             <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e dokumentit të pagesës *</label>
-            <input type="date" name="paid_at" class="input" style="width:100%;" required value="{{ date('Y-m-d') }}" max="{{ date('Y-m-d') }}">
+            <input type="hidden" name="paid_at" id="paid-val" value="{{ date('Y-m-d') }}">
+            <div style="display:flex;align-items:center;gap:4px;">
+                <input type="text" inputmode="numeric" id="paid_d" maxlength="2" placeholder="DD"
+                       value="{{ date('d') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                <span style="color:#9a9a9a;">/</span>
+                <input type="text" inputmode="numeric" id="paid_m" maxlength="2" placeholder="MM"
+                       value="{{ date('m') }}" class="input" style="width:46px;text-align:center;padding:8px 4px;">
+                <span style="color:#9a9a9a;">/</span>
+                <input type="text" inputmode="numeric" id="paid_y" maxlength="4" placeholder="YYYY"
+                       value="{{ date('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
+            </div>
         </div>
         <div style="margin-bottom:10px;">
             <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Metoda e pagesës *</label>
@@ -311,6 +321,12 @@
 </div>
 
 <script>
+(function(){
+    var f=[{id:'paid_d',len:2,max:31,next:'paid_m'},{id:'paid_m',len:2,max:12,next:'paid_y'},{id:'paid_y',len:4,max:null,next:null}];
+    function build(){var d=document.getElementById('paid_d').value,m=document.getElementById('paid_m').value,y=document.getElementById('paid_y').value,p=function(n){return String(n).padStart(2,'0');};document.getElementById('paid-val').value=(d&&m&&y)?y+'-'+p(m)+'-'+p(d):'';}
+    f.forEach(function(fi,idx){var el=document.getElementById(fi.id);if(!el)return;el.addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,fi.len);if(fi.max!==null&&v.length>0&&parseInt(v)>fi.max)v=String(fi.max);this.value=v;if(fi.len===2&&v.length===1&&fi.max!==null&&parseInt(v)*10>fi.max){this.value='0'+v;if(fi.next)document.getElementById(fi.next).focus();build();return;}if(v.length===fi.len&&fi.next)document.getElementById(fi.next).focus();build();});el.addEventListener('keydown',function(e){if(e.key==='Backspace'&&this.value===''&&idx>0)document.getElementById(f[idx-1].id).focus();});});
+})();
+
 var selectedAmounts = {};
 
 function openPayModal()  { document.getElementById('modal-fee').style.display = 'flex'; }

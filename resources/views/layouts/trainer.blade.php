@@ -33,16 +33,18 @@
         }
 
         /* ══ TOPNAV ══════════════════════════════════════════════════════ */
-        .topnav{background:rgba(26,158,92,.08);border-bottom:1px solid var(--gray-200);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);}
-        .logo{font-size:15px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
-        .logo-box{width:32px;height:32px;background:linear-gradient(135deg,#1a9e5c,#0b5c34);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(26,158,92,.4);}
+        .topnav{background:#055E68;border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);}
+        .logo{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
+        .logo-box{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2);}
         .logo-box svg{width:17px;height:17px;}
-        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:var(--green-dark);border:1px solid rgba(26,158,92,.2);flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
-        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
-        .ntab:hover{background:var(--gray-100);color:var(--gray-700);}
-        .ntab.act{background:var(--green-light);color:var(--green);font-weight:600;}
-        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--green);border-radius:2px 2px 0 0;}
+        .role-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);flex-shrink:0;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;}
+        .ntab{padding:5px 12px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;position:relative;}
+        .ntab:hover{background:rgba(255,255,255,.12);color:#fff;}
+        .ntab.act{background:rgba(255,255,255,.18);color:#fff;font-weight:600;}
+        .ntab.act::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:#fff;border-radius:2px 2px 0 0;}
         .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+        .nav-icon-btn{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none;transition:all .15s;color:rgba(255,255,255,.8);}
+        .nav-icon-btn:hover{background:rgba(255,255,255,.2);color:#fff;}
         .av-nav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1a9e5c,#0b5c34);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:all .18s;box-shadow:0 2px 8px rgba(26,158,92,.35);}
         .av-nav:hover{box-shadow:0 0 0 4px rgba(26,158,92,.2);transform:scale(1.06);}
 
@@ -234,7 +236,10 @@ $mod = match(true) {
     request()->routeIs('trainer.settings.*')      => 'cilesimet',
     default                                       => 'dashboard',
 };
-$club = \App\Models\Club::first();
+$club     = \App\Models\Club::first();
+$_unreadN = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
+$_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->whereNull('group_id')->count()
+          + \App\Models\Message::whereHas('group', fn($q) => $q->whereHas('members', fn($q2) => $q2->where('user_id', auth()->id())))->where('sender_id', '!=', auth()->id())->where('is_read', false)->count();
 @endphp
 
 <nav class="topnav">
@@ -254,6 +259,26 @@ $club = \App\Models\Club::first();
     <span class="role-badge">{{ auth()->user()->role === 'assistant_trainer' ? 'Asistent Trajner' : 'Trajner' }}</span>
 
     <a href="{{ route('trainer.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
+
+    <a href="{{ route('trainer.communication.notifications') }}" class="nav-icon-btn" style="position:relative;margin-left:10px;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <path d="M7.5 1.5a4.5 4.5 0 014.5 4.5v2l1 2H2L3 8V6A4.5 4.5 0 017.5 1.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+            <path d="M6 12a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadN > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadN }}</span>
+        @endif
+    </a>
+
+    <a href="{{ route('trainer.communication.index') }}" class="nav-icon-btn" style="position:relative;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
+            <path d="M2 2.5h11a1 1 0 011 1v7a1 1 0 01-1 1H2a1 1 0 01-1-1v-7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <path d="M1.5 3l6 4.5L13.5 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        @if($_unreadM > 0)
+        <span style="position:absolute;top:3px;right:3px;background:#e24b4a;color:#fff;border-radius:10px;padding:0 4px;font-size:9px;font-weight:700;line-height:15px;min-width:15px;text-align:center;">{{ $_unreadM }}</span>
+        @endif
+    </a>
 
     <div class="nav-right">
         <img src="/images/foto9.png" aria-hidden="true"

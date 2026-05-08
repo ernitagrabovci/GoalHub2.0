@@ -101,13 +101,37 @@ const canvas = new fabric.Canvas('show-canvas', {
     hoverCursor: 'default',
 });
 
+let baseScale       = 1;
+let objCounterScale = 1;
+
 function resizeCanvas() {
     const maxW = wrap.clientWidth  - 20;
     const maxH = wrap.clientHeight - 20;
-    const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H, 1);
+    const s = Math.min(maxW / CANVAS_W, maxH / CANVAS_H);
+
+    const prevObjCounterScale = objCounterScale;
+
+    if (!document.fullscreenElement) {
+        baseScale       = s;
+        objCounterScale = 1;
+    } else {
+        objCounterScale = baseScale / s;
+    }
+
     canvas.setWidth(CANVAS_W * s);
     canvas.setHeight(CANVAS_H * s);
     canvas.viewportTransform = [s, 0, 0, s, 0, 0];
+
+    const f = objCounterScale / prevObjCounterScale;
+    if (Math.abs(f - 1) > 0.001) {
+        canvas.getObjects().forEach(obj => {
+            if (!obj._isPitch) {
+                obj.set({ scaleX: (obj.scaleX || 1) * f, scaleY: (obj.scaleY || 1) * f });
+                obj.setCoords();
+            }
+        });
+    }
+
     canvas.renderAll();
 }
 window.addEventListener('resize', resizeCanvas);
@@ -116,7 +140,7 @@ window.addEventListener('resize', resizeCanvas);
 // Scale: 750×510 px = 105×68 m
 function drawPitchHorizontal() {
     const W = CANVAS_W, H = CANVAS_H;
-    const opts = { selectable:false, evented:false };
+    const opts = { selectable:false, evented:false, _isPitch:true };
     const pad = 25, cx = W/2, cy = H/2;
 
     const sx = (W - pad*2) / 105;
@@ -196,7 +220,7 @@ function restoreKF(idx) {
     Object.entries(kf.state).forEach(([kfId, s]) => {
         const obj = objMap[kfId];
         if (!obj) return;
-        obj.set({ left: s.left, top: s.top, angle: s.angle || 0, scaleX: s.scaleX || 1, scaleY: s.scaleY || 1 });
+        obj.set({ left: s.left, top: s.top, angle: s.angle || 0, scaleX: (s.scaleX || 1) * objCounterScale, scaleY: (s.scaleY || 1) * objCounterScale });
         obj.setCoords();
     });
     canvas.renderAll();
@@ -319,7 +343,7 @@ function toggleFullscreen() {
 }
 document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 document.addEventListener('fullscreenchange', () => {
-    setTimeout(resizeCanvas, 50);
+    setTimeout(resizeCanvas, 150);
     const btn = document.getElementById('btn-fullscreen');
     btn.textContent = document.fullscreenElement ? '✕' : '⛶';
     btn.title = document.fullscreenElement ? 'Dil nga ekrani i plotë (ESC)' : 'Ekran i plotë';

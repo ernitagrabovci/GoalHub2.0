@@ -95,9 +95,9 @@ class CommunicationController extends Controller
 
     private function buildContacts(int $me): \Illuminate\Support\Collection
     {
-        $roleOrder = ['administrator' => 0, 'trainer' => 1, 'assistant_trainer' => 2, 'technical_staff' => 3, 'player' => 4, 'parent' => 5];
+        $roleOrder = ['administrator' => 0, 'trainer' => 1, 'assistant_trainer' => 2, 'technical_staff' => 3, 'financier' => 4, 'player' => 5, 'parent' => 6];
 
-        return User::whereIn('role', ['administrator', 'trainer', 'assistant_trainer', 'technical_staff', 'player', 'parent'])
+        return User::whereIn('role', ['administrator', 'trainer', 'assistant_trainer', 'technical_staff', 'financier', 'player', 'parent'])
             ->where('id', '!=', $me)
             ->where('is_active', true)
             ->orderBy('name')

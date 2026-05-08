@@ -62,6 +62,8 @@ Route::post('communication/messages',         [CommunicationController::class, '
 Route::get('communication/channels',          [CommunicationController::class, 'channels'])->name('admin.communication.channels');
 Route::post('communication/channels/{team}',  [CommunicationController::class, 'sendToChannel'])->name('admin.communication.channel.send');
 Route::get('communication/emails',            [CommunicationController::class, 'emails'])->name('admin.communication.emails');
+Route::post('communication/groups',           [CommunicationController::class, 'createGroup'])->name('admin.communication.group.create');
+Route::post('communication/groups/{group}',   [CommunicationController::class, 'sendGroupMessage'])->name('admin.communication.group.send');
 
 // Reports
 Route::get('reports',          [ReportController::class, 'index'])->name('admin.reports.index');
