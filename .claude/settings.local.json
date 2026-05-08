@@ -25,7 +25,9 @@
       "Bash(xargs sed:*)",
       "Bash(composer require:*)",
       "Bash(grep:*)",
-      "Bash(del \"C:\\\\Users\\\\aqerk\\\\Desktop\\\\GoalHub\\\\database\\\\migrations\\\\2026_05_07_175853_create_message_groups_tables.php\")"
+      "Bash(del \"C:\\\\Users\\\\aqerk\\\\Desktop\\\\GoalHub\\\\database\\\\migrations\\\\2026_05_07_175853_create_message_groups_tables.php\")",
+      "Bash(cat)",
+      "Read(//tmp/**)"
     ]
   },
   "enableAllProjectMcpServers": true,
