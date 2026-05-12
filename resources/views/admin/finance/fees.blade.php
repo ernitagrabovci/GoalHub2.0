@@ -47,17 +47,17 @@
 
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">{{ $isDrillDown ? 'Paguar' : 'Kuota të mbledhura' }}</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $isDrillDown ? $stats['paid'].' kuota' : '€'.number_format($stats['collected'],0) }}</div>
         <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['collected'],2).' gjithsej' : $stats['paid'].' pagesa të kryera' }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Pa paguar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['unpaid'] }}</div>
         <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['pending'],2).' në pritje' : 'brenda afatit' }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Skaduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['overdue'] }}</div>
         <div class="stat-sub" style="color:#e24b4a;">pas {{ $graceDays }} ditësh tolerancë</div>
@@ -99,7 +99,7 @@
      MËNYRA KRYESORE: Lista e lojtarëve (1 rresht = 1 lojtar)
      ════════════════════════════════════════════════════════════ --}}
 @if(!$isDrillDown)
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Lojtarët</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} lojtar{{ $players->count()===1?'':'ë' }}</span>
@@ -181,7 +181,7 @@
      MËNYRA DRILL-DOWN: Fees individuale të një lojtari
      ════════════════════════════════════════════════════════════ --}}
 @else
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Kuotat e {{ $player->user->name }}</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $fees->count() }} gjithsej</span>
@@ -228,7 +228,7 @@
 
 {{-- Modal: Regjistro pagesën --}}
 <div id="modal-fee" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
-    <div style="background:#fff;border-radius:12px;border:0.5px solid #e0e0e0;padding:20px;width:460px;max-height:90vh;overflow-y:auto;">
+    <div style="background:#fff;border-radius:12px;border:1.5px solid #1a9e5c;padding:20px;width:460px;max-height:90vh;overflow-y:auto;">
         <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Regjistro pagesën</div>
         <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Zgjedh lojtarin dhe shëno datën e dokumentit të pagesës</div>
 

@@ -21,7 +21,7 @@
     {{-- Account security overview --}}
     <div style="display:flex;flex-direction:column;gap:12px;">
 
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Niveli i sigurisë</span></div>
             <div style="padding:14px;">
                 @php
@@ -68,7 +68,7 @@
         </div>
 
         {{-- Session info --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Sesioni aktual</span></div>
             <div style="padding:14px;">
                 @php
@@ -101,7 +101,7 @@
     </div>
 
     {{-- Activity log --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Historia e hyrjeve</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $loginHistory->count() }} rekorde</span>

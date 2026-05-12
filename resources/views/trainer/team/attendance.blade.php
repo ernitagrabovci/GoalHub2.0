@@ -31,7 +31,7 @@
 @endif
 
 @if($trainings->isEmpty())
-    <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="color:#9b9b9b">
+    <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
         <div class="text-3xl mb-2">✅</div>
         <p class="text-sm font-medium" style="color:#1a1a1a">Të gjitha stërvitjet kanë prezencë të regjistruar.</p>
         <p class="text-xs mt-1" style="color:#9b9b9b">Shiko historikun për prezencën e stërvitjeve të kaluara.</p>
@@ -85,22 +85,22 @@
 
 {{-- Stat cards --}}
 <div class="grid grid-cols-3 gap-3 mb-5">
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c" x-text="prezent"></div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PREZENT</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#f5a623" x-text="mungues"></div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MUNGUES</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#9b9b9b" x-text="paStatus"></div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PA STATUS</div>
     </div>
 </div>
 
 {{-- Lista lojtarëve --}}
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
         <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
         <div class="flex gap-2">
@@ -169,7 +169,7 @@
 </div>{{-- end x-data --}}
 
 @else
-<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="color:#9b9b9b">
+<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
     <div class="text-3xl mb-2">📋</div>
     <p class="text-sm">Zgjidh një stërvitje nga lista.</p>
 </div>

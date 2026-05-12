@@ -8,7 +8,7 @@
     <p class="text-gray-500 text-sm">Komuniko me trajnerin dhe administratorin</p>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($contacts->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë kontakt i disponueshëm.</div>
     @else

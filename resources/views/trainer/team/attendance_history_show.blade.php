@@ -38,15 +38,15 @@
 
 {{-- Stat cards --}}
 <div class="grid grid-cols-3 gap-3 mb-5">
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $presentCount }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PREZENT</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #e24b4a">
         <div class="text-2xl font-bold" style="color:#e24b4a">{{ $absentCount }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MUNGUES</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#9b9b9b">{{ $total }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">GJITHSEJ</div>
     </div>
@@ -64,7 +64,7 @@
           }
       }">
 @csrf
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
         <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
         <div class="flex gap-2">
@@ -127,7 +127,7 @@
 @else
 
 {{-- MODALITETI I LEXIMIT --}}
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b" style="border-color:#f0f0f0">
         <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
     </div>

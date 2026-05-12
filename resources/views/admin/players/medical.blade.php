@@ -18,17 +18,17 @@
 
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Aktivë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['active'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">gati për lojë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Lënduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['injured'] }}</div>
         <div class="stat-sub" style="color:#e24b4a;">pa lojë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Rehabilitim</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['rehabilitation'] }}</div>
         <div class="stat-sub" style="color:#f5a623;">kthim në progres</div>
@@ -36,7 +36,7 @@
 </div>
 
 {{-- Players with issues --}}
-<div class="card" style="margin-bottom:12px;">
+<div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Lojtarët me probleme mjekësore</span></div>
     @if($injured->isEmpty())
     <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">
@@ -80,7 +80,7 @@
 </div>
 
 {{-- Lëndimet --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Lëndimet</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $injuries->total() }} gjithsej</span>

@@ -32,7 +32,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
         {{-- Main --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Informacioni bazë</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
 
@@ -72,7 +72,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
             </div>
 
             {{-- File upload --}}
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Skedari i materialit</span></div>
                 <div style="padding:14px;">
                     <div id="drop-zone"
@@ -96,7 +96,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
         {{-- Right panel --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Publikimi</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
 

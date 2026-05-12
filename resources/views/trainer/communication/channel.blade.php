@@ -16,11 +16,11 @@
 @endif
 
 @if(!$team)
-<div class="bg-white rounded-xl p-8 text-center text-gray-400">
+<div class="bg-white rounded-xl p-8 text-center text-gray-400" style="border:1.5px solid #1a9e5c">
     Nuk ke ekip të caktuar akoma.
 </div>
 @else
-<div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="min-height:420px;">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="min-height:420px;border:1.5px solid #1a9e5c;">
     <div class="p-4 border-b flex items-center gap-3" style="background:#f8fffe;">
         <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold"
              style="background:{{ $team->color_hex ?? '#1a9e5c' }};">

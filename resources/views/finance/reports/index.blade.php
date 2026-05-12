@@ -8,7 +8,7 @@
 </div>
 
 {{-- Filters --}}
-<form method="GET" class="bg-white rounded-xl shadow-sm p-4 mb-5 flex gap-3 items-end flex-wrap">
+<form method="GET" class="bg-white rounded-xl shadow-sm p-4 mb-5 flex gap-3 items-end flex-wrap" style="border:1.5px solid #1a9e5c;">
     <div>
         <label class="block text-xs text-gray-500 mb-1">Viti</label>
         <select name="year" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none">
@@ -33,19 +33,19 @@
 
 {{-- Summary --}}
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#185fa5;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #185fa5;">
         <div class="text-xl font-bold" style="color:#185fa5;">{{ number_format($summary['total_amount'], 2) }} €</div>
         <div class="text-xs text-gray-400 mt-1">Totali</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#1a9e5c;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #1a9e5c;">
         <div class="text-xl font-bold" style="color:#1a9e5c;">{{ number_format($summary['paid_amount'], 2) }} €</div>
         <div class="text-xs text-gray-400 mt-1">Të paguara ({{ $summary['paid_count'] }})</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#e24b4a;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #e24b4a;">
         <div class="text-xl font-bold" style="color:#e24b4a;">{{ number_format($summary['unpaid_amount'], 2) }} €</div>
         <div class="text-xs text-gray-400 mt-1">Pa paguar ({{ $summary['unpaid_count'] }})</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#f5a623;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #f5a623;">
         @php
             $rate = $summary['total_amount'] > 0
                 ? round($summary['paid_amount'] / $summary['total_amount'] * 100)
@@ -57,7 +57,7 @@
 </div>
 
 {{-- Table --}}
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($fees->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë rekord për periudhën e zgjedhur.</div>
     @else

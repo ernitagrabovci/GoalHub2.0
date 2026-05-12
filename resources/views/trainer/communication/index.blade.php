@@ -32,7 +32,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
 <div style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
 
     {{-- ═══ Kolona e majtë: të gjithë kontaktet ═══ --}}
-    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;">
+    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
                 <span class="card-title">Kontaktet</span>
@@ -111,7 +111,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
         @php $uInfo = $roleLabels[$user->role] ?? ['label'=>$user->role,'color'=>'#6b6b6b']; @endphp
 
         {{-- Header bisedës --}}
-        <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;border:1.5px solid #1a9e5c;">
             <div style="width:38px;height:38px;border-radius:50%;background:{{ $uInfo['color'] }}22;border:1px solid {{ $uInfo['color'] }}44;display:flex;align-items:center;justify-content:center;color:{{ $uInfo['color'] }};font-size:12px;font-weight:700;">
                 {{ strtoupper(substr($user->name, 0, 2)) }}
             </div>
@@ -122,7 +122,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
         </div>
 
         {{-- Thread --}}
-        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;" id="msg-thread">
+        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;border:1.5px solid #1a9e5c;" id="msg-thread">
             @forelse($messages as $msg)
             @php $mine = $msg->sender_id === auth()->id(); @endphp
             <div style="display:flex;justify-content:{{ $mine ? 'flex-end' : 'flex-start' }};">
@@ -143,7 +143,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
 
         {{-- Send --}}
         <form method="POST" action="{{ route('trainer.communication.message') }}"
-              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $user->id }}">
             <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $user->name }}..." class="input" style="flex:1;">
@@ -152,7 +152,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
 
         @else
         {{-- Placeholder --}}
-        <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+        <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
             <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një kontakt</div>
             <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një emër në të majtë për të hapur bisedën</div>

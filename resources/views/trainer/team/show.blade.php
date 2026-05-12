@@ -48,7 +48,7 @@
     <div class="space-y-4">
 
         {{-- Karta e lojtarit --}}
-        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
             {{-- Foto / Avatar --}}
             <div class="relative flex items-end justify-center pt-4 pb-2"
                  style="background: linear-gradient(170deg, {{ $posColor }}30 0%, {{ $posColor }}08 60%, #fff 100%); min-height:170px">
@@ -96,33 +96,33 @@
 
         {{-- Stat cards --}}
         <div class="grid grid-cols-2 gap-2">
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid #185fa5">
                 <div class="val" style="color:#1a1a1a">{{ $stats['matches'] }}</div>
                 <div class="lbl">Ndeshjet</div>
             </div>
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid #1a9e5c">
                 <div class="val" style="color:#1a9e5c">{{ $stats['goals'] }}</div>
                 <div class="lbl">Golat</div>
             </div>
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid #185fa5">
                 <div class="val" style="color:#185fa5">{{ $stats['assists'] }}</div>
                 <div class="lbl">Asiste</div>
             </div>
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid {{ $praniaColor }}">
                 <div class="val" style="color:{{ $praniaColor }}">{{ $stats['prani'] }}%</div>
                 <div class="lbl">Prani</div>
             </div>
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid #f5a623">
                 <div class="val" style="color:#f5a623">{{ $stats['yellow_cards'] }}</div>
                 <div class="lbl">Kartona të verdha</div>
             </div>
-            <div class="scard">
+            <div class="scard" style="border-left:2px solid #e24b4a">
                 <div class="val" style="color:#e24b4a">{{ $stats['red_cards'] }}</div>
                 <div class="lbl">Kartona të kuq</div>
             </div>
         </div>
 
-        <div class="scard" style="text-align:left">
+        <div class="scard" style="text-align:left;border-left:2px solid #185fa5">
             <div class="lbl">Minutat e luajtura</div>
             <div class="val mt-1" style="color:#1a1a1a">{{ number_format($stats['minutes']) }}'</div>
         </div>
@@ -134,7 +134,7 @@
             $attUnconfirmed = $player->attendances->where('status', 'unconfirmed')->count();
             $praniaColor2   = $stats['prani'] >= 75 ? '#1a9e5c' : ($stats['prani'] >= 50 ? '#f5a623' : '#e24b4a');
         @endphp
-        <div class="bg-white rounded-xl p-4 shadow-sm">
+        <div class="bg-white rounded-xl p-4 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex justify-between items-center mb-3">
                 <span class="text-xs font-semibold tracking-wide" style="color:#6b6b6b">PREZENCA</span>
                 <span class="text-lg font-bold" style="color:{{ $praniaColor2 }}">{{ $stats['prani'] }}%</span>
@@ -174,7 +174,7 @@
         </div>
 
         {{-- Info shtesë --}}
-        <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-2">
+        <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-2" style="border:1.5px solid #1a9e5c">
             @if($player->date_of_birth)
             <div class="flex justify-between">
                 <span style="color:#9b9b9b">Mosha</span>
@@ -206,7 +206,7 @@
     <div class="md:col-span-2 space-y-4">
 
         {{-- Vlerësimet e fundit --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="font-semibold" style="color:#1a1a1a">Vlerësimet e fundit</h3>
                 @if($lastRating)
@@ -254,7 +254,7 @@
         @php
             $ratingsChart = $player->ratings->sortBy('rated_at')->values();
         @endphp
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-semibold" style="color:#1a1a1a">Progresi i vlerësimeve</h3>
                 <span class="text-xs px-2 py-1 rounded-full" style="background:#e8f7f0;color:#1a9e5c">
@@ -266,7 +266,7 @@
         @endif
 
         {{-- Historiku i lëndimeve --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
             <h3 class="font-semibold mb-4" style="color:#1a1a1a">Historiku i Lëndimeve</h3>
             @forelse($player->injuries->sortByDesc('injury_date') as $inj)
             <div class="flex items-center justify-between py-2.5 border-b last:border-0 text-sm" style="border-color:#f5f5f5">

@@ -7,7 +7,7 @@
 </div>
 
 @if(!$match->scheduled_at->isPast())
-<div class="bg-white rounded-xl p-8 shadow-sm text-center">
+<div class="bg-white rounded-xl p-8 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <p class="text-sm font-medium" style="color:#9b9b9b">Statistikat nuk mund të regjistrohen para se ndeshja të luhet.</p>
     <a href="{{ route('trainer.matches.show', $match) }}" class="inline-block mt-3 text-sm" style="color:#1a9e5c">← Kthehu te ndeshja</a>
 </div>
@@ -24,7 +24,7 @@
     @csrf
 
     {{-- Rezultati final --}}
-    <div class="bg-white rounded-xl shadow-sm p-5">
+    <div class="bg-white rounded-xl shadow-sm p-5" style="border:1.5px solid #1a9e5c">
         <h2 class="text-sm font-semibold mb-4" style="color:#1a1a1a">Rezultati Final</h2>
         <div class="flex items-center justify-center gap-6">
             <div class="text-center">
@@ -46,7 +46,7 @@
     </div>
 
     {{-- Statistikat e lojtarëve --}}
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="p-4 border-b flex justify-between items-center">
         <span class="text-sm font-medium" style="color:#6b6b6b">Statistikat e lojtarëve</span>
         <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj</button>

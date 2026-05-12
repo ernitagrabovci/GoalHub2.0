@@ -48,26 +48,26 @@
     $suspendedPlayers = $team->players->where('health_status', 'suspended')->count();
 @endphp
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5">
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $totalPlayers }}</div>
         <div class="text-xs mt-1" style="color:#9b9b9b">GJITHSEJ</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $activePlayers }}</div>
         <div class="text-xs mt-1" style="color:#9b9b9b">AKTIVË</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #e24b4a">
         <div class="text-2xl font-bold" style="color:#e24b4a">{{ $injuredPlayers }}</div>
         <div class="text-xs mt-1" style="color:#9b9b9b">LËNDUAR</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#f5a623">{{ $suspendedPlayers }}</div>
         <div class="text-xs mt-1" style="color:#9b9b9b">PEZULLUAR</div>
     </div>
 </div>
 
 {{-- Filtrat --}}
-<div class="bg-white rounded-xl p-4 shadow-sm mb-4 flex flex-col gap-3">
+<div class="bg-white rounded-xl p-4 shadow-sm mb-4 flex flex-col gap-3" style="border:1.5px solid #1a9e5c">
     <div class="search-wrap">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <circle cx="6" cy="6" r="4.5" stroke="#9b9b9b" stroke-width="1.3"/>
@@ -95,7 +95,7 @@
 </div>
 
 {{-- Tabela --}}
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div style="overflow-x:auto;">
     <table class="w-full text-sm" style="min-width:560px;">
         <thead>

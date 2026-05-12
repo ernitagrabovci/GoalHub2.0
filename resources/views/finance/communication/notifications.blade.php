@@ -10,7 +10,7 @@
     </div>
 </div>
 
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     @if($notifications->isEmpty())
     <div style="padding:40px;text-align:center;">
         <div style="font-size:32px;margin-bottom:10px;">🔔</div>

@@ -79,17 +79,17 @@ $roleAvatarColors = [
 
 {{-- Rreshti 1: Gjendja e llogarive --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Gjithsej</div>
         <div class="stat-val">{{ $stats['total'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">të gjitha rolet</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Aktivë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['active'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">në platformë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Çaktivizuar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['blocked'] }}</div>
         <div class="stat-sub" style="color:#e24b4a;">akses i ndaluar</div>
@@ -97,27 +97,27 @@ $roleAvatarColors = [
 </div>
 {{-- Rreshti 2: Ndarja sipas roleve --}}
 <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Administratorë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['by_role']['administrator'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">akses i plotë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Trajnerë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['by_role']['trainer'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">ekipi + stërvitjet</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Lojtarë</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['by_role']['player'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">të regjistruar</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #534ab7;">
         <div class="stat-label">Prindër</div>
         <div class="stat-val" style="color:#534ab7;">{{ $stats['by_role']['parent'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">kujdestarë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Financierë</div>
         <div class="stat-val" style="color:#185fa5;">{{ $stats['by_role']['financier'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">financat</div>
@@ -125,7 +125,7 @@ $roleAvatarColors = [
 </div>
 
 {{-- Table card --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Të gjithë përdoruesit</span>
         <a href="#" class="btn-o" onclick="window.print()">Eksporto listën</a>

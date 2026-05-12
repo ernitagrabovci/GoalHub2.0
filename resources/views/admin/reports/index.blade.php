@@ -31,7 +31,7 @@
 </form>
 
 {{-- Players table --}}
-<div class="card" style="margin-bottom:12px;">
+<div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Raporti individual i lojtarëve</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} lojtarë</span>
@@ -89,7 +89,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Attendance by team --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Prezenca në stërvitje</span>
             <span style="font-size:11px;color:#9a9a9a;">sipas ekipit</span>
@@ -118,7 +118,7 @@
     </div>
 
     {{-- Goals by position --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Golat sipas pozicionit</span></div>
         <div style="padding:14px;">
             @php

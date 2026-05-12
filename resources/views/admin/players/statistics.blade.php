@@ -27,29 +27,29 @@
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Lojtarët</div>
         <div class="stat-val">{{ $players->count() }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">me statistika</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Gola total</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $players->sum(fn($p) => $p->ms->goals ?? 0) }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">sezoni aktual</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Asiste</div>
         <div class="stat-val" style="color:#185fa5;">{{ $players->sum(fn($p) => $p->ms->assists ?? 0) }}</div>
         <div class="stat-sub" style="color:#185fa5;">sezoni aktual</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Minuta</div>
         <div class="stat-val" style="color:#f5a623;font-size:16px;">{{ number_format($players->sum(fn($p) => $p->ms->minutes ?? 0)) }}</div>
         <div class="stat-sub" style="color:#f5a623;">luajtura</div>
     </div>
 </div>
 
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Statistikat individuale</span></div>
     <div style="overflow-x:auto;">
         <table class="tbl">

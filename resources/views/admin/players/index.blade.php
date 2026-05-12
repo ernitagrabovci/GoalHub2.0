@@ -28,29 +28,29 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
 @endif
 
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Gjithsej</div>
         <div class="stat-val">{{ $stats['total'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">të gjitha ekipet</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Aktivë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['active'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">gati për lojë</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Lënduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['injured'] }}</div>
         <div class="stat-sub" style="color:#e24b4a;">+ {{ $stats['rehabilitation'] }} rehab</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Pezulluar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['suspended'] }}</div>
         <div class="stat-sub" style="color:#f5a623;">nga loja</div>
     </div>
 </div>
 
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Të gjithë lojtarët</span>
         <a href="#" class="btn-o" onclick="window.print()">Eksporto listën</a>

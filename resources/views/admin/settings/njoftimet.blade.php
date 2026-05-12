@@ -25,7 +25,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
 
     {{-- Platform notifications --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Njoftimet e platformës</span></div>
         <div style="padding:14px;">
             <div style="font-size:11px;color:#6b6b6b;margin-bottom:12px;">Njoftimet automatike që dërgohen brenda platformës.</div>
@@ -67,7 +67,7 @@
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         {{-- Email notifications --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Njoftimet me email</span></div>
             <div style="padding:14px;">
                 <div style="font-size:11px;color:#6b6b6b;margin-bottom:12px;">Emailet automatike dërgohen nga sistemi.</div>
@@ -94,7 +94,7 @@
         </div>
 
         {{-- Schedule --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Orari i automatizimeve</span></div>
             <div style="padding:14px;">
                 <div style="font-size:11px;color:#6b6b6b;margin-bottom:10px;">Detyrat automatike që ekzekutohen nga sistemi.</div>

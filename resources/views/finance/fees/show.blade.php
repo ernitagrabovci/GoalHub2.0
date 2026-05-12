@@ -11,7 +11,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
     {{-- Fee details --}}
-    <div class="bg-white rounded-xl shadow-sm p-6">
+    <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4 pb-2 border-b">Detajet</h2>
         <dl class="space-y-3 text-sm">
             <div class="flex justify-between"><dt class="text-gray-400">Lojtari</dt><dd class="font-medium">{{ $fee->player->user->name ?? '—' }}</dd></div>
@@ -58,7 +58,7 @@
 
     {{-- Register payment --}}
     @if($fee->status !== 'paid')
-    <div class="bg-white rounded-xl shadow-sm p-6">
+    <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4 pb-2 border-b">Regjistro Pagesën</h2>
         <form method="POST" action="{{ route('finance.fees.payment', $fee) }}" enctype="multipart/form-data"
               x-data="{ method: '' }">
@@ -111,7 +111,7 @@
         </form>
     </div>
     @else
-    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center justify-center">
+    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center justify-center" style="border:1.5px solid #1a9e5c;">
         <div class="text-center">
             <div class="text-5xl mb-3">✅</div>
             <div class="font-semibold text-lg" style="color:#1a9e5c;">Paguar</div>

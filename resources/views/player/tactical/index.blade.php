@@ -10,7 +10,7 @@
 </div>
 
 @if($scenes->isEmpty())
-<div class="bg-white rounded-xl p-12 shadow-sm text-center">
+<div class="bg-white rounded-xl p-12 shadow-sm text-center" style="border:1.5px solid #1a9e5c;">
     <div class="text-5xl mb-4">🎬</div>
     <p class="font-semibold text-sm" style="color:#1a1a1a">Nuk ka skena taktike.</p>
     <p class="text-xs mt-1" style="color:#9b9b9b">Trajneri nuk ka ndarë asnjë skenë taktike ende.</p>
@@ -19,7 +19,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     @foreach($scenes as $scene)
     <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col"
-         style="border-top:3px solid #1a9e5c">
+         style="border:1.5px solid #1a9e5c">
 
         {{-- Thumbnail --}}
         <a href="{{ route('player.tactical.show', $scene) }}" class="block"

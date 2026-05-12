@@ -60,7 +60,7 @@ $roleColors = [
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Recent logins --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Hyrjet e fundit</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $recentLogins->count() }} regjistrime</span>
@@ -85,7 +85,7 @@ $roleColors = [
     </div>
 
     {{-- Recent registrations --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Llogaritë e reja</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $recentUsers->count() }} të fundit</span>

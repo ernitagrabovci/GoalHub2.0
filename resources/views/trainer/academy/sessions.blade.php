@@ -26,7 +26,7 @@
             ['Stërvitje teknike', '⚽', '#1a9e5c', 'Teknikë',    '90 min total · Mesëm · 20 lojtarë'],
             ['Lojë e lirë 11v11', '🏟',  '#185fa5', 'Ndeshje', '90 min total · Avancuar · 22 lojtarë'],
         ] as [$title, $icon, $col, $tag, $meta])
-        <div class="card" style="border-left:3px solid {{ $col }};border-radius:0 10px 10px 0;">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div style="padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
                 <div style="width:36px;height:36px;border-radius:8px;background:{{ $col }}15;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">
                     {{ $icon }}
@@ -57,7 +57,7 @@ $plans = \App\Models\TrainingLibrary::with('trainer')
     ->get();
 @endphp
 
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Materialet e sesioneve</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $plans->count() }} plan</span>

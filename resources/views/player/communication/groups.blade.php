@@ -8,7 +8,7 @@
 </div>
 
 @if($groups->isEmpty())
-<div class="bg-white rounded-xl p-10 shadow-sm text-center">
+<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;">
     <div class="text-4xl mb-3">👥</div>
     <p class="text-sm font-medium" style="color:#1a1a1a">Nuk je anëtar i asnjë grupi.</p>
     <p class="text-xs mt-1" style="color:#9b9b9b">Trajneri të shton në grupe kur i krijon.</p>
@@ -18,7 +18,7 @@
     @foreach($groups as $g)
     <a href="{{ route('player.groups.show', $g) }}"
        class="bg-white rounded-xl shadow-sm flex items-center gap-4 px-5 py-4 hover:bg-gray-50"
-       style="text-decoration:none;border-left:3px solid #1a9e5c">
+       style="text-decoration:none;border:1.5px solid #1a9e5c">
         <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
              style="background:#1a9e5c">
             {{ strtoupper(substr($g->name, 0, 2)) }}

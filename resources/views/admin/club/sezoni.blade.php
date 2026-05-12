@@ -60,7 +60,7 @@
             ->filter(fn($s) => in_array($comp, $s->competitions ?? []));
     @endphp
 
-    <div class="card" style="margin-bottom:14px;">
+    <div class="card" style="margin-bottom:14px;border:1.5px solid #1a9e5c;">
         {{-- Header kompeticionit --}}
         <div class="card-head">
             <div style="display:flex;align-items:center;gap:8px;">
@@ -192,7 +192,7 @@
 @endif
 
 {{-- Historia e sezoneve --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Historia e sezoneve</span></div>
     <div style="padding:14px;display:flex;flex-direction:column;gap:8px;">
         @forelse($club->seasons->where('is_active', false) as $s)

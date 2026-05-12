@@ -24,7 +24,7 @@
         ['Presioni i lartë', '🔥', '#e24b4a', 'Presing zonal · Rikuperim i shpejtë'],
         ['Mbrojtja me zonë', '🛡', '#185fa5', 'Bllokim 4-4-2 · Pozicionim statik'],
     ] as [$title, $icon, $col, $desc])
-    <div class="card" style="border-top:3px solid {{ $col }};cursor:pointer;"
+    <div class="card" style="border:1.5px solid #1a9e5c;cursor:pointer;"
          onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
         <div style="height:100px;background:{{ $col }}11;display:flex;align-items:center;justify-content:center;font-size:36px;">
             {{ $icon }}
@@ -46,7 +46,7 @@ $videos = \App\Models\TrainingLibrary::with('trainer')
     ->get();
 @endphp
 
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Videot e ngarkuara</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $videos->count() }} video</span>

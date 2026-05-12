@@ -33,7 +33,7 @@
 <div class="mb-4 p-4 rounded-lg" style="background:#fff0f0"><p class="text-sm" style="color:#e24b4a">{{ $errors->first() }}</p></div>
 @endif
 
-<form method="POST" action="{{ route('trainer.team.rate.store', $player) }}" class="bg-white rounded-xl p-6 shadow-sm max-w-lg"
+<form method="POST" action="{{ route('trainer.team.rate.store', $player) }}" class="bg-white rounded-xl p-6 shadow-sm max-w-lg" style="border:1.5px solid #1a9e5c"
       x-data="{
           technique:   {{ old('technique',   5) }},
           physical:    {{ old('physical',    5) }},

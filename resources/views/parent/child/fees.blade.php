@@ -9,7 +9,7 @@
     <p class="text-gray-500 text-sm">Pagesa kryhet në zyrën e klubit.</p>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($fees->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë kuotë e regjistruar.</div>
     @else

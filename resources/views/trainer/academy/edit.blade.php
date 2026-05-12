@@ -31,7 +31,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
 
         {{-- Main fields --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Informacioni bazë</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
 
@@ -71,7 +71,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
             </div>
 
             @if($academy->file_path)
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Skedari aktual</span></div>
                 <div style="padding:14px;display:flex;align-items:center;gap:12px;">
                     <div style="width:40px;height:40px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:18px;">
@@ -94,7 +94,7 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
         {{-- Right panel --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Publikimi</span></div>
                 <div style="padding:14px;">
                     <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border:1px solid #e8e8e8;border-radius:8px;">

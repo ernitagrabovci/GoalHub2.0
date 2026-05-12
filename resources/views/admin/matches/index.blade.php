@@ -42,7 +42,7 @@
         $homeTeam = $m->venue === 'home' ? $club?->name : $m->opponent;
         $awayTeam = $m->venue === 'home' ? $m->opponent : $club?->name;
     @endphp
-    <div style="background:#fff;border-radius:10px;border-left:4px solid #185fa5;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;">
+    <div style="background:#fff;border-radius:10px;border-left:2px solid #185fa5;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;">
         <div style="display:flex;align-items:center;gap:14px;">
             <div style="text-align:center;min-width:36px;">
                 <div style="font-size:16px;font-weight:700;color:#185fa5;">{{ $m->scheduled_at->format('d') }}</div>
@@ -82,7 +82,7 @@
 @if($played->isEmpty())
 <div class="card" style="text-align:center;padding:20px;font-size:12px;color:#9a9a9a;">Nuk ka ndeshje të luajtura.</div>
 @else
-<div class="card" style="padding:0;">
+<div class="card" style="padding:0;border:1.5px solid #1a9e5c;">
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>

@@ -41,22 +41,22 @@
 
 {{-- Summary cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Ekipet</div>
         <div class="stat-val">{{ $stats['total_teams'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">aktive</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Lojtarët</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['total_players'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">gjithsej</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #534ab7;">
         <div class="stat-label">Ndeshje luajtur</div>
         <div class="stat-val" style="color:#185fa5;">{{ $tableData->sum('matches') }}</div>
         <div class="stat-sub" style="color:#185fa5;">të gjitha ekipet</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Gola shënuar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $tableData->sum('gf') }}</div>
         <div class="stat-sub" style="color:#f5a623;">sezoni aktual</div>
@@ -64,7 +64,7 @@
 </div>
 
 {{-- Comparison table --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Krahasimi i ekipeve</span></div>
     <div style="overflow-x:auto;">
         <table class="tbl">
@@ -124,11 +124,10 @@
 
 {{-- Per-team mini cards --}}
 @if($tableData->isNotEmpty())
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px;">
     @foreach($tableData as $row)
     @php $color = $row['team']->color_hex ?: '#1a9e5c'; @endphp
-    <div style="background:#fff;border:0.5px solid #ebebeb;border-radius:10px;overflow:hidden;">
-        <div style="height:3px;background:{{ $color }};"></div>
+    <div style="background:#fff;border-left:2px solid {{ $color }};border-radius:10px;overflow:hidden;">
         <div style="padding:12px 14px;">
             <div style="font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:8px;">{{ $row['team']->name }}</div>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;">

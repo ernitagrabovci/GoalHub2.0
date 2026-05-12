@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Edito Lëndimin</h1>
 </div>
 
-<form method="POST" action="{{ route('trainer.medical.update', $injury) }}" class="bg-white rounded-xl p-6 shadow-sm max-w-xl">
+<form method="POST" action="{{ route('trainer.medical.update', $injury) }}" class="bg-white rounded-xl p-6 shadow-sm max-w-xl" style="border:1.5px solid #1a9e5c">
     @csrf @method('PUT')
     <div class="space-y-4">
         <div>

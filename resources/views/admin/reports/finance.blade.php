@@ -16,22 +16,22 @@
 
 {{-- 4 stat cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Kuota të mbledhura</div>
         <div class="stat-val" style="color:#1a9e5c;">€{{ number_format($feeStats['paid'],0) }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">të paguara</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Kuota të vonuara</div>
         <div class="stat-val" style="color:#e24b4a;">€{{ number_format($feeStats['delayed'],0) }}</div>
         <div class="stat-sub">me vonesë / kritike</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Kuota të papaguara</div>
         <div class="stat-val" style="color:#f5a623;">€{{ number_format($feeStats['unpaid'],0) }}</div>
         <div class="stat-sub">borxh aktiv</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Norma e mbledhjes</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $feeStats['rate'] }}%</div>
         <div class="stat-sub">kuota të paguara</div>
@@ -39,7 +39,7 @@
 </div>
 
 {{-- Trend chart --}}
-<div class="card" style="margin-bottom:12px;">
+<div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Kuotat e mbledhura — 12 muajt e fundit</span>
     </div>
@@ -78,7 +78,7 @@
 {{-- Fee breakdown --}}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Gjendja e kuotave</span></div>
         <div style="padding:12px 14px;">
             @foreach([
@@ -100,7 +100,7 @@
         </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Pagesat sipas ekipit</span></div>
         <div style="padding:12px 14px;">
             @forelse($feesByTeam as $row)

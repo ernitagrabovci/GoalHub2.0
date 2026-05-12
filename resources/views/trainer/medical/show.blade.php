@@ -23,7 +23,7 @@
 <div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
 @endif
 
-<div class="bg-white rounded-xl p-6 shadow-sm max-w-2xl">
+<div class="bg-white rounded-xl p-6 shadow-sm max-w-2xl" style="border:1.5px solid #1a9e5c">
     <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
         <div class="flex justify-between py-2 border-b"><span style="color:#6b6b6b">Lojtari</span><span class="font-medium">{{ $injury->player->user->name }}</span></div>
         <div class="flex justify-between py-2 border-b"><span style="color:#6b6b6b">Lloji</span><span class="font-medium">{{ $injury->injury_type }}</span></div>

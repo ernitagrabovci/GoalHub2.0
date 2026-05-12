@@ -24,7 +24,7 @@
         {{-- E majta --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Identiteti vizual</span></div>
                 <div style="padding:14px;">
                     <div style="margin-bottom:14px;">
@@ -141,7 +141,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Rrjetet sociale</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                     @foreach(['facebook'=>'Facebook','instagram'=>'Instagram','youtube'=>'YouTube','twitter'=>'Twitter / X'] as $field=>$label)
@@ -160,7 +160,7 @@
         {{-- E djathta --}}
         <div style="display:flex;flex-direction:column;gap:12px;">
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Informacioni bazë</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                     <div style="display:grid;grid-template-columns:1fr 90px;gap:10px;">
@@ -220,7 +220,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Kontaktet zyrtare</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -240,7 +240,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Historia e klubit</span></div>
                 <div style="padding:14px;">
                     <textarea name="description" rows="4" class="input" style="resize:vertical;width:100%;box-sizing:border-box;"

@@ -18,15 +18,15 @@
 
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Njoftime sot</div>
         <div class="stat-val">{{ $stats['today'] }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #534ab7;">
         <div class="stat-label">Këtë muaj</div>
         <div class="stat-val">{{ $stats['month'] }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Burimet aktive</div>
         <div class="stat-val" style="color:#1a9e5c;">6</div>
     </div>
@@ -35,7 +35,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Llojet e emaileve automatike --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Llojet e emaileve automatike</span></div>
         <div style="padding:6px 14px;">
             @php
@@ -62,7 +62,7 @@
     </div>
 
     {{-- Emailet / Njoftimet e dërguara --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Njoftimet e dërguara së fundmi</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $recentNotifs->count() }} rekorde</span>

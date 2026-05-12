@@ -46,7 +46,7 @@ $search         = request('search', '');
     ] as [$lbl, $val, $col, $lvl])
     <a href="{{ $lvl ? route('trainer.academy.index', ['level'=>$lvl]) : route('trainer.academy.index') }}"
        style="text-decoration:none;">
-        <div class="stat-card" style="border-top:3px solid {{ $col }};">
+        <div class="stat-card" style="border-left:2px solid {{ $col }};">
             <div class="stat-label">{{ $lbl }}</div>
             <div class="stat-val" style="color:{{ $col }};font-size:22px;">{{ $val }}</div>
         </div>
@@ -55,7 +55,7 @@ $search         = request('search', '');
 </div>
 
 {{-- Filters --}}
-<div class="card" style="margin-bottom:14px;">
+<div class="card" style="margin-bottom:14px;border:1.5px solid #1a9e5c;">
     <div style="padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <form method="GET" action="{{ route('trainer.academy.index') }}"
               style="display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap;">
@@ -98,7 +98,7 @@ $search         = request('search', '');
 
 {{-- Grid --}}
 @if($items->isEmpty())
-<div class="card" style="padding:48px 24px;text-align:center;">
+<div class="card" style="padding:48px 24px;text-align:center;border:1.5px solid #1a9e5c;">
     <div style="font-size:32px;margin-bottom:8px;">📚</div>
     <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Asnjë material</div>
     <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Shto materialin e parë të trajnimit.</div>
@@ -110,7 +110,7 @@ $search         = request('search', '');
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
     @foreach($items as $item)
     @php $lv = $levelMap[$item->level] ?? ['label'=>$item->level,'color'=>'#6b6b6b','bg'=>'#f5f5f5']; @endphp
-    <div class="card" style="border-top:3px solid {{ $lv['color'] }};overflow:hidden;padding:0;">
+    <div class="card" style="border:1.5px solid #1a9e5c;overflow:hidden;padding:0;">
 
         {{-- Thumb --}}
         <div style="height:88px;background:{{ $lv['bg'] }};display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">

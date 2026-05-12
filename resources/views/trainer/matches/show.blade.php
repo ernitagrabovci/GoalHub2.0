@@ -20,7 +20,7 @@
 @endif
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <h2 class="font-semibold mb-4" style="color:#1a1a1a">Informacioni</h2>
         <div class="space-y-3 text-sm">
             <div class="flex justify-between"><span style="color:#6b6b6b">Kundërshtari</span><span class="font-bold" style="color:#1a1a1a">{{ $match->opponent }}</span></div>

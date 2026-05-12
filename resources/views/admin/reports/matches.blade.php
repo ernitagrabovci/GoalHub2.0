@@ -16,26 +16,26 @@
 
 {{-- 4 stat cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Ndeshje gjithsej</div>
         <div class="stat-val">{{ $stats['total'] }}</div>
         <div class="stat-sub">të luajtura</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Fitore</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['wins'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">
             {{ $stats['total'] > 0 ? round($stats['wins']/$stats['total']*100) : 0 }}%
         </div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Gola shënuar</div>
         <div class="stat-val">{{ $stats['gf'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">
             {{ $stats['total'] > 0 ? number_format($stats['gf']/$stats['total'],1) : 0 }}/nd
         </div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Gola pësuar</div>
         <div class="stat-val">{{ $stats['ga'] }}</div>
         <div class="stat-sub">
@@ -47,7 +47,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Matches table --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Rezultatet e ndeshjeve</span>
             <form method="GET" action="{{ route('admin.reports.matches') }}" style="display:flex;gap:6px;">
@@ -106,7 +106,7 @@
     </div>
 
     {{-- Results by competition --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Rezultatet sipas kompeticionit</span></div>
         <div style="padding:14px;">
             <div style="display:flex;gap:12px;margin-bottom:12px;font-size:10px;">

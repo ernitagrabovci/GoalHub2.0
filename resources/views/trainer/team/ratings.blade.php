@@ -25,15 +25,15 @@
 
 {{-- Stat cards ekipit --}}
 <div class="grid grid-cols-3 gap-3 mb-6">
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $teamAvg ? number_format($teamAvg, 1) : '—' }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MESATARJA E EKIPIT</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $rated }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">TË VLERËSUAR</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#9b9b9b">{{ $unrated }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PA VLERËSIM</div>
     </div>
@@ -49,7 +49,7 @@
     $avgColor = $avg >= 7 ? '#1a9e5c' : ($avg >= 5 ? '#f5a623' : '#e24b4a');
     $needsRating = !$r || $r->rated_at->diffInDays(now()) > 30;
 @endphp
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
 
     {{-- Koka e kartës --}}
     <div class="flex items-center justify-between px-4 py-3 border-b" style="border-color:#f5f5f5">

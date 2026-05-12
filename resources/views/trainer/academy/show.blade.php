@@ -51,7 +51,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         @if($academy->file_path)
-        <div class="card" style="overflow:hidden;padding:0;">
+        <div class="card" style="overflow:hidden;padding:0;border:1.5px solid #1a9e5c;">
             @if($academy->file_type === 'mp4')
             <video src="{{ asset('storage/'.$academy->file_path) }}" controls
                    style="width:100%;display:block;border-radius:10px;"></video>
@@ -70,7 +70,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
         @endif
 
         @if($academy->description)
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Përshkrimi</span></div>
             <div style="padding:14px;font-size:12px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">{{ $academy->description }}</div>
         </div>
@@ -97,7 +97,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
     {{-- Right panel --}}
     <div style="display:flex;flex-direction:column;gap:12px;">
 
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Detajet</span></div>
             <div style="padding:12px 14px;display:flex;flex-direction:column;gap:0;">
                 @php

@@ -29,7 +29,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
     <div class="space-y-4">
 
         {{-- Hero card --}}
-        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
             <div class="relative flex items-end justify-center pt-5 pb-3"
                  style="background:linear-gradient(170deg,{{ $posColor }}30 0%,{{ $posColor }}08 60%,#fff 100%);min-height:185px;">
                 @if($player->user->avatar)
@@ -83,7 +83,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         </div>
 
         {{-- Attendance breakdown --}}
-        <div class="bg-white rounded-xl p-4 shadow-sm">
+        <div class="bg-white rounded-xl p-4 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex justify-between items-center mb-3">
                 <span class="text-xs font-semibold tracking-wide uppercase" style="color:#6b7280;">Prezenca</span>
                 <span class="text-lg font-bold" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</span>
@@ -121,7 +121,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         </div>
 
         {{-- Bio info --}}
-        <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-1.5">
+        <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-1.5" style="border:1.5px solid #1a9e5c;">
             @if($player->date_of_birth)
             <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
                 <span style="color:#9ca3af;">Mosha</span>
@@ -160,7 +160,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
     <div class="md:col-span-2 space-y-4">
 
         {{-- Financial summary --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <h3 class="font-semibold mb-4" style="color:#111827;">Gjendja Financiare</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                 <div class="rounded-xl p-3 text-center" style="background:#f0fdf4;border:1px solid #bbf7d0;">
@@ -187,7 +187,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         </div>
 
         {{-- Latest ratings --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="font-semibold" style="color:#111827;">Vlerësimet e fundit</h3>
                 @if($lastRating)
@@ -224,7 +224,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         {{-- Ratings chart --}}
         @if($player->ratings->count() >= 2)
         @php $ratingsChart = $player->ratings->sortBy('rated_at')->values(); @endphp
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-semibold" style="color:#111827;">Progresi i vlerësimeve</h3>
                 <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#ecfdf5;color:#1a9e5c;">
@@ -236,7 +236,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         @endif
 
         {{-- Injury history --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm">
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <h3 class="font-semibold mb-4" style="color:#111827;">Historiku i Lëndimeve</h3>
             @forelse($player->injuries->sortByDesc('injury_date') as $inj)
             <div class="flex items-center justify-between py-2.5 text-sm" style="border-bottom:1px solid #f9fafb;">

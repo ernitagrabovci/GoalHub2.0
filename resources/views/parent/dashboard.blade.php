@@ -10,17 +10,17 @@
 
 {{-- Summary cards --}}
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#534ab7;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #534ab7;">
         <div class="text-2xl font-bold" style="color:#534ab7;">{{ $children->count() }}</div>
         <div class="text-gray-500 text-xs mt-1">Fëmijë të regjistruar</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['overdueFees'] > 0 ? '#e24b4a' : ($stats['unpaidFees'] > 0 ? '#f5a623' : '#1a9e5c') }};">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid {{ $stats['overdueFees'] > 0 ? '#e24b4a' : ($stats['unpaidFees'] > 0 ? '#f5a623' : '#1a9e5c') }};">
         <div class="text-2xl font-bold" style="color:{{ $stats['overdueFees'] > 0 ? '#e24b4a' : ($stats['unpaidFees'] > 0 ? '#f5a623' : '#1a9e5c') }};">
             {{ $stats['overdueFees'] > 0 ? $stats['overdueFees'] : $stats['unpaidFees'] }}
         </div>
         <div class="text-gray-500 text-xs mt-1">{{ $stats['overdueFees'] > 0 ? 'Kuota të skaduara' : 'Kuota pa paguar' }}</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid {{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
         <div class="text-2xl font-bold" style="color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
             {{ $stats['activeInjuries'] }}
         </div>
@@ -29,14 +29,14 @@
 </div>
 
 @if($children->isEmpty())
-    <div class="bg-white rounded-xl p-8 shadow-sm text-center text-gray-400">
+    <div class="bg-white rounded-xl p-8 shadow-sm text-center text-gray-400" style="border:1.5px solid #1a9e5c;">
         Asnjë fëmijë i regjistruar. Kontaktoni administratorin e klubit.
     </div>
 @else
     <h2 class="font-semibold text-gray-700 mb-4">Fëmijët tuaj</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         @foreach($children as $child)
-        <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
             <div class="flex items-start justify-between mb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style="background:#534ab7;">

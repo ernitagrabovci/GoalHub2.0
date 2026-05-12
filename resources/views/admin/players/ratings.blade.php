@@ -34,7 +34,7 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
     @forelse($players as $p)
     @php $r = $p->ratings->first(); @endphp
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <div style="display:flex;align-items:center;gap:8px;">
                 <div class="av-sm" style="background:#f0f0f0;color:#6b6b6b;font-size:10px;">

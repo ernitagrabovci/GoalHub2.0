@@ -15,7 +15,7 @@
 @endif
 
 <form method="POST" action="{{ route('trainer.medical.recover', $injury) }}"
-      class="bg-white rounded-xl p-6 shadow-sm max-w-xl space-y-5">
+      class="bg-white rounded-xl p-6 shadow-sm max-w-xl space-y-5" style="border:1.5px solid #1a9e5c">
     @csrf @method('PATCH')
 
     {{-- Info lëndimit --}}

@@ -8,7 +8,7 @@
 </div>
 
 @if($materials->isEmpty())
-<div class="bg-white rounded-xl p-10 shadow-sm text-center">
+<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;">
     <div class="text-4xl mb-3">📚</div>
     <p class="text-sm font-medium" style="color:#1a1a1a">Nuk ka materiale të disponueshme.</p>
     <p class="text-xs mt-1" style="color:#9b9b9b">Trajneri nuk ka ndarë asnjë material ende.</p>
@@ -24,7 +24,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     @foreach($materials as $m)
     <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col"
-         style="border-top:3px solid {{ $lvlColor[$m->level] ?? '#6b6b6b' }}">
+         style="border:1.5px solid #1a9e5c">
         <div class="p-5 flex-1">
             {{-- Header --}}
             <div class="flex items-start justify-between mb-3">

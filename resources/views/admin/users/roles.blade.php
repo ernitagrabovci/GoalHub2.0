@@ -79,7 +79,7 @@ $roleAccess = [
 @endif
 
 {{-- Role overview table --}}
-<div class="card" style="margin-bottom:12px;">
+<div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Rolet e platformës</span>
         <span style="font-size:11px;color:#9a9a9a;">Çdo përdorues ka vetëm 1 rol</span>
@@ -117,7 +117,7 @@ $roleAccess = [
 </div>
 
 {{-- Change role form --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Ndrysho rolin e një përdoruesi</span></div>
     <div style="padding:14px;">
         <form method="POST" id="changeRoleForm" action="">

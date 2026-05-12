@@ -27,14 +27,14 @@ $roleLabel = fn($role) => match($role) {
 </div>
 
 @if(!$team)
-<div class="card" style="padding:48px;text-align:center;color:#9a9a9a;font-size:13px;">
+<div class="card" style="padding:48px;text-align:center;color:#9a9a9a;font-size:13px;border:1.5px solid #1a9e5c;">
     Nuk je i caktuar në asnjë ekip ende.
 </div>
 @else
 <div style="display:flex;flex-direction:column;gap:10px;height:calc(100vh - 160px);">
 
     {{-- Header ekipit --}}
-    <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+    <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;border:1.5px solid #1a9e5c;">
         <div style="width:36px;height:36px;border-radius:8px;background:{{ $team->color_hex ?? '#1a9e5c' }}22;border:1px solid {{ $team->color_hex ?? '#1a9e5c' }}44;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ $team->color_hex ?? '#1a9e5c' }};">
             {{ strtoupper(substr($team->name, 0, 2)) }}
         </div>
@@ -45,7 +45,7 @@ $roleLabel = fn($role) => match($role) {
     </div>
 
     {{-- Thread --}}
-    <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;" id="channel-thread">
+    <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;" id="channel-thread">
         @forelse($posts as $post)
         @php
             $isMe   = $post->sender_id === auth()->id();
@@ -98,7 +98,7 @@ $roleLabel = fn($role) => match($role) {
 
     {{-- Forma e dërgimit --}}
     <form method="POST" action="{{ route('player.communication.channel.send') }}"
-          class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+          class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
         @csrf
         <input type="text" name="body" required placeholder="Shkruaj në kanal..." class="input" style="flex:1;">
         <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">Dërgo</button>

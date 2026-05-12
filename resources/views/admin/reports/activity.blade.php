@@ -19,22 +19,22 @@
 
 {{-- 4 stat cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Hyrje sot</div>
         <div class="stat-val">{{ $stats['today'] }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Aktivë këtë javë</div>
         <div class="stat-val">{{ $stats['week'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">
             {{ $stats['total'] > 0 ? round($stats['week']/$stats['total']*100) : 0 }}% e total
         </div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Joaktivë (>30 ditë)</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['inactive'] }}</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #534ab7;">
         <div class="stat-label">Gjithsej përdorues</div>
         <div class="stat-val">{{ $stats['total'] }}</div>
     </div>
@@ -43,7 +43,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Activity by role --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Aktiviteti sipas rolit</span></div>
         <div style="padding:14px;">
             @php

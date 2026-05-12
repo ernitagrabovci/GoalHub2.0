@@ -55,7 +55,7 @@
 @endif
 
 {{-- Info card --}}
-<div class="bg-white rounded-xl p-5 shadow-sm mb-5">
+<div class="bg-white rounded-xl p-5 shadow-sm mb-5" style="border:1.5px solid #1a9e5c">
     <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
         <div class="flex justify-between">
             <span style="color:#9b9b9b">Lloji</span>
@@ -102,7 +102,7 @@
           }
       }">
 @csrf
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
         <span class="text-sm" style="color:#9b9b9b">{{ $total }} lojtarë</span>
         <button type="submit" class="text-xs px-4 py-1.5 rounded-lg font-medium text-white" style="background:#1a9e5c">
@@ -166,7 +166,7 @@
             {{ $reportedAbsences->count() }} lojtar
         </span>
     </div>
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
         @foreach($reportedAbsences->sortBy('player.jersey_number') as $att)
         @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
         <div class="px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">
@@ -195,7 +195,7 @@
         Nuk ka filluar
     </span>
 </div>
-<div class="bg-white rounded-xl p-5 shadow-sm text-center">
+<div class="bg-white rounded-xl p-5 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <p class="text-sm" style="color:#9b9b9b">
         Prezenca mund të regjistrohet nga ora
         <span class="font-semibold" style="color:#1a1a1a">{{ $training->scheduled_at->format('H:i') }}</span>
@@ -224,7 +224,7 @@
       }">
 @csrf
 @method('PUT')
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
         <span class="text-sm" style="color:#9b9b9b">{{ $total }} lojtarë</span>
         <button type="submit" class="text-xs px-4 py-1.5 rounded-lg font-medium text-white" style="background:#1a9e5c">
@@ -291,7 +291,7 @@
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     @foreach($training->attendances->sortBy('player.jersey_number') as $att)
     @php $posColor = $posColors[$att->player->position] ?? '#6b6b6b'; @endphp
     <div class="flex items-center justify-between px-5 py-3 border-b last:border-0" style="border-color:#f5f5f5">

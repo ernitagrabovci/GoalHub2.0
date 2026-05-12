@@ -54,22 +54,22 @@
 
 {{-- 4 Stat cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Ekipet gjithsej</div>
         <div class="stat-val">{{ $stats['total_teams'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">kategori aktive</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Lojtarët total</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['total_players'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">të gjitha ekipet</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #534ab7;">
         <div class="stat-label">Trajnerët</div>
         <div class="stat-val" style="color:#185fa5;">{{ $stats['total_trainers'] }}</div>
         <div class="stat-sub" style="color:#185fa5;">staf teknik</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #f5a623;">
         <div class="stat-label">Sezoni</div>
         <div class="stat-val" style="font-size:15px;">{{ $stats['season'] }}</div>
         <div class="stat-sub" style="color:#1a9e5c;">Aktiv</div>

@@ -8,7 +8,7 @@
     <h1 class="text-2xl font-bold text-gray-800 mt-2">Prezenca e {{ $child->user->name ?? '—' }}</h1>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($attendances->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë rekord prezence.</div>
     @else

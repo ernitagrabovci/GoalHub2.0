@@ -8,7 +8,7 @@
 </div>
 
 <div class="max-w-lg">
-    <div class="bg-white rounded-xl shadow-sm p-6">
+    <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">🔒 Ndrysho fjalëkalimin</h2>
         <form method="POST" action="{{ route('finance.settings.password') }}">
             @csrf
@@ -40,7 +40,7 @@
         </form>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm p-6 mt-4">
+    <div class="bg-white rounded-xl shadow-sm p-6 mt-4" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-3">👤 Informacioni i llogarisë</h2>
         <dl class="space-y-2 text-sm">
             <div class="flex justify-between"><dt class="text-gray-400">Emri</dt><dd class="font-medium">{{ auth()->user()->name }}</dd></div>

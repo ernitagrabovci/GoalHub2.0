@@ -17,7 +17,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
 
     {{-- Raporti mujor --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Raporti mujor</span></div>
         <div style="padding:14px;">
             @php $currentMonth = $months->first(); @endphp
@@ -43,7 +43,7 @@
     </div>
 
     {{-- Raporti i sezonit --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Sezoni aktual</span></div>
         <div style="padding:14px;">
             <div style="background:#f8f8f8;border-radius:8px;padding:10px 12px;">
@@ -61,7 +61,7 @@
 </div>
 
 {{-- Tabela mujore --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Detajet mujore — 12 muajt e fundit</span>
         <button class="btn-o" style="font-size:11px;" onclick="window.print()">Eksporto</button>

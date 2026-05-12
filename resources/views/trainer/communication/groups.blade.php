@@ -18,7 +18,7 @@
 @endif
 
 @if($groups->isEmpty())
-<div class="bg-white rounded-xl p-10 shadow-sm text-center">
+<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <div class="text-4xl mb-3">👥</div>
     <p class="text-sm font-medium" style="color:#1a1a1a">Nuk ka grupe të krijuara.</p>
     <p class="text-xs mt-1" style="color:#9b9b9b">Krijo grupin e parë duke klikuar "+ Grup i ri".</p>
@@ -28,7 +28,7 @@
     @foreach($groups as $g)
     <a href="{{ route('trainer.groups.show', $g) }}"
        class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow"
-       style="border-top:3px solid #1a9e5c;text-decoration:none;">
+       style="border:1.5px solid #1a9e5c;text-decoration:none;">
         <div class="p-4 flex-1">
             <div class="flex items-start justify-between mb-2">
                 <h3 class="font-semibold text-sm" style="color:#1a1a1a">{{ $g->name }}</h3>
@@ -71,7 +71,7 @@
 {{-- Modal: Grup i ri --}}
 <div id="modal-group" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;"
      onclick="if(event.target===this)this.style.display='none'">
-    <div class="bg-white rounded-xl p-6 shadow-xl" style="width:480px;max-height:90vh;overflow-y:auto;">
+    <div class="bg-white rounded-xl p-6 shadow-xl" style="width:480px;max-height:90vh;overflow-y:auto;border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold mb-4" style="color:#1a1a1a">Krijo grup të ri</h2>
         <form method="POST" action="{{ route('trainer.groups.store') }}" id="form-group">
             @csrf

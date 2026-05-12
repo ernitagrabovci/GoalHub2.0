@@ -15,12 +15,12 @@
 @endif
 
 @if($trainings->isEmpty())
-<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="color:#9b9b9b">
+<div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
     <div class="text-3xl mb-2">📋</div>
     <p class="text-sm">Nuk ka prezencë të regjistruar ende.</p>
 </div>
 @else
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <table class="w-full text-sm">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:2px solid #f0f0f0">

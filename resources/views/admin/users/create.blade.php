@@ -53,7 +53,7 @@
 <div style="display:grid;grid-template-columns:1fr 340px;gap:12px;align-items:start;">
 
     {{-- Left: personal data --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -88,7 +88,7 @@
 
     {{-- Right: role + team + actions --}}
     <div style="display:flex;flex-direction:column;gap:12px;">
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Roli dhe ekipi</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div>

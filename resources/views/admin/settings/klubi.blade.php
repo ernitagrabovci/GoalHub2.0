@@ -26,7 +26,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
 
     {{-- Club identity --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Identiteti i klubit</span></div>
         <div style="padding:14px;">
 
@@ -78,7 +78,7 @@
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         {{-- Quick info --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head">
                 <span class="card-title">Informacioni i platformës</span>
             </div>
@@ -106,7 +106,7 @@
         </div>
 
         {{-- Club colors --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Ngjyrat e klubit</span></div>
             <div style="padding:14px;display:flex;gap:16px;align-items:center;">
                 @foreach([
@@ -127,7 +127,7 @@
         </div>
 
         {{-- Social media --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Rrjetet sociale</span></div>
             <div style="padding:12px 14px;">
                 @foreach([
@@ -152,7 +152,7 @@
         </div>
 
         {{-- Cilësimet e pagesave --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Cilësimet e pagesave</span></div>
             <div style="padding:14px;">
                 <form method="POST" action="{{ route('admin.settings.klubi.update') }}">

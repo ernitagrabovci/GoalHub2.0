@@ -15,7 +15,7 @@
 <div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
 @endif
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <table class="w-full text-sm">
         <thead><tr style="background:#f8f8f8;border-bottom:1px solid #eee">
             <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Data & Ora</th>

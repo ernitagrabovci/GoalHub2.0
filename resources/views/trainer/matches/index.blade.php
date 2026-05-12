@@ -24,23 +24,23 @@
     $goalsAgainst  = $played->sum('goals_against');
 @endphp
 <div class="grid grid-cols-5 gap-3 mb-5">
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $totalPlayed }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">LUAJTURA</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $wins }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">FITORE</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#f5a623">{{ $draws }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">BARAZIME</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #e24b4a">
         <div class="text-2xl font-bold" style="color:#e24b4a">{{ $losses }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">HUMBJE</div>
     </div>
-    <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+    <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#185fa5">{{ $goalsFor }}:{{ $goalsAgainst }}</div>
         <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">GOLAT</div>
     </div>
@@ -54,7 +54,7 @@
 </div>
 
 @if($upcoming->isEmpty())
-<div class="bg-white rounded-xl p-6 shadow-sm text-center mb-6">
+<div class="bg-white rounded-xl p-6 shadow-sm text-center mb-6" style="border:1.5px solid #1a9e5c">
     <p class="text-sm" style="color:#9b9b9b">Nuk ka ndeshje të planifikuara.</p>
 </div>
 @else
@@ -66,7 +66,7 @@
         $awayTeam = $m->venue === 'home' ? $m->opponent : ($club?->name ?? $team->name);
     @endphp
     <div class="bg-white rounded-xl shadow-sm overflow-hidden"
-         style="border-left:4px solid #185fa5">
+         style="border-left:2px solid #185fa5">
         <div class="flex items-center justify-between px-5 py-4">
             <div class="flex items-center gap-4">
                 {{-- Date block --}}
@@ -120,11 +120,11 @@
 </div>
 
 @if($played->isEmpty())
-<div class="bg-white rounded-xl p-6 shadow-sm text-center">
+<div class="bg-white rounded-xl p-6 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <p class="text-sm" style="color:#9b9b9b">Nuk ka ndeshje të luajtura.</p>
 </div>
 @else
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <table class="w-full text-sm">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:2px solid #f0f0f0">

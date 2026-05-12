@@ -48,7 +48,7 @@
 @endif
 
 {{-- Seasons table --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <span class="card-title">Të gjitha sezontë</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $seasons->count() }} gjithsej</span>
@@ -116,7 +116,7 @@
 {{-- Modal: New Season --}}
 <div id="modalSeason" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;"
      onclick="if(event.target===this)this.style.display='none'">
-    <div style="background:#fff;border-radius:12px;padding:20px;width:420px;max-width:95vw;" onclick="event.stopPropagation()">
+    <div style="background:#fff;border-radius:12px;border:1.5px solid #1a9e5c;padding:20px;width:420px;max-width:95vw;" onclick="event.stopPropagation()">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <div style="font-size:14px;font-weight:600;color:#1a1a1a;">Sezon i ri</div>
             <button onclick="document.getElementById('modalSeason').style.display='none'"

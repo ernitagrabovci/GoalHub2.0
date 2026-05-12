@@ -27,7 +27,7 @@
 @endphp
 
 @if($fields->isEmpty())
-<div class="card" style="padding:48px 24px;text-align:center;">
+<div class="card" style="padding:48px 24px;text-align:center;border:1.5px solid #1a9e5c;">
     <div style="font-size:32px;margin-bottom:8px;">🏟</div>
     <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Asnjë fushë e regjistruar</div>
     <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Shto fushën e parë të stërvitjes.</div>
@@ -36,7 +36,7 @@
 @else
 
 {{-- Dropdown selector --}}
-<div class="card" style="padding:10px 14px;margin-bottom:12px;">
+<div class="card" style="padding:10px 14px;margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:11px;font-weight:600;color:#6b6b6b;white-space:nowrap;">Fusha:</span>
         <select onchange="window.location='{{ route('admin.club.fushat') }}?field='+this.value"
@@ -53,7 +53,7 @@
 {{-- Karta e fushës së zgjedhur --}}
 @if($field)
 @php [$stPill,$stLabel] = $stMap[$field->status] ?? ['pill-gr','—']; @endphp
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
         <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:13px;font-weight:600;color:#1a1a1a;">{{ $field->name }}</span>

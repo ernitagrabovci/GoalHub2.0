@@ -9,7 +9,7 @@
 <div class="mb-4 p-3 rounded-lg text-sm" style="background:#e8f7f0;color:#0d5c36">{{ session('success') }}</div>
 @endif
 
-<form method="POST" action="{{ route('trainer.settings.update') }}" class="bg-white rounded-xl p-6 shadow-sm max-w-lg">
+<form method="POST" action="{{ route('trainer.settings.update') }}" class="bg-white rounded-xl p-6 shadow-sm max-w-lg" style="border:1.5px solid #1a9e5c">
     @csrf @method('PUT')
     <div class="space-y-4">
         <div>

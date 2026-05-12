@@ -7,7 +7,7 @@
     <p class="text-xs mt-0.5" style="color:#9b9b9b">Orari dhe rezultatet e sezonit</p>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($matches->isEmpty())
     <div class="p-10 text-center">
         <p class="text-sm" style="color:#9b9b9b">Asnjë ndeshje e regjistruar.</p>

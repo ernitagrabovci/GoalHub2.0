@@ -37,7 +37,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
 <div style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
 
     {{-- Kolona e majtë --}}
-    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;">
+    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
                 <span class="card-title">Bisedat</span>
@@ -128,7 +128,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
 
         @if(isset($activeGroup))
         {{-- Header grupit --}}
-        <div class="card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+        <div class="card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border:1.5px solid #1a9e5c;">
             <div style="display:flex;align-items:center;gap:10px;">
                 <div style="width:38px;height:38px;border-radius:50%;background:#1a9e5c22;border:1px solid #1a9e5c44;display:flex;align-items:center;justify-content:center;color:#1a9e5c;font-size:15px;">
                     &#128101;
@@ -143,7 +143,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         </div>
 
         {{-- Thread grupit --}}
-        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;" id="msg-thread">
+        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;border:1.5px solid #1a9e5c;" id="msg-thread">
             @forelse($thread as $msg)
             @php $mine = $msg->sender_id === auth()->id(); @endphp
             <div style="display:flex;justify-content:{{ $mine ? 'flex-end' : 'flex-start' }};gap:7px;align-items:flex-end;">
@@ -173,7 +173,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         </div>
 
         <form method="POST" action="{{ route('admin.communication.group.send', $activeGroup) }}"
-              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
             <input type="text" name="body" required placeholder="Shkruaj mesazhin..." class="input" style="flex:1;">
             <button type="submit" class="btn" style="flex-shrink:0;">Dërgo</button>
@@ -182,7 +182,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         @elseif(isset($activeUser))
         @php $uInfo = $roleLabels[$activeUser->role] ?? ['label'=>$activeUser->role,'color'=>'#6b6b6b']; @endphp
 
-        <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;border:1.5px solid #1a9e5c;">
             <div style="width:38px;height:38px;border-radius:50%;background:{{ $uInfo['color'] }}22;border:1px solid {{ $uInfo['color'] }}44;display:flex;align-items:center;justify-content:center;color:{{ $uInfo['color'] }};font-size:12px;font-weight:700;">
                 {{ strtoupper(substr($activeUser->name, 0, 2)) }}
             </div>
@@ -192,7 +192,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             </div>
         </div>
 
-        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;" id="msg-thread">
+        <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;border:1.5px solid #1a9e5c;" id="msg-thread">
             @forelse($thread as $msg)
             @php $mine = $msg->sender_id === auth()->id(); @endphp
             <div style="display:flex;justify-content:{{ $mine ? 'flex-end' : 'flex-start' }};">
@@ -212,7 +212,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         </div>
 
         <form method="POST" action="{{ route('admin.communication.message') }}"
-              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+              class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $activeUser->id }}">
             <input type="hidden" name="redirect_to" value="{{ route('admin.communication.messages', ['with' => $activeUser->id]) }}">
@@ -221,7 +221,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         </form>
 
         @else
-        <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+        <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
             <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një bisedë</div>
             <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një kontakt ose grup në të majtë</div>

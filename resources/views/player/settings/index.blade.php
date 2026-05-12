@@ -8,7 +8,7 @@
 </div>
 
 <div class="max-w-lg">
-    <div class="bg-white rounded-xl shadow-sm p-6">
+    <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">🔒 Ndrysho fjalëkalimin</h2>
         <form method="POST" action="{{ route('player.settings.password') }}">
             @csrf
@@ -46,7 +46,7 @@
         </form>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm p-6 mt-4">
+    <div class="bg-white rounded-xl shadow-sm p-6 mt-4" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-2">👤 Informacioni i llogarisë</h2>
         <p class="text-sm text-gray-500">Ndryshimet e profilit bëhen nga administratori i klubit.</p>
         <dl class="mt-3 space-y-2 text-sm">

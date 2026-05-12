@@ -8,7 +8,7 @@
     <h1 class="text-2xl font-bold text-gray-800 mt-2">Shto Kuotë të Re</h1>
 </div>
 
-<div class="max-w-lg bg-white rounded-xl shadow-sm p-6">
+<div class="max-w-lg bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
     <form method="POST" action="{{ route('finance.fees.store') }}">
         @csrf
         <div class="space-y-4">

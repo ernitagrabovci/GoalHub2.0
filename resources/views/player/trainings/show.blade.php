@@ -16,7 +16,7 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">Detajet e stërvitjes</h2>
         <dl class="grid grid-cols-2 gap-4 text-sm">
             <div>
@@ -39,7 +39,7 @@
         @endif
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm p-6">
+    <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">Prezenca ime</h2>
 
         @if($attendance && $attendance->status === 'present')

@@ -7,7 +7,7 @@
     <a href="{{ route('parent.communication.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm flex flex-col" style="height: calc(100vh - 200px);">
+<div class="bg-white rounded-xl shadow-sm flex flex-col" style="height: calc(100vh - 200px);border:1.5px solid #1a9e5c;">
     <div class="flex items-center gap-4 px-6 py-4 border-b">
         <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm"
              style="background:{{ $contact->role === 'administrator' ? '#1a9e5c' : '#185fa5' }};">

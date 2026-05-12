@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Raporti i Lojtarëve</h1>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     <table class="w-full text-sm">
         <thead><tr style="background:#1a9e5c">
             <th class="px-4 py-3 text-left text-white font-medium">Lojtari</th>

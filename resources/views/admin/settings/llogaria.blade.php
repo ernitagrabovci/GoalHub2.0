@@ -25,7 +25,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
 
     {{-- Profile --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
         <div style="padding:14px;">
             <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;margin-bottom:14px;border-bottom:1px solid #f5f5f5;">
@@ -60,7 +60,7 @@
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         {{-- Change Email --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Ndrysho email adresën</span></div>
             <div style="padding:14px;">
                 <form method="POST" action="{{ route('admin.settings.email.update') }}">
@@ -85,7 +85,7 @@
         </div>
 
         {{-- Change Password --}}
-        <div class="card">
+        <div class="card" style="border:1.5px solid #1a9e5c;">
             <div class="card-head"><span class="card-title">Ndrysho fjalëkalimin</span></div>
             <div style="padding:14px;">
                 <form method="POST" action="{{ route('admin.settings.password.update') }}">

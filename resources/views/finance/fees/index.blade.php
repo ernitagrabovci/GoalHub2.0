@@ -9,7 +9,7 @@
 </div>
 
 {{-- Filters --}}
-<form method="GET" class="bg-white rounded-xl shadow-sm p-4 mb-5 flex gap-3 items-end flex-wrap">
+<form method="GET" class="bg-white rounded-xl shadow-sm p-4 mb-5 flex gap-3 items-end flex-wrap" style="border:1.5px solid #1a9e5c;">
     <div>
         <label class="block text-xs text-gray-500 mb-1">Statusi</label>
         <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none">
@@ -27,7 +27,7 @@
     <button type="submit" class="px-4 py-2 rounded-lg text-white text-sm font-semibold" style="background:#185fa5;">Filtro</button>
 </form>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($fees->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë kuotë e gjetur.</div>
     @else

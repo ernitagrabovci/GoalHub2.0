@@ -8,7 +8,7 @@
 </div>
 
 @if(!$team)
-<div class="bg-white rounded-xl p-8 shadow-sm text-center">
+<div class="bg-white rounded-xl p-8 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <div class="text-4xl mb-3">🏆</div>
     <p class="font-medium" style="color:#1a1a1a">Nuk keni asnjë ekip të caktuar.</p>
     <p class="text-sm mt-1" style="color:#6b6b6b">Kontaktoni administratorin për të lidhur me ekipin tuaj.</p>
@@ -17,30 +17,30 @@
 
 {{-- ===== 1.1 KARTAT E STATISTIKAVE ===== --}}
 <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#1a9e5c">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #1a9e5c">
         <div class="text-3xl font-bold" style="color:#1a9e5c">{{ $stats['players'] }}</div>
         <div class="text-sm mt-1" style="color:#6b6b6b">Lojtarë Aktiv</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#e24b4a">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #e24b4a">
         <div class="text-3xl font-bold" style="color:#e24b4a">{{ $stats['injured'] }}</div>
         <div class="text-sm mt-1" style="color:#6b6b6b">Të Lënduar</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#f5a623">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #f5a623">
         <div class="text-3xl font-bold" style="color:#f5a623">{{ $stats['trainings_month'] }}</div>
         <div class="text-sm mt-1" style="color:#6b6b6b">Stërvitje (muaj)</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#185fa5">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #185fa5">
         <div class="text-3xl font-bold" style="color:#185fa5">{{ $stats['matches_upcoming'] }}</div>
         <div class="text-sm mt-1" style="color:#6b6b6b">Ndeshje Ardhshme</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#534ab7">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #534ab7">
         <div class="text-3xl font-bold" style="color:#534ab7">{{ $stats['attendance_rate'] }}%</div>
         <div class="text-sm mt-1" style="color:#6b6b6b">Prani Mesatare</div>
     </div>
 </div>
 
 {{-- ===== 1.2 STËRVITJA E SOTME ===== --}}
-<div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c">
     <div class="flex justify-between items-center mb-4">
         <h2 class="font-semibold" style="color:#1a1a1a">Stërvitja e Sotme</h2>
         @if($todayTraining)
@@ -133,7 +133,7 @@
 
 {{-- ===== 1.1 STËRVITJET DHE NDESHJET E ARDHSHME ===== --}}
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-semibold" style="color:#1a1a1a">Stërvitjet e Ardhshme</h2>
             <a href="{{ route('trainer.trainings.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
@@ -151,7 +151,7 @@
         @endforelse
     </div>
 
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-semibold" style="color:#1a1a1a">Ndeshjet e Ardhshme</h2>
             <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
@@ -175,7 +175,7 @@
 
 {{-- ===== 1.3 STATUSI SHËNDETËSOR ===== --}}
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-semibold" style="color:#1a1a1a">Lëndimet Aktive</h2>
             <a href="{{ route('trainer.medical.index') }}" class="text-sm" style="color:#1a9e5c">Shiko →</a>
@@ -197,7 +197,7 @@
         @endforelse
     </div>
 
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <h2 class="font-semibold mb-4" style="color:#1a1a1a">Lojtarët Pezulluar</h2>
         @forelse($suspendedPlayers as $sp)
         <div class="flex items-center justify-between py-2 border-b last:border-0" style="border-color:#f0f0f0">
@@ -222,7 +222,7 @@
 
 {{-- ===== 1.4 KËRKESAT PËR KONFIRMIM ===== --}}
 @if($unconfirmedCount > 0 || $pendingMatchReports->isNotEmpty())
-<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border-left:4px solid #f5a623">
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c">
     <h2 class="font-semibold mb-4" style="color:#1a1a1a">Kërkesat për Konfirmim</h2>
     <div class="flex flex-col gap-3">
         @if($unconfirmedCount > 0)
@@ -256,7 +256,7 @@
 
 {{-- ===== 1.6 PAGESAT E SKADUARA ===== --}}
 @if($overdueFeePlayers->isNotEmpty())
-<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border-left:4px solid #e24b4a;">
+<div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c;">
     <div class="flex items-center justify-between mb-4">
         <h2 class="font-semibold" style="color:#1a1a1a;">Pagesat e skaduara</h2>
         <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#fff0f0;color:#e24b4a;">
@@ -284,7 +284,7 @@
 @endif
 
 {{-- ===== 1.5 NJOFTIME TË FUNDIT ===== --}}
-<div class="bg-white rounded-xl p-6 shadow-sm">
+<div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
     <div class="flex justify-between items-center mb-4">
         <h2 class="font-semibold" style="color:#1a1a1a">Njoftime të Fundit</h2>
         <a href="{{ route('trainer.communication.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>

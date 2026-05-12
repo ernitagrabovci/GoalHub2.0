@@ -58,7 +58,7 @@
         .topnav {
             background: #055E68;
             border-bottom: 1px solid rgba(255,255,255,.1);
-            border-radius: 0 0 12px 12px;
+
             padding: 0 20px;
             display: flex;
             align-items: center;
@@ -177,7 +177,7 @@
         /* ── Layout ───────────────────────────────────── */
         .layout {
             display: grid;
-            grid-template-columns: 200px 1fr;
+            grid-template-columns: 215px 1fr;
             min-height: calc(100vh - 52px);
         }
 
@@ -293,6 +293,7 @@
             border-top: 1px solid rgba(26,158,92,.12);
             padding-top: 10px;
             margin-top: 8px;
+            margin-bottom: 10px;
         }
         .user-row {
             display: flex;
@@ -765,42 +766,29 @@
         .danger-zone .card-head { background: #fff5f5; border-color: #fecaca; }
         .danger-zone .card-title { color: #b91c1c; }
 
-        /* ── Accordion Sidebar ────────────────────────── */
-        .acc-head {
-            display: flex; align-items: center; gap: 8px;
-            padding: 7px 10px; border-radius: var(--radius-sm);
-            font-size: 12.5px; font-weight: 500; color: #4b5563;
-            cursor: pointer; border: none; background: none;
-            width: 100%; text-align: left; transition: all .14s ease;
-        }
-        .acc-head:hover { background: rgba(26,158,92,.08); color: #111827; }
-        .acc-head.open  { color: #111827; }
-        .acc-head.active { background: rgba(26,158,92,.08); color: #111827; font-weight: 600; border-left: 3px solid #1a9e5c; }
-        .acc-head.active:hover { background: rgba(26,158,92,.08); }
-        .acc-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: .85; transition: opacity .14s; }
-        .acc-head:hover .acc-icon, .acc-head.open .acc-icon, .acc-head.active .acc-icon { opacity: 1; }
-        .acc-arrow {
-            margin-left: auto; width: 10px; height: 10px; flex-shrink: 0;
-            opacity: .35; transition: transform .18s ease, opacity .14s;
-        }
-        .acc-head.open .acc-arrow, .acc-head.active .acc-arrow { transform: rotate(180deg); opacity: .6; }
-        .acc-body { display: none; padding: 2px 0 4px 22px; }
-        .acc-body.open { display: block; }
-        .acc-sub {
-            display: flex; align-items: center; gap: 6px;
-            padding: 4px 8px; border-radius: var(--radius-sm);
-            font-size: 11px; color: #4b5563;
-            text-decoration: none; transition: all .12s; white-space: nowrap;
-        }
-        .acc-sub:hover { background: rgba(26,158,92,.1); color: #0d5c36; }
-        .acc-sub.act { background: rgba(26,158,92,.1); color: #0d5c36; font-weight: 600; }
-        .acc-sub .sbadge, .acc-sub .sbadge-y { margin-left: auto; }
-        .acc-divider { height: 1px; background: rgba(26,158,92,.1); margin: 4px 0; }
-        .nav-group { border: 1px solid rgba(26,158,92,.15); border-radius: 8px; overflow: visible; margin-bottom: 5px; background: #ffffff; position: relative; }
-        .nav-group:has(.acc-head.active) { border-color: rgba(26,158,92,.35); }
-        .nav-group .acc-head { border-radius: 8px; }
-        .nav-group .acc-head.active { border-radius: 8px 8px 0 0; }
-        .nav-group .acc-body { position: absolute; top: 100%; left: 0; right: 0; z-index: 50; background: #EEEEEE; border-radius: 0 0 8px 8px; border: 1px solid rgba(26,158,92,.35); border-top: none; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+        /* ── Modules Container ────────────────────────── */
+        .modules-wrap { background: rgba(255,255,255,.20); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.28); border-radius: 12px; margin-bottom: 8px; margin-top: 30px; }
+        .module { overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .module:last-child { border-bottom: none; border-radius: 0 0 12px 12px; }
+        .module:first-child { border-radius: 12px 12px 0 0; }
+        .mod-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; width: 100%; border: none; background: none; cursor: pointer; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.85); text-align: left; text-decoration: none; transition: background .14s, color .14s; }
+        .mod-head:hover { background: rgba(255,255,255,.1); color: #fff; }
+        .module.active > .mod-head { background: rgba(255,255,255,.15); color: #fff; font-weight: 600; border-left: 3px solid #1a9e5c; }
+        .mod-icon-wrap { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .mod-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: .9; transition: opacity .14s; color: #fff; }
+        .mod-head:hover .mod-icon, .module.active .mod-icon { opacity: 1; }
+        .mod-arrow { margin-left: auto; width: 10px; height: 10px; flex-shrink: 0; opacity: .4; transition: transform .3s ease, opacity .14s; }
+        .mod-head:hover .mod-arrow { opacity: .7; }
+        .module.active > .mod-head .mod-arrow { transform: rotate(180deg); opacity: .7; }
+        .mod-body { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s cubic-bezier(.4,0,.2,1), opacity .3s; background: rgba(0,0,0,.08); }
+        .module.active > .mod-body { max-height: 400px; opacity: 1; padding: 4px 0; }
+        .mod-sub { display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 26px; font-size: 11.5px; color: rgba(255,255,255,.65); text-decoration: none; transition: background .12s, color .12s; white-space: nowrap; position: relative; }
+        .mod-sub::before { content: ''; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .12s; }
+        .mod-sub:hover { background: rgba(255,255,255,.08); color: #fff; }
+        .mod-sub:hover::before { background: #1a9e5c; }
+        .mod-sub.act { background: rgba(26,158,92,.25); color: #fff; font-weight: 600; }
+        .mod-sub.act::before { background: #1a9e5c; }
+        .mod-sub .sbadge, .mod-sub .sbadge-y { margin-left: auto; }
 
         /* ── Back Button ──────────────────────────────── */
         .btn-back {
@@ -900,12 +888,8 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
 {{-- TOP NAV --}}
 <nav class="topnav">
     <a href="{{ route('admin.dashboard') }}" class="logo">
-        <div class="logo-box">
-            <svg viewBox="0 0 13 13" fill="none">
-                <circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".25"/>
-                <circle cx="6.5" cy="6.5" r="2.8" fill="white"/>
-                <path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
+        <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px rgba(26,158,92,.5),0 2px 8px rgba(0,0,0,.25);flex-shrink:0;">
+            <img src="/images/foto9.png" alt="GoalHub" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         GoalHub
     </a>
@@ -960,10 +944,6 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
         </div>
     </div>
 
-    <div style="padding:0 0 8px;flex-shrink:0;margin-top:-12px;">
-        <img src="/images/foto9.png" alt="" aria-hidden="true"
-             style="width:100%;height:115px;object-fit:contain;object-position:center top;border-radius:8px;display:block;pointer-events:none;">
-    </div>
 
     @php
         $delayed       = \App\Models\MembershipFee::whereIn('status',['delayed','critical'])->count();
@@ -973,186 +953,205 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
         $injuryNotifs  = \App\Models\Notification::where('user_id', auth()->id())->where('type','injury_registered')->where('is_read', false)->count();
     @endphp
 
-    {{-- Accordion modules --}}
+    {{-- Modules --}}
+    <div class="modules-wrap">
 
     {{-- Klubi --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='klubi' ? 'active open' : '' }}" id="head-klubi" data-key="klubi">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <path d="M2 11V5.5L6.5 2l4.5 3.5V11" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <rect x="4.5" y="7.5" width="4" height="3.5" rx=".8" stroke="currentColor" stroke-width="1.1"/>
-        </svg>
+    <div class="module {{ $mod==='klubi' ? 'active' : '' }}">
+    <button class="mod-head" data-key="klubi">
+        <div class="mod-icon-wrap" style="background:#1a9e5c;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 11V5.5L6.5 2l4.5 3.5V11" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <rect x="4.5" y="7.5" width="4" height="3.5" rx=".8" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+        </div>
         Klubi
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='klubi' ? 'open' : '' }}" id="acc-klubi">
-        <a href="{{ route('admin.club.profili') }}"        class="acc-sub {{ request()->routeIs('admin.club.profili') ? 'act':'' }}">Profili i klubit</a>
-        <a href="{{ route('admin.club.sezoni') }}"         class="acc-sub {{ request()->routeIs('admin.club.sezoni') ? 'act':'' }}">Sezoni</a>
-        <a href="{{ route('admin.club.fushat') }}"         class="acc-sub {{ request()->routeIs('admin.club.fushat') ? 'act':'' }}">Fushat e stërvitjes</a>
-        <a href="{{ route('admin.competitions.index') }}"  class="acc-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.club.profili') }}"        class="mod-sub {{ request()->routeIs('admin.club.profili') ? 'act':'' }}">Profili i klubit</a>
+        <a href="{{ route('admin.club.sezoni') }}"         class="mod-sub {{ request()->routeIs('admin.club.sezoni') ? 'act':'' }}">Sezoni</a>
+        <a href="{{ route('admin.club.fushat') }}"         class="mod-sub {{ request()->routeIs('admin.club.fushat') ? 'act':'' }}">Fushat e stërvitjes</a>
+        <a href="{{ route('admin.competitions.index') }}"  class="mod-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
     </div>
     </div>
 
     {{-- Ekipet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='ekipet' ? 'active open' : '' }}" id="head-ekipet" data-key="ekipet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="3.5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.2"/>
-            <circle cx="9.5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1 11c0-1.8 1.1-2.8 2.5-2.8s2.5 1 2.5 2.8M7 11c0-1.8 1.1-2.8 2.5-2.8S12 9.2 12 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='ekipet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="ekipet">
+        <div class="mod-icon-wrap" style="background:#185fa5;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="3.5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="9.5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 11c0-1.8 1.1-2.8 2.5-2.8s2.5 1 2.5 2.8M7 11c0-1.8 1.1-2.8 2.5-2.8S12 9.2 12 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Ekipet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='ekipet' ? 'open' : '' }}" id="acc-ekipet">
-        <a href="{{ route('admin.teams.index') }}"      class="acc-sub {{ request()->routeIs('admin.teams.index','admin.teams.show','admin.teams.edit','admin.teams.create') ? 'act':'' }}">Lista e ekipeve</a>
-        <a href="{{ route('admin.teams.statistics') }}" class="acc-sub {{ request()->routeIs('admin.teams.statistics') ? 'act':'' }}">Statistikat</a>
-        <a href="{{ route('admin.teams.transfers') }}"  class="acc-sub {{ request()->routeIs('admin.teams.transfers') ? 'act':'' }}">Transferimet</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.teams.index') }}"      class="mod-sub {{ request()->routeIs('admin.teams.index','admin.teams.show','admin.teams.edit','admin.teams.create') ? 'act':'' }}">Lista e ekipeve</a>
+        <a href="{{ route('admin.teams.statistics') }}" class="mod-sub {{ request()->routeIs('admin.teams.statistics') ? 'act':'' }}">Statistikat</a>
+        <a href="{{ route('admin.teams.transfers') }}"  class="mod-sub {{ request()->routeIs('admin.teams.transfers') ? 'act':'' }}">Transferimet</a>
     </div>
     </div>
 
     {{-- Lojtarët --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='lojtaret' ? 'active open' : '' }}" id="head-lojtaret" data-key="lojtaret">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="6.5" cy="4" r="2.3" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1.5 11.5c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='lojtaret' ? 'active' : '' }}">
+    <button class="mod-head" data-key="lojtaret">
+        <div class="mod-icon-wrap" style="background:#f5a623;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="4" r="2.3" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1.5 11.5c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Lojtarët
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='lojtaret' ? 'open' : '' }}" id="acc-lojtaret">
-        <a href="{{ route('admin.players.create') }}"     class="acc-sub {{ request()->routeIs('admin.players.create') ? 'act':'' }}">Regjistro lojtar</a>
-        <a href="{{ route('admin.players.index') }}"      class="acc-sub {{ request()->routeIs('admin.players.index','admin.players.show','admin.players.edit') ? 'act':'' }}">Lista e lojtarëve</a>
-        <a href="{{ route('admin.players.statistics') }}" class="acc-sub {{ request()->routeIs('admin.players.statistics') ? 'act':'' }}">Statistikat</a>
-        <a href="{{ route('admin.players.ratings') }}"    class="acc-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.players.create') }}"     class="mod-sub {{ request()->routeIs('admin.players.create') ? 'act':'' }}">Regjistro lojtar</a>
+        <a href="{{ route('admin.players.index') }}"      class="mod-sub {{ request()->routeIs('admin.players.index','admin.players.show','admin.players.edit') ? 'act':'' }}">Lista e lojtarëve</a>
+        <a href="{{ route('admin.players.statistics') }}" class="mod-sub {{ request()->routeIs('admin.players.statistics') ? 'act':'' }}">Statistikat</a>
+        <a href="{{ route('admin.players.ratings') }}"    class="mod-sub {{ request()->routeIs('admin.players.ratings') ? 'act':'' }}">Vlerësimet</a>
     </div>
     </div>
 
     {{-- Ndeshjet --}}
-    <div class="nav-group">
-    <a href="{{ route('admin.matches.index') }}"
-       class="acc-head {{ $mod==='ndeshjet' ? 'active' : '' }}"
-       style="text-decoration:none;display:flex;align-items:center;gap:8px;">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='ndeshjet' ? 'active' : '' }}">
+    <a href="{{ route('admin.matches.index') }}" class="mod-head">
+        <div class="mod-icon-wrap" style="background:#e24b4a;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Ndeshjet
     </a>
     </div>
 
     {{-- Kartela mjekësore --}}
-    <div class="nav-group">
-    <a href="{{ route('admin.players.medical') }}"
-       class="acc-head {{ $mod==='mjeku' ? 'active' : '' }}"
-       style="text-decoration:none;display:flex;align-items:center;gap:8px;">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <rect x="5.5" y="1" width="2" height="11" rx="1" fill="currentColor"/>
-            <rect x="1" y="5.5" width="11" height="2" rx="1" fill="currentColor"/>
-        </svg>
+    <div class="module {{ $mod==='mjeku' ? 'active' : '' }}">
+    <a href="{{ route('admin.players.medical') }}" class="mod-head">
+        <div class="mod-icon-wrap" style="background:#e879a0;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <rect x="5.5" y="1" width="2" height="11" rx="1" fill="currentColor"/>
+                <rect x="1" y="5.5" width="11" height="2" rx="1" fill="currentColor"/>
+            </svg>
+        </div>
         Kartela mjekësore
-        @if($injuryNotifs > 0)<span class="sbadge" style="background:#e24b4a;">{{ $injuryNotifs }}</span>@endif
+        @if($injuryNotifs > 0)<span class="sbadge" style="background:#e24b4a;margin-left:auto;">{{ $injuryNotifs }}</span>@endif
     </a>
     </div>
 
     {{-- Pagesat --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='financat' ? 'active open' : '' }}" id="head-financat" data-key="financat">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1 5.5h11" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M4 8.5h2M8.5 8.5h.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='financat' ? 'active' : '' }}">
+    <button class="mod-head" data-key="financat">
+        <div class="mod-icon-wrap" style="background:#534ab7;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 5.5h11" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4 8.5h2M8.5 8.5h.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Pagesat
         @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='financat' ? 'open' : '' }}" id="acc-financat">
-        <a href="{{ route('admin.finance.fees') }}" class="acc-sub {{ request()->routeIs('admin.finance.fees','admin.finance.show','admin.finance.index') ? 'act':'' }}">
+    <div class="mod-body">
+        <a href="{{ route('admin.finance.fees') }}" class="mod-sub {{ request()->routeIs('admin.finance.fees','admin.finance.show','admin.finance.index') ? 'act':'' }}">
             Lista e pagesave
             @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
         </a>
-        <a href="{{ route('admin.finance.reports') }}" class="acc-sub {{ request()->routeIs('admin.finance.reports') ? 'act':'' }}">Raporti</a>
+        <a href="{{ route('admin.finance.reports') }}" class="mod-sub {{ request()->routeIs('admin.finance.reports') ? 'act':'' }}">Raporti</a>
     </div>
     </div>
 
     {{-- Komunikimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-        </svg>
+    <div class="module {{ $mod==='komunikimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="komunikimet">
+        <div class="mod-icon-wrap" style="background:#0ea5e9;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+        </div>
         Komunikimet
         @if($unreadN + $unreadM > 0)<span class="sbadge">{{ $unreadN + $unreadM }}</span>@endif
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
-        <a href="{{ route('admin.communication.index') }}"    class="acc-sub {{ request()->routeIs('admin.communication.index') ? 'act':'' }}">
+    <div class="mod-body">
+        <a href="{{ route('admin.communication.index') }}"    class="mod-sub {{ request()->routeIs('admin.communication.index') ? 'act':'' }}">
             Njoftimet
             @if($unreadN > 0)<span class="sbadge">{{ $unreadN }}</span>@endif
         </a>
-        <a href="{{ route('admin.communication.messages') }}" class="acc-sub {{ request()->routeIs('admin.communication.messages') ? 'act':'' }}">
+        <a href="{{ route('admin.communication.messages') }}" class="mod-sub {{ request()->routeIs('admin.communication.messages') ? 'act':'' }}">
             Mesazhet direkte
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
         </a>
-        <a href="{{ route('admin.communication.emails') }}"   class="acc-sub {{ request()->routeIs('admin.communication.emails') ? 'act':'' }}">Emailet automatike</a>
+        <a href="{{ route('admin.communication.emails') }}"   class="mod-sub {{ request()->routeIs('admin.communication.emails') ? 'act':'' }}">Emailet automatike</a>
     </div>
     </div>
 
     {{-- Raportet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='raportet' ? 'active open' : '' }}" id="head-raportet" data-key="raportet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <path d="M2 11V7M4.5 11V4M7 11V6M9.5 11V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='raportet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="raportet">
+        <div class="mod-icon-wrap" style="background:#b45309;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 11V7M4.5 11V4M7 11V6M9.5 11V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
         Raportet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='raportet' ? 'open' : '' }}" id="acc-raportet">
-        <a href="{{ route('admin.reports.index') }}"    class="acc-sub {{ request()->routeIs('admin.reports.index') ? 'act':'' }}">Raportet e lojtarëve</a>
-        <a href="{{ route('admin.reports.matches') }}"  class="acc-sub {{ request()->routeIs('admin.reports.matches') ? 'act':'' }}">Raportet e ndeshjeve</a>
-        <a href="{{ route('admin.reports.finance') }}"  class="acc-sub {{ request()->routeIs('admin.reports.finance') ? 'act':'' }}">Raporti i pagesave</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.reports.index') }}"    class="mod-sub {{ request()->routeIs('admin.reports.index') ? 'act':'' }}">Raportet e lojtarëve</a>
+        <a href="{{ route('admin.reports.matches') }}"  class="mod-sub {{ request()->routeIs('admin.reports.matches') ? 'act':'' }}">Raportet e ndeshjeve</a>
+        <a href="{{ route('admin.reports.finance') }}"  class="mod-sub {{ request()->routeIs('admin.reports.finance') ? 'act':'' }}">Raporti i pagesave</a>
     </div>
     </div>
 
     {{-- Përdoruesit --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='perdoruesit' ? 'active open' : '' }}" id="head-perdoruesit" data-key="perdoruesit">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1 11c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M10 4v4M12 6h-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='perdoruesit' ? 'active' : '' }}">
+    <button class="mod-head" data-key="perdoruesit">
+        <div class="mod-icon-wrap" style="background:#0d6b3e;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 11c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M10 4v4M12 6h-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Përdoruesit
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='perdoruesit' ? 'open' : '' }}" id="acc-perdoruesit">
-        <a href="{{ route('admin.users.create') }}"   class="acc-sub {{ request()->routeIs('admin.users.create') ? 'act':'' }}">Krijo llogari</a>
-        <a href="{{ route('admin.users.roles') }}"    class="acc-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
-        <a href="{{ route('admin.users.index') }}"    class="acc-sub {{ request()->routeIs('admin.users.index','admin.users.edit') ? 'act':'' }}">Lista e përdoruesve</a>
-        <a href="{{ route('admin.users.activity') }}" class="acc-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.users.create') }}"   class="mod-sub {{ request()->routeIs('admin.users.create') ? 'act':'' }}">Krijo llogari</a>
+        <a href="{{ route('admin.users.roles') }}"    class="mod-sub {{ request()->routeIs('admin.users.roles') ? 'act':'' }}">Rolet</a>
+        <a href="{{ route('admin.users.index') }}"    class="mod-sub {{ request()->routeIs('admin.users.index','admin.users.edit') ? 'act':'' }}">Lista e përdoruesve</a>
+        <a href="{{ route('admin.users.activity') }}" class="mod-sub {{ request()->routeIs('admin.users.activity') ? 'act':'' }}">Aktiviteti</a>
     </div>
     </div>
 
     {{-- Cilësimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='cilesimet' ? 'active open' : '' }}" id="head-cilesimet" data-key="cilesimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none">
-            <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+    <div class="module {{ $mod==='cilesimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="cilesimet">
+        <div class="mod-icon-wrap" style="background:#6b7280;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Cilësimet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='cilesimet' ? 'open' : '' }}" id="acc-cilesimet">
-        <a href="{{ route('admin.settings.llogaria') }}"  class="acc-sub {{ request()->routeIs('admin.settings.llogaria') ? 'act':'' }}">Cilësimet e llogarisë</a>
-        <a href="{{ route('admin.settings.klubi') }}"     class="acc-sub {{ request()->routeIs('admin.settings.klubi') ? 'act':'' }}">Cilësimet e klubit</a>
-        <a href="{{ route('admin.settings.sezoni') }}"    class="acc-sub {{ request()->routeIs('admin.settings.sezoni') ? 'act':'' }}">Cilësimet e sezonit</a>
-        <a href="{{ route('admin.settings.njoftimet') }}" class="acc-sub {{ request()->routeIs('admin.settings.njoftimet') ? 'act':'' }}">Njoftimet</a>
-        <a href="{{ route('admin.settings.siguria') }}"   class="acc-sub {{ request()->routeIs('admin.settings.siguria') ? 'act':'' }}">Siguria</a>
+    <div class="mod-body">
+        <a href="{{ route('admin.settings.llogaria') }}"  class="mod-sub {{ request()->routeIs('admin.settings.llogaria') ? 'act':'' }}">Cilësimet e llogarisë</a>
+        <a href="{{ route('admin.settings.klubi') }}"     class="mod-sub {{ request()->routeIs('admin.settings.klubi') ? 'act':'' }}">Cilësimet e klubit</a>
+        <a href="{{ route('admin.settings.sezoni') }}"    class="mod-sub {{ request()->routeIs('admin.settings.sezoni') ? 'act':'' }}">Cilësimet e sezonit</a>
+        <a href="{{ route('admin.settings.njoftimet') }}" class="mod-sub {{ request()->routeIs('admin.settings.njoftimet') ? 'act':'' }}">Njoftimet</a>
+        <a href="{{ route('admin.settings.siguria') }}"   class="mod-sub {{ request()->routeIs('admin.settings.siguria') ? 'act':'' }}">Siguria</a>
     </div>
     </div>
+
+    </div>{{-- /modules-wrap --}}
 
     <div class="sidebar-spacer"></div>
 
@@ -1203,22 +1202,15 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
 
 <script>
 (function () {
-    document.querySelectorAll('.acc-head[data-key]').forEach(function (head) {
-        head.addEventListener('click', function () {
-            var key = this.dataset.key;
-            var body = document.getElementById('acc-' + key);
-            var isOpen = this.classList.contains('open');
-            // Close all
-            document.querySelectorAll('.acc-head[data-key]').forEach(function (h) {
-                h.classList.remove('open');
+    document.querySelectorAll('.mod-head[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var module = this.closest('.module');
+            var isActive = module.classList.contains('active');
+            document.querySelectorAll('.module').forEach(function (m) {
+                m.classList.remove('active');
             });
-            document.querySelectorAll('.acc-body').forEach(function (b) {
-                b.classList.remove('open');
-            });
-            // Open clicked (toggle)
-            if (!isOpen) {
-                this.classList.add('open');
-                if (body) body.classList.add('open');
+            if (!isActive) {
+                module.classList.add('active');
             }
         });
     });

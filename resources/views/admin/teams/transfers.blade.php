@@ -48,7 +48,7 @@
 @endif
 
 {{-- Transfer form --}}
-<div class="card" style="margin-bottom:12px;">
+<div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Transferim i shpejtë</span></div>
     <div style="padding:14px;">
         <form method="POST" action="{{ route('admin.teams.doTransfer') }}" id="transferForm">
@@ -98,7 +98,7 @@
 </div>
 
 {{-- Player list per team --}}
-<div class="card">
+<div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head"><span class="card-title">Lojtarët sipas ekipit</span></div>
     <div style="overflow-x:auto;">
         <table class="tbl">

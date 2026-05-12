@@ -13,7 +13,7 @@
 
     {{-- Match details --}}
     <div class="lg:col-span-2 space-y-6">
-        <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
             <h2 class="font-semibold text-gray-700 mb-4">Rezultati</h2>
             <div class="flex items-center justify-center gap-8 py-6">
                 <div class="text-center">
@@ -43,7 +43,7 @@
 
         {{-- Team stats --}}
         @if($match->playerStats->count())
-        <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
             <h2 class="font-semibold text-gray-700 mb-4">Statistikat e lojtarëve</h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
@@ -77,7 +77,7 @@
     </div>
 
     {{-- My stats --}}
-    <div class="bg-white rounded-xl shadow-sm p-6 h-fit">
+    <div class="bg-white rounded-xl shadow-sm p-6 h-fit" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">Statistikat e mia</h2>
         @if($stat)
             <div class="space-y-3">

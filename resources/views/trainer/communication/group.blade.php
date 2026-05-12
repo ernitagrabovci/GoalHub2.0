@@ -5,7 +5,7 @@
 <div class="flex gap-5" style="height:calc(100vh - 120px)">
 
     {{-- Sidebar: lista e grupeve --}}
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col flex-shrink-0" style="width:240px">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col flex-shrink-0" style="width:240px;border:1.5px solid #1a9e5c">
         <div class="px-4 py-3 flex items-center justify-between" style="border-bottom:1px solid #f0f0f0">
             <span class="text-sm font-semibold" style="color:#1a1a1a">Grupet</span>
             <a href="{{ route('trainer.groups.index') }}"
@@ -30,7 +30,7 @@
     </div>
 
     {{-- Chat --}}
-    <div class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
+    <div class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="border:1.5px solid #1a9e5c">
 
         {{-- Header --}}
         <div class="px-5 py-3 flex items-center justify-between" style="border-bottom:1px solid #f0f0f0">

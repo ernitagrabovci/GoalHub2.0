@@ -17,7 +17,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
     {{-- Forma e shtimit --}}
-    <div class="bg-white rounded-xl p-5 shadow-sm">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border:1.5px solid #1a9e5c;">
         <h2 class="text-sm font-semibold mb-4" style="color:#1a1a1a">Shto Kompeticion të Ri</h2>
         <form method="POST" action="{{ route('admin.competitions.store') }}" class="space-y-3">
             @csrf
@@ -46,7 +46,7 @@
     </div>
 
     {{-- Lista --}}
-    <div class="md:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="md:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
         <div class="px-5 py-3 border-b" style="border-color:#f0f0f0">
             <span class="text-sm font-medium" style="color:#1a1a1a">{{ $competitions->count() }} kompeticioneve</span>
         </div>

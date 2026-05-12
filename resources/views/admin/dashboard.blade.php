@@ -52,22 +52,22 @@
 
 {{-- 4 Karta statistikash --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <a href="{{ route('admin.players.index') }}" style="background:#f5f5f4;border-radius:8px;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;transition:opacity .15s;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+    <a href="{{ route('admin.players.index') }}" style="background:#f5f5f4;border-radius:8px;border-left:2px solid #1a9e5c;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;transition:opacity .15s;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
         <div style="font-size:10px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Lojtarët aktivë</div>
         <div style="font-size:26px;font-weight:600;color:#1a1a1a;line-height:1;">{{ $stats['players'] }}</div>
         <div style="font-size:10px;margin-top:3px;color:#1a9e5c;">{{ $stats['injured'] > 0 ? $stats['injured'].' të lënduar' : 'Të gjithë aktivë' }}</div>
     </a>
-    <a href="{{ route('admin.teams.index') }}" style="background:#f5f5f4;border-radius:8px;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+    <a href="{{ route('admin.teams.index') }}" style="background:#f5f5f4;border-radius:8px;border-left:2px solid #185fa5;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
         <div style="font-size:10px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Ekipet</div>
         <div style="font-size:26px;font-weight:600;color:#1a1a1a;line-height:1;">{{ $stats['teams'] }}</div>
         <div style="font-size:10px;margin-top:3px;color:#9a9a9a;">Sezoni 2024/25</div>
     </a>
-    <a href="{{ route('admin.finance.index') }}" style="background:#f5f5f4;border-radius:8px;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+    <a href="{{ route('admin.finance.index') }}" style="background:#f5f5f4;border-radius:8px;border-left:2px solid #1a9e5c;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
         <div style="font-size:10px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Të ardhura ({{ now()->translatedFormat('F') ?? now()->format('M') }})</div>
         <div style="font-size:26px;font-weight:600;color:#1a1a1a;line-height:1;">€{{ number_format($stats['monthly_income'], 0) }}</div>
         <div style="font-size:10px;margin-top:3px;color:{{ $stats['delayed_fees'] > 0 ? '#e24b4a' : '#1a9e5c' }};">{{ $stats['delayed_fees'] > 0 ? $stats['delayed_fees'].' pagesa të vonuara' : 'Të gjitha të rregullta' }}</div>
     </a>
-    <a href="{{ route('admin.users.index') }}" style="background:#f5f5f4;border-radius:8px;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+    <a href="{{ route('admin.users.index') }}" style="background:#f5f5f4;border-radius:8px;border-left:2px solid #534ab7;padding:13px 14px;cursor:pointer;text-decoration:none;display:block;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
         <div style="font-size:10px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Përdoruesit total</div>
         <div style="font-size:26px;font-weight:600;color:#1a1a1a;line-height:1;">{{ $stats['users'] }}</div>
         <div style="font-size:10px;margin-top:3px;color:{{ $stats['pending_users'] > 0 ? '#f5a623' : '#9a9a9a' }};">{{ $stats['pending_users'] > 0 ? $stats['pending_users'].' presin aprovim' : 'Të gjithë aktivë' }}</div>
@@ -78,7 +78,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
 
     {{-- Aktiviteti i fundit --}}
-    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+    <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
         <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Aktiviteti i fundit</span>
             <a href="{{ route('admin.reports.index') }}" style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #e5e5e5;color:#6b6b6b;text-decoration:none;">Shiko logjet</a>
@@ -100,7 +100,7 @@
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         {{-- Kërkesat që presin --}}
-        <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+        <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
             <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;">
                 <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Kërkesa që presin</span>
                 @if($stats['pending_users'] > 0)
@@ -129,7 +129,7 @@
         </div>
 
         {{-- Statusi i ekipeve --}}
-        <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+        <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
             <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;">
                 <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Statusi i ekipeve</span>
                 <a href="{{ route('admin.teams.index') }}" style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #e5e5e5;color:#6b6b6b;text-decoration:none;">Menaxho</a>
@@ -157,7 +157,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
 
     {{-- Financat --}}
-    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+    <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
         <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Financat — {{ now()->format('M Y') }}</span>
             <a href="{{ route('admin.finance.index') }}" style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid #e5e5e5;color:#6b6b6b;text-decoration:none;">Detajet</a>
@@ -183,7 +183,7 @@
     </div>
 
     {{-- Ndeshjet e ardhshme --}}
-    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+    <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
         <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;">
             <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Ndeshjet e ardhshme</span>
         </div>
@@ -203,7 +203,7 @@
     </div>
 
     {{-- Veprime të shpejta --}}
-    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
+    <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:12px;overflow:hidden;">
         <div style="padding:10px 14px;border-bottom:1px solid #e5e5e5;">
             <span style="font-size:12px;font-weight:600;color:#1a1a1a;">Veprime të shpejta</span>
         </div>

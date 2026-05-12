@@ -25,17 +25,17 @@
 
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #e24b4a;">
         <div class="stat-label">Të palexuara</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['unread'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">nga sistemi</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #1a9e5c;">
         <div class="stat-label">Dërguar sot</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['sent_today'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">njoftime</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" style="border-left:2px solid #185fa5;">
         <div class="stat-label">Këtë muaj</div>
         <div class="stat-val">{{ $stats['sent_month'] }}</div>
         <div class="stat-sub" style="color:#9a9a9a;">dërgime</div>
@@ -45,7 +45,7 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
     {{-- Njoftime nga sistemi --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Njoftime nga sistemi</span>
             @if($stats['unread'] > 0)
@@ -76,7 +76,7 @@
     </div>
 
     {{-- Log i dërgimeve --}}
-    <div class="card">
+    <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
             <span class="card-title">Log i dërgimeve</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $sent->count() }} rekorde</span>

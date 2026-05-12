@@ -9,28 +9,28 @@
 </div>
 
 @if(!$player)
-<div class="bg-white rounded-xl p-8 shadow-sm text-center text-gray-500">
+<div class="bg-white rounded-xl p-8 shadow-sm text-center text-gray-500" style="border:1.5px solid #1a9e5c;">
     Profili i lojtarit nuk u gjet. Kontaktoni administratorin.
 </div>
 @else
 
 {{-- Stats cards --}}
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#f5a623;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #f5a623;">
         <div class="text-2xl font-bold" style="color:#f5a623;">Nr. {{ $player->jersey_number }}</div>
         <div class="text-gray-500 text-xs mt-1">Numri i fanellës</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#1a9e5c;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #1a9e5c;">
         <div class="text-2xl font-bold" style="color:#1a9e5c;">{{ $stats['attendanceRate'] }}%</div>
         <div class="text-gray-500 text-xs mt-1">Prezenca</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#185fa5;">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #185fa5;">
         <div class="text-2xl font-bold" style="color:#185fa5;">
             {{ $stats['latestRating'] ? number_format($stats['latestRating']->average, 1) : '—' }}
         </div>
         <div class="text-gray-500 text-xs mt-1">Vlerësimi i fundit</div>
     </div>
-    <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
+    <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid {{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
         <div class="text-2xl font-bold capitalize"
              style="color:{{ $stats['activeInjuries'] > 0 ? '#e24b4a' : '#1a9e5c' }};">
             {{ $stats['activeInjuries'] > 0 ? 'I lënduar' : 'Aktiv' }}
@@ -41,7 +41,7 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     {{-- Upcoming training --}}
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold text-gray-700 mb-4">🏃 Stërvitja e ardhshme</h2>
         @if($stats['upcomingTraining'])
             <div class="p-4 rounded-lg" style="background:#fff8f0;">
@@ -59,7 +59,7 @@
     </div>
 
     {{-- Fee alert --}}
-    <div class="bg-white rounded-xl p-6 shadow-sm">
+    <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
         <h2 class="font-semibold mb-4" style="color:#1a1a1a;">Kuota anëtarësie</h2>
         @if($stats['overdueFees'] > 0)
             <div class="flex items-center gap-3 p-4 rounded-lg mb-2" style="background:#fff0f0;border:1px solid #f5c0c0;">

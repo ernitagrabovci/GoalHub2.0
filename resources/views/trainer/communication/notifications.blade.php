@@ -9,7 +9,7 @@
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     @if($notifications->isEmpty())
     <div class="p-10 text-center">
         <div style="font-size:32px;margin-bottom:10px;">🔔</div>
