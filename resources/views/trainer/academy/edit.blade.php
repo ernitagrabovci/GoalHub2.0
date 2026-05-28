@@ -8,17 +8,12 @@
 
 @section('content')
 
-@php
-$categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','Kokëgoditjet','Truket','Ndërhyrjet','Salloni'];
-@endphp
 
 {{-- Header --}}
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-    <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Edito Materialin</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $academy->title }}</div>
-    </div>
-    <a href="{{ route('trainer.academy.show', $academy) }}" class="btn-o">← Kthehu</a>
+<a href="{{ route('trainer.academy.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
+<div style="margin-bottom:16px;">
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Edito Materialin</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $academy->title }}</div>
 </div>
 
 @if($errors->any())
@@ -52,12 +47,26 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
                         </div>
                         <div>
                             <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Kategoria</label>
-                            <select name="category" class="select" style="width:100%;">
+                            @php
+                                $oldCat   = old('category', $academy->category);
+                                $isNewCat = $oldCat && !$categories->contains($oldCat);
+                            @endphp
+                            <select id="cat-select" class="select" style="width:100%;" onchange="onCatChange(this)">
                                 <option value="">— Zgjidh kategorinë —</option>
                                 @foreach($categories as $cat)
-                                <option value="{{ $cat }}" {{ old('category',$academy->category)===$cat?'selected':'' }}>{{ $cat }}</option>
+                                <option value="{{ $cat }}" {{ (!$isNewCat && $oldCat===$cat) ? 'selected' : '' }}>{{ $cat }}</option>
                                 @endforeach
+                                <option value="__new__" {{ $isNewCat ? 'selected' : '' }}>+ Kategori e re...</option>
                             </select>
+                            <input type="text" id="cat-new-input"
+                                   placeholder="Shkruaj kategorinë e re..."
+                                   class="input"
+                                   style="{{ $isNewCat ? '' : 'display:none;' }}width:100%;box-sizing:border-box;margin-top:6px;"
+                                   value="{{ $isNewCat ? $oldCat : '' }}"
+                                   oninput="document.getElementById('cat-hidden').value=this.value"
+                                   onkeydown="if(event.key==='Enter'){event.preventDefault();confirmNewCategory();}"
+                                   onblur="setTimeout(confirmNewCategory,120)">
+                            <input type="hidden" id="cat-hidden" name="category" value="{{ $oldCat ?? '' }}">
                         </div>
                     </div>
 
@@ -96,27 +105,76 @@ $categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','K
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
                 <div class="card-head"><span class="card-title">Publikimi</span></div>
-                <div style="padding:14px;">
-                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border:1px solid #e8e8e8;border-radius:8px;">
-                        <input type="checkbox" name="is_shared" value="1"
-                               {{ old('is_shared', $academy->is_shared) ? 'checked' : '' }}
-                               style="width:16px;height:16px;accent-color:#1a9e5c;">
-                        <div>
-                            <div style="font-size:12px;font-weight:500;color:#1a1a1a;">Shpërnda me të gjithë</div>
-                            <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">Trajnerët e tjerë e shohin</div>
+                <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+
+                    <div>
+                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">Shpërnda te ekipi</label>
+                        @if($teams->isEmpty())
+                        <div style="font-size:11px;color:#9a9a9a;padding:8px;background:#f8f8f8;border-radius:7px;">
+                            Nuk keni ekipe të menaxhuara.
                         </div>
-                    </label>
+                        @else
+                        <select name="shared_team_id" class="select" style="width:100%;">
+                            <option value="">— Mos shpërnda —</option>
+                            @foreach($teams as $team)
+                            <option value="{{ $team->id }}" {{ old('shared_team_id', $academy->shared_team_id) == $team->id ? 'selected' : '' }}>
+                                {{ $team->name }}
+                            </option>
+                            @endforeach
+                        </select>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">Lojtarët e ekipit zgjedhur marrin njoftim.</div>
+                        @endif
+                    </div>
+
+                    <div style="padding:10px;background:#f8f8f8;border-radius:8px;">
+                        <div style="font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Shtuar nga</div>
+                        <div style="font-size:12px;font-weight:500;color:#1a1a1a;">{{ $academy->trainer->name }}</div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:2px;">{{ $academy->created_at->format('d/m/Y') }}</div>
+                    </div>
+
                 </div>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:8px;">
                 <button type="submit" class="btn" style="width:100%;justify-content:center;">Ruaj ndryshimet</button>
-                <a href="{{ route('trainer.academy.show', $academy) }}" class="btn-o"
+                <a href="{{ route('trainer.academy.index') }}" class="btn-o"
                    style="width:100%;text-align:center;box-sizing:border-box;">Anulo</a>
             </div>
 
         </div>
     </div>
 </form>
+
+<script>
+function onCatChange(sel) {
+    var newInput = document.getElementById('cat-new-input');
+    var hidden   = document.getElementById('cat-hidden');
+    if (sel.value === '__new__') {
+        newInput.style.display = '';
+        newInput.focus();
+        hidden.value = '';
+    } else {
+        newInput.style.display = 'none';
+        hidden.value = sel.value;
+    }
+}
+function confirmNewCategory() {
+    var newInput = document.getElementById('cat-new-input');
+    var sel      = document.getElementById('cat-select');
+    var hidden   = document.getElementById('cat-hidden');
+    var val      = newInput.value.trim();
+    if (!val) return;
+    var existing = Array.from(sel.options).find(function(o){ return o.value === val; });
+    if (!existing) {
+        var opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        sel.insertBefore(opt, sel.querySelector('option[value="__new__"]'));
+    }
+    sel.value = val;
+    hidden.value = val;
+    newInput.style.display = 'none';
+}
+</script>
 
 @endsection

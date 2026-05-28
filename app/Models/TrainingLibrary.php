@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Team;
 
 class TrainingLibrary extends Model
 {
@@ -13,7 +14,7 @@ class TrainingLibrary extends Model
 
     protected $fillable = [
         'trainer_id', 'title', 'level', 'category',
-        'description', 'file_path', 'file_type', 'is_shared',
+        'description', 'file_path', 'file_type', 'is_shared', 'shared_team_id',
     ];
 
     protected function casts(): array
@@ -24,5 +25,10 @@ class TrainingLibrary extends Model
     public function trainer()
     {
         return $this->belongsTo(User::class, 'trainer_id');
+    }
+
+    public function sharedTeam()
+    {
+        return $this->belongsTo(Team::class, 'shared_team_id');
     }
 }

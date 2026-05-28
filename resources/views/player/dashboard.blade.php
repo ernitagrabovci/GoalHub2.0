@@ -45,12 +45,12 @@
         <h2 class="font-semibold text-gray-700 mb-4">🏃 Stërvitja e ardhshme</h2>
         @if($stats['upcomingTraining'])
             <div class="p-4 rounded-lg" style="background:#fff8f0;">
-                <div class="font-medium text-gray-800">{{ $stats['upcomingTraining']->title }}</div>
+                <div class="font-medium text-gray-800 capitalize">{{ $stats['upcomingTraining']->type }}</div>
                 <div class="text-sm text-gray-500 mt-1">
                     {{ $stats['upcomingTraining']->scheduled_at->format('d M Y, H:i') }}
                 </div>
-                @if($stats['upcomingTraining']->location)
-                    <div class="text-sm text-gray-500">📍 {{ $stats['upcomingTraining']->location }}</div>
+                @if($stats['upcomingTraining']->field)
+                    <div class="text-sm text-gray-500">📍 {{ $stats['upcomingTraining']->field }}</div>
                 @endif
             </div>
         @else

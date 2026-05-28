@@ -18,7 +18,9 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
 @endphp
 
 {{-- Header --}}
-<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+<a href="javascript:history.back()" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
+
+<div style="display:flex;align-items:flex-start;margin-bottom:16px;">
     <div style="display:flex;align-items:center;gap:12px;">
         <div style="width:44px;height:44px;border-radius:10px;background:{{ $lv['bg'] }};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">
             {{ $academy->file_type === 'mp4' ? '▶' : ($academy->file_type === 'pdf' ? '📄' : '📋') }}
@@ -32,12 +34,6 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
                 · {{ $academy->created_at->format('d/m/Y') }}
             </div>
         </div>
-    </div>
-    <div style="display:flex;gap:8px;">
-        @if($academy->trainer_id === auth()->id())
-        <a href="{{ route('trainer.academy.edit', $academy) }}" class="btn">Edito</a>
-        @endif
-        <a href="{{ route('trainer.academy.index') }}" class="btn-o">← Libraria</a>
     </div>
 </div>
 
@@ -54,10 +50,12 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
         <div class="card" style="overflow:hidden;padding:0;border:1.5px solid #1a9e5c;">
             @if($academy->file_type === 'mp4')
             <video src="{{ asset('storage/'.$academy->file_path) }}" controls
-                   style="width:100%;display:block;border-radius:10px;"></video>
+                   style="width:100%;max-height:420px;display:block;background:#000;border-radius:10px;"></video>
             @elseif($academy->file_type === 'gif')
-            <img src="{{ asset('storage/'.$academy->file_path) }}" alt="{{ $academy->title }}"
-                 style="width:100%;display:block;border-radius:10px;">
+            <div style="background:#f8f8f8;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:12px;">
+                <img src="{{ asset('storage/'.$academy->file_path) }}" alt="{{ $academy->title }}"
+                     style="max-width:100%;max-height:400px;object-fit:contain;display:block;border-radius:8px;">
+            </div>
             @elseif($academy->file_type === 'pdf')
             <div style="padding:32px 24px;text-align:center;background:#f8f8f8;">
                 <div style="font-size:40px;margin-bottom:12px;">📄</div>
@@ -76,21 +74,6 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
         </div>
         @endif
 
-        @if($academy->trainer_id === auth()->id())
-        <div class="card" style="border-color:#fde8e8;">
-            <div class="card-head" style="border-color:#fde8e8;"><span class="card-title" style="color:#a32d2d;">Veprime të rrezikshme</span></div>
-            <div style="padding:12px 14px;">
-                <form method="POST" action="{{ route('trainer.academy.destroy', $academy) }}"
-                      onsubmit="return confirm('Fshi materialin? Kjo nuk mund të kthehet.')">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn-o"
-                            style="font-size:11px;color:#a32d2d;border-color:#e24b4a44;">
-                        Fshi materialin
-                    </button>
-                </form>
-            </div>
-        </div>
-        @endif
 
     </div>
 

@@ -61,7 +61,7 @@ class MatchController extends Controller
 
     public function show(GameMatch $match)
     {
-        $match->load(['team', 'playerStats.player.user']);
+        $match->load(['team', 'playerStats.player.user', 'lineup.player.user']);
         $club = Club::first();
         return view('admin.matches.show', compact('match', 'club'));
     }

@@ -33,4 +33,9 @@ class GameMatch extends Model
     {
         return $this->hasMany(MatchPlayerStat::class, 'match_id');
     }
+
+    public function lineup()
+    {
+        return $this->hasMany(MatchLineup::class, 'match_id')->orderBy('type')->orderBy('order');
+    }
 }

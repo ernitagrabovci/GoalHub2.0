@@ -11,8 +11,9 @@ class StoreLibraryRequest extends FormRequest
             'level'       => ['required', 'in:beginner,intermediate,advanced'],
             'category'    => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:1000'],
-            'file'        => ['nullable', 'file', 'mimes:mp4,gif,pdf', 'max:51200'],
-            'is_shared'   => ['nullable', 'boolean'],
+            'file'           => ['nullable', 'file', 'mimes:mp4,gif,pdf', 'max:51200'],
+            'is_shared'      => ['nullable', 'boolean'],
+            'shared_team_id' => ['nullable', 'exists:teams,id'],
         ];
     }
 }

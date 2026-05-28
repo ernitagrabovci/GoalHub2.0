@@ -56,7 +56,7 @@
 
         /* ── Top Navigation ───────────────────────────── */
         .topnav {
-            background: #055E68;
+            background: linear-gradient(160deg, #023337, #023C40, #055E68);
             border-bottom: 1px solid rgba(255,255,255,.1);
 
             padding: 0 20px;
@@ -183,7 +183,7 @@
 
         /* ── Sidebar ──────────────────────────────────── */
         .sidebar {
-            background: #055E68;
+            background: linear-gradient(160deg, #023337, #023C40, #055E68);
             padding: 12px 10px;
             display: flex;
             flex-direction: column;
@@ -767,15 +767,15 @@
         .danger-zone .card-title { color: #b91c1c; }
 
         /* ── Modules Container ────────────────────────── */
-        .modules-wrap { background: rgba(255,255,255,.20); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.28); border-radius: 12px; margin-bottom: 8px; margin-top: 30px; }
+        .modules-wrap { background: rgba(255,255,255,.10); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.25); box-shadow: 0 4px 24px rgba(0,0,0,.15); border-radius: 12px; margin-bottom: 8px; margin-top: 30px; }
         .module { overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.08); }
         .module:last-child { border-bottom: none; border-radius: 0 0 12px 12px; }
         .module:first-child { border-radius: 12px 12px 0 0; }
         .mod-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; width: 100%; border: none; background: none; cursor: pointer; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.85); text-align: left; text-decoration: none; transition: background .14s, color .14s; }
         .mod-head:hover { background: rgba(255,255,255,.1); color: #fff; }
         .module.active > .mod-head { background: rgba(255,255,255,.15); color: #fff; font-weight: 600; border-left: 3px solid #1a9e5c; }
-        .mod-icon-wrap { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .mod-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: .9; transition: opacity .14s; color: #fff; }
+        .mod-icon-wrap { width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .mod-icon { width: 13px; height: 13px; flex-shrink: 0; opacity: .9; transition: opacity .14s; color: #fff; }
         .mod-head:hover .mod-icon, .module.active .mod-icon { opacity: 1; }
         .mod-arrow { margin-left: auto; width: 10px; height: 10px; flex-shrink: 0; opacity: .4; transition: transform .3s ease, opacity .14s; }
         .mod-head:hover .mod-arrow { opacity: .7; }
@@ -889,7 +889,7 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
 <nav class="topnav">
     <a href="{{ route('admin.dashboard') }}" class="logo">
         <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px rgba(26,158,92,.5),0 2px 8px rgba(0,0,0,.25);flex-shrink:0;">
-            <img src="/images/foto9.png" alt="GoalHub" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <img src="/images/goalstack_logo.png" alt="GoalHub" style="width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.35);">
         </div>
         GoalHub
     </a>

@@ -18,17 +18,23 @@
             --orange:#d97706;--orange-light:#fffbeb;--purple:#534ab7;--purple-light:#f0f0ff;
             --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
             --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;
-            --sidebar-bg:#055E68;
+            --sidebar-bg:linear-gradient(160deg, #023337, #023C40, #055E68);
             --sidebar-border:rgba(26,158,92,.12);
             --sidebar-hover:rgba(26,158,92,.08);
             --shadow-xs:0 1px 2px rgba(0,0,0,.05);
             --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
             --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
             --radius-sm:6px;--radius:8px;--radius-md:10px;--radius-lg:14px;
+            --sidebar-active-bg:#ecfdf5;--sidebar-active-text:#0d5c36;
+            --shadow-xs:0 1px 2px rgba(0,0,0,.05);
+            --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+            --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+            --shadow-lg:0 10px 20px rgba(0,0,0,.08),0 4px 6px rgba(0,0,0,.04);
+            --shadow-xl:0 24px 32px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.06);
         }
 
         /* ══ TOPNAV ══════════════════════════════════════════════════════ */
-        .topnav{background:#055E68;border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
+        .topnav{background:linear-gradient(160deg, #023337, #023C40, #055E68);border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);}
         .logo{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
         .logo-box{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2);}
         .logo-box svg{width:17px;height:17px;}
@@ -73,26 +79,29 @@
         .logout-btn:hover{background:rgba(220,38,38,.15);color:#fca5a5;}
         .logout-btn svg{width:13px;height:13px;opacity:.7;}
 
-        /* ══ ACCORDION ═══════════════════════════════════════════════════ */
-        .acc-head{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:#4b5563;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s ease;}
-        .acc-head:hover{background:var(--sidebar-hover);color:#111827;}
-        .acc-head.open{color:#111827;}
-        .acc-head.active{background:var(--sidebar-hover);color:#111827;font-weight:600;border-left:3px solid #1a9e5c;}
-        .acc-head.active:hover{background:var(--sidebar-hover);}
-        .acc-icon{width:14px;height:14px;flex-shrink:0;opacity:.7;transition:opacity .14s;}
-        .acc-head:hover .acc-icon,.acc-head.open .acc-icon,.acc-head.active .acc-icon{opacity:1;}
-        .acc-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.4;transition:transform .18s ease,opacity .14s;}
-        .acc-head.open .acc-arrow,.acc-head.active .acc-arrow{transform:rotate(180deg);opacity:.7;}
-        .acc-body{display:none;padding:2px 0 4px 22px;}
-        .acc-body.open{display:block;}
-        .acc-sub{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:var(--radius-sm);font-size:11px;color:#4b5563;text-decoration:none;transition:all .12s;white-space:nowrap;}
-        .acc-sub:hover{background:rgba(26,158,92,.1);color:#0d5c36;}
-        .acc-sub.act{background:rgba(26,158,92,.1);color:#0d5c36;font-weight:600;}
-        .nav-group{border:1px solid rgba(26,158,92,.15);border-radius:8px;overflow:visible;margin-bottom:5px;background:#ffffff;position:relative;}
-        .nav-group:has(.acc-head.active){border-color:rgba(26,158,92,.35);}
-        .nav-group .acc-head{border-radius:8px;}
-        .nav-group .acc-head.open,.nav-group .acc-head.active{border-radius:8px 8px 0 0;}
-        .nav-group .acc-body{position:absolute;top:100%;left:0;right:0;z-index:50;background:#EEEEEE;border-radius:0 0 8px 8px;border:1px solid rgba(26,158,92,.35);border-top:none;box-shadow:0 4px 12px rgba(0,0,0,.12);}
+        /* ══ MODULES ═════════════════════════════════════════════════════ */
+        .modules-wrap{background:rgba(255,255,255,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);box-shadow:0 4px 24px rgba(0,0,0,.15);border-radius:12px;margin-bottom:8px;margin-top:30px;}
+        .module{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);}
+        .module:last-child{border-bottom:none;border-radius:0 0 12px 12px;}
+        .module:first-child{border-radius:12px 12px 0 0;}
+        .mod-head{display:flex;align-items:center;gap:8px;padding:9px 12px;width:100%;border:none;background:none;cursor:pointer;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.85);text-align:left;text-decoration:none;transition:background .14s,color .14s;}
+        .mod-head:hover{background:rgba(255,255,255,.1);color:#fff;}
+        .module.active>.mod-head{background:rgba(255,255,255,.15);color:#fff;font-weight:600;border-left:3px solid #1a9e5c;}
+        .mod-icon-wrap{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .mod-icon{width:13px;height:13px;flex-shrink:0;opacity:.9;transition:opacity .14s;color:#fff;}
+        .mod-head:hover .mod-icon,.module.active .mod-icon{opacity:1;}
+        .mod-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.4;transition:transform .3s ease,opacity .14s;}
+        .mod-head:hover .mod-arrow{opacity:.7;}
+        .module.active>.mod-head .mod-arrow{transform:rotate(180deg);opacity:.7;}
+        .mod-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .3s;background:rgba(0,0,0,.08);}
+        .module.active>.mod-body{max-height:400px;opacity:1;padding:4px 0;}
+        .mod-sub{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 26px;font-size:11.5px;color:rgba(255,255,255,.65);text-decoration:none;transition:background .12s,color .12s;white-space:nowrap;position:relative;}
+        .mod-sub::before{content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .12s;}
+        .mod-sub:hover{background:rgba(255,255,255,.08);color:#fff;}
+        .mod-sub:hover::before{background:#1a9e5c;}
+        .mod-sub.act{background:rgba(26,158,92,.25);color:#fff;font-weight:600;}
+        .mod-sub.act::before{background:#1a9e5c;}
+        .mod-sub .sbadge,.mod-sub .sbadge-y{margin-left:auto;}
 
         /* ══ CONTENT ═════════════════════════════════════════════════════ */
         .content{padding:22px 26px;min-width:0;}
@@ -106,7 +115,14 @@
         .card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);}
         .card-head{padding:13px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;background:var(--gray-50);}
         .card-title{font-size:12.5px;font-weight:700;color:var(--gray-700);}
-        .stat-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+        .stat-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden;}
+        .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+        .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gray-200);}
+        .stat-card.green::before{background:linear-gradient(90deg,#1a9e5c,#34d399);}
+        .stat-card.blue::before{background:linear-gradient(90deg,#185fa5,#60a5fa);}
+        .stat-card.purple::before{background:linear-gradient(90deg,#534ab7,#a78bfa);}
+        .stat-card.orange::before{background:linear-gradient(90deg,#d97706,#fbbf24);}
+        .stat-card.red::before{background:linear-gradient(90deg,#dc2626,#f87171);}
         .stat-label{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:700;}
         .stat-val{font-size:28px;font-weight:800;color:var(--gray-900);line-height:1;letter-spacing:-.8px;}
         .stat-sub{font-size:11px;margin-top:6px;color:var(--gray-400);}
@@ -144,6 +160,21 @@
         .select{padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--gray-300);background:#fff;color:var(--gray-900);font-size:12.5px;font-family:inherit;cursor:pointer;}
         .select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(26,158,92,.1);}
 
+        /* ══ MODAL ═══════════════════════════════════════════════════════ */
+        .modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;z-index:500;}
+        .modal-bg.open{display:flex;}
+        .modal{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-200);padding:26px;width:460px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:scaleIn .18s ease;}
+        @keyframes scaleIn{from{opacity:0;transform:scale(.96) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
+        .modal h3{font-size:15px;font-weight:700;margin-bottom:16px;color:var(--gray-900);}
+        .mactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--gray-100);}
+        .field{margin-bottom:14px;}
+        .field label{display:block;font-size:11.5px;font-weight:600;color:var(--gray-600);margin-bottom:5px;}
+        .field-row{display:flex;gap:10px;}
+        .field-row .field{flex:1;}
+
+        /* ══ AVATAR SMALL ════════════════════════════════════════════════ */
+        .av-sm{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0;}
+
         /* ══ SCROLLBAR ═══════════════════════════════════════════════════ */
         ::-webkit-scrollbar{width:5px;height:5px;}
         ::-webkit-scrollbar-track{background:transparent;}
@@ -163,12 +194,17 @@
             .sidebar.open{transform:translateX(0);}
             .content{padding:14px;}
             .card{overflow-x:auto;}
+            .modal{width:calc(100vw - 32px);max-width:460px;}
+            .field-row{flex-direction:column;gap:0;}
+            [style*="repeat(3"],[style*="repeat(4"],[style*="repeat(5"],[style*="1fr 1fr 1fr"]{grid-template-columns:repeat(2,1fr)!important;}
+            [style*="height:calc(100vh"]{height:auto!important;min-height:300px;}
             .tbl{min-width:500px;}
         }
         @media(max-width:480px){
             .content{padding:10px;}
             .topnav{padding:0 12px;}
             .stat-val{font-size:22px;}
+            [style*="grid-template-columns"]{grid-template-columns:1fr!important;}
         }
     </style>
 @stack('styles')
@@ -197,12 +233,8 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
 
 <nav class="topnav">
     <a href="{{ route('player.dashboard') }}" class="logo">
-        <div class="logo-box">
-            <svg viewBox="0 0 13 13" fill="none">
-                <circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".25"/>
-                <circle cx="6.5" cy="6.5" r="2.8" fill="white"/>
-                <path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
+        <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px rgba(26,158,92,.5),0 2px 8px rgba(0,0,0,.25);flex-shrink:0;">
+            <img src="/images/goalstack_logo.png" alt="GoalHub" style="width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.35);">
         </div>
         GoalHub
     </a>
@@ -259,82 +291,104 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         $unreadG  = \App\Models\Message::whereHas('group', fn($q) => $q->whereHas('members', fn($q2) => $q2->where('user_id', auth()->id())))->where('sender_id', '!=', auth()->id())->where('is_read', false)->count();
     @endphp
 
-    <div style="padding:0 0 8px;flex-shrink:0;margin-top:-12px;">
-        <img src="/images/foto9.png" alt="" aria-hidden="true"
-             style="width:100%;height:115px;object-fit:contain;object-position:center top;border-radius:8px;display:block;pointer-events:none;">
-    </div>
+    <div class="modules-wrap">
 
-    {{-- Profili --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='profili' ? 'active open' : '' }}" id="head-profili" data-key="profili">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="#6b7280" stroke-width="1.2"/><path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
+    {{-- Profili im --}}
+    <div class="module {{ $mod==='profili' ? 'active' : '' }}">
+    <button class="mod-head" data-key="profili">
+        <div class="mod-icon-wrap" style="background:#6b7280;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Profili im
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='profili' ? 'open' : '' }}" id="acc-profili">
-        <a href="{{ route('player.profile') }}" class="acc-sub {{ request()->routeIs('player.profile') ? 'act':'' }}">Profili im</a>
+    <div class="mod-body">
+        <a href="{{ route('player.profile') }}" class="mod-sub {{ request()->routeIs('player.profile') ? 'act':'' }}">Profili im</a>
     </div>
     </div>
 
     {{-- Stërvitjet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='stervitjet' ? 'active open' : '' }}" id="head-stervitjet" data-key="stervitjet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="3" width="10" height="7.5" rx="1.5" stroke="#185fa5" stroke-width="1.2"/><path d="M4.5 3V2M8.5 3V2" stroke="#185fa5" stroke-width="1.2" stroke-linecap="round"/><path d="M4 7l1.5 1.5L9 5" stroke="#185fa5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="module {{ $mod==='stervitjet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="stervitjet">
+        <div class="mod-icon-wrap" style="background:#185fa5;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <rect x="1.5" y="3" width="10" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4.5 3V2M8.5 3V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M4 7l1.5 1.5L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
         Stërvitjet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='stervitjet' ? 'open' : '' }}" id="acc-stervitjet">
-        <a href="{{ route('player.trainings.index') }}" class="acc-sub {{ request()->routeIs('player.trainings.*') ? 'act':'' }}">Stërvitjet e mia</a>
+    <div class="mod-body">
+        <a href="{{ route('player.trainings.index') }}" class="mod-sub {{ request()->routeIs('player.trainings.*') ? 'act':'' }}">Stërvitjet e mia</a>
     </div>
     </div>
 
     {{-- Ndeshjet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='ndeshjet' ? 'active open' : '' }}" id="head-ndeshjet" data-key="ndeshjet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#d97706" stroke-width="1.2"/><path d="M4 4l1.5 2.5L4 9M9 4L7.5 6.5 9 9" stroke="#d97706" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="module {{ $mod==='ndeshjet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="ndeshjet">
+        <div class="mod-icon-wrap" style="background:#d97706;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4 4l1.5 2.5L4 9M9 4L7.5 6.5 9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
         Ndeshjet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='ndeshjet' ? 'open' : '' }}" id="acc-ndeshjet">
-        <a href="{{ route('player.matches.index') }}" class="acc-sub {{ request()->routeIs('player.matches.*') ? 'act':'' }}">Ndeshjet e ekipit</a>
+    <div class="mod-body">
+        <a href="{{ route('player.matches.index') }}" class="mod-sub {{ request()->routeIs('player.matches.*') ? 'act':'' }}">Ndeshjet e ekipit</a>
     </div>
     </div>
 
     {{-- Akademia --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='akademia' ? 'active open' : '' }}" id="head-akademia" data-key="akademia">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="#534ab7" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="#534ab7" stroke-width="1.2" stroke-linecap="round"/></svg>
+    <div class="module {{ $mod==='akademia' ? 'active' : '' }}">
+    <button class="mod-head" data-key="akademia">
+        <div class="mod-icon-wrap" style="background:#534ab7;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Akademia
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='akademia' ? 'open' : '' }}" id="acc-akademia">
-        <a href="{{ route('player.academy.index') }}" class="acc-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">Materialet</a>
-        <a href="{{ route('player.tactical.index') }}" class="acc-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">⚽ Tavola Taktike</a>
+    <div class="mod-body">
+        <a href="{{ route('player.academy.index') }}" class="mod-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">Materialet</a>
+        <a href="{{ route('player.tactical.index') }}" class="mod-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">Tavola Taktike</a>
     </div>
     </div>
 
     {{-- Komunikimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="#0891b2" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <div class="module {{ $mod==='komunikimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="komunikimet">
+        <div class="mod-icon-wrap" style="background:#0ea5e9;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+        </div>
         Komunikimet
         @if($unreadM + $unreadCh + $unreadG > 0)<span class="sbadge">{{ $unreadM + $unreadCh + $unreadG }}</span>@endif
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
-        <a href="{{ route('player.communication.notifications') }}" class="acc-sub {{ request()->routeIs('player.communication.notifications') ? 'act':'' }}">
+    <div class="mod-body">
+        <a href="{{ route('player.communication.notifications') }}" class="mod-sub {{ request()->routeIs('player.communication.notifications') ? 'act':'' }}">
             Njoftimet
             @if($unreadNotif > 0)<span class="sbadge">{{ $unreadNotif }}</span>@endif
         </a>
-        <a href="{{ route('player.communication.index') }}" class="acc-sub {{ request()->routeIs('player.communication.index','player.communication.show') ? 'act':'' }}">
+        <a href="{{ route('player.communication.index') }}" class="mod-sub {{ request()->routeIs('player.communication.index','player.communication.show') ? 'act':'' }}">
             Mesazhet
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
         </a>
-        <a href="{{ route('player.communication.channel') }}" class="acc-sub {{ request()->routeIs('player.communication.channel') ? 'act':'' }}">
+        <a href="{{ route('player.communication.channel') }}" class="mod-sub {{ request()->routeIs('player.communication.channel') ? 'act':'' }}">
             Kanali i ekipit
             @if($unreadCh > 0)<span class="sbadge">{{ $unreadCh }}</span>@endif
         </a>
-        <a href="{{ route('player.groups.index') }}" class="acc-sub {{ request()->routeIs('player.groups.*') ? 'act':'' }}">
+        <a href="{{ route('player.groups.index') }}" class="mod-sub {{ request()->routeIs('player.groups.*') ? 'act':'' }}">
             Grupet
             @if($unreadG > 0)<span class="sbadge">{{ $unreadG }}</span>@endif
         </a>
@@ -342,16 +396,23 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
     </div>
 
     {{-- Cilësimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='cilesimet' ? 'active open' : '' }}" id="head-cilesimet" data-key="cilesimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="2" stroke="#6b7280" stroke-width="1.2"/><path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
+    <div class="module {{ $mod==='cilesimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="cilesimet">
+        <div class="mod-icon-wrap" style="background:#6b7280;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Cilësimet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='cilesimet' ? 'open' : '' }}" id="acc-cilesimet">
-        <a href="{{ route('player.settings') }}" class="acc-sub {{ request()->routeIs('player.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
+    <div class="mod-body">
+        <a href="{{ route('player.settings') }}" class="mod-sub {{ request()->routeIs('player.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
     </div>
     </div>
+
+    </div>{{-- /modules-wrap --}}
 
     <div class="sidebar-spacer"></div>
 
@@ -399,18 +460,20 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
 </div>
 
 <script>
-document.querySelectorAll('.acc-head[data-key]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const key = btn.dataset.key;
-        const body = document.getElementById('acc-' + key);
-        const isOpen = body.classList.contains('open');
-        document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
-        document.querySelectorAll('.acc-head').forEach(h => h.classList.remove('open'));
-        if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
-        document.querySelectorAll('.acc-head[data-key]').forEach(h => h.classList.remove('active'));
-        btn.classList.add('active');
+(function () {
+    document.querySelectorAll('.mod-head[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var module = this.closest('.module');
+            var isActive = module.classList.contains('active');
+            document.querySelectorAll('.module').forEach(function (m) {
+                m.classList.remove('active');
+            });
+            if (!isActive) {
+                module.classList.add('active');
+            }
+        });
     });
-});
+})();
 </script>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <script>

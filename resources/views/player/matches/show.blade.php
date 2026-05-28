@@ -2,11 +2,20 @@
 
 @section('title', 'Ndeshja vs ' . $match->opponent)
 
+@php
+    $posLabels  = config('positions.standard');
+    $posColors  = config('positions.colors');
+    $myPlayerId = $player?->id;
+    $starters   = $match->lineup->where('type','starter');
+    $subs       = $match->lineup->where('type','substitute');
+    $myEntry    = $match->lineup->firstWhere('player_id', $myPlayerId);
+@endphp
+
 @section('content')
 <div class="mb-6">
     <a href="{{ route('player.matches.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
     <h1 class="text-2xl font-bold text-gray-800 mt-2">vs {{ $match->opponent }}</h1>
-    <p class="text-gray-500 text-sm">{{ $match->played_at ? \Carbon\Carbon::parse($match->played_at)->format('d M Y') : '—' }}</p>
+    <p class="text-gray-500 text-sm">{{ $match->scheduled_at->format('d M Y, H:i') }}</p>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -103,4 +112,70 @@
     </div>
 
 </div>
+
+{{-- Formacioni --}}
+@if($match->lineup->isNotEmpty())
+<div class="mt-6 bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
+    <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <h2 class="font-semibold text-gray-700">Formacioni</h2>
+        @if($myEntry)
+        <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:{{ $myEntry->type === 'starter' ? '#f0fdf4' : '#eff6ff' }};color:{{ $myEntry->type === 'starter' ? '#1a9e5c' : '#185fa5' }};">
+            {{ $myEntry->type === 'starter' ? 'Ti je startues' : 'Ti je rezervë' }}
+        </span>
+        @endif
+    </div>
+
+    @if($starters->isNotEmpty())
+    <div class="mb-4">
+        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">Startuesit ({{ $starters->count() }})</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            @foreach($starters as $entry)
+            @php $isMe = $entry->player_id === $myPlayerId; @endphp
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg transition-all"
+                 style="background:{{ $isMe ? '#dcfce7' : '#f0fdf4' }};border:{{ $isMe ? '2px solid #1a9e5c' : '1px solid #bbf7d0' }};">
+                <div style="width:26px;height:26px;border-radius:50%;background:{{ $isMe ? '#1a9e5c' : '#6b7280' }};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">
+                    {{ $entry->player->jersey_number }}
+                </div>
+                <div style="min-width:0;">
+                    <div class="text-sm font-medium truncate" style="color:{{ $isMe ? '#0d5c36' : '#1a1a1a' }};">
+                        {{ $isMe ? 'Unë' : $entry->player->user->name }}
+                    </div>
+                    @if($entry->position)
+                    <div class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</div>
+                    @endif
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    @if($subs->isNotEmpty())
+    <div>
+        <div class="text-xs font-semibold uppercase mb-2" style="color:#6b7280;">Rezervat ({{ $subs->count() }})</div>
+        <div class="flex flex-wrap gap-2">
+            @foreach($subs as $entry)
+            @php $isMe = $entry->player_id === $myPlayerId; @endphp
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg"
+                 style="background:{{ $isMe ? '#dbeafe' : '#eff6ff' }};border:{{ $isMe ? '2px solid #185fa5' : '1px solid #bfdbfe' }};">
+                <div style="width:22px;height:22px;border-radius:50%;background:{{ $isMe ? '#185fa5' : '#93c5fd' }};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">
+                    {{ $entry->player->jersey_number }}
+                </div>
+                <span class="text-sm" style="color:{{ $isMe ? '#1e3a5f' : '#1a1a1a' }};font-weight:{{ $isMe ? '600' : '400' }};">
+                    {{ $isMe ? 'Unë' : $entry->player->user->name }}
+                </span>
+                @if($entry->position)
+                <span class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</span>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+</div>
+@elseif($match->status === 'upcoming')
+<div class="mt-6 bg-white rounded-xl shadow-sm p-5 text-center text-sm" style="border:1px solid #f0f0f0;color:#9b9b9b;">
+    Formacioni nuk është caktuar ende nga trajneri.
+</div>
+@endif
 @endsection

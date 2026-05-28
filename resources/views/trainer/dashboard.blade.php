@@ -52,9 +52,6 @@
     <div class="text-center py-6" style="color:#6b6b6b">
         <div class="text-2xl mb-2">📅</div>
         <p class="text-sm">Nuk ka stërvitje të planifikuar për sot.</p>
-        @if(auth()->user()->role !== 'assistant_trainer')
-        <a href="{{ route('trainer.trainings.create') }}" class="inline-block mt-3 text-sm px-4 py-2 rounded-lg font-medium" style="background:#1a9e5c;color:#fff">+ Shto Stërvitje</a>
-        @endif
     </div>
     @else
     <div class="flex flex-wrap gap-4 mb-4 p-3 rounded-lg" style="background:#f8f8f8">
@@ -247,7 +244,6 @@
                     <div class="text-xs" style="color:#6b6b6b">{{ $pm->scheduled_at->format('d M Y') }} · {{ $pm->competition }}</div>
                 </div>
             </div>
-            <a href="{{ route('trainer.matches.show', $pm) }}" class="text-xs px-3 py-1 rounded font-medium" style="background:#185fa5;color:#fff">Shto Statistika</a>
         </div>
         @endforeach
     </div>

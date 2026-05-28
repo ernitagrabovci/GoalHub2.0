@@ -4,8 +4,12 @@
 
 @section('content')
 @php
-    $homeTeam = $match->venue === 'home' ? $club?->name : $match->opponent;
-    $awayTeam = $match->venue === 'home' ? $match->opponent : $club?->name;
+    $homeTeam  = $match->venue === 'home' ? $club?->name : $match->opponent;
+    $awayTeam  = $match->venue === 'home' ? $match->opponent : $club?->name;
+    $posLabels = config('positions.standard');
+    $posColors = config('positions.colors');
+    $starters  = $match->lineup->where('type','starter');
+    $subs      = $match->lineup->where('type','substitute');
 @endphp
 
 <a href="javascript:history.back()" class="btn-back">← Kthehu</a>
@@ -101,5 +105,42 @@
         </div>
         @endif
     </div>
+</div>
+
+{{-- Formacioni --}}
+<div class="card" style="margin-top:14px;">
+    <div class="card-head"><span class="card-title">Formacioni</span></div>
+    @if($match->lineup->isEmpty())
+    <div style="padding:20px;text-align:center;font-size:12px;color:#9a9a9a;">Formacioni nuk është caktuar nga trajneri.</div>
+    @else
+    <div style="padding:10px 14px 14px;">
+        @if($starters->isNotEmpty())
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">Startuesit ({{ $starters->count() }})</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px;">
+            @foreach($starters as $entry)
+            <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#f0fdf4;border:1px solid #bbf7d0;">
+                <div style="width:26px;height:26px;border-radius:50%;background:#1a9e5c;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">{{ $entry->player->jersey_number }}</div>
+                <div style="min-width:0;">
+                    <div style="font-size:12px;font-weight:500;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $entry->player->user->name }}</div>
+                    @if($entry->position)<div style="font-size:11px;color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</div>@endif
+                </div>
+            </div>
+            @endforeach
+        </div>
+        @endif
+        @if($subs->isNotEmpty())
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">Rezervat ({{ $subs->count() }})</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            @foreach($subs as $entry)
+            <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;">
+                <div style="width:22px;height:22px;border-radius:50%;background:#185fa5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">{{ $entry->player->jersey_number }}</div>
+                <span style="font-size:12px;color:#1a1a1a;">{{ $entry->player->user->name }}</span>
+                @if($entry->position)<span style="font-size:11px;color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</span>@endif
+            </div>
+            @endforeach
+        </div>
+        @endif
+    </div>
+    @endif
 </div>
 @endsection

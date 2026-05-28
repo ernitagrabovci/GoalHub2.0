@@ -18,7 +18,7 @@
             --orange:#d97706;--orange-light:#fffbeb;--purple:#534ab7;--purple-light:#f0f0ff;
             --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
             --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;
-            --sidebar-bg:#055E68;
+            --sidebar-bg:linear-gradient(160deg, #023337, #023C40, #055E68);
             --sidebar-border:rgba(26,158,92,.12);
             --sidebar-hover:rgba(26,158,92,.08);
             --shadow-xs:0 1px 2px rgba(0,0,0,.05);
@@ -28,7 +28,7 @@
         }
 
         /* ══ TOPNAV ══════════════════════════════════════════════════════ */
-        .topnav{background:#055E68;border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
+        .topnav{background:linear-gradient(160deg, #023337, #023C40, #055E68);border-bottom:1px solid rgba(255,255,255,.1);padding:0 20px;display:flex;align-items:center;gap:2px;height:54px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;}
         .logo{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-right:16px;flex-shrink:0;text-decoration:none;letter-spacing:-.4px;}
         .logo-box{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2);}
         .logo-box svg{width:17px;height:17px;}
@@ -67,26 +67,29 @@
         .logout-btn:hover{background:rgba(220,38,38,.15);color:#fca5a5;}
         .logout-btn svg{width:13px;height:13px;opacity:.7;}
 
-        /* ══ ACCORDION ═══════════════════════════════════════════════════ */
-        .acc-head{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:#4b5563;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s ease;}
-        .acc-head:hover{background:var(--sidebar-hover);color:#111827;}
-        .acc-head.open{color:#111827;}
-        .acc-head.active{background:var(--sidebar-hover);color:#111827;font-weight:600;border-left:3px solid #1a9e5c;}
-        .acc-head.active:hover{background:var(--sidebar-hover);}
-        .acc-icon{width:14px;height:14px;flex-shrink:0;opacity:.7;transition:opacity .14s;}
-        .acc-head:hover .acc-icon,.acc-head.open .acc-icon,.acc-head.active .acc-icon{opacity:1;}
-        .acc-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.4;transition:transform .18s ease,opacity .14s;}
-        .acc-head.open .acc-arrow,.acc-head.active .acc-arrow{transform:rotate(180deg);opacity:.7;}
-        .acc-body{display:none;padding:2px 0 4px 22px;}
-        .acc-body.open{display:block;}
-        .acc-sub{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:var(--radius-sm);font-size:11px;color:#4b5563;text-decoration:none;transition:all .12s;white-space:nowrap;}
-        .acc-sub:hover{background:rgba(26,158,92,.1);color:#0d5c36;}
-        .acc-sub.act{background:rgba(26,158,92,.1);color:#0d5c36;font-weight:600;}
-        .nav-group{border:1px solid rgba(26,158,92,.15);border-radius:8px;overflow:visible;margin-bottom:5px;background:#ffffff;position:relative;}
-        .nav-group:has(.acc-head.active){border-color:rgba(26,158,92,.35);}
-        .nav-group .acc-head{border-radius:8px;}
-        .nav-group .acc-head.open,.nav-group .acc-head.active{border-radius:8px 8px 0 0;}
-        .nav-group .acc-body{position:absolute;top:100%;left:0;right:0;z-index:50;background:#EEEEEE;border-radius:0 0 8px 8px;border:1px solid rgba(26,158,92,.35);border-top:none;box-shadow:0 4px 12px rgba(0,0,0,.12);}
+        /* ══ MODULES ═════════════════════════════════════════════════════ */
+        .modules-wrap{background:rgba(255,255,255,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);box-shadow:0 4px 24px rgba(0,0,0,.15);border-radius:12px;margin-bottom:8px;margin-top:30px;}
+        .module{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);}
+        .module:last-child{border-bottom:none;border-radius:0 0 12px 12px;}
+        .module:first-child{border-radius:12px 12px 0 0;}
+        .mod-head{display:flex;align-items:center;gap:8px;padding:9px 12px;width:100%;border:none;background:none;cursor:pointer;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.85);text-align:left;text-decoration:none;transition:background .14s,color .14s;}
+        .mod-head:hover{background:rgba(255,255,255,.1);color:#fff;}
+        .module.active>.mod-head{background:rgba(255,255,255,.15);color:#fff;font-weight:600;border-left:3px solid #1a9e5c;}
+        .mod-icon-wrap{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .mod-icon{width:13px;height:13px;flex-shrink:0;opacity:.9;transition:opacity .14s;color:#fff;}
+        .mod-head:hover .mod-icon,.module.active .mod-icon{opacity:1;}
+        .mod-arrow{margin-left:auto;width:10px;height:10px;flex-shrink:0;opacity:.4;transition:transform .3s ease,opacity .14s;}
+        .mod-head:hover .mod-arrow{opacity:.7;}
+        .module.active>.mod-head .mod-arrow{transform:rotate(180deg);opacity:.7;}
+        .mod-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .3s;background:rgba(0,0,0,.08);}
+        .module.active>.mod-body{max-height:400px;opacity:1;padding:4px 0;}
+        .mod-sub{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 26px;font-size:11.5px;color:rgba(255,255,255,.65);text-decoration:none;transition:background .12s,color .12s;white-space:nowrap;position:relative;}
+        .mod-sub::before{content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .12s;}
+        .mod-sub:hover{background:rgba(255,255,255,.08);color:#fff;}
+        .mod-sub:hover::before{background:#1a9e5c;}
+        .mod-sub.act{background:rgba(26,158,92,.25);color:#fff;font-weight:600;}
+        .mod-sub.act::before{background:#1a9e5c;}
+        .mod-sub .sbadge,.mod-sub .sbadge-y{margin-left:auto;}
 
         /* ══ CONTENT ═════════════════════════════════════════════════════ */
         .content{padding:22px 26px;min-width:0;}
@@ -204,12 +207,8 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
 
 <nav class="topnav">
     <a href="{{ route('finance.dashboard') }}" class="logo">
-        <div class="logo-box">
-            <svg viewBox="0 0 13 13" fill="none">
-                <circle cx="6.5" cy="6.5" r="5.5" fill="white" fill-opacity=".25"/>
-                <circle cx="6.5" cy="6.5" r="2.8" fill="white"/>
-                <path d="M6.5 1v1.8M6.5 10.2V12M1 6.5h1.8M10.2 6.5H12" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
+        <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px rgba(26,158,92,.5),0 2px 8px rgba(0,0,0,.25);flex-shrink:0;">
+            <img src="/images/goalstack_logo.png" alt="GoalHub" style="width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.35);">
         </div>
         GoalHub
     </a>
@@ -263,21 +262,24 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
         $delayed = \App\Models\MembershipFee::whereIn('status',['delayed','critical'])->count();
     @endphp
 
-    <div style="padding:0 0 8px;flex-shrink:0;margin-top:-12px;">
-        <img src="/images/foto9.png" alt="" aria-hidden="true"
-             style="width:100%;height:115px;object-fit:contain;object-position:center top;border-radius:8px;display:block;pointer-events:none;">
-    </div>
+    <div class="modules-wrap">
 
     {{-- Kuotat --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='kuotat' ? 'active open' : '' }}" id="head-kuotat" data-key="kuotat">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="#185fa5" stroke-width="1.2"/><path d="M1 5.5h11" stroke="#185fa5" stroke-width="1.2"/><path d="M4 8.5h2M8.5 8.5h.5" stroke="#185fa5" stroke-width="1.2" stroke-linecap="round"/></svg>
+    <div class="module {{ $mod==='kuotat' ? 'active' : '' }}">
+    <button class="mod-head" data-key="kuotat">
+        <div class="mod-icon-wrap" style="background:#185fa5;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 5.5h11" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4 8.5h2M8.5 8.5h.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Kuotat
         @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='kuotat' ? 'open' : '' }}" id="acc-kuotat">
-        <a href="{{ route('finance.fees.index') }}" class="acc-sub {{ request()->routeIs('finance.fees.index','finance.fees.show') ? 'act':'' }}">
+    <div class="mod-body">
+        <a href="{{ route('finance.fees.index') }}" class="mod-sub {{ request()->routeIs('finance.fees.index','finance.fees.show') ? 'act':'' }}">
             Lista kuotave
             @if($delayed > 0)<span class="sbadge">{{ $delayed }}</span>@endif
         </a>
@@ -285,31 +287,39 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
     </div>
 
     {{-- Raportet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='raportet' ? 'active open' : '' }}" id="head-raportet" data-key="raportet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M2 11V7M4.5 11V4M7 11V6M9.5 11V2" stroke="#1a9e5c" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <div class="module {{ $mod==='raportet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="raportet">
+        <div class="mod-icon-wrap" style="background:#1a9e5c;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 11V7M4.5 11V4M7 11V6M9.5 11V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
         Raportet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='raportet' ? 'open' : '' }}" id="acc-raportet">
-        <a href="{{ route('finance.reports.index') }}" class="acc-sub {{ request()->routeIs('finance.reports.*') ? 'act':'' }}">Raportet financiare</a>
+    <div class="mod-body">
+        <a href="{{ route('finance.reports.index') }}" class="mod-sub {{ request()->routeIs('finance.reports.*') ? 'act':'' }}">Raportet financiare</a>
     </div>
     </div>
 
     {{-- Komunikimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='komunikimet' ? 'active open' : '' }}" id="head-komunikimet" data-key="komunikimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><path d="M1.5 2.5h10a.5.5 0 01.5.5v6a.5.5 0 01-.5.5H8l-2 2-2-2H1.5a.5.5 0 01-.5-.5V3a.5.5 0 01.5-.5z" stroke="#534ab7" stroke-width="1.2" fill="none"/></svg>
+    <div class="module {{ $mod==='komunikimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="komunikimet">
+        <div class="mod-icon-wrap" style="background:#0ea5e9;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <path d="M2 3h9a1 1 0 011 1v4.5a1 1 0 01-1 1H4L1.5 11V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+        </div>
         Komunikimet
         @if($_unreadN + $_unreadM > 0)<span class="sbadge">{{ $_unreadN + $_unreadM }}</span>@endif
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='komunikimet' ? 'open' : '' }}" id="acc-komunikimet">
-        <a href="{{ route('finance.communication.notifications') }}" class="acc-sub {{ request()->routeIs('finance.communication.notifications') ? 'act':'' }}">
+    <div class="mod-body">
+        <a href="{{ route('finance.communication.notifications') }}" class="mod-sub {{ request()->routeIs('finance.communication.notifications') ? 'act':'' }}">
             Njoftimet
             @if($_unreadN > 0)<span class="sbadge">{{ $_unreadN }}</span>@endif
         </a>
-        <a href="{{ route('finance.communication.messages') }}" class="acc-sub {{ request()->routeIs('finance.communication.messages','finance.communication.conversation') ? 'act':'' }}">
+        <a href="{{ route('finance.communication.messages') }}" class="mod-sub {{ request()->routeIs('finance.communication.messages','finance.communication.conversation') ? 'act':'' }}">
             Mesazhet
             @if($_unreadM > 0)<span class="sbadge">{{ $_unreadM }}</span>@endif
         </a>
@@ -317,16 +327,23 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
     </div>
 
     {{-- Cilësimet --}}
-    <div class="nav-group">
-    <button class="acc-head {{ $mod==='cilesimet' ? 'active open' : '' }}" id="head-cilesimet" data-key="cilesimet">
-        <svg class="acc-icon" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="2" stroke="#6b7280" stroke-width="1.2"/><path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
+    <div class="module {{ $mod==='cilesimet' ? 'active' : '' }}">
+    <button class="mod-head" data-key="cilesimet">
+        <div class="mod-icon-wrap" style="background:#6b7280;">
+            <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
+                <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M6.5 1.5v1.2M6.5 10.3v1.2M1.5 6.5h1.2M10.3 6.5h1.2M3.1 3.1l.85.85M9.05 9.05l.85.85M9.9 3.1l-.85.85M3.95 9.05l-.85.85" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
         Cilësimet
-        <svg class="acc-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="acc-body {{ $mod==='cilesimet' ? 'open' : '' }}" id="acc-cilesimet">
-        <a href="{{ route('finance.settings') }}" class="acc-sub {{ request()->routeIs('finance.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
+    <div class="mod-body">
+        <a href="{{ route('finance.settings') }}" class="mod-sub {{ request()->routeIs('finance.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
     </div>
     </div>
+
+    </div>{{-- /modules-wrap --}}
 
     <div class="sidebar-spacer"></div>
 
@@ -374,18 +391,20 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
 </div>
 
 <script>
-document.querySelectorAll('.acc-head[data-key]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const key = btn.dataset.key;
-        const body = document.getElementById('acc-' + key);
-        const isOpen = body.classList.contains('open');
-        document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
-        document.querySelectorAll('.acc-head').forEach(h => h.classList.remove('open'));
-        if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
-        document.querySelectorAll('.acc-head[data-key]').forEach(h => h.classList.remove('active'));
-        btn.classList.add('active');
+(function () {
+    document.querySelectorAll('.mod-head[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var module = this.closest('.module');
+            var isActive = module.classList.contains('active');
+            document.querySelectorAll('.module').forEach(function (m) {
+                m.classList.remove('active');
+            });
+            if (!isActive) {
+                module.classList.add('active');
+            }
+        });
     });
-});
+})();
 </script>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <script>

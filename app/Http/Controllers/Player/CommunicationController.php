@@ -17,12 +17,11 @@ class CommunicationController extends Controller
         $player = auth()->user()->player;
         $team   = $player ? Team::find($player->team_id) : null;
 
-        $ids = User::where('role', 'administrator')->where('is_active', true)->pluck('id')->toArray();
+        $ids = [];
 
         if ($team) {
             if ($team->trainer_id)           $ids[] = $team->trainer_id;
             if ($team->assistant_trainer_id) $ids[] = $team->assistant_trainer_id;
-            // Stafi teknik i lidhur me ekipin e lojtarit
             $techIds = User::where('role', 'technical_staff')
                 ->where('team_id', $team->id)
                 ->where('is_active', true)
@@ -68,7 +67,7 @@ class CommunicationController extends Controller
         $player     = auth()->user()->player;
         $team       = $player ? Team::find($player->team_id) : null;
 
-        $roleOrder = ['administrator' => 0, 'trainer' => 1, 'assistant_trainer' => 2, 'technical_staff' => 3];
+        $roleOrder = ['trainer' => 0, 'assistant_trainer' => 1, 'technical_staff' => 2];
 
         return User::whereIn('id', $allowedIds)->where('is_active', true)->get()
             ->map(function ($contact) use ($me, $team) {
@@ -181,7 +180,7 @@ class CommunicationController extends Controller
     {
         $notifications = Notification::where('user_id', auth()->id())
             ->whereNotIn('type', ['team_channel'])
-            ->latest('created_at')
+            ->orderBy('id', 'desc')
             ->paginate(20);
 
         // Mark all as read

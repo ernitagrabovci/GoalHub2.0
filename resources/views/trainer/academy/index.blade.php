@@ -15,7 +15,6 @@ $levelMap = [
     'advanced'     => ['label' => 'Avancuar',   'color' => '#534ab7', 'bg' => '#eeedfb'],
 ];
 $typeIcons = ['mp4' => '▶', 'gif' => '🎞', 'pdf' => '📄'];
-$categories = ['Goditjet','Dribllimi','Pasa','Portieri','Ngrohja','Kontrolli','Kokëgoditjet','Truket','Ndërhyrjet','Salloni'];
 $activeLevel    = request('level', '');
 $activeCategory = request('category', '');
 $search         = request('search', '');
@@ -107,58 +106,65 @@ $search         = request('search', '');
     @endif
 </div>
 @else
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-    @foreach($items as $item)
-    @php $lv = $levelMap[$item->level] ?? ['label'=>$item->level,'color'=>'#6b6b6b','bg'=>'#f5f5f5']; @endphp
-    <div class="card" style="border:1.5px solid #1a9e5c;overflow:hidden;padding:0;">
-
-        {{-- Thumb --}}
-        <div style="height:88px;background:{{ $lv['bg'] }};display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">
-            {{ $typeIcons[$item->file_type] ?? '📋' }}
-            <a href="{{ route('trainer.academy.show', $item) }}"
-               style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-                      background:rgba(0,0,0,.25);opacity:0;transition:opacity .18s;color:#fff;font-size:20px;text-decoration:none;"
-               onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0">▶</a>
-        </div>
-
-        <div style="padding:10px 12px;">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:5px;">
-                <a href="{{ route('trainer.academy.show', $item) }}"
-                   style="font-size:12px;font-weight:600;color:#1a1a1a;text-decoration:none;line-height:1.35;flex:1;">
-                    {{ $item->title }}
-                </a>
-                @if($item->is_shared)
-                <span style="font-size:9px;font-weight:600;background:#e8f7f0;color:#1a9e5c;border-radius:10px;padding:2px 6px;white-space:nowrap;flex-shrink:0;">Shared</span>
-                @endif
-            </div>
-
-            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                <span style="font-size:10px;font-weight:500;background:{{ $lv['bg'] }};color:{{ $lv['color'] }};border-radius:10px;padding:2px 7px;">{{ $lv['label'] }}</span>
-                @if($item->category)
-                <span style="font-size:10px;color:#6b6b6b;background:#f5f5f5;border-radius:10px;padding:2px 7px;">{{ $item->category }}</span>
-                @endif
+<div class="card" style="border:1.5px solid #1a9e5c;overflow:hidden;">
+    <table class="tbl">
+        <thead>
+            <tr>
+                <th>Materiali</th>
+                <th>Kategoria</th>
+                <th>Niveli</th>
+                <th>Lloji</th>
+                <th>Trajneri</th>
+                <th>Data</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach($items as $item)
+        @php $lv = $levelMap[$item->level] ?? ['label'=>$item->level,'color'=>'#6b6b6b','bg'=>'#f5f5f5']; @endphp
+        <tr>
+            <td class="name">
+                <div style="display:flex;align-items:center;gap:9px;">
+                    <div style="width:32px;height:32px;border-radius:7px;background:{{ $lv['bg'] }};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">
+                        {{ $typeIcons[$item->file_type] ?? '📋' }}
+                    </div>
+                    <div>
+                        <a href="{{ route('trainer.academy.show', $item) }}"
+                           style="font-size:12px;font-weight:600;color:#1a1a1a;text-decoration:none;">{{ $item->title }}</a>
+                        @if($item->is_shared)
+                        <span style="margin-left:5px;font-size:9px;font-weight:600;background:#e8f7f0;color:#1a9e5c;border-radius:10px;padding:1px 6px;">Shared</span>
+                        @endif
+                    </div>
+                </div>
+            </td>
+            <td>{{ $item->category ?? '—' }}</td>
+            <td>
+                <span style="font-size:10px;font-weight:600;background:{{ $lv['bg'] }};color:{{ $lv['color'] }};border-radius:10px;padding:2px 8px;">{{ $lv['label'] }}</span>
+            </td>
+            <td>
                 @if($item->file_type)
-                <span style="font-size:10px;color:#9a9a9a;font-weight:600;text-transform:uppercase;">{{ $item->file_type }}</span>
+                <span style="font-size:10px;font-weight:700;color:#9a9a9a;text-transform:uppercase;">{{ $item->file_type }}</span>
+                @else —
                 @endif
-            </div>
-
-            @if($item->trainer_id === auth()->id())
-            <div style="display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #f5f5f5;">
+            </td>
+            <td>{{ $item->trainer->name }}</td>
+            <td style="white-space:nowrap;">{{ $item->created_at->format('d/m/Y') }}</td>
+            <td style="text-align:right;white-space:nowrap;">
+                @if($item->trainer_id === auth()->id())
                 <a href="{{ route('trainer.academy.edit', $item) }}"
-                   style="font-size:10px;color:#185fa5;text-decoration:none;font-weight:500;">Edito</a>
+                   style="font-size:11px;color:#185fa5;text-decoration:none;font-weight:500;margin-right:10px;">Edito</a>
                 <form method="POST" action="{{ route('trainer.academy.destroy', $item) }}"
                       onsubmit="return confirm('Fshi materialin?')" style="display:inline;">
                     @csrf @method('DELETE')
                     <button type="submit"
-                            style="font-size:10px;color:#e24b4a;background:none;border:none;cursor:pointer;padding:0;font-weight:500;">
-                        Fshi
-                    </button>
+                            style="font-size:11px;color:#e24b4a;background:none;border:none;cursor:pointer;padding:0;font-weight:500;">Fshi</button>
                 </form>
-            </div>
-            @endif
-        </div>
-    </div>
-    @endforeach
+                @endif
+            </td>
+        </tr>
+        @endforeach
+        </tbody>
+    </table>
 </div>
 
 @if($items->hasPages())

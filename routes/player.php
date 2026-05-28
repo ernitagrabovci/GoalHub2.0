@@ -25,6 +25,7 @@ Route::get('/matches/{match}', [TrainingMatchController::class, 'showMatch'])->n
 
 /* ── Academy (view shared only) ── */
 Route::get('/academy', [TrainingMatchController::class, 'academy'])->name('player.academy.index');
+Route::get('/academy/{material}', [TrainingMatchController::class, 'academyShow'])->name('player.academy.show');
 
 /* ── Communication (trainer & admin only) ── */
 Route::get('/notifications', [CommunicationController::class, 'notifications'])->name('player.communication.notifications');

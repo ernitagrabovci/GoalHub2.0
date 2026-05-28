@@ -57,10 +57,10 @@
                 {{ $m->created_at->format('d M Y') }}
             </span>
             @if($m->file_path)
-            <a href="{{ Storage::url($m->file_path) }}" target="_blank"
+            <a href="{{ route('player.academy.show', $m) }}"
                class="text-xs px-3 py-1.5 rounded-lg font-medium text-white"
                style="background:#185fa5">
-                {{ $m->file_type === 'mp4' ? '▶ Shiko' : '⬇ Shkarko' }}
+                Shiko
             </a>
             @endif
         </div>

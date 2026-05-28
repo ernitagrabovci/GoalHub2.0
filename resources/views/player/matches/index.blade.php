@@ -13,7 +13,8 @@
         <p class="text-sm" style="color:#9b9b9b">Asnjë ndeshje e regjistruar.</p>
     </div>
     @else
-    <table class="w-full text-sm">
+    <div style="overflow-x:auto;">
+    <table class="w-full text-sm" style="min-width:540px;">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:1px solid #f0f0f0">
                 <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">NDESHJA</th>
@@ -40,13 +41,13 @@
                 <td class="px-5 py-3 text-xs" style="color:#6b6b6b;white-space:nowrap">
                     {{ $match->scheduled_at->format('d M Y, H:i') }}
                 </td>
-                <td class="px-5 py-3">
+                <td class="px-5 py-3" style="white-space:nowrap">
                     <span class="text-xs px-2 py-0.5 rounded-full font-medium"
                           style="background:{{ $match->venue === 'home' ? '#e8f7f0' : '#fff8e6' }};color:{{ $match->venue === 'home' ? '#1a9e5c' : '#f5a623' }}">
                         {{ $match->venue === 'home' ? 'Shtëpi' : 'Mysafir' }}
                     </span>
                 </td>
-                <td class="px-5 py-3 text-center">
+                <td class="px-5 py-3 text-center" style="white-space:nowrap">
                     @if($isUpcoming)
                     <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#e6f0ff;color:#185fa5">E ardhshme</span>
                     @elseif($match->goals_for !== null && $match->goals_against !== null)
@@ -65,7 +66,7 @@
                     <span style="color:#c0c0c0">—</span>
                     @endif
                 </td>
-                <td class="px-5 py-3 text-right">
+                <td class="px-5 py-3 text-right" style="white-space:nowrap">
                     <a href="{{ route('player.matches.show', $match) }}"
                        class="text-xs font-medium px-3 py-1.5 rounded-lg text-white"
                        style="background:#185fa5;">Detajet</a>
@@ -74,6 +75,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
     <div class="p-4">{{ $matches->links() }}</div>
     @endif
 </div>

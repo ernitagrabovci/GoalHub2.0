@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Trainer;
 use App\Http\Controllers\Controller;
 use App\Models\Club;
 use App\Models\GameMatch;
+use App\Models\MatchLineup;
 use App\Models\MatchPlayerStat;
+use App\Models\Player;
 use App\Models\Team;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MatchController extends Controller
 {
@@ -41,7 +45,7 @@ class MatchController extends Controller
     public function show(GameMatch $match)
     {
         $this->authorizeTeam($match->team_id);
-        $match->load(['playerStats.player.user', 'team']);
+        $match->load(['playerStats.player.user', 'team', 'lineup.player.user']);
         $club = Club::first();
         return view('trainer.matches.show', compact('match', 'club'));
     }
@@ -88,6 +92,106 @@ class MatchController extends Controller
         }
 
         return redirect()->route('trainer.matches.show', $match)->with('success', 'Rezultati dhe statistikat u ruajtën.');
+    }
+
+    public function lineup(GameMatch $match)
+    {
+        $this->authorizeTeam($match->team_id);
+        $team    = $this->trainerTeam();
+        $players = $team->players()->with('user')->orderBy('jersey_number')->get();
+        $lineup  = $match->lineup()->with('player.user')->get()->keyBy('player_id');
+        return view('trainer.matches.lineup', compact('match', 'players', 'lineup'));
+    }
+
+    public function saveLineup(Request $request, GameMatch $match)
+    {
+        $this->authorizeTeam($match->team_id);
+
+        $lineupData = $request->input('lineup', []);
+
+        $starters    = [];
+        $substitutes = [];
+
+        foreach ($lineupData as $playerId => $data) {
+            $type = $data['type'] ?? 'out';
+            if ($type === 'starter') {
+                $starters[] = ['player_id' => (int)$playerId, 'position' => $data['position'] ?? null];
+            } elseif ($type === 'substitute') {
+                $substitutes[] = ['player_id' => (int)$playerId, 'position' => $data['position'] ?? null];
+            }
+            // 'out' → nuk ruhet në DB
+        }
+
+        if (count($starters) > 11) {
+            return back()->with('error', 'Maksimumi 11 startues.')->withInput();
+        }
+
+        $match->lineup()->delete();
+
+        foreach ($starters as $order => $s) {
+            MatchLineup::create([
+                'match_id'  => $match->id,
+                'player_id' => $s['player_id'],
+                'type'      => 'starter',
+                'position'  => $s['position'],
+                'order'     => $order + 1,
+            ]);
+        }
+
+        foreach ($substitutes as $order => $s) {
+            MatchLineup::create([
+                'match_id'  => $match->id,
+                'player_id' => $s['player_id'],
+                'type'      => 'substitute',
+                'position'  => $s['position'],
+                'order'     => $order + 1,
+            ]);
+        }
+
+        $notif = app(NotificationService::class);
+        $matchLabel = "vs {$match->opponent} ({$match->scheduled_at->format('d M Y, H:i')})";
+
+        foreach ($starters as $s) {
+            $player = Player::with('user')->find($s['player_id']);
+            if (!$player) continue;
+            $notif->send('lineup_published', 'trainer', "Formacioni {$matchLabel} — Startues", $player->user_id);
+            foreach (DB::table('parent_player')->where('player_id', $player->id)->pluck('parent_id') as $pid) {
+                $notif->send('lineup_published', 'trainer', "Formacioni: {$player->user->name} — Startues", $pid, $matchLabel);
+            }
+        }
+
+        foreach ($substitutes as $s) {
+            $player = Player::with('user')->find($s['player_id']);
+            if (!$player) continue;
+            $notif->send('lineup_published', 'trainer', "Formacioni {$matchLabel} — Rezervë", $player->user_id);
+            foreach (DB::table('parent_player')->where('player_id', $player->id)->pluck('parent_id') as $pid) {
+                $notif->send('lineup_published', 'trainer', "Formacioni: {$player->user->name} — Rezervë", $pid, $matchLabel);
+            }
+        }
+
+        return redirect()->route('trainer.matches.show', $match)
+            ->with('success', 'Formacioni u publikua. Lojtarët u njoftuan.');
+    }
+
+    public function lineupJson(GameMatch $match)
+    {
+        $this->authorizeTeam($match->team_id);
+        $match->load('lineup.player.user');
+
+        $starters = $match->lineup
+            ->where('type', 'starter')
+            ->map(fn($e) => [
+                'jersey'   => $e->player->jersey_number,
+                'name'     => $e->player->user->name,
+                'position' => $e->position ?: ($e->player->position ?? ''),
+            ])
+            ->values();
+
+        return response()->json([
+            'opponent'    => $match->opponent,
+            'scheduled_at'=> $match->scheduled_at->format('d M Y'),
+            'players'     => $starters,
+        ]);
     }
 
     private function authorizeTeam(int $teamId): void

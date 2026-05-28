@@ -2,17 +2,26 @@
 @section('title', 'Ndeshja')
 @section('content')
 @php
-    $homeTeam = $match->venue === 'home' ? ($club?->name ?? $match->team->name) : $match->opponent;
-    $awayTeam = $match->venue === 'home' ? $match->opponent : ($club?->name ?? $match->team->name);
+    $homeTeam  = $match->venue === 'home' ? ($club?->name ?? $match->team->name) : $match->opponent;
+    $awayTeam  = $match->venue === 'home' ? $match->opponent : ($club?->name ?? $match->team->name);
+    $posLabels = config('positions.standard');
+    $posColors = config('positions.colors');
+    $starters  = $match->lineup->where('type','starter');
+    $subs      = $match->lineup->where('type','substitute');
 @endphp
-<div class="mb-6 flex items-center justify-between">
+<div class="mb-6 flex items-center justify-between flex-wrap gap-3">
     <div class="flex items-center gap-3">
         <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
         <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ $homeTeam }} — {{ $awayTeam }}</h1>
     </div>
-    @if($match->scheduled_at->isPast() && auth()->user()->role !== 'assistant_trainer')
-    <a href="{{ route('trainer.matches.stats', $match) }}" class="px-4 py-2 rounded-lg text-sm font-medium" style="background:#e8f7f0;color:#1a9e5c">📊 {{ $match->status === 'played' ? 'Edito statistikat' : 'Fut rezultatin' }}</a>
-    @endif
+    <div class="flex gap-2 flex-wrap">
+        <a href="{{ route('trainer.matches.lineup', $match) }}" class="px-4 py-2 rounded-lg text-sm font-medium" style="background:#e8f7f0;color:#1a9e5c">
+            ⚽ {{ $match->lineup->isEmpty() ? 'Cakto formacionin' : 'Edito formacionin' }}
+        </a>
+        @if($match->scheduled_at->isPast() && auth()->user()->role !== 'assistant_trainer')
+        <a href="{{ route('trainer.matches.stats', $match) }}" class="px-4 py-2 rounded-lg text-sm font-medium" style="background:#e8f7f0;color:#1a9e5c">📊 {{ $match->status === 'played' ? 'Edito statistikat' : 'Fut rezultatin' }}</a>
+        @endif
+    </div>
 </div>
 
 @if(session('success'))
@@ -85,5 +94,59 @@
         </table>
         @endif
     </div>
+</div>
+
+{{-- Formacioni --}}
+<div class="mt-6 bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <h2 class="font-semibold" style="color:#1a1a1a">Formacioni</h2>
+        <a href="{{ route('trainer.matches.lineup', $match) }}" class="text-xs px-3 py-1.5 rounded-lg font-medium" style="background:#e8f7f0;color:#1a9e5c">
+            {{ $match->lineup->isEmpty() ? '+ Cakto formacionin' : 'Edito' }}
+        </a>
+    </div>
+    @if($match->lineup->isEmpty())
+    <p class="text-sm text-center py-4" style="color:#9b9b9b">Formacioni nuk është caktuar ende.</p>
+    @else
+    {{-- Startuesit --}}
+    @if($starters->isNotEmpty())
+    <div class="mb-4">
+        <div class="text-xs font-semibold uppercase mb-2" style="color:#6b7280">Startuesit ({{ $starters->count() }})</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            @foreach($starters as $entry)
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+                <div style="width:26px;height:26px;border-radius:50%;background:#1a9e5c;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">
+                    {{ $entry->player->jersey_number }}
+                </div>
+                <div style="min-width:0;">
+                    <div class="text-sm font-medium truncate" style="color:#1a1a1a">{{ $entry->player->user->name }}</div>
+                    @if($entry->position)
+                    <div class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }}">{{ $posLabels[$entry->position] ?? $entry->position }}</div>
+                    @endif
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+    {{-- Rezervat --}}
+    @if($subs->isNotEmpty())
+    <div>
+        <div class="text-xs font-semibold uppercase mb-2" style="color:#6b7280">Rezervat ({{ $subs->count() }})</div>
+        <div class="flex flex-wrap gap-2">
+            @foreach($subs as $entry)
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg" style="background:#eff6ff;border:1px solid #bfdbfe;">
+                <div style="width:22px;height:22px;border-radius:50%;background:#185fa5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">
+                    {{ $entry->player->jersey_number }}
+                </div>
+                <span class="text-sm" style="color:#1a1a1a">{{ $entry->player->user->name }}</span>
+                @if($entry->position)
+                <span class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }}">{{ $posLabels[$entry->position] ?? $entry->position }}</span>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+    @endif
 </div>
 @endsection

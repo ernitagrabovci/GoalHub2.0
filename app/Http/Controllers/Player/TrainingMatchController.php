@@ -87,11 +87,20 @@ class TrainingMatchController extends Controller
 
     public function academy()
     {
+        $player    = auth()->user()->player;
         $materials = TrainingLibrary::where('is_shared', true)
+            ->where('shared_team_id', $player?->team_id)
             ->latest()
             ->paginate(12);
 
         return view('player.academy.index', compact('materials'));
+    }
+
+    public function academyShow(TrainingLibrary $material)
+    {
+        $player = auth()->user()->player;
+        abort_unless($material->is_shared && $material->shared_team_id === $player?->team_id, 403);
+        return view('player.academy.show', compact('material'));
     }
 
     /* ───── Matches ───── */
@@ -116,8 +125,8 @@ class TrainingMatchController extends Controller
             ? $match->playerStats()->where('player_id', $player->id)->first()
             : null;
 
-        $match->load('playerStats.player.user');
+        $match->load(['playerStats.player.user', 'lineup.player.user']);
 
-        return view('player.matches.show', compact('match', 'stat'));
+        return view('player.matches.show', compact('match', 'stat', 'player'));
     }
 }

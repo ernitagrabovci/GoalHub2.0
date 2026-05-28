@@ -12,10 +12,11 @@
     @if($trainings->isEmpty())
         <div class="p-8 text-center text-gray-400">Asnjë stërvitje e regjistruar.</div>
     @else
-        <table class="w-full text-sm">
+        <div style="overflow-x:auto;">
+        <table class="w-full text-sm" style="min-width:520px;">
             <thead style="background:#fff8f0;">
                 <tr>
-                    <th class="text-left px-5 py-3 font-semibold text-gray-600">Titulli</th>
+                    <th class="text-left px-5 py-3 font-semibold text-gray-600">Lloji</th>
                     <th class="text-left px-5 py-3 font-semibold text-gray-600">Data & Ora</th>
                     <th class="text-left px-5 py-3 font-semibold text-gray-600">Lokacioni</th>
                     <th class="text-center px-5 py-3 font-semibold text-gray-600">Prezenca</th>
@@ -31,9 +32,9 @@
                 @endphp
                 <tr class="border-t hover:bg-gray-50">
                     <td class="px-5 py-3 font-medium text-gray-800">{{ $typeLabels[$training->type] ?? $training->type }}</td>
-                    <td class="px-5 py-3 text-gray-600">{{ $training->scheduled_at->format('d.m.Y H:i') }}</td>
+                    <td class="px-5 py-3 text-gray-600" style="white-space:nowrap;">{{ $training->scheduled_at->format('d.m.Y H:i') }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $training->field ?? '—' }}</td>
-                    <td class="px-5 py-3 text-center">
+                    <td class="px-5 py-3 text-center" style="white-space:nowrap;">
                         @if($status === 'present')
                             <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#ecfdf5;color:#1a9e5c;">✓ Prezent</span>
                         @elseif($status === 'absent' && $isFuture)
@@ -46,7 +47,7 @@
                             <span class="text-xs" style="color:#9ca3af;">Pa finalizuar</span>
                         @endif
                     </td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 text-right" style="white-space:nowrap;">
                         <a href="{{ route('player.trainings.show', $training) }}"
                            class="text-xs font-medium px-3 py-1.5 rounded-lg text-white"
                            style="background:#f5a623;">Shiko</a>
@@ -55,6 +56,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
         <div class="p-4">{{ $trainings->links() }}</div>
     @endif
 </div>

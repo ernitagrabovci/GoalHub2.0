@@ -19,20 +19,21 @@ class DashboardController extends Controller
         }
 
         $stats = Cache::remember("player_dashboard_{$player->id}", 300, function () use ($player) {
-            $totalTrainings   = $player->attendances()->count();
-            $attended         = $player->attendances()->where('status', 'present')->count();
-            $attendanceRate   = $totalTrainings > 0 ? round($attended / $totalTrainings * 100) : 0;
-            $latestRating     = $player->ratings()->latest()->first();
-            $unpaidFees       = $player->fees()->where('status', 'unpaid')->count();
-            $overdueFees      = $player->fees()->where('status', 'overdue')->count();
-            $activeInjuries   = $player->injuries()->whereIn('status', ['injured','rehabilitation'])->count();
-            $upcomingTraining = Training::where('team_id', $player->team_id)
-                ->where('scheduled_at', '>=', now())
-                ->orderBy('scheduled_at')
-                ->first();
+            $totalTrainings = $player->attendances()->count();
+            $attended       = $player->attendances()->where('status', 'present')->count();
+            $attendanceRate = $totalTrainings > 0 ? round($attended / $totalTrainings * 100) : 0;
+            $unpaidFees     = $player->fees()->where('status', 'unpaid')->count();
+            $overdueFees    = $player->fees()->where('status', 'overdue')->count();
+            $activeInjuries = $player->injuries()->whereIn('status', ['injured', 'rehabilitation'])->count();
 
-            return compact('totalTrainings', 'attended', 'attendanceRate', 'latestRating', 'unpaidFees', 'overdueFees', 'activeInjuries', 'upcomingTraining');
+            return compact('totalTrainings', 'attended', 'attendanceRate', 'unpaidFees', 'overdueFees', 'activeInjuries');
         });
+
+        $stats['latestRating']     = $player->ratings()->latest()->first();
+        $stats['upcomingTraining'] = Training::where('team_id', $player->team_id)
+            ->where('scheduled_at', '>=', now())
+            ->orderBy('scheduled_at')
+            ->first();
 
         return view('player.dashboard', compact('player', 'stats'));
     }

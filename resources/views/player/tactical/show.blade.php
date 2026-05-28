@@ -4,12 +4,12 @@
 @push('styles')
 <style>
 .show-wrap { display:flex;flex-direction:column;height:calc(100vh - 60px);background:#1a1a2e;border-radius:12px;overflow:hidden;user-select:none; }
-.show-toolbar { display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16213e;border-bottom:1px solid #0f3460;flex-shrink:0; }
+.show-toolbar { display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16213e;border-bottom:1px solid #0f3460;flex-shrink:0;flex-wrap:wrap; }
 .show-toolbar .t-sep { width:1px;height:24px;background:#0f3460;margin:0 4px; }
 .t-btn { display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid #0f3460;background:#1a1a2e;color:#a0aec0;font-size:11px;cursor:pointer;transition:all .15s; }
 .t-btn:hover { background:#0f3460;color:#fff; }
 .t-btn.active { background:#1a9e5c;border-color:#1a9e5c;color:#fff; }
-.t-title { font-size:14px;font-weight:600;color:#e2e8f0;padding:4px 8px;flex:1; }
+.t-title { font-size:14px;font-weight:600;color:#e2e8f0;padding:4px 8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
 .speed-select { background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:11px;padding:4px 8px;border-radius:6px;outline:none; }
 .show-canvas-wrap { flex:1;display:flex;align-items:center;justify-content:center;background:#0d1117;overflow:hidden;position:relative; }
 #show-canvas { border-radius:4px;box-shadow:0 4px 30px rgba(0,0,0,.5); }
@@ -20,9 +20,18 @@
 .kf-thumb.active-kf { border-color:#1a9e5c; }
 .kf-label { font-size:9px;color:#718096; }
 .playhead-bar { height:4px;background:linear-gradient(90deg,#1a9e5c,#185fa5);position:absolute;bottom:0;left:0;transition:width .1s; }
-.info-bar { display:flex;align-items:center;gap:12px;padding:6px 12px;background:#0f3460;border-bottom:1px solid #16213e;flex-shrink:0; }
-.info-bar span { font-size:10px;color:#718096; }
+.info-bar { display:flex;align-items:center;gap:12px;padding:6px 12px;background:#0f3460;border-bottom:1px solid #16213e;flex-shrink:0;overflow-x:auto; }
+.info-bar span { font-size:10px;color:#718096;white-space:nowrap; }
 .info-bar strong { color:#a0aec0; }
+@media(max-width:768px){
+    .show-wrap { height:calc(100vh - 68px);border-radius:8px; }
+    .show-toolbar .t-sep { display:none; }
+    .t-title { order:-1;width:100%;font-size:12px; }
+    .t-btn { font-size:10px;padding:4px 8px; }
+    .show-timeline { height:70px; }
+    .kf-thumb { width:60px;height:40px; }
+    .info-bar { gap:8px;padding:4px 10px; }
+}
 </style>
 @endpush
 

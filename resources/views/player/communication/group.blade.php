@@ -1,11 +1,22 @@
 @extends('layouts.player')
 @section('title', $group->name)
+
+@push('styles')
+<style>
+@media(max-width:768px){
+    #grp-outer{flex-direction:column!important;height:auto!important;}
+    #grp-sidebar{width:100%!important;max-height:180px;flex-shrink:0;}
+    #grp-chat{height:calc(100vh - 380px)!important;min-height:260px;}
+}
+</style>
+@endpush
+
 @section('content')
 
-<div class="flex gap-4" style="height:calc(100vh - 120px)">
+<div id="grp-outer" class="flex gap-4" style="height:calc(100vh - 120px)">
 
     {{-- Sidebar --}}
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col flex-shrink-0" style="width:220px;border:1.5px solid #1a9e5c;">
+    <div id="grp-sidebar" class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col flex-shrink-0" style="width:220px;border:1.5px solid #1a9e5c;">
         <div class="px-4 py-3" style="border-bottom:1px solid #f0f0f0">
             <span class="text-sm font-semibold" style="color:#1a1a1a">Grupet mia</span>
         </div>
@@ -28,7 +39,7 @@
     </div>
 
     {{-- Chat --}}
-    <div class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="border:1.5px solid #1a9e5c;">
+    <div id="grp-chat" class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden flex flex-col" style="border:1.5px solid #1a9e5c;">
 
         {{-- Header --}}
         <div class="px-5 py-3" style="border-bottom:1px solid #f0f0f0">

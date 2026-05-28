@@ -109,7 +109,7 @@
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Pozicioni *</label>
                         @php
-                        $stdPositions = ['PO'=>'Portier (PO)','BDJ'=>'Bek Djathtas (BDJ)','QBM'=>'Qendërmbrojtës (QBM)','BSI'=>'Bek Sinistër (BSI)','MMB'=>'Mesfushor Mbrojtës (MMB)','MQ'=>'Mesfushor Qendror (MQ)','MO'=>'Mesfushor Ofensiv (MO)','KDJ'=>'Krahësor Djathtas (KDJ)','KSI'=>'Krahësor Sinistër (KSI)','SU'=>'Sulmues (SU)','SS'=>'Sulmues i Dytë (SS)'];
+                        $stdPositions = collect(config('positions.standard'))->mapWithKeys(fn($l,$v) => [$v => "$l ($v)"])->all();
                         $oldPos  = old('position');
                         $isCustom = $oldPos && !array_key_exists($oldPos, $stdPositions);
                         @endphp

@@ -25,7 +25,18 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet direkte</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komunikimet me stafin e klubit</div>
     </div>
-    <button class="btn" onclick="document.getElementById('modal-group').style.display='flex'">+ Grup i ri</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+        @if($totalUnread > 0)
+        <form method="POST" action="{{ route('admin.communication.mark.read') }}">
+            @csrf
+            <button type="submit" class="btn-o" style="font-size:11px;padding:6px 12px;">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Shëno të gjitha si të lexuara
+            </button>
+        </form>
+        @endif
+        <button class="btn" onclick="document.getElementById('modal-group').style.display='flex'">+ Grup i ri</button>
+    </div>
 </div>
 
 @if(session('success'))

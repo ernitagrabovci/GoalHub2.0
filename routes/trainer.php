@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Trainer\AcademyController;
+use App\Http\Controllers\Trainer\AiController;
 use App\Http\Controllers\Trainer\TacticalController;
 use App\Http\Controllers\Trainer\CommunicationController;
 use App\Http\Controllers\Trainer\DashboardController;
@@ -14,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('trainer.dashboard');
 
+// AI
+Route::post('/ai/test', [AiController::class, 'test'])->name('trainer.ai.test');
+
 // Trainings
 Route::get('trainings/field-availability', [TrainingController::class, 'fieldAvailability'])->name('trainer.trainings.field-availability');
 Route::resource('trainings', TrainingController::class)->names('trainer.trainings');
@@ -24,8 +28,11 @@ Route::put('trainings/{training}/attendance', [TrainingController::class, 'updat
 // Matches (read + stats only — CRUD is handled by Admin)
 Route::get('matches',              [MatchController::class, 'index'])->name('trainer.matches.index');
 Route::get('matches/{match}',      [MatchController::class, 'show'])->name('trainer.matches.show');
-Route::get('matches/{match}/stats', [MatchController::class, 'stats'])->name('trainer.matches.stats');
-Route::post('matches/{match}/stats', [MatchController::class, 'saveStats'])->name('trainer.matches.stats.save');
+Route::get('matches/{match}/stats',   [MatchController::class, 'stats'])->name('trainer.matches.stats');
+Route::post('matches/{match}/stats',  [MatchController::class, 'saveStats'])->name('trainer.matches.stats.save');
+Route::get('matches/{match}/lineup',      [MatchController::class, 'lineup'])->name('trainer.matches.lineup');
+Route::post('matches/{match}/lineup',     [MatchController::class, 'saveLineup'])->name('trainer.matches.lineup.save');
+Route::get('matches/{match}/lineup-json', [MatchController::class, 'lineupJson'])->name('trainer.matches.lineup.json');
 
 // Medical
 Route::get('medical', [MedicalController::class, 'index'])->name('trainer.medical.index');
@@ -71,6 +78,10 @@ Route::get('tactical/{tacticalScene}/edit',      [TacticalController::class, 'ed
 Route::put('tactical/{tacticalScene}',           [TacticalController::class, 'update'])->name('trainer.tactical.update');
 Route::patch('tactical/{tacticalScene}/share',   [TacticalController::class, 'toggleShare'])->name('trainer.tactical.share');
 Route::delete('tactical/{tacticalScene}',        [TacticalController::class, 'destroy'])->name('trainer.tactical.destroy');
+Route::post('tactical/save-as-template',          [TacticalController::class, 'saveAsTemplate'])->name('trainer.tactical.save-template');
+Route::get('tactical/{tacticalScene}/data',       [TacticalController::class, 'dataJson'])->name('trainer.tactical.data');
+Route::delete('tactical/{tacticalScene}/template', [TacticalController::class, 'deleteTemplate'])->name('trainer.tactical.delete-template');
+Route::post('tactical/ai-suggest',               [TacticalController::class, 'aiSuggest'])->name('trainer.tactical.ai-suggest');
 
 // Groups
 Route::get('groups', [GroupController::class, 'index'])->name('trainer.groups.index');

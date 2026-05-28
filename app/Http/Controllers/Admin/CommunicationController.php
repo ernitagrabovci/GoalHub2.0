@@ -271,6 +271,24 @@ class CommunicationController extends Controller
             ->with('success', 'Mesazhi u dërgua në kanal.');
     }
 
+    // ── Shëno të gjitha mesazhet si të lexuara ────────────────────────
+    public function markAllRead()
+    {
+        $me = auth()->id();
+
+        Message::where('receiver_id', $me)
+            ->where('is_read', false)
+            ->whereNull('group_id')
+            ->update(['is_read' => true, 'read_at' => now()]);
+
+        Message::whereHas('group', fn($q) => $q->whereHas('members', fn($q2) => $q2->where('user_id', $me)))
+            ->where('sender_id', '!=', $me)
+            ->where('is_read', false)
+            ->update(['is_read' => true, 'read_at' => now()]);
+
+        return back()->with('success', 'Të gjitha mesazhet u shënuan si të lexuara.');
+    }
+
     // ── Emailet automatike ─────────────────────────────────────────────
     public function emails()
     {

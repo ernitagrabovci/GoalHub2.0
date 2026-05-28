@@ -1,16 +1,26 @@
 @extends('layouts.player')
 @section('title', 'Mesazhet')
+
+@push('styles')
+<style>
+@media(max-width:768px){
+    #msg-outer{grid-template-columns:1fr!important;height:auto!important;}
+    #contacts-col{height:300px!important;}
+    #chat-col{height:calc(100vh - 420px)!important;min-height:220px;}
+}
+</style>
+@endpush
+
 @section('content')
 
 @php
 $roleLabels = [
-    'administrator'     => ['label' => 'Administrator', 'color' => '#1a9e5c'],
-    'trainer'           => ['label' => 'Trajner',        'color' => '#185fa5'],
-    'assistant_trainer' => ['label' => 'Asistent',       'color' => '#534ab7'],
-    'technical_staff'   => ['label' => 'Staf Teknik',    'color' => '#c97d0a'],
+    'trainer'           => ['label' => 'Trajner',     'color' => '#185fa5'],
+    'assistant_trainer' => ['label' => 'Asistent',    'color' => '#534ab7'],
+    'technical_staff'   => ['label' => 'Staf Teknik', 'color' => '#c97d0a'],
 ];
 $groups     = $contacts->groupBy('role');
-$groupOrder = ['administrator','trainer','assistant_trainer','technical_staff'];
+$groupOrder = ['trainer','assistant_trainer','technical_staff'];
 @endphp
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -26,10 +36,10 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff'];
 </div>
 @endif
 
-<div style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
+<div id="msg-outer" style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
 
     {{-- ═══ Kolona e majtë: kontaktet ═══ --}}
-    <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
+    <div id="contacts-col" class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
 
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
@@ -98,7 +108,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff'];
     </div>
 
     {{-- ═══ Kolona e djathtë: biseda ═══ --}}
-    <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
+    <div id="chat-col" style="height:100%;display:flex;flex-direction:column;gap:10px;">
 
         @if(isset($contact))
         @php $cInfo = $roleLabels[$contact->role] ?? ['label'=>$contact->role,'color'=>'#6b6b6b']; @endphp
