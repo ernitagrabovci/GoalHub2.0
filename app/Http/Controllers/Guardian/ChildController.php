@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Guardian;
 
 use App\Http\Controllers\Controller;
+use App\Models\Club;
+use App\Models\GameMatch;
 use App\Models\Player;
+use App\Models\Training;
 
 class ChildController extends Controller
 {
@@ -71,5 +74,32 @@ class ChildController extends Controller
         $fees  = $child->fees()->orderBy('due_date', 'desc')->paginate(20);
 
         return view('parent.child.fees', compact('child', 'fees'));
+    }
+
+    public function trainings(int $playerId)
+    {
+        $child     = $this->child($playerId);
+        $joinedAt  = $child->contract_start ?? $child->created_at;
+
+        $trainings = Training::where('team_id', $child->team_id)
+            ->where('scheduled_at', '>=', $joinedAt)
+            ->orderBy('scheduled_at', 'desc')
+            ->paginate(15);
+
+        $attendanceMap = $child->attendances()->pluck('status', 'training_id')->toArray();
+
+        return view('parent.child.trainings', compact('child', 'trainings', 'attendanceMap'));
+    }
+
+    public function matches(int $playerId)
+    {
+        $child   = $this->child($playerId);
+        $matches = GameMatch::where('team_id', $child->team_id)
+            ->orderBy('scheduled_at', 'desc')
+            ->paginate(15);
+
+        $club = Club::first();
+
+        return view('parent.child.matches', compact('child', 'matches', 'club'));
     }
 }

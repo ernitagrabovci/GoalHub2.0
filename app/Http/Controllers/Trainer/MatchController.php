@@ -176,21 +176,29 @@ class MatchController extends Controller
     public function lineupJson(GameMatch $match)
     {
         $this->authorizeTeam($match->team_id);
-        $match->load('lineup.player.user');
+        $match->load('lineup.player.user', 'lineup.player.ratings');
 
         $starters = $match->lineup
             ->where('type', 'starter')
-            ->map(fn($e) => [
-                'jersey'   => $e->player->jersey_number,
-                'name'     => $e->player->user->name,
-                'position' => $e->position ?: ($e->player->position ?? ''),
-            ])
+            ->map(function ($e) {
+                $latestRating = $e->player->ratings->sortByDesc('rated_at')->first();
+                return [
+                    'jersey'      => $e->player->jersey_number,
+                    'name'        => $e->player->user->name,
+                    'position'    => $e->position ?: ($e->player->position ?? ''),
+                    'technique'   => $latestRating?->technique,
+                    'physical'    => $latestRating?->physical,
+                    'tactics'     => $latestRating?->tactics,
+                    'consistency' => $latestRating?->consistency,
+                    'teamwork'    => $latestRating?->teamwork,
+                ];
+            })
             ->values();
 
         return response()->json([
-            'opponent'    => $match->opponent,
-            'scheduled_at'=> $match->scheduled_at->format('d M Y'),
-            'players'     => $starters,
+            'opponent'     => $match->opponent,
+            'scheduled_at' => $match->scheduled_at->format('d M Y'),
+            'players'      => $starters,
         ]);
     }
 

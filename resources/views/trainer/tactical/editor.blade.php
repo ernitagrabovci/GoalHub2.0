@@ -2,6 +2,7 @@
 @section('title', $scene ? 'Edito Skenën' : 'Skenë e Re')
 
 @push('styles')
+<script>if(localStorage.getItem('tac_fullscreen')){document.documentElement.style.visibility='hidden';}</script>
 <style>
 /* ── Layout ── */
 .tac-wrap { display:flex;flex-direction:column;height:calc(100vh - 60px);background:#1a1a2e;border-radius:12px;overflow:hidden;user-select:none; }
@@ -69,33 +70,8 @@
 /* ── Playhead ── */
 .playhead { height:4px;background:linear-gradient(90deg,#1a9e5c,#185fa5);position:absolute;bottom:0;left:0;transition:width .1s; }
 
-/* ── Formation Picker ── */
-.formation-wrap { position:relative; }
-.formation-panel { display:none;position:absolute;top:calc(100% + 6px);left:0;background:#16213e;border:1px solid #0f3460;border-radius:8px;padding:6px;z-index:300;min-width:110px;box-shadow:0 4px 20px rgba(0,0,0,.6); }
-.formation-panel.open { display:block; }
-.f-btn { display:block;width:100%;text-align:left;padding:7px 10px;border-radius:5px;border:none;background:transparent;color:#a0aec0;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:all .15s; }
-.f-btn:hover { background:#0f3460;color:#fff; }
-.f-btn.f-active { background:#1a9e5c20;color:#1a9e5c; }
-.f-team-btn { transition:all .15s; }
-.f-team-btn.f-team-active[data-team="red"]  { background:#e24b4a40!important;color:#e24b4a!important;border-color:#e24b4a!important; }
-.f-team-btn.f-team-active[data-team="blue"] { background:#185fa540!important;color:#185fa5!important;border-color:#185fa5!important; }
 
-/* ── Lineup Loader ── */
-.lineup-wrap { position:relative; }
-.lineup-panel { display:none;position:absolute;top:calc(100% + 6px);left:0;background:#16213e;border:1px solid #0f3460;border-radius:8px;padding:8px;z-index:300;min-width:200px;box-shadow:0 4px 20px rgba(0,0,0,.6); }
-.lineup-panel.open { display:block; }
-.lp-title { font-size:10px;font-weight:700;text-transform:uppercase;color:#718096;margin-bottom:6px;letter-spacing:.05em; }
-.lp-match { display:block;width:100%;text-align:left;padding:7px 10px;border-radius:5px;border:none;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;transition:all .15s; }
-.lp-match:hover { background:#0f3460;color:#fff; }
-.lp-empty { font-size:11px;color:#4a5568;padding:4px 6px; }
 
-/* ── Template Panel ── */
-.tpl-wrap { position:relative; }
-.tpl-panel { display:none;position:absolute;top:calc(100% + 6px);left:0;background:#16213e;border:1px solid #0f3460;border-radius:8px;padding:8px;z-index:300;min-width:190px;box-shadow:0 4px 20px rgba(0,0,0,.6); }
-.tpl-panel.open { display:block; }
-.tpl-btn { display:block;width:100%;text-align:left;padding:7px 10px;border-radius:5px;border:none;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;transition:all .15s; }
-.tpl-btn:hover { background:#0f3460;color:#fff; }
-.tpl-btn span { display:block;font-size:10px;color:#4a5568;font-weight:400;margin-top:1px; }
 
 /* ── AI Panel ── */
 .ai-wrap { position:relative; }
@@ -109,8 +85,23 @@
 .ai-team-btn.active[data-team="blue"] { background:#185fa530;border-color:#185fa5;color:#185fa5; }
 .ai-gen-btn { width:100%;padding:8px;border-radius:6px;border:none;background:linear-gradient(135deg,#1a9e5c,#185fa5);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s; }
 .ai-gen-btn:disabled { opacity:.5;cursor:not-allowed; }
+.ai-library-toggle { width:100%;margin-top:7px;padding:5px 8px;background:transparent;border:1px dashed #0f3460;border-radius:6px;color:#4a6fa5;font-size:10px;cursor:pointer;text-align:left;transition:border-color .15s; }
+.ai-library-toggle:hover { border-color:#1a9e5c;color:#1a9e5c; }
+.ai-library { display:none;margin-top:6px;max-height:180px;overflow-y:auto;border:1px solid #0f3460;border-radius:6px;background:#0d1117; }
+.ai-library.open { display:block; }
+.ai-tactic { padding:6px 9px;cursor:pointer;border-bottom:1px solid #0f3460;transition:background .1s; }
+.ai-tactic:last-child { border-bottom:none; }
+.ai-tactic:hover { background:#1a9e5c18; }
+.ai-tactic-name { font-size:10px;font-weight:700;color:#e2e8f0; }
+.ai-tactic-sub  { font-size:9px;color:#4a6fa5;margin-top:1px; }
 .ai-status { font-size:10px;color:#718096;margin-top:6px;text-align:center;min-height:14px;user-select:text; }
 .ai-result { margin-top:7px;padding:7px 9px;background:#0d1117;border-radius:6px;border:1px solid #0f3460;font-size:10px;color:#a0aec0;display:none;user-select:text; }
+
+/* ── Vulnerability Scanner ── */
+.vuln-panel { display:none;position:absolute;bottom:16px;left:16px;background:#1a1a2e;border:1px solid #e24b4a55;border-radius:10px;padding:12px 14px;max-width:270px;z-index:50;box-shadow:0 4px 24px rgba(226,75,74,.15); }
+.vuln-panel.open { display:block; }
+.vuln-zone-row { display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:10px; }
+.vuln-dot { width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:2px; }
 
 /* ── Export Modal ── */
 .export-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:999; }
@@ -124,6 +115,7 @@
 .prog-bar { height:6px;background:#0f3460;border-radius:3px;overflow:hidden; }
 .prog-fill { height:100%;background:#1a9e5c;width:0;transition:width .3s; }
 .prog-label { font-size:10px;color:#718096;margin-top:4px; }
+
 </style>
 @endpush
 
@@ -132,118 +124,29 @@
 
     {{-- ══ TOOLBAR ══ --}}
     <div class="tac-toolbar">
-        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" id="btn-back" style="padding:5px 8px;">←</a>
+        {{-- Back --}}
+        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" id="btn-back" style="padding:5px 8px;flex-shrink:0;">←</a>
         <div class="t-sep"></div>
 
+        {{-- Title — e shkurtër --}}
         <input type="text" class="t-title" id="scene-title"
-               value="{{ $scene?->title ?? 'Skenë e re' }}" placeholder="Titulli i skenës..." maxlength="100">
+               value="{{ $scene?->title ?? 'Skenë e re' }}" placeholder="Titulli..." maxlength="100"
+               style="max-width:140px;min-width:80px;flex-shrink:1;">
         <div class="t-sep"></div>
 
-        {{-- Edit actions --}}
-        <button class="t-btn" id="btn-undo" title="Mbrapa (Ctrl+Z)">↩ Mbrapa</button>
-        <button class="t-btn" id="btn-redo" title="Para (Ctrl+Y)">↪ Para</button>
-        <div class="formation-wrap">
-            <button class="t-btn" id="btn-formation" title="Vendos formacion">⚽ Formacion ▾</button>
-            <div class="formation-panel" id="formation-panel">
-                <div style="display:flex;gap:4px;margin-bottom:6px;">
-                    <button class="f-team-btn f-team-active" data-team="red"  style="flex:1;padding:4px;border-radius:5px;border:1px solid #e24b4a;background:#e24b4a20;color:#e24b4a;font-size:11px;font-weight:700;cursor:pointer;">🔴 Shtëpi</button>
-                    <button class="f-team-btn"                data-team="blue" style="flex:1;padding:4px;border-radius:5px;border:1px solid #0f3460;background:transparent;color:#718096;font-size:11px;font-weight:700;cursor:pointer;">🔵 Mysafir</button>
-                </div>
-                <button class="f-btn" data-f="4-4-2">4-4-2</button>
-                <button class="f-btn" data-f="4-3-3">4-3-3</button>
-                <button class="f-btn" data-f="4-2-3-1">4-2-3-1</button>
-                <button class="f-btn" data-f="3-5-2">3-5-2</button>
-                <button class="f-btn" data-f="5-3-2">5-3-2</button>
-                <button class="f-btn" data-f="4-1-4-1">4-1-4-1</button>
-            </div>
-        </div>
-        <div class="lineup-wrap">
-            <button class="t-btn" id="btn-lineup-load" title="Ngarko formacionin nga ndeshja">📋 Lineup ▾</button>
-            <div class="lineup-panel" id="lineup-panel">
-                <div class="lp-title">Ekipi shtëpi</div>
-                <button class="lp-match" id="btn-standard-lineup" style="color:#1a9e5c;font-weight:700;">
-                    ⚽ Standard (pa emra)
-                    <span style="font-size:10px;color:#4a5568;display:block;font-weight:400;">11 lojtarë pa emra — reset</span>
-                </button>
-                @if($matchesWithLineup->isNotEmpty())
-                <div style="height:1px;background:#0f3460;margin:4px 0;"></div>
-                <div class="lp-title" style="margin-top:4px;">Nga ndeshja</div>
-                @foreach($matchesWithLineup as $m)
-                <button class="lp-match"
-                        data-match-id="{{ $m->id }}"
-                        data-url="{{ route('trainer.matches.lineup.json', $m) }}">
-                    vs {{ $m->opponent }}
-                    <span style="font-size:10px;color:#4a5568;display:block;">{{ $m->scheduled_at->format('d M Y') }}</span>
-                </button>
-                @endforeach
-                @endif
-            </div>
-        </div>
-        <div class="tpl-wrap">
-            <button class="t-btn" id="btn-template" title="Skena të gatshme taktike">📁 Template ▾</button>
-            <div class="tpl-panel" id="template-panel">
-                <div class="lp-title">Skena të gatshme</div>
-                <button class="tpl-btn" data-tpl="corner">
-                    🚩 Goditje Këndi
-                    <span>Sulm nga këndi — pozicionet e të dy ekipeve</span>
-                </button>
-                <button class="tpl-btn" data-tpl="freekick">
-                    🥅 Goditje e Lirë
-                    <span>Muri i mbrojtjes + goditësi + vrapuesit</span>
-                </button>
-                <button class="tpl-btn" data-tpl="counter">
-                    ⚡ Kundërsulm
-                    <span>Tranzicion i shpejtë — ekipi kundërshtare lart</span>
-                </button>
-                <button class="tpl-btn" data-tpl="highpress">
-                    🔺 Presing i Lartë
-                    <span>Presion i lartë — të dy ekipet në gjysmën e tyre</span>
-                </button>
-                @if($myTemplates->isNotEmpty())
-                <div style="height:1px;background:#0f3460;margin:6px 0;"></div>
-                <div class="lp-title">Templateet e mia</div>
-                <div id="my-templates-list">
-                @foreach($myTemplates as $tpl)
-                <div style="display:flex;align-items:center;gap:2px;">
-                    <button class="tpl-btn custom-tpl" data-tpl-id="{{ $tpl->id }}"
-                            style="flex:1;" title="{{ $tpl->title }}">
-                        📌 {{ Str::limit($tpl->title, 22) }}
-                    </button>
-                    <button class="tpl-del-btn" data-tpl-id="{{ $tpl->id }}"
-                            title="Fshi templatein"
-                            style="border:none;background:transparent;color:#4a5568;cursor:pointer;padding:4px 6px;border-radius:4px;font-size:11px;flex-shrink:0;">✕</button>
-                </div>
-                @endforeach
-                </div>
-                @else
-                <div id="my-templates-list"></div>
-                @endif
-            </div>
-        </div>
-        <div class="ai-wrap">
-            <button class="t-btn" id="btn-ai" title="Gjenero taktikë me AI" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#1a9e5c;">🤖 AI ▾</button>
-            <div class="ai-panel" id="ai-panel">
-                <div style="font-size:10px;font-weight:700;color:#1a9e5c;letter-spacing:.06em;margin-bottom:7px;">TAKTIKË ME AI</div>
-                <textarea id="ai-prompt" rows="3" placeholder="P.sh: Kundërsulm i shpejtë me krahët e hapur dhe presing të lartë..."></textarea>
-                <div class="ai-team-row">
-                    <button class="ai-team-btn active" data-team="red">🔴 Shtëpi</button>
-                    <button class="ai-team-btn" data-team="blue">🔵 Mysafir</button>
-                </div>
-                <button class="ai-gen-btn" id="btn-ai-generate">✨ Gjenero Taktikën</button>
-                <div class="ai-status" id="ai-status"></div>
-                <div class="ai-result" id="ai-result"></div>
-            </div>
-        </div>
-        <button class="t-btn" data-tool="text" title="Shto tekst">T Tekst</button>
-        <button class="t-btn" id="btn-del" title="Fshi të zgjedhurën" style="color:#e24b4a">🗑 Fshi</button>
+        {{-- Edit --}}
+        <button class="t-btn" id="btn-undo" title="Mbrapa (Ctrl+Z)" style="flex-shrink:0;">↩</button>
+        <button class="t-btn" id="btn-redo" title="Para (Ctrl+Y)" style="flex-shrink:0;">↪</button>
+        <button class="t-btn" id="btn-del" title="Fshi të zgjedhurën" style="color:#e24b4a;flex-shrink:0;">🗑</button>
         <div class="t-sep"></div>
 
         {{-- Playback --}}
-        <button class="t-btn" id="btn-step-back" title="Hapi i mëparshëm">⏮</button>
-        <button class="t-btn active" id="btn-play" title="Ludo animacionin">▶ Ludo</button>
-        <button class="t-btn" id="btn-step-fwd" title="Hapi tjetër">⏭</button>
-        <button class="t-btn" id="btn-stop" title="Ndalo">⏹</button>
-        <select class="speed-select" id="speed-select" title="Shpejtësia">
+        <button class="t-btn" id="btn-step-back" title="Hapi i mëparshëm" style="flex-shrink:0;">⏮</button>
+        <button class="t-btn active" id="btn-play" title="Ludo animacionin" style="flex-shrink:0;">▶</button>
+        <button class="t-btn" id="btn-step-fwd" title="Hapi tjetër" style="flex-shrink:0;">⏭</button>
+        <button class="t-btn" id="btn-stop" title="Ndalo" style="flex-shrink:0;">⏹</button>
+        <button class="t-btn" id="btn-loop" title="Cikël" style="flex-shrink:0;">🔁</button>
+        <select class="speed-select" id="speed-select" title="Shpejtësia" style="flex-shrink:0;">
             <option value="0.5">0.5×</option>
             <option value="1" selected>1×</option>
             <option value="1.5">1.5×</option>
@@ -251,25 +154,97 @@
         </select>
         <div class="t-sep"></div>
 
-        {{-- Loop toggle --}}
-        <button class="t-btn" id="btn-loop" title="Cikël">🔁 Cikël</button>
-        <div class="t-sep"></div>
-
-        {{-- Export --}}
-        <button class="t-btn" id="btn-export" title="Eksporto">⬇ Eksporto</button>
-        <div class="t-sep"></div>
-
-        {{-- Save --}}
-        <button class="t-btn primary" id="btn-save" title="Ruaj">💾 Ruaj</button>
-        <button class="t-btn" id="btn-save-as-tpl" title="Ruaj si Template">📌 Si Template</button>
-        <span id="save-status" style="font-size:10px;color:#1a9e5c;display:none">✓ Ruajtur</span>
+        {{-- Tools & AI --}}
+        <div class="ai-wrap" style="flex-shrink:0;">
+            <button class="t-btn" id="btn-ai" title="Gjenero taktikë me AI" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#1a9e5c;flex-shrink:0;">🤖 AI ▾</button>
+            <div class="ai-panel" id="ai-panel">
+                @if(!$scene)
+                {{-- Skenë e re: gjenero + analizo --}}
+                <div style="font-size:10px;font-weight:700;color:#1a9e5c;letter-spacing:.06em;margin-bottom:7px;">TAKTIKË ME AI</div>
+                <textarea id="ai-prompt" rows="3" placeholder="P.sh: Kundërsulm i shpejtë me krahët e hapur dhe presing të lartë..."></textarea>
+                <div class="ai-team-row">
+                    <button class="ai-team-btn active" data-team="red">🔴 Shtëpi</button>
+                    <button class="ai-team-btn" data-team="blue">🔵 Mysafir</button>
+                </div>
+                <select id="ai-coach" style="width:100%;margin-top:6px;padding:5px 7px;background:#0d1117;border:1px solid #0f3460;border-radius:6px;color:#a0aec0;font-size:10px;cursor:pointer;">
+                    <option value="">🎯 Stil i lirë (pa trajner)</option>
+                    <option value="guardiola">🔵 Pep Guardiola — Pozicional, press i lartë</option>
+                    <option value="klopp">⚡ Jürgen Klopp — Gegenpressing, intensitet</option>
+                    <option value="mourinho">🛡 José Mourinho — Bllok i ulët, kundërsulm</option>
+                    <option value="ancelotti">🎩 Carlo Ancelotti — Fleksibël, bazuar te lojtarët</option>
+                    <option value="zidane">⭐ Zinedine Zidane — Ndërtim i qetë, krahë gjerë</option>
+                    <option value="tuchel">🔷 Thomas Tuchel — Mbrojtje 3-4-3, presion zonal</option>
+                    <option value="simeone">🔴 Diego Simeone — Bllok i mesëm, agresivitet</option>
+                </select>
+                <button class="ai-library-toggle" id="btn-ai-library">📚 Taktika të Gatshme ▾</button>
+                <div class="ai-library" id="ai-library">
+                    <div class="ai-tactic" data-prompt="Ndërtim i lojës nga portieri: portieri e nis nga e poshtme, ja jep mbrojtësit, pasime të shkurtra në trekëndësha nëpër mesfushë, overload në krahun e majtë pastaj kalim i shpejtë djathtas, mesfushori hyn në zonë dhe shënon. 5 faza. Stil: Guardiola pozicional.">
+                        <div class="ai-tactic-name">🔵 Barcelona Tiki-Taka</div>
+                        <div class="ai-tactic-sub">Guardiola — Ndërtim nga poshtë, trekëndësha, kalim krahësh</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Gegenpressing: sapo humbet topi, 3 lojtarë i hidhen menjëherë kundërshtarit, e rimarrin topin në mesfushë, tranzicion i shpejtë vertikal me 2 pasime, sulmuesi hyn 1vs1 me portier dhe shënon. 4 faza.">
+                        <div class="ai-tactic-name">⚡ Liverpool Gegenpressing</div>
+                        <div class="ai-tactic-sub">Klopp — Rimarrje e topit, tranzicion shpejt vertikal</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Overload dhe kalim krahësh: ndërtim i qetë djathtas me mbipopullim, 4 lojtarë mbledhen djathtas dhe e tërheqin mbrojtjen, pastaj kalim i gjatë i shpejtë majtas ku krahu i majtë është totalisht i lirë, krosim dhe gol me kokë. 4 faza. Stil: Manchester City.">
+                        <div class="ai-tactic-name">🔷 Man City — Overload & Switch</div>
+                        <div class="ai-tactic-sub">Guardiola — Mbipopullim njëanshëm, kalim i shpejtë krahëve</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Bllok i ulët dhe kundërsulm i shpejtë: mbrojtja me 6 lojtarë poshtë linjës 40m, kundërshtari sulmon, topin e fiton mbrojtësi qendror, pasim i gjatë i shpejtë te sulmuesi i shpejtë që ka dalë pas mbrojtjes kundërshtare, 1v1 me portier, gol. 3 faza. Stil: Atletico Madrid.">
+                        <div class="ai-tactic-name">🔴 Atletico — Bllok & Kundërsulm</div>
+                        <div class="ai-tactic-sub">Simeone — Bllok i ulët, pasim i gjatë, 1v1 me portier</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Kundërsulm i shpejtë me krahë: topin e fiton mesfushori, pasim menjëherë te krahu i djathtë i shpejtë që ka dalë para mbrojtjes, vrapim 40m drejt zonës, krosim me të majtën, sulmuesi qendror shënon me kokë brenda zonës. 3 faza. Stil: Real Madrid tranzicion.">
+                        <div class="ai-tactic-name">⭐ Real Madrid — Tranzicion me Krah</div>
+                        <div class="ai-tactic-sub">Zidane — Krah i shpejtë, krosim, kokë brenda zonës</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Goditje e lirë taktike: goditja e lirë nga 25m, 3 lojtarë bëjnë lëvizje mashtruese në zonë, dy lojtarë vrapin tek topin si t'ia gjuajnë, njëri kalon sipër topit, tjetri godet fort në cep të portës. 3 faza.">
+                        <div class="ai-tactic-name">🎯 Goditje e Lirë Taktike</div>
+                        <div class="ai-tactic-sub">Lëvizje mashtruese, goditje e fshehtë në cep</div>
+                    </div>
+                    <div class="ai-tactic" data-prompt="Këndi taktik: goditja nga këndi, 2 lojtarë bëjnë krosing të shkurtër, mesfushori godet nga buza e zonës, mbrojtësi kundërshtar i tërhequr nga lëvizjet, gol me goditje të fortë. 3 faza.">
+                        <div class="ai-tactic-name">📐 Këndi Taktik</div>
+                        <div class="ai-tactic-sub">Krosing i shkurtër, tërheqje mbrojtjeje, goditje</div>
+                    </div>
+                </div>
+                <button class="ai-gen-btn" id="btn-ai-generate">✨ Gjenero Taktikën</button>
+                <div class="ai-status" id="ai-status"></div>
+                <div class="ai-result" id="ai-result"></div>
+                <div style="height:1px;background:#0f3460;margin:10px 0;"></div>
+                <button id="btn-analyze" style="width:100%;padding:7px;border-radius:6px;border:1px solid #534ab7;background:linear-gradient(135deg,#534ab718,#185fa518);color:#a78bfa;font-size:11px;font-weight:700;cursor:pointer;transition:opacity .15s;">
+                    🔍 Analizo Skenën Aktuale
+                </button>
+                <div id="ai-analyze-status" style="font-size:10px;color:#718096;margin-top:5px;text-align:center;min-height:12px;"></div>
+                @else
+                {{-- Skenë ekzistuese: vetëm analiza --}}
+                <div style="font-size:10px;font-weight:700;color:#a78bfa;letter-spacing:.06em;margin-bottom:10px;">ANALIZË TAKTIKE AI</div>
+                <button id="btn-analyze" style="width:100%;padding:7px;border-radius:6px;border:1px solid #534ab7;background:linear-gradient(135deg,#534ab718,#185fa518);color:#a78bfa;font-size:11px;font-weight:700;cursor:pointer;transition:opacity .15s;">
+                    🔍 Analizo Skenën Aktuale
+                </button>
+                @if($scene->ai_analysis)
+                <button id="btn-show-analysis" style="width:100%;margin-top:5px;padding:6px;border-radius:6px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:600;cursor:pointer;transition:opacity .15s;">
+                    📊 Shiko Analizën e Ruajtur
+                </button>
+                @endif
+                <div id="ai-analyze-status" style="font-size:10px;color:#718096;margin-top:5px;text-align:center;min-height:12px;"></div>
+                @endif
+            </div>
+        </div>
         @if($scene)
-        <a href="{{ route('trainer.tactical.show', $scene) }}" id="btn-view" class="t-btn" title="Shiko skenën">👁 Shiko</a>
-        @else
-        <a href="#" id="btn-view" class="t-btn" style="display:none" title="Shiko skenën">👁 Shiko</a>
+        <button class="t-btn" id="btn-vuln-scan" title="Skano dobësitë taktike" style="background:linear-gradient(135deg,#e24b4a18,#f5a62318);border-color:#e24b4a55;color:#f5a623;flex-shrink:0;">🛡</button>
         @endif
         <div class="t-sep"></div>
-        <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë">⛶</button>
+
+        {{-- Save / Export / View / Fullscreen --}}
+        <button class="t-btn primary" id="btn-save" title="Ruaj (Ctrl+S)" style="flex-shrink:0;">💾 Ruaj</button>
+        <span id="save-status" style="font-size:10px;color:#1a9e5c;display:none;flex-shrink:0;">✓</span>
+        <button class="t-btn" id="btn-export" title="Eksporto" style="flex-shrink:0;">⬇</button>
+        @if($scene)
+        <a href="{{ route('trainer.tactical.show', $scene) }}" id="btn-view" class="t-btn" title="Shiko skenën" style="text-decoration:none;flex-shrink:0;">👁</a>
+        @else
+        <a href="#" id="btn-view" class="t-btn" style="display:none;text-decoration:none;flex-shrink:0;" title="Shiko skenën">👁</a>
+        @endif
+        <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë" style="flex-shrink:0;">⛶</button>
     </div>
 
     {{-- ══ MAIN ══ --}}
@@ -308,17 +283,6 @@
                 Portier
             </button>
 
-            <div class="tool-group">OBJEKTET</div>
-            <button class="tool-btn" data-tool="ball" title="Topi">
-                <span class="icon">⚽</span>Top
-            </button>
-            <button class="tool-btn" data-tool="cone" title="Kon">
-                <span class="icon">🔶</span>Kon
-            </button>
-            <button class="tool-btn" data-tool="goal" title="Portë">
-                <span class="icon">🥅</span>Portë
-            </button>
-
             <div class="tool-group">VIZATIMI</div>
             <button class="tool-btn" data-tool="arrow-solid" title="Shigjetë e plotë">
                 <span class="icon">➡</span>Lëvizje
@@ -327,7 +291,20 @@
                 <span class="icon">⤑</span>Pasim
             </button>
             <button class="tool-btn" data-tool="arrow-curved" title="Shigjetë e lakuar">
-                <span class="icon">↪</span>Kthesë
+                <span class="icon">
+                    <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 2 6 Q 11 14 20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                        <polyline points="17,4 20,6 17,9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </span>Kthesë ↓
+            </button>
+            <button class="tool-btn" data-tool="arrow-curved-up" title="Shigjetë e lakuar lart">
+                <span class="icon">
+                    <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 2 10 Q 11 2 20 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                        <polyline points="17,7 20,10 17,13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </span>Kthesë ↑
             </button>
             <button class="tool-btn" data-tool="zone-rect" title="Zonë drejtkëndore">
                 <span class="icon">▭</span>Zonë
@@ -348,6 +325,44 @@
         {{-- ── Canvas ── --}}
         <div class="tac-canvas-wrap" id="canvas-wrap">
             <canvas id="tactical-canvas"></canvas>
+
+            {{-- Vulnerability Panel --}}
+            <div class="vuln-panel" id="vuln-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="color:#e2e8f0;font-size:10px;font-weight:700;letter-spacing:.06em;">🛡 DOBËSITË TAKTIKE</span>
+                    <button id="btn-vuln-close" style="border:none;background:transparent;color:#4a5568;font-size:12px;cursor:pointer;padding:2px 5px;border-radius:4px;" title="Mbyll">✕</button>
+                </div>
+
+                {{-- Setup state --}}
+                <div id="vuln-setup">
+                    <div style="font-size:10px;color:#718096;margin-bottom:5px;">Lloji i skanimit</div>
+                    <select id="vuln-scan-type" style="width:100%;background:#0d1117;border:1px solid #0f3460;color:#a0aec0;font-size:11px;padding:5px 7px;border-radius:6px;outline:none;margin-bottom:9px;">
+                        <option value="all">🔍 Të gjitha dobësitë</option>
+                        <option value="gap">🔵 Boshllëqet mbrojtëse</option>
+                        <option value="space_behind">⬆ Hapësirat pas vijës</option>
+                        <option value="exposed_flank">↔ Krahët e ekspozuar</option>
+                        <option value="pressing">🎯 Zonat e presimit</option>
+                    </select>
+                    <button id="btn-vuln-run" style="width:100%;padding:7px;border-radius:6px;border:none;background:linear-gradient(135deg,#e24b4a,#f5a623);color:#fff;font-size:11px;font-weight:700;cursor:pointer;">🛡 Skanon Tani</button>
+                    @if($scene)
+                    <div id="vuln-saved-indicator" style="display:none;margin-top:8px;font-size:10px;color:#1a9e5c;text-align:center;">✓ Ka skanim të ruajtur</div>
+                    @endif
+                </div>
+
+                {{-- Results state --}}
+                <div id="vuln-results" style="display:none;">
+                    <div id="vuln-summary" style="color:#a0aec0;font-size:10px;line-height:1.5;margin-bottom:8px;border-bottom:1px solid #0f3460;padding-bottom:8px;"></div>
+                    <div id="vuln-zones-list" style="margin-bottom:8px;"></div>
+                    <div id="vuln-fix-status" style="font-size:10px;min-height:14px;margin-bottom:6px;"></div>
+                    <div style="display:flex;gap:5px;">
+                        @if($scene)
+                        <button id="btn-vuln-save" style="flex:1;padding:5px 8px;border-radius:5px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:700;cursor:pointer;">💾 Ruaj</button>
+                        @endif
+                        <button id="btn-vuln-fix" style="flex:1;padding:5px 8px;border-radius:5px;border:1px solid #534ab755;background:#534ab718;color:#a78bfa;font-size:10px;font-weight:700;cursor:pointer;">🔧 Permisoje</button>
+                        <button id="btn-vuln-rescan" style="padding:5px 8px;border-radius:5px;border:1px solid #0f3460;background:transparent;color:#718096;font-size:10px;cursor:pointer;" title="Skanon sërish">↺</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         {{-- ── Properties ── --}}
@@ -433,27 +448,56 @@
     </div>
 </div>
 
-{{-- Save As Template Modal --}}
-<div class="export-modal" id="save-tpl-modal" onclick="if(event.target===this)this.style.display='none'">
+{{-- Name Scene Modal --}}
+<div class="export-modal" id="name-scene-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="export-box">
-        <h3>💾 Ruaj si Template</h3>
-        <div style="margin-bottom:12px;">
-            <label style="font-size:11px;color:#a0aec0;display:block;margin-bottom:4px;">Emri i templateit</label>
-            <input id="tpl-name-input" type="text" maxlength="100" placeholder="p.sh. Goditje Këndi e Majtë"
-                   style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #0f3460;background:#0d1b2e;color:#e2e8f0;font-size:13px;outline:none;">
+        <h3>💾 Emërto Skenën</h3>
+        <p style="font-size:11px;color:#718096;margin:-6px 0 14px;">Jepi një emër skenës para se ta ruash.</p>
+        <div style="margin-bottom:14px;">
+            <label style="font-size:11px;color:#a0aec0;display:block;margin-bottom:4px;">Emri i skenës</label>
+            <input id="scene-name-input" type="text" maxlength="100" placeholder="p.sh. Kundërsulm me krahë të djathtë"
+                   style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #0f3460;background:#0d1b2e;color:#e2e8f0;font-size:13px;outline:none;box-sizing:border-box;">
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button onclick="document.getElementById('save-tpl-modal').style.display='none'"
+            <button onclick="document.getElementById('name-scene-modal').style.display='none'"
                     style="padding:7px 14px;border-radius:6px;border:1px solid #0f3460;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;">
                 Anulo
             </button>
-            <button id="btn-tpl-confirm"
+            <button id="btn-name-scene-confirm"
                     style="padding:7px 14px;border-radius:6px;border:none;background:#1a9e5c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">
                 Ruaj
             </button>
         </div>
     </div>
 </div>
+
+{{-- Analyze Scene Modal --}}
+<div class="export-modal" id="analyze-modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="export-box" style="width:420px;max-height:80vh;overflow-y:auto;">
+        <h3 style="color:#a78bfa;">🔍 Analizë Taktike AI</h3>
+        <div id="analyze-loading" style="text-align:center;padding:20px;color:#718096;font-size:13px;">
+            ⏳ Duke analizuar skenën...
+        </div>
+        <div id="analyze-result" style="display:none;">
+            <div id="analyze-overall" style="background:#1a1a2e;border-radius:8px;padding:12px;margin-bottom:12px;font-size:12px;color:#e2e8f0;line-height:1.6;"></div>
+            <div id="analyze-issues" style="margin-bottom:12px;"></div>
+            <div id="analyze-positives" style="margin-bottom:12px;"></div>
+            <div id="analyze-suggestions"></div>
+        </div>
+        <div id="analyze-error" style="display:none;color:#e24b4a;font-size:12px;padding:8px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <button id="btn-delete-analysis"
+                    style="padding:7px 14px;border-radius:6px;border:1px solid #e24b4a55;background:#e24b4a18;color:#e24b4a;font-size:11px;cursor:pointer;display:none;">
+                🗑 Fshi Analizën
+            </button>
+            <button onclick="document.getElementById('analyze-modal').style.display='none'"
+                    style="padding:7px 16px;border-radius:6px;border:1px solid #0f3460;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;margin-left:auto;">
+                Mbyll
+            </button>
+        </div>
+    </div>
+</div>
+
 
 {{-- Export Modal --}}
 <div class="export-modal" id="export-modal" onclick="if(event.target===this)this.style.display='none'">
@@ -477,7 +521,7 @@
 </div>
 
 {{-- Modal: largim pa ruajtur --}}
-<div id="modal-unsaved" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+<div id="modal-unsaved" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;">
     <div style="background:#1e2a3a;border:1px solid #0f3460;border-radius:12px;padding:28px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.5);">
         <div style="font-size:28px;margin-bottom:12px;">⚠️</div>
         <h3 style="color:#e2e8f0;font-size:16px;margin:0 0 8px">Ndryshime të paruajtura</h3>
@@ -505,11 +549,10 @@
 // ── Config ────────────────────────────────────────────────────
 let CANVAS_W = 800;
 let CANVAS_H = 560;
-const SCENE_ID = @json($scene?->id);
-const SAVE_URL = SCENE_ID
-    ? '/trainer/tactical/' + SCENE_ID
-    : '/trainer/tactical';
-const CSRF     = document.querySelector('meta[name="csrf-token"]').content;
+const SCENE_ID   = @json($scene?->id);
+const SAVE_URL   = SCENE_ID ? '/trainer/tactical/' + SCENE_ID : '/trainer/tactical';
+const CSRF       = document.querySelector('meta[name="csrf-token"]').content;
+const SAVED_VULN = @json($scene?->vulnerability_scan ? json_decode($scene->vulnerability_scan, true) : null);
 
 // ── State ─────────────────────────────────────────────────────
 let canvas;
@@ -525,14 +568,25 @@ let _lastState = null;
 let activeObj     = null;
 let hasUnsavedChanges = false;
 
+// Vulnerability scan state
+let currentVulnZones   = [];
+let currentVulnSummary = '';
+
+// Free bezier path handles
+let fpHandles = [];
+
 // Arrow drawing state
 let isDrawing     = false;
 let drawStart     = null;
 let previewObj    = null;
 let arrowColor    = '#ffffff';
 
+
 // ── Init ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    // Move modal to body so it's always above fullscreen overlay (root stacking context)
+    document.body.appendChild(document.getElementById('modal-unsaved'));
+
     initCanvas();
     drawPitchHorizontal();
     initKeyframes();
@@ -542,6 +596,13 @@ document.addEventListener('DOMContentLoaded', () => {
     bindProperties();
     bindExport();
     loadScene();
+
+    // Rihap fullscreen nëse ishte aktiv para navigimit
+    if (localStorage.getItem('tac_fullscreen')) {
+        localStorage.removeItem('tac_fullscreen');
+        _enterLayoutFullscreen();
+        document.documentElement.style.visibility = '';
+    }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     document.addEventListener('fullscreenchange', () => {
@@ -549,10 +610,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.getElementById('btn-fullscreen');
         btn.textContent = document.fullscreenElement ? '✕' : '⛶';
         btn.title = document.fullscreenElement ? 'Dil nga ekrani i plotë (ESC)' : 'Ekran i plotë';
+        if (document.fullscreenElement) {
+            localStorage.setItem('tac_fullscreen', '1');
+        } else {
+            localStorage.removeItem('tac_fullscreen');
+        }
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            const el = document.getElementById('tac-editor');
+            if (el._cssFs) toggleFullscreen();
+        }
     });
     // Modal për largim pa ruajtur — kap të gjitha lidhjet e navigimit
     const modalUnsaved = document.getElementById('modal-unsaved');
     let pendingNavUrl  = null;
+    let _modalWasFs    = false;
+
+    function _showUnsavedModal() {
+        const el = document.getElementById('tac-editor');
+        _modalWasFs = false;
+        if (document.fullscreenElement) {
+            _modalWasFs = true;
+            document.exitFullscreen().then(() => { modalUnsaved.style.display = 'flex'; });
+        } else if (el._cssFs) {
+            _modalWasFs = true;
+            _exitLayoutFullscreen();
+            modalUnsaved.style.display = 'flex';
+        } else {
+            modalUnsaved.style.display = 'flex';
+        }
+    }
 
     document.addEventListener('click', e => {
         if (!hasUnsavedChanges) return;
@@ -562,11 +650,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
         e.preventDefault();
         pendingNavUrl = link.href;
-        modalUnsaved.style.display = 'flex';
+        _showUnsavedModal();
     });
     document.getElementById('modal-stay').addEventListener('click', () => {
         modalUnsaved.style.display = 'none';
         pendingNavUrl = null;
+        if (_modalWasFs) { _modalWasFs = false; _enterLayoutFullscreen(); }
     });
     document.getElementById('modal-leave').addEventListener('click', () => {
         if (pendingNavUrl) window.location.href = pendingNavUrl;
@@ -594,6 +683,19 @@ function initCanvas() {
     canvas.on('selection:created',  onSelectionChange);
     canvas.on('selection:updated',  onSelectionChange);
     canvas.on('selection:cleared',  onSelectionCleared);
+
+    canvas.on('object:moving', e => {
+        if (!e.target._isHandle) return;
+        const path = canvas.getObjects().find(o => o._kfId === e.target._pathKfId && o._type === 'freepath');
+        if (!path) return;
+        if (e.target._handleNum === 1) {
+            path._absCp1x = e.target.left; path._absCp1y = e.target.top;
+        } else {
+            path._absCp2x = e.target.left; path._absCp2y = e.target.top;
+        }
+        rebuildFreePath(path._kfId);
+        updateHandleGuides();
+    });
 
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
@@ -876,7 +978,7 @@ function addPlayer(team, cx, cy) {
 
     pushToUndo();
     canvas.add(group);
-    canvas.setActiveObject(group);
+    applyToolInteractivity(group);
     commitChange();
     captureKF();
     addToAllKeyframes(group);
@@ -970,13 +1072,15 @@ function addArrow(x1, y1, x2, y2, style) {
     });
     const group = new fabric.Group([line, head], {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+        perPixelTargetFind:true,
         _kfId: uid(), _type:'arrow', _style:style, _color:color,
     });
     pushToUndo();
     canvas.add(group);
+    applyToolInteractivity(group);
     commitChange();
     captureKF();
-    addToAllKeyframes(group);
+    addToOtherKeyframesHidden(group);
     canvas.renderAll();
     return group;
 }
@@ -1000,6 +1104,7 @@ function addArrowRaw(x1, y1, x2, y2, style) {
     });
     const group = new fabric.Group([line, head], {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+        perPixelTargetFind:true,
         _kfId: uid(), _type:'arrow', _style:style, _color:color,
     });
     canvas.add(group);
@@ -1027,11 +1132,11 @@ function placeBallRaw(cx, cy) {
     return group;
 }
 
-function addCurvedArrow(x1, y1, x2, y2) {
+function addCurvedArrow(x1, y1, x2, y2, sign = -1) {
     const color = arrowColor;
     const mx = (x1+x2)/2, my = (y1+y2)/2;
     const dx = x2-x1, dy = y2-y1;
-    const cx = mx - dy*0.3, cy = my + dx*0.3;
+    const cx = mx + sign*dy*0.3, cy = my - sign*dx*0.3;
     const pathStr = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
     const angle   = Math.atan2(y2-cy, x2-cx) * 180/Math.PI;
 
@@ -1039,15 +1144,135 @@ function addCurvedArrow(x1, y1, x2, y2) {
     const head = new fabric.Triangle({ width:14, height:16, fill:color, left:x2, top:y2, angle:angle+90, originX:'center', originY:'center' });
     const group = new fabric.Group([path, head], {
         hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c',
+        perPixelTargetFind:true,
         _kfId: uid(), _type:'arrow', _style:'curved', _color:color,
     });
     pushToUndo();
     canvas.add(group);
+    applyToolInteractivity(group);
     commitChange();
     captureKF();
-    addToAllKeyframes(group);
+    addToOtherKeyframesHidden(group);
     canvas.renderAll();
     return group;
+}
+
+// ── Free Bezier Path ──────────────────────────────────────────
+
+function addFreePath(x1, y1, x2, y2) {
+    const color = arrowColor;
+    const dx = x2 - x1, dy = y2 - y1;
+    const cp1x = x1 + dx * 0.33 - dy * 0.28;
+    const cp1y = y1 + dy * 0.33 + dx * 0.28;
+    const cp2x = x1 + dx * 0.67 + dy * 0.28;
+    const cp2y = y1 + dy * 0.67 - dx * 0.28;
+    const kfId = uid();
+
+    const pathStr = `M ${x1} ${y1} C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${x2} ${y2}`;
+    const path = new fabric.Path(pathStr, {
+        fill: '', stroke: color, strokeWidth: 2.5,
+        selectable: true, evented: true,
+        hasControls: false, hasBorders: false,
+        _kfId: kfId, _type: 'freepath', _color: color,
+        _absX1: x1, _absY1: y1, _absX2: x2, _absY2: y2,
+        _absCp1x: cp1x, _absCp1y: cp1y,
+        _absCp2x: cp2x, _absCp2y: cp2y,
+    });
+
+    const headAngle = Math.atan2(y2 - cp2y, x2 - cp2x) * 180 / Math.PI;
+    const head = new fabric.Triangle({
+        width: 14, height: 16, fill: color,
+        left: x2, top: y2, angle: headAngle + 90,
+        originX: 'center', originY: 'center',
+        selectable: false, evented: false,
+        _isFreepathHead: true, _pathKfId: kfId,
+    });
+
+    pushToUndo();
+    canvas.add(path);
+    canvas.add(head);
+    commitChange();
+    captureKF();
+    addToOtherKeyframesHidden(path);
+    showFreePathHandles(path);
+    canvas.setActiveObject(path);
+    canvas.renderAll();
+    return path;
+}
+
+function rebuildFreePath(kfId) {
+    const path = canvas.getObjects().find(o => o._kfId === kfId && o._type === 'freepath');
+    if (!path) return;
+    const { _absX1: x1, _absY1: y1, _absX2: x2, _absY2: y2,
+            _absCp1x: cp1x, _absCp1y: cp1y, _absCp2x: cp2x, _absCp2y: cp2y } = path;
+
+    const tmp = new fabric.Path(`M ${x1} ${y1} C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${x2} ${y2}`);
+    path.path   = tmp.path;
+    path.left   = tmp.left;
+    path.top    = tmp.top;
+    path.width  = tmp.width;
+    path.height = tmp.height;
+    path.setCoords();
+
+    const head = canvas.getObjects().find(o => o._isFreepathHead && o._pathKfId === kfId);
+    if (head) {
+        const ha = Math.atan2(y2 - cp2y, x2 - cp2x) * 180 / Math.PI;
+        head.set({ left: x2, top: y2, angle: ha + 90 });
+        head.setCoords();
+    }
+
+    canvas.renderAll();
+}
+
+function showFreePathHandles(path) {
+    hideFreePathHandles();
+    const kfId  = path._kfId;
+    const color = path._color || '#e24b4a';
+
+    const guide1 = new fabric.Line(
+        [path._absX1, path._absY1, path._absCp1x, path._absCp1y],
+        { stroke: color, strokeWidth: 1, strokeDashArray: [4, 4],
+          selectable: false, evented: false, opacity: 0.5, _isFpGuide: true }
+    );
+    const guide2 = new fabric.Line(
+        [path._absX2, path._absY2, path._absCp2x, path._absCp2y],
+        { stroke: color, strokeWidth: 1, strokeDashArray: [4, 4],
+          selectable: false, evented: false, opacity: 0.5, _isFpGuide: true }
+    );
+    const mkHandle = (cx, cy, num) => new fabric.Circle({
+        left: cx, top: cy, radius: 7,
+        fill: '#185fa5', stroke: '#fff', strokeWidth: 2,
+        originX: 'center', originY: 'center',
+        selectable: true, evented: true,
+        hasControls: false, hasBorders: false,
+        _isHandle: true, _pathKfId: kfId, _handleNum: num,
+    });
+
+    const h1 = mkHandle(path._absCp1x, path._absCp1y, 1);
+    const h2 = mkHandle(path._absCp2x, path._absCp2y, 2);
+
+    canvas.add(guide1);
+    canvas.add(guide2);
+    canvas.add(h1);
+    canvas.add(h2);
+    fpHandles = [guide1, guide2, h1, h2];
+    canvas.renderAll();
+}
+
+function hideFreePathHandles() {
+    fpHandles.forEach(o => canvas.remove(o));
+    fpHandles = [];
+}
+
+function updateHandleGuides() {
+    const [guide1, guide2, h1] = fpHandles;
+    if (!guide1 || !h1) return;
+    const path = canvas.getObjects().find(o => o._kfId === h1._pathKfId && o._type === 'freepath');
+    if (!path) return;
+    guide1.set({ x1: path._absX1, y1: path._absY1, x2: path._absCp1x, y2: path._absCp1y });
+    guide2.set({ x1: path._absX2, y1: path._absY2, x2: path._absCp2x, y2: path._absCp2y });
+    guide1.setCoords();
+    guide2.setCoords();
 }
 
 function addZone(x, y, w, h, type) {
@@ -1066,9 +1291,10 @@ function addZone(x, y, w, h, type) {
     });
     pushToUndo();
     canvas.add(group);
+    applyToolInteractivity(group);
     commitChange();
     captureKF();
-    addToAllKeyframes(group);
+    addToOtherKeyframesHidden(group);
     canvas.renderAll();
     return group;
 }
@@ -1087,7 +1313,7 @@ function addText(cx, cy) {
     t.enterEditing();
     commitChange();
     captureKF();
-    addToAllKeyframes(t);
+    addToOtherKeyframesHidden(t);
     canvas.renderAll();
     return t;
 }
@@ -1126,7 +1352,7 @@ function addDefenseLine(cx) {
     canvas.setActiveObject(group);
     commitChange();
     captureKF();
-    addToAllKeyframes(group);
+    addToOtherKeyframesHidden(group);
     canvas.renderAll();
     return group;
 }
@@ -1141,20 +1367,15 @@ function onMouseDown(e) {
     if (['player-red','player-blue','player-yellow'].includes(tool)) {
         const team = tool.replace('player-','');
         addPlayer(team, ptr.x, ptr.y);
-        setTool('select');
         return;
     }
-    if (tool === 'ball')          { addBall(ptr.x, ptr.y); setTool('select'); return; }
-    if (tool === 'cone')          { addCone(ptr.x, ptr.y); setTool('select'); return; }
-    if (tool === 'goal')          { addGoalPost(ptr.x, ptr.y); setTool('select'); return; }
     if (tool === 'text')          { addText(ptr.x, ptr.y); setTool('select'); return; }
-    if (tool === 'defense-line')  { addDefenseLine(ptr.y); setTool('select'); return; }
+    if (tool === 'defense-line')  { addDefenseLine(ptr.y); return; }
 
     // Drawing tools (arrow / zone)
-    if (['arrow-solid','arrow-dashed','arrow-curved','zone-rect','zone-circle'].includes(tool)) {
+    if (['arrow-solid','arrow-dashed','arrow-curved','arrow-curved-up','zone-rect','zone-circle'].includes(tool)) {
         isDrawing = true;
         drawStart = { x: ptr.x, y: ptr.y };
-        canvas.selection = false;
     }
 }
 
@@ -1171,10 +1392,11 @@ function onMouseMove(e) {
             strokeDashArray: tool === 'arrow-dashed' ? [10,7] : [],
             selectable:false, evented:false, opacity:0.6,
         });
-    } else if (tool === 'arrow-curved') {
+    } else if (tool === 'arrow-curved' || tool === 'arrow-curved-up' || tool === 'freepath') {
         const mx=(drawStart.x+ptr.x)/2, my=(drawStart.y+ptr.y)/2;
         const dx=ptr.x-drawStart.x, dy=ptr.y-drawStart.y;
-        const cx2=mx-dy*0.3, cy2=my+dx*0.3;
+        const sign = tool === 'arrow-curved-up' ? 1 : -1;
+        const cx2=mx+sign*dy*0.3, cy2=my-sign*dx*0.3;
         previewObj = new fabric.Path(`M ${drawStart.x} ${drawStart.y} Q ${cx2} ${cy2} ${ptr.x} ${ptr.y}`, {
             stroke:arrowColor, strokeWidth:2.5, fill:'transparent', selectable:false, evented:false, opacity:0.6,
         });
@@ -1209,14 +1431,15 @@ function onMouseUp(e) {
     if (len < 10) { drawStart = null; return; }
 
     const tool = currentTool;
-    if (tool === 'arrow-solid')   addArrow(drawStart.x, drawStart.y, ptr.x, ptr.y, 'solid');
-    else if (tool === 'arrow-dashed')  addArrow(drawStart.x, drawStart.y, ptr.x, ptr.y, 'dashed');
-    else if (tool === 'arrow-curved')  addCurvedArrow(drawStart.x, drawStart.y, ptr.x, ptr.y);
-    else if (tool === 'zone-rect')     addZone(drawStart.x, drawStart.y, dx, dy, 'rect');
-    else if (tool === 'zone-circle')   addZone(drawStart.x, drawStart.y, dx, dy, 'circle');
+    if (tool === 'arrow-solid')           addArrow(drawStart.x, drawStart.y, ptr.x, ptr.y, 'solid');
+    else if (tool === 'arrow-dashed')     addArrow(drawStart.x, drawStart.y, ptr.x, ptr.y, 'dashed');
+    else if (tool === 'arrow-curved')     addCurvedArrow(drawStart.x, drawStart.y, ptr.x, ptr.y, -1);
+    else if (tool === 'arrow-curved-up')  addCurvedArrow(drawStart.x, drawStart.y, ptr.x, ptr.y,  1);
+    else if (tool === 'freepath')         addFreePath(drawStart.x, drawStart.y, ptr.x, ptr.y);
+    else if (tool === 'zone-rect')        addZone(drawStart.x, drawStart.y, dx, dy, 'rect');
+    else if (tool === 'zone-circle')      addZone(drawStart.x, drawStart.y, dx, dy, 'circle');
 
     drawStart = null;
-    setTool('select');
     canvas.renderAll();
 }
 
@@ -1224,20 +1447,39 @@ function onObjectModified() {
     pushToUndo();
     commitChange();
     captureKF();
+    const sel = canvas.getActiveObject();
+    if (sel && sel._type === 'player' && sel.type !== 'activeSelection') {
+        showPlayerMovementOverlay(sel);
+    }
 }
 
 // ── Tool Selection ────────────────────────────────────────────
+function applyToolInteractivity(obj) {
+    if (!obj || obj._isPitch) return;
+    const isSelect = currentTool === 'select';
+    obj.selectable = isSelect;
+    obj.evented    = isSelect;
+}
+
 function setTool(name) {
     currentTool = name;
     document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
-    const isDrawingTool = ['arrow-solid','arrow-dashed','arrow-curved','zone-rect','zone-circle'].includes(name);
+    if (name !== 'select' && name !== 'freepath') hideFreePathHandles();
+
+    const isSelect = name === 'select';
     canvas.isDrawingMode = false;
-    canvas.selection     = !isDrawingTool;
-    canvas.defaultCursor = isDrawingTool ? 'crosshair' : 'default';
-    if (['player-red','player-blue','player-yellow','ball','cone','goal','text','defense-line'].includes(name)) {
-        canvas.defaultCursor = 'crosshair';
-        canvas.selection = false;
-    }
+    canvas.selection     = isSelect;
+    canvas.defaultCursor = isSelect ? 'default' : 'crosshair';
+
+    // Kur mjeti nuk është select, objektet bëhen jo-interaktive
+    // që kliku të shkojë gjithmonë te kanvasi, jo te objekti
+    canvas.getObjects().forEach(o => {
+        if (o._isPitch) return;
+        o.selectable = isSelect;
+        o.evented    = isSelect;
+    });
+    canvas.discardActiveObject();
+    canvas.renderAll();
 }
 
 function bindTools() {
@@ -1262,13 +1504,21 @@ function getMovableObjects() {
 }
 
 function captureObjectState(obj) {
-    return {
-        left:   obj.left,
-        top:    obj.top,
-        angle:  obj.angle  || 0,
-        scaleX: (obj.scaleX||1) / objCounterScale, // normalizon — heq kundër-shkallëzimin
-        scaleY: (obj.scaleY||1) / objCounterScale,
+    const s = {
+        left:    obj.left,
+        top:     obj.top,
+        angle:   obj.angle  || 0,
+        scaleX:  (obj.scaleX||1) / objCounterScale,
+        scaleY:  (obj.scaleY||1) / objCounterScale,
+        visible: obj.visible !== false,
     };
+    if (obj._type === 'freepath') {
+        s._absX1 = obj._absX1; s._absY1 = obj._absY1;
+        s._absX2 = obj._absX2; s._absY2 = obj._absY2;
+        s._absCp1x = obj._absCp1x; s._absCp1y = obj._absCp1y;
+        s._absCp2x = obj._absCp2x; s._absCp2y = obj._absCp2y;
+    }
+    return s;
 }
 
 function captureKF() {
@@ -1286,7 +1536,7 @@ function restoreKF(idx) {
         const s = kf.state[obj._kfId];
         if (s) {
             obj.set({
-                visible: true,
+                visible: s.visible !== false,
                 left:   s.left,
                 top:    s.top,
                 angle:  s.angle  || 0,
@@ -1294,8 +1544,19 @@ function restoreKF(idx) {
                 scaleY: (s.scaleY||1) * objCounterScale,
             });
             obj.setCoords();
+            if (obj._type === 'freepath' && s._absX1 !== undefined) {
+                obj._absX1 = s._absX1; obj._absY1 = s._absY1;
+                obj._absX2 = s._absX2; obj._absY2 = s._absY2;
+                obj._absCp1x = s._absCp1x; obj._absCp1y = s._absCp1y;
+                obj._absCp2x = s._absCp2x; obj._absCp2y = s._absCp2y;
+                rebuildFreePath(obj._kfId);
+            }
+            const head = canvas.getObjects().find(o => o._isFreepathHead && o._pathKfId === obj._kfId);
+            if (head) head.set({ visible: s.visible !== false });
         } else {
             obj.set({ visible: false });
+            const head = canvas.getObjects().find(o => o._isFreepathHead && o._pathKfId === obj._kfId);
+            if (head) head.set({ visible: false });
         }
     });
     canvas.discardActiveObject();
@@ -1307,6 +1568,15 @@ function restoreKF(idx) {
 function addToAllKeyframes(obj) {
     const state = captureObjectState(obj);
     keyframes.forEach(kf => { if (!kf.state[obj._kfId]) kf.state[obj._kfId] = { ...state }; });
+}
+
+function addToOtherKeyframesHidden(obj) {
+    const state = captureObjectState(obj);
+    keyframes.forEach((kf, i) => {
+        if (i !== currentKF && !kf.state[obj._kfId]) {
+            kf.state[obj._kfId] = { ...state, visible: false };
+        }
+    });
 }
 
 function removeFromAllKeyframes(kfId) {
@@ -1444,7 +1714,7 @@ function animateToKF(fromIdx, toIdx, speed) {
                 canvas.renderAll();
                 return;
             }
-            obj.set({ visible: true });
+            obj.set({ visible: toState.visible !== false });
             tl.to(obj, {
                 left: toState.left, top: toState.top,
                 angle: toState.angle || 0,
@@ -1482,7 +1752,8 @@ function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 // ── Rotate Pitch ──────────────────────────────────────────────
 
 // ── Undo / Redo ───────────────────────────────────────────────
-const _UNDO_PROPS = ['_kfId','_type','_team','_num','_style','_color','_jerseyColor','_shortsColor'];
+const _UNDO_PROPS = ['_kfId','_type','_team','_num','_style','_color','_jerseyColor','_shortsColor',
+    '_absX1','_absY1','_absX2','_absY2','_absCp1x','_absCp1y','_absCp2x','_absCp2y'];
 
 function snapshotCanvas() {
     return JSON.stringify(
@@ -1551,6 +1822,13 @@ function _applyState(stateJson, done) {
                     if (c.fill && c.fill !== 'transparent') c.set('fill', s._color);
                 });
             }
+            if (s._type === 'freepath' && s._absX1 !== undefined) {
+                obj._absX1 = s._absX1; obj._absY1 = s._absY1;
+                obj._absX2 = s._absX2; obj._absY2 = s._absY2;
+                obj._absCp1x = s._absCp1x; obj._absCp1y = s._absCp1y;
+                obj._absCp2x = s._absCp2x; obj._absCp2y = s._absCp2y;
+                rebuildFreePath(obj._kfId);
+            }
             obj.setCoords();
         } else {
             toAdd.push(s);
@@ -1603,12 +1881,51 @@ function updateUndoRedoBtns() {
 }
 
 // ── Fullscreen ────────────────────────────────────────────────
+function _enterLayoutFullscreen() {
+    const el     = document.getElementById('tac-editor');
+    const btn    = document.getElementById('btn-fullscreen');
+    const topnav = document.querySelector('.topnav');
+    const aside  = document.querySelector('aside');
+    if (topnav) topnav.style.display = 'none';
+    if (aside)  aside.style.display  = 'none';
+    el.style.cssText = 'position:fixed;inset:0;z-index:9998;height:100vh;width:100vw;border-radius:0;';
+    el._cssFs = true;
+    btn.textContent = '✕';
+    btn.title = 'Dil nga ekrani i plotë (ESC)';
+    localStorage.setItem('tac_fullscreen', '1');
+    requestAnimationFrame(() => {
+        resizeCanvas();
+        setTimeout(resizeCanvas, 150);
+    });
+}
+
+function _exitLayoutFullscreen() {
+    const el     = document.getElementById('tac-editor');
+    const btn    = document.getElementById('btn-fullscreen');
+    const topnav = document.querySelector('.topnav');
+    const aside  = document.querySelector('aside');
+    el.style.cssText = '';
+    el._cssFs = false;
+    if (topnav) topnav.style.display = '';
+    if (aside)  aside.style.display  = '';
+    btn.textContent = '⛶';
+    btn.title = 'Ekran i plotë';
+    localStorage.removeItem('tac_fullscreen');
+    requestAnimationFrame(() => {
+        resizeCanvas();
+        setTimeout(resizeCanvas, 150);
+    });
+}
+
 function toggleFullscreen() {
     const el = document.getElementById('tac-editor');
-    if (!document.fullscreenElement) {
-        el.requestFullscreen().catch(() => {});
-    } else {
+    if (document.fullscreenElement) {
         document.exitFullscreen();
+    } else if (el._cssFs) {
+        _exitLayoutFullscreen();
+    } else {
+        // Provon native fullscreen (funksionon kur klikohet direkt nga user)
+        el.requestFullscreen().catch(() => _enterLayoutFullscreen());
     }
 }
 
@@ -1618,7 +1935,22 @@ function deleteSelected() {
     if (!obj) return;
     pushToUndo();
     const objs = obj.type === 'activeSelection' ? obj.getObjects() : [obj];
-    objs.forEach(o => { if (o._kfId) removeFromAllKeyframes(o._kfId); canvas.remove(o); });
+    const globalTypes = ['player', 'ball'];
+    objs.forEach(o => {
+        if (!o._kfId) return;
+        if (globalTypes.includes(o._type)) {
+            removeFromAllKeyframes(o._kfId);
+            canvas.remove(o);
+        } else {
+            // Per-KF: hide only in current keyframe, keep visible in others
+            o.set({ visible: false });
+            if (o._type === 'freepath') {
+                const head = canvas.getObjects().find(h => h._isFreepathHead && h._pathKfId === o._kfId);
+                if (head) head.set({ visible: false });
+                hideFreePathHandles();
+            }
+        }
+    });
     canvas.discardActiveObject();
     canvas.renderAll();
     commitChange();
@@ -1629,6 +1961,12 @@ function deleteSelected() {
 function onSelectionChange(e) {
     activeObj = canvas.getActiveObject();
     if (!activeObj || activeObj._isPitch) { onSelectionCleared(); return; }
+    if (activeObj._isHandle) return; // handle drag — keep handles visible, skip panel update
+    if (activeObj._type === 'freepath') {
+        showFreePathHandles(activeObj);
+    } else {
+        hideFreePathHandles();
+    }
     document.getElementById('prop-no-sel').style.display   = 'none';
     document.getElementById('prop-selected').style.display = 'block';
 
@@ -1665,12 +2003,68 @@ function onSelectionChange(e) {
     const sizeVal = Math.round(((activeObj.scaleX || 1) / objCounterScale) * 100);
     document.getElementById('prop-size').value = sizeVal;
     document.getElementById('prop-size-val').textContent = sizeVal + '%';
+
+    if (isPlayer) showPlayerMovementOverlay(activeObj);
+    else clearMovementOverlay();
 }
 
 function onSelectionCleared() {
     activeObj = null;
+    clearMovementOverlay();
+    hideFreePathHandles();
     document.getElementById('prop-no-sel').style.display   = 'block';
     document.getElementById('prop-selected').style.display = 'none';
+}
+
+// ── Player Movement Overlay ───────────────────────────────────
+let _movementOverlay = [];
+
+function clearMovementOverlay() {
+    _movementOverlay.forEach(o => canvas.remove(o));
+    _movementOverlay = [];
+}
+
+function showPlayerMovementOverlay(player) {
+    clearMovementOverlay();
+    if (!player || player._type !== 'player' || keyframes.length < 2) return;
+
+    const kfId = player._kfId;
+    const color = player._team === 'blue' ? '#185fa5' : '#e24b4a';
+
+    const positions = keyframes.map((kf, i) => {
+        if (kf.state[kfId]) return { left: kf.state[kfId].left, top: kf.state[kfId].top };
+        if (i === currentKF) return { left: player.left, top: player.top };
+        return null;
+    });
+
+    for (let i = 0; i < positions.length - 1; i++) {
+        const p1 = positions[i];
+        const p2 = positions[i + 1];
+        if (!p1 || !p2) continue;
+
+        const dist = Math.sqrt((p2.left - p1.left) ** 2 + (p2.top - p1.top) ** 2);
+        if (dist < 8) continue;
+
+        const angle = Math.atan2(p2.top - p1.top, p2.left - p1.left);
+
+        const line = new fabric.Line(
+            [p1.left, p1.top, p2.left - Math.cos(angle) * 11, p2.top - Math.sin(angle) * 11],
+            { stroke: color, strokeWidth: 2, opacity: 0.7, selectable: false, evented: false }
+        );
+        const head = new fabric.Triangle({
+            width: 12, height: 14, fill: color, opacity: 0.7,
+            left: p2.left, top: p2.top,
+            angle: (angle * 180 / Math.PI) + 90,
+            originX: 'center', originY: 'center',
+            selectable: false, evented: false,
+        });
+
+        canvas.add(line);
+        canvas.add(head);
+        _movementOverlay.push(line, head);
+    }
+
+    canvas.renderAll();
 }
 
 function bindProperties() {
@@ -1833,364 +2227,47 @@ function bindToolbar() {
     document.getElementById('btn-del').addEventListener('click', deleteSelected);
     document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 
-    // Formation picker
-    const fPanel = document.getElementById('formation-panel');
-    document.getElementById('btn-formation').addEventListener('click', e => {
-        e.stopPropagation();
-        fPanel.classList.toggle('open');
-    });
-    document.addEventListener('click', () => {
-        fPanel.classList.remove('open');
-        document.getElementById('lineup-panel').classList.remove('open');
-        document.getElementById('template-panel').classList.remove('open');
-    });
-    document.querySelectorAll('.f-team-btn').forEach(b => {
-        b.addEventListener('click', e => {
-            e.stopPropagation();
-            activeFormationTeam = b.dataset.team;
-            document.querySelectorAll('.f-team-btn').forEach(x => x.classList.remove('f-team-active'));
-            b.classList.add('f-team-active');
 
-            const current = activeFormationTeam === 'red' ? activeFormationRed : activeFormationBlue;
-            document.querySelectorAll('.f-btn').forEach(x => x.classList.toggle('f-active', x.dataset.f === current));
-        });
-    });
-    document.querySelectorAll('.f-btn').forEach(b => {
-        b.addEventListener('click', e => { e.stopPropagation(); applyFormation(b.dataset.f); });
-    });
-
-    // Lineup loader
-    const lpPanel = document.getElementById('lineup-panel');
-    document.getElementById('btn-lineup-load').addEventListener('click', e => {
-        e.stopPropagation();
-        lpPanel.classList.toggle('open');
-        fPanel.classList.remove('open');
-    });
-    document.getElementById('btn-standard-lineup').addEventListener('click', e => {
-        e.stopPropagation();
-        loadStandardLineup();
-        lpPanel.classList.remove('open');
-    });
-    document.querySelectorAll('.lp-match').forEach(b => {
-        if (!b.dataset.url) return;
-        b.addEventListener('click', e => {
-            e.stopPropagation();
-            loadLineupFromMatch(b.dataset.url);
-            lpPanel.classList.remove('open');
-        });
-    });
-
-    // Template picker
-    const tplPanel = document.getElementById('template-panel');
-    document.getElementById('btn-template').addEventListener('click', e => {
-        e.stopPropagation();
-        tplPanel.classList.toggle('open');
-        fPanel.classList.remove('open');
-        lpPanel.classList.remove('open');
-    });
-    document.querySelectorAll('.tpl-btn:not(.custom-tpl)').forEach(b => {
-        b.addEventListener('click', e => {
-            e.stopPropagation();
-            applyTemplate(b.dataset.tpl);
-            tplPanel.classList.remove('open');
-        });
-    });
-    bindCustomTemplates();
-
-    // Save as template
-    document.getElementById('btn-save-as-tpl').addEventListener('click', e => {
-        e.stopPropagation();
-        document.getElementById('tpl-name-input').value = '';
-        document.getElementById('save-tpl-modal').style.display = 'flex';
-        setTimeout(() => document.getElementById('tpl-name-input').focus(), 50);
-    });
-    document.getElementById('btn-tpl-confirm').addEventListener('click', () => doSaveAsTemplate());
-    document.getElementById('tpl-name-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') doSaveAsTemplate();
+    // Name scene modal
+    document.getElementById('btn-name-scene-confirm').addEventListener('click', confirmSceneName);
+    document.getElementById('scene-name-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') confirmSceneName();
     });
 }
 
-// ── Lineup Loader ─────────────────────────────────────────────
-const POS_SLOTS = {
-    'PO':  [[4,   0]],
-    'BDJ': [[23,  23]],
-    'QBM': [[23,  8], [23, -8]],
-    'BSI': [[23, -23]],
-    'MMB': [[35,  8], [35, -8]],
-    'MQ':  [[42,  0], [42, 14], [42,-14]],
-    'MO':  [[50,  0], [50, 12], [50,-12]],
-    'KDJ': [[47,  22]],
-    'KSI': [[47, -22]],
-    'SU':  [[65,  8], [65, -8]],
-    'SS':  [[65, -8], [65,  8]],
-};
-const _posUsed = {};
-
-function loadStandardLineup() {
-    pushToUndo();
-    canvas.getObjects()
-        .filter(o => o._type === 'player' && o._team === 'red')
-        .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-
-    const f   = FORMATIONS['4-4-2'];
-    const sxM = (CANVAS_W - 50) / 105;
-    const syM = (CANVAS_H - 50) / 68;
-    const L   = 25, cy = CANVAS_H / 2;
-    f.forEach(([n, xm, dym]) => placePlayer('red', n, Math.round(L + xm * sxM), Math.round(cy + dym * syM)));
-
-    commitChange();
-    captureKF();
-    canvas.renderAll();
-    hasUnsavedChanges = true;
-    activeFormationRed = null;
-    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('f-active'));
-}
-
-async function loadLineupFromMatch(url) {
-    try {
-        const res  = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        const data = await res.json();
-        if (!data.players || !data.players.length) { alert('Formacioni është bosh.'); return; }
-
-        pushToUndo();
-
-        // Hiq lojtarët e ekipit shtëpi
-        canvas.getObjects()
-            .filter(o => o._type === 'player' && o._team === 'red')
-            .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-
-        const sxM = (CANVAS_W - 50) / 105;
-        const syM = (CANVAS_H - 50) / 68;
-        const L   = 25, cy = CANVAS_H / 2;
-
-        // Reset slot counters
-        Object.keys(_posUsed).forEach(k => delete _posUsed[k]);
-
-        data.players.forEach(p => {
-            const pos   = (p.position || '').toUpperCase();
-            const slots = POS_SLOTS[pos] || [[45, 0]];
-            const idx   = _posUsed[pos] || 0;
-            _posUsed[pos] = idx + 1;
-            const [xm, dym] = slots[idx % slots.length];
-            placePlayer('red', p.jersey, Math.round(L + xm * sxM), Math.round(cy + dym * syM), p.name);
-        });
-
-        commitChange();
-        captureKF();
-        canvas.renderAll();
-        hasUnsavedChanges = true;
-        activeFormationRed = null;
-        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('f-active'));
-    } catch(err) {
-        alert('Gabim gjatë ngarkimit të lineup-it.');
-        console.error(err);
-    }
-}
-
-// ── Custom Templates (Save / Load / Delete) ───────────────────
-const SAVE_TPL_URL   = '{{ route('trainer.tactical.save-template') }}';
-const DEL_TPL_PREFIX = '{{ url('trainer/tactical') }}/';
 const AI_SUGGEST_URL = '{{ url('/trainer/tactical/ai-suggest') }}';
 
-function bindCustomTemplates() {
-    document.querySelectorAll('.custom-tpl').forEach(b => {
-        b.addEventListener('click', e => {
-            e.stopPropagation();
-            fetchAndApplyCustomTemplate(b.dataset.tplId);
-            document.getElementById('template-panel').classList.remove('open');
-        });
-    });
-    document.querySelectorAll('.tpl-del-btn').forEach(b => {
-        b.addEventListener('click', e => {
-            e.stopPropagation();
-            if (!confirm('Fshi këtë template?')) return;
-            deleteCustomTemplate(b.dataset.tplId, b.closest('div'));
-        });
-    });
+function confirmSceneName() {
+    const name = document.getElementById('scene-name-input').value.trim();
+    if (!name) { document.getElementById('scene-name-input').focus(); return; }
+    document.getElementById('scene-title').value = name;
+    document.getElementById('name-scene-modal').style.display = 'none';
+    saveScene();
 }
 
-async function fetchAndApplyCustomTemplate(id) {
-    try {
-        const res  = await fetch(DEL_TPL_PREFIX + id + '/data', { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        const json = await res.json();
-        if (!json.data) { alert('Nuk u ngarkua të dhëna.'); return; }
-        applyCustomTemplate(json.data);
-    } catch(err) {
-        alert('Gabim gjatë ngarkimit.');
-        console.error(err);
-    }
-}
-
-async function deleteCustomTemplate(id, rowEl) {
-    try {
-        await fetch(DEL_TPL_PREFIX + id + '/template', {
-            method: 'DELETE',
-            headers: { 'X-CSRF-TOKEN': CSRF, 'X-Requested-With': 'XMLHttpRequest' },
-        });
-        rowEl.remove();
-    } catch(err) { console.error(err); }
-}
-
-async function doSaveAsTemplate() {
-    const title = document.getElementById('tpl-name-input').value.trim();
-    if (!title) { document.getElementById('tpl-name-input').focus(); return; }
-
-    captureKF();
-    const objsList  = getMovableObjects().map(o =>
-        o.toJSON(['_kfId','_type','_team','_num','_style','_color','_jerseyColor','_shortsColor'])
-    );
-    const sceneData = JSON.stringify({ version:'1.2', isHorizontal:true, objects:objsList, keyframes });
-
-    try {
-        const res  = await fetch(SAVE_TPL_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF, 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify({ title, data: sceneData }),
-        });
-        const json = await res.json();
-        if (!json.success) throw new Error();
-
-        document.getElementById('save-tpl-modal').style.display = 'none';
-
-        // Shto dinamikisht në dropdown
-        const list = document.getElementById('my-templates-list');
-        if (!list.previousElementSibling || !list.previousElementSibling.classList.contains('lp-title')) {
-            const sep = document.createElement('div');
-            sep.style.cssText = 'height:1px;background:#0f3460;margin:6px 0;';
-            list.before(sep);
-            const lbl = document.createElement('div');
-            lbl.className = 'lp-title';
-            lbl.style.marginTop = '4px';
-            lbl.textContent = 'Templateet e mia';
-            list.before(lbl);
-        }
-        const row = document.createElement('div');
-        row.style.cssText = 'display:flex;align-items:center;gap:2px;';
-        row.innerHTML = `
-            <button class="tpl-btn custom-tpl" data-tpl-id="${json.id}" style="flex:1;" title="${json.title}">📌 ${json.title.substring(0,22)}</button>
-            <button class="tpl-del-btn" data-tpl-id="${json.id}" title="Fshi templatein" style="border:none;background:transparent;color:#4a5568;cursor:pointer;padding:4px 6px;border-radius:4px;font-size:11px;flex-shrink:0;">✕</button>
-        `;
-        list.appendChild(row);
-        row.querySelector('.custom-tpl').addEventListener('click', e => {
-            e.stopPropagation();
-            fetchAndApplyCustomTemplate(json.id);
-            document.getElementById('template-panel').classList.remove('open');
-        });
-        row.querySelector('.tpl-del-btn').addEventListener('click', e => {
-            e.stopPropagation();
-            if (!confirm('Fshi këtë template?')) return;
-            deleteCustomTemplate(json.id, row);
-        });
-
-        const st = document.getElementById('save-status');
-        st.textContent = '✓ Template u ruajt';
-        st.style.display = 'inline';
-        setTimeout(() => { st.style.display = 'none'; st.textContent = '✓ Ruajtur'; }, 2500);
-    } catch(err) {
-        alert('Gabim gjatë ruajtjes.');
-        console.error(err);
-    }
-}
-
-function applyCustomTemplate(rawData) {
-    try {
-        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
-        if (!data.keyframes || !data.keyframes.length) { alert('Template bosh.'); return; }
-
-        pushToUndo();
-        getMovableObjects().forEach(o => canvas.remove(o));
-
-        fabric.util.enlivenObjects(data.objects || [], function(objs) {
-            objs.forEach(obj => {
-                obj.set({ selectable:true, evented:true, hasControls:true, hasBorders:true,
-                          cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c' });
-                canvas.add(obj);
-            });
-            keyframes  = data.keyframes;
-            currentKF  = 0;
-            restoreKF(0);
-            renderTimeline();
-            resizeCanvas();
-            undoStack  = [];
-            redoStack  = [];
-            _lastState = snapshotCanvas();
-            updateUndoRedoBtns();
-            hasUnsavedChanges = true;
-        });
-    } catch(err) {
-        alert('Gabim gjatë ngarkimit të templateit.');
-        console.error(err);
-    }
-}
-
-// ── Tactical Templates ────────────────────────────────────────
-// Koordinatat: [numër, xMetra_nga_e_majta, dyMetra_nga_qendra]
-// Ekipi kuq sulmon majtas→djathtas (GK te x≈4, sulm te x≈100)
-// Ekipi blu sulmon djathtas→majtas (GK te x≈101)
-const TACTICAL_TEMPLATES = {
-    corner: {
-        label: 'Goditje Këndi',
-        red:  [[1,4,0],[2,18,-22],[3,20,-8],[4,20,6],[5,25,20],[6,38,0],[7,55,10],[8,76,-8],[9,88,-6],[10,91,8],[11,103,-32]],
-        blue: [[1,101,0],[2,90,-18],[3,89,-7],[4,89,5],[5,90,16],[6,83,-10],[7,83,7],[8,74,12],[9,64,-12],[10,60,4],[11,50,-8]],
-    },
-    freekick: {
-        label: 'Goditje e Lirë',
-        red:  [[1,4,0],[2,20,-22],[3,22,-8],[4,22,8],[5,22,22],[6,36,0],[7,72,-10],[8,72,-4],[9,84,-12],[10,87,9],[11,80,2]],
-        blue: [[1,101,0],[2,90,-14],[3,90,0],[4,90,14],[5,80,-9],[6,80,-3],[7,80,3],[8,80,9],[9,80,16],[10,70,-10],[11,65,11]],
-    },
-    counter: {
-        label: 'Kundërsulm',
-        red:  [[1,4,0],[2,25,-22],[3,20,-8],[4,20,8],[5,25,22],[6,38,0],[7,52,-18],[8,48,0],[9,65,10],[10,60,-10],[11,52,18]],
-        blue: [[1,101,0],[2,65,-24],[3,60,-10],[4,60,8],[5,65,22],[6,55,0],[7,45,-14],[8,42,12],[9,38,-6],[10,35,10],[11,30,0]],
-    },
-    highpress: {
-        label: 'Presing i Lartë',
-        red:  [[1,4,0],[2,50,-24],[3,48,-10],[4,48,10],[5,50,24],[6,60,0],[7,68,-18],[8,65,-5],[9,65,7],[10,68,20],[11,76,0]],
-        blue: [[1,101,0],[2,92,-20],[3,90,-6],[4,90,6],[5,92,20],[6,82,0],[7,75,-14],[8,72,0],[9,75,14],[10,62,-8],[11,62,8]],
-    },
-};
-
-function applyTemplate(name) {
-    const tpl = TACTICAL_TEMPLATES[name];
-    if (!tpl) return;
-
-    pushToUndo();
-
-    // Hiq të gjithë lojtarët (të dy ekipet)
-    canvas.getObjects()
-        .filter(o => o._type === 'player')
-        .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-
-    const sxM = (CANVAS_W - 50) / 105;
-    const syM = (CANVAS_H - 50) / 68;
-    const L   = 25, cy = CANVAS_H / 2;
-
-    tpl.red.forEach(([n, xm, dym]) =>
-        placePlayer('red',  n, Math.round(L + xm * sxM), Math.round(cy + dym * syM))
-    );
-    tpl.blue.forEach(([n, xm, dym]) =>
-        placePlayer('blue', n, Math.round(L + xm * sxM), Math.round(cy + dym * syM))
-    );
-
-    commitChange();
-    captureKF();
-    canvas.renderAll();
-    hasUnsavedChanges = true;
-    activeFormationRed  = null;
-    activeFormationBlue = null;
-    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('f-active'));
-}
 
 // ── Save / Load ───────────────────────────────────────────────
 async function saveScene() {
     captureKF();
-    const title  = document.getElementById('scene-title').value || 'Skenë e re';
+    const rawTitle = document.getElementById('scene-title').value.trim();
+    const isDefault = !rawTitle || rawTitle === 'Skenë e re' || rawTitle === 'Skenë e Re';
+
+    if (isDefault) {
+        const input = document.getElementById('scene-name-input');
+        input.value = '';
+        document.getElementById('name-scene-modal').style.display = 'flex';
+        setTimeout(() => input.focus(), 50);
+        return;
+    }
+
+    const title  = rawTitle;
     const desc   = document.getElementById('scene-desc').value  || '';
     const thumb  = canvas.toDataURL({ format:'jpeg', quality:0.5, multiplier:0.25 });
 
     // Build objects list — full fabric.js JSON so arrows/zones/text survive reload
     const objsList = getMovableObjects().map(o =>
-        o.toJSON(['_kfId', '_type', '_team', '_num', '_style', '_color', '_jerseyColor', '_shortsColor'])
+        o.toJSON(['_kfId','_type','_team','_num','_style','_color','_jerseyColor','_shortsColor',
+            '_absX1','_absY1','_absX2','_absY2','_absCp1x','_absCp1y','_absCp2x','_absCp2y'])
     );
 
     const sceneData = JSON.stringify({ version:'1.2', isHorizontal: true, objects: objsList, keyframes });
@@ -2300,57 +2377,6 @@ function initDemo() {
 
 // ── Formacionet ───────────────────────────────────────────────
 // Formati: [numri_fanellës, x_metra_nga_porta_e_majtë, dy_metra_nga_qendra]
-const FORMATIONS = {
-    '4-4-2':   [[1,4,0],[2,25,-23],[5,23,-9],[6,23,9],[3,25,23],[7,40,-23],[8,38,-8],[4,38,8],[11,40,23],[9,62,-9],[10,62,9]],
-    '4-3-3':   [[1,4,0],[2,25,-23],[5,23,-9],[6,23,9],[3,25,23],[8,40,-16],[4,42,0],[7,40,16],[11,60,-22],[9,65,0],[10,60,22]],
-    '4-2-3-1': [[1,4,0],[2,25,-23],[5,23,-9],[6,23,9],[3,25,23],[8,36,-9],[4,36,9],[7,50,-22],[10,52,0],[11,50,22],[9,66,0]],
-    '3-5-2':   [[1,4,0],[5,25,-20],[6,24,0],[3,25,20],[2,38,-28],[8,37,-13],[4,39,0],[7,37,13],[11,38,28],[9,63,-9],[10,63,9]],
-    '5-3-2':   [[1,4,0],[2,28,-28],[5,25,-18],[6,24,0],[3,25,18],[11,28,28],[8,40,-14],[4,42,0],[7,40,14],[9,63,-9],[10,63,9]],
-    '4-1-4-1': [[1,4,0],[2,25,-23],[5,23,-9],[6,23,9],[3,25,23],[4,34,0],[7,46,-22],[8,44,-8],[10,44,8],[11,46,22],[9,66,0]],
-};
-
-let activeFormationTeam = 'red';
-let activeFormationRed  = null;
-let activeFormationBlue = null;
-
-function applyFormation(name) {
-    const f    = FORMATIONS[name];
-    const team = activeFormationTeam;
-    if (!f) return;
-
-    pushToUndo();
-
-    // Hiq lojtarët e ekipit të zgjedhur
-    canvas.getObjects()
-        .filter(o => o._type === 'player' && o._team === team)
-        .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-
-    const sxM = (CANVAS_W - 50) / 105;
-    const syM = (CANVAS_H - 50) / 68;
-    const L   = 25, R = CANVAS_W - 25, cy = CANVAS_H / 2;
-
-    if (team === 'red') {
-        f.forEach(([n, xm, dym]) => {
-            placePlayer('red',  n, Math.round(L + xm * sxM), Math.round(cy + dym * syM));
-        });
-    } else {
-        // Mysafiri — pasqyrë horizontale
-        f.forEach(([n, xm, dym]) => {
-            placePlayer('blue', n, Math.round(R - xm * sxM), Math.round(cy + dym * syM));
-        });
-    }
-
-    commitChange();
-    captureKF();
-    canvas.renderAll();
-    hasUnsavedChanges = true;
-
-    if (team === 'red') activeFormationRed  = name;
-    else               activeFormationBlue = name;
-
-    document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('f-active', b.dataset.f === name));
-    document.getElementById('formation-panel').classList.remove('open');
-}
 
 function loadScene() {
     const raw = @json($scene?->data);
@@ -2370,10 +2396,23 @@ function loadScene() {
                 enlivedObjs.forEach(obj => {
                     obj.set({
                         selectable: true, evented: true,
-                        hasControls: true, hasBorders: true,
+                        hasControls: obj._type === 'freepath' ? false : true,
+                        hasBorders:  obj._type === 'freepath' ? false : true,
                         cornerSize: 7, cornerStyle: 'circle', cornerColor: '#1a9e5c',
                     });
                     canvas.add(obj);
+                    // Recreate arrow head for freepath objects
+                    if (obj._type === 'freepath' && obj._absX2 !== undefined) {
+                        const ha = Math.atan2(obj._absY2 - obj._absCp2y, obj._absX2 - obj._absCp2x) * 180 / Math.PI;
+                        const head = new fabric.Triangle({
+                            width: 14, height: 16, fill: obj._color || obj.stroke || '#e24b4a',
+                            left: obj._absX2, top: obj._absY2, angle: ha + 90,
+                            originX: 'center', originY: 'center',
+                            selectable: false, evented: false,
+                            _isFreepathHead: true, _pathKfId: obj._kfId,
+                        });
+                        canvas.add(head);
+                    }
                 });
                 keyframes = data.keyframes;
                 currentKF = 0;
@@ -2572,6 +2611,181 @@ function downloadBlob(blob, name) {
 // ── AI Tactical Suggestions ───────────────────────────────────
 let aiTeam = 'red';
 
+function getCanvasStartingPositions() {
+    const sxM  = (CANVAS_W - 50) / 105;
+    const syM  = (CANVAS_H - 50) / 68;
+    const L    = 25, cy = CANVAS_H / 2;
+    const toXm  = x => Math.round(((x - L)  / sxM) * 10) / 10;
+    const toDym = y => Math.round(((y - cy) / syM) * 10) / 10;
+
+    const red = [], blue = [];
+    canvas.getObjects().filter(o => o._type === 'player').forEach(o => {
+        const entry = { num: o._num, xm: toXm(o.left), dym: toDym(o.top) };
+        if (o._team === 'red')       red.push(entry);
+        else if (o._team === 'blue') blue.push(entry);
+    });
+
+    const ballObj = canvas.getObjects().find(o => o._type === 'ball');
+    const ball    = ballObj ? { xm: toXm(ballObj.left), dym: toDym(ballObj.top) } : null;
+
+    return { red, blue, ball };
+}
+
+// ── Option 1: Extract all keyframes as phases (xm/dym) ────────
+function getCanvasAllPhases() {
+    if (!keyframes || keyframes.length === 0) return [];
+    const sxM = (CANVAS_W - 50) / 105;
+    const syM = (CANVAS_H - 50) / 68;
+    const L = 25, cy = CANVAS_H / 2;
+    const toXm  = x => Math.round(((x - L)  / sxM) * 10) / 10;
+    const toDym = y => Math.round(((y - cy) / syM) * 10) / 10;
+    const objects = canvas.getObjects().filter(o => o._type === 'player' || o._type === 'ball');
+
+    return keyframes.map((kf, i) => {
+        const phase = { label: kf.label || `Faza ${i+1}`, red: [], blue: [], ball: null };
+        objects.forEach(obj => {
+            const st = kf.state[obj._kfId];
+            if (!st) return;
+            const left = st.left ?? obj.left;
+            const top  = st.top  ?? obj.top;
+            if (obj._type === 'player' && obj._team) {
+                phase[obj._team].push({ num: obj._num, xm: toXm(left), dym: toDym(top) });
+            } else if (obj._type === 'ball') {
+                phase.ball = { xm: toXm(left), dym: toDym(top) };
+            }
+        });
+        phase.red.sort( (a,b) => a.num - b.num);
+        phase.blue.sort((a,b) => a.num - b.num);
+        return phase;
+    });
+}
+
+// ── Option 3: Analyze scene ────────────────────────────────────
+@if($scene)
+const ANALYZE_URL       = '{{ route('trainer.tactical.analyze', $scene) }}';
+const CLEAR_ANALYSIS_URL = '{{ route('trainer.tactical.clear-analysis', $scene) }}';
+
+// Analiza e ruajtur në DB (null nëse nuk ka)
+const SAVED_ANALYSIS = @json($scene->ai_analysis ? json_decode($scene->ai_analysis, true) : null);
+
+function renderAnalysis(a) {
+    document.getElementById('analyze-overall').textContent = a.overall || '';
+
+    const issuesEl = document.getElementById('analyze-issues');
+    if (a.issues && a.issues.length) {
+        issuesEl.innerHTML = '<div style="font-size:10px;font-weight:700;color:#e24b4a;margin-bottom:6px;">⚠ Problemet e gjetura</div>' +
+            a.issues.map(is => `<div style="background:#e24b4a18;border-left:3px solid #e24b4a;padding:6px 10px;border-radius:4px;margin-bottom:5px;font-size:11px;color:#e2e8f0;">
+                <span style="color:#e24b4a;font-weight:700;">Faza ${is.phase}</span> — ${is.description}
+            </div>`).join('');
+    } else {
+        issuesEl.innerHTML = '<div style="font-size:11px;color:#1a9e5c;">✓ Asnjë problem i dukshëm</div>';
+    }
+
+    const posEl = document.getElementById('analyze-positives');
+    if (a.positives && a.positives.length) {
+        posEl.innerHTML = '<div style="font-size:10px;font-weight:700;color:#1a9e5c;margin-bottom:6px;">✓ Pikat pozitive</div>' +
+            a.positives.map(p => `<div style="font-size:11px;color:#a0aec0;padding:3px 0;">• ${p}</div>`).join('');
+    } else {
+        posEl.innerHTML = '';
+    }
+
+    const sugEl = document.getElementById('analyze-suggestions');
+    if (a.suggestions && a.suggestions.length) {
+        sugEl.innerHTML = '<div style="font-size:10px;font-weight:700;color:#185fa5;margin-bottom:6px;margin-top:8px;">💡 Sugjerime</div>' +
+            a.suggestions.map(s => `<div style="background:#185fa518;border-left:3px solid #185fa5;padding:6px 10px;border-radius:4px;margin-bottom:5px;font-size:11px;color:#e2e8f0;">→ ${s}</div>`).join('');
+    } else {
+        sugEl.innerHTML = '';
+    }
+
+    document.getElementById('analyze-loading').style.display = 'none';
+    document.getElementById('analyze-result').style.display  = 'block';
+    document.getElementById('analyze-error').style.display   = 'none';
+    document.getElementById('btn-delete-analysis').style.display = 'inline-block';
+}
+
+function openAnalyzeModal() {
+    const modal = document.getElementById('analyze-modal');
+    modal.style.display = 'flex';
+    document.getElementById('analyze-loading').style.display = 'none';
+    document.getElementById('analyze-result').style.display  = 'none';
+    document.getElementById('analyze-error').style.display   = 'none';
+    document.getElementById('btn-delete-analysis').style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Butoni kryesor — kryen analizën e re
+    document.getElementById('btn-analyze').addEventListener('click', async () => {
+        openAnalyzeModal();
+        document.getElementById('analyze-loading').style.display = 'block';
+        document.getElementById('analyze-loading').textContent   = '⏳ Duke analizuar skenën...';
+        const btnStatus = document.getElementById('ai-analyze-status');
+        if (btnStatus) btnStatus.textContent = '⏳ Duke analizuar...';
+
+        try {
+            const res  = await fetch(ANALYZE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
+                body: JSON.stringify({}),
+            });
+            const json = await res.json();
+            if (!json.success) throw new Error(json.error || 'Gabim gjatë analizës');
+
+            renderAnalysis(json.analysis);
+
+            // Shfaq butoni "Shiko analizën" nëse nuk ishte
+            const showBtn = document.getElementById('btn-show-analysis');
+            if (!showBtn) {
+                const analyzeBtn = document.getElementById('btn-analyze');
+                const div = document.createElement('button');
+                div.id = 'btn-show-analysis';
+                div.style.cssText = 'width:100%;margin-top:5px;padding:6px;border-radius:6px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:600;cursor:pointer;';
+                div.textContent = '📊 Shiko Analizën e Ruajtur';
+                analyzeBtn.insertAdjacentElement('afterend', div);
+                div.addEventListener('click', showSavedAnalysis);
+            }
+            if (btnStatus) btnStatus.textContent = '✓ Analiza u ruajt';
+        } catch(err) {
+            document.getElementById('analyze-loading').style.display = 'none';
+            const errEl = document.getElementById('analyze-error');
+            errEl.style.display = 'block';
+            errEl.textContent   = '❌ ' + err.message;
+            if (btnStatus) btnStatus.textContent = '';
+        }
+    });
+
+    // Butoni "Shiko Analizën e Ruajtur" — hap modalin me analizën e ruajtur
+    const showBtn = document.getElementById('btn-show-analysis');
+    if (showBtn) showBtn.addEventListener('click', showSavedAnalysis);
+
+    // Butoni "Fshi Analizën"
+    document.getElementById('btn-delete-analysis').addEventListener('click', async () => {
+        if (!confirm('Jeni i sigurt që doni ta fshini analizën?')) return;
+        try {
+            const res = await fetch(CLEAR_ANALYSIS_URL, {
+                method: 'DELETE',
+                headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
+            });
+            const json = await res.json();
+            if (!json.success) throw new Error('Fshirja dështoi');
+
+            document.getElementById('analyze-modal').style.display = 'none';
+            const showBtn = document.getElementById('btn-show-analysis');
+            if (showBtn) showBtn.remove();
+            const btnStatus = document.getElementById('ai-analyze-status');
+            if (btnStatus) btnStatus.textContent = '';
+        } catch(err) {
+            alert('❌ ' + err.message);
+        }
+    });
+});
+
+function showSavedAnalysis() {
+    if (!SAVED_ANALYSIS) return;
+    openAnalyzeModal();
+    renderAnalysis(SAVED_ANALYSIS);
+}
+@endif
+
 function bindAiPanel() {
     const btn    = document.getElementById('btn-ai');
     const panel  = document.getElementById('ai-panel');
@@ -2596,13 +2810,34 @@ function bindAiPanel() {
         });
     });
 
+    // Libraria e taktikave të gatshme
+    const libraryBtn = document.getElementById('btn-ai-library');
+    const library    = document.getElementById('ai-library');
+    libraryBtn.addEventListener('click', () => {
+        library.classList.toggle('open');
+        libraryBtn.textContent = library.classList.contains('open')
+            ? '📚 Taktika të Gatshme ▴'
+            : '📚 Taktika të Gatshme ▾';
+    });
+    document.querySelectorAll('.ai-tactic').forEach(t => {
+        t.addEventListener('click', () => {
+            document.getElementById('ai-prompt').value = t.dataset.prompt;
+            library.classList.remove('open');
+            libraryBtn.textContent = '📚 Taktika të Gatshme ▾';
+        });
+    });
+
     genBtn.addEventListener('click', async () => {
         const prompt = document.getElementById('ai-prompt').value.trim();
         if (!prompt) { document.getElementById('ai-prompt').focus(); return; }
 
         genBtn.disabled      = true;
-        status.textContent   = '⏳ Duke gjeneruar...';
         result.style.display = 'none';
+
+        // Lexo pozicionet aktuale nga canvas
+        const startingPositions = getCanvasStartingPositions();
+        const hasPositions = startingPositions.red.length > 0 || startingPositions.blue.length > 0;
+        status.textContent = hasPositions ? '⏳ Duke gjeneruar nga pozicionet aktuale...' : '⏳ Duke gjeneruar...';
 
         try {
             const res = await fetch(AI_SUGGEST_URL, {
@@ -2612,7 +2847,15 @@ function bindAiPanel() {
                     'Accept':        'application/json',
                     'X-CSRF-TOKEN':  CSRF,
                 },
-                body: JSON.stringify({ prompt, team: aiTeam }),
+                body: JSON.stringify({
+                    prompt,
+                    team:                aiTeam,
+                    coach:               document.getElementById('ai-coach').value || null,
+                    formation:           null,
+                    starting_positions:  hasPositions ? startingPositions : null,
+                    players_context:     null,
+                    manual_phases:       keyframes.length > 1 ? getCanvasAllPhases() : null,
+                }),
             });
 
             let json;
@@ -2626,6 +2869,13 @@ function bindAiPanel() {
 
             loadAiPhasesAsKeyframes(phases, json.team);
 
+            // Auto-emërto skenën nga përshkrimi i AI-it (vetëm nëse ende ka emrin default)
+            const titleEl = document.getElementById('scene-title');
+            const isDefault = ['Skenë e re', 'Skenë e Re', 'scene e re', ''].includes(titleEl.value.trim());
+            if (isDefault && json.data.description) {
+                titleEl.value = json.data.description;
+            }
+
             status.textContent   = '';
             result.style.display = 'block';
             result.textContent   = `✅ ${json.data.description} — ${phases.length} faza · Shtyp ▶ Ludo`;
@@ -2638,92 +2888,119 @@ function bindAiPanel() {
     });
 }
 
-function loadAiPhasesAsKeyframes(phases, team) {
+function addArrowToKF(x1, y1, x2, y2, style, kfIdx, color = arrowColor) {
+    const dashed = style === 'dashed';
+    const angle  = Math.atan2(y2 - y1, x2 - x1);
+    const len    = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+    if (len < 10) return null;
+    const sw   = 2.5;
+    const line = new fabric.Line([x1, y1, x2 - Math.cos(angle) * 12, y2 - Math.sin(angle) * 12], {
+        stroke: color, strokeWidth: sw, strokeDashArray: dashed ? [10, 7] : [],
+        originX: 'left', originY: 'top',
+    });
+    const head = new fabric.Triangle({
+        width: 14, height: 16, fill: color,
+        left: x2, top: y2,
+        angle: (angle * 180 / Math.PI) + 90,
+        originX: 'center', originY: 'center',
+    });
+    const group = new fabric.Group([line, head], {
+        hasControls: true, hasBorders: true, cornerSize: 7, cornerStyle: 'circle', cornerColor: '#1a9e5c',
+        perPixelTargetFind: true,
+        _kfId: uid(), _type: 'arrow', _style: style, _color: color,
+        visible: false,
+    });
+    canvas.add(group);
+    if (keyframes[kfIdx]) keyframes[kfIdx].state[group._kfId] = captureObjectState(group);
+    return group;
+}
+
+function loadAiPhasesAsKeyframes(phases, attackingTeam) {
     const sxM = (CANVAS_W - 50) / 105;
     const syM = (CANVAS_H - 50) / 68;
-    const L   = 25, R = CANVAS_W - 25, cy = CANVAS_H / 2;
-    const toX = xm  => team === 'red' ? Math.round(L + xm  * sxM) : Math.round(R - xm  * sxM);
+    const L   = 25, cy = CANVAS_H / 2;
+    const toX = xm  => Math.round(L + xm  * sxM);
     const toY = dym => Math.round(cy + dym * syM);
     const dur = parseInt(document.getElementById('kf-duration')?.value) || 1200;
 
     pushToUndo();
 
-    // Hiq lojtarët ekzistues të ekipit, shigjetat dhe topin
-    canvas.getObjects()
-        .filter(o => o._type === 'player' && o._team === team)
+    // Hiq të gjithë lojtarët (të dy ekipet), shigjetat dhe topin
+    canvas.getObjects().filter(o => o._type === 'player')
         .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-    canvas.getObjects()
-        .filter(o => o._type === 'arrow' || o._type === 'ball')
+    canvas.getObjects().filter(o => o._type === 'arrow' || o._type === 'ball')
         .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
 
-    // Fillo keyframe-et nga zero
-    keyframes  = [];
-    currentKF  = 0;
+    keyframes = [];
+    currentKF = 0;
 
-    // ── Faza 1: shto lojtarët, topin dhe shigjetat ──────────────
+    // ── Kalon 1: ndërto keyframe-et me të dy ekipet dhe top ──────────
     const p0 = phases[0];
-    (p0.players || []).forEach(({ num, xm, dym }) => placePlayer(team, num, toX(xm), toY(dym)));
+    (p0.red  || []).forEach(({ num, xm, dym }) => placePlayer('red',  num, toX(xm), toY(dym)));
+    (p0.blue || []).forEach(({ num, xm, dym }) => placePlayer('blue', num, toX(xm), toY(dym)));
     if (p0.ball) placeBallRaw(toX(p0.ball.xm), toY(p0.ball.dym));
-
-    const phaseArrowKfIds = [];
-    const phase0Ids = [];
-    (p0.arrows || []).forEach(({ x1m, dy1m, x2m, dy2m, style }) => {
-        const a = addArrowRaw(toX(x1m), toY(dy1m), toX(x2m), toY(dy2m), style);
-        if (a) phase0Ids.push(a._kfId);
-    });
-    phaseArrowKfIds.push(phase0Ids);
 
     keyframes.push({ id: uid(), label: p0.label || 'Faza 1', duration: dur, state: {} });
     captureKF();
 
-    // ── Fazat 2-N: lëviz lojtarët, shto shigjeta të reja ────────
     for (let i = 1; i < phases.length; i++) {
         const ph = phases[i];
-
-        // Klono gjendjen e KF-it të mëparshëm
         const newState = {};
         Object.entries(keyframes[currentKF].state).forEach(([k, v]) => { newState[k] = { ...v }; });
         keyframes.push({ id: uid(), label: ph.label || `Faza ${i + 1}`, duration: dur, state: newState });
         currentKF = keyframes.length - 1;
 
-        // Lëviz lojtarët te pozicionet e reja
-        const teamPlayers = canvas.getObjects().filter(o => o._type === 'player' && o._team === team);
-        (ph.players || []).forEach(({ num, xm, dym }) => {
-            const p = teamPlayers.find(pl => pl._num === num);
+        const redPlayers  = canvas.getObjects().filter(o => o._type === 'player' && o._team === 'red');
+        const bluePlayers = canvas.getObjects().filter(o => o._type === 'player' && o._team === 'blue');
+
+        (ph.red  || []).forEach(({ num, xm, dym }) => {
+            const p = redPlayers.find(pl => pl._num === num);
             if (!p) return;
-            p.set({ left: toX(xm), top: toY(dym) });
-            p.setCoords();
+            p.set({ left: toX(xm), top: toY(dym) }); p.setCoords();
+        });
+        (ph.blue || []).forEach(({ num, xm, dym }) => {
+            const p = bluePlayers.find(pl => pl._num === num);
+            if (!p) return;
+            p.set({ left: toX(xm), top: toY(dym) }); p.setCoords();
         });
 
-        // Lëviz topin
         if (ph.ball) {
             const ball = canvas.getObjects().find(o => o._type === 'ball');
             if (ball) { ball.set({ left: toX(ph.ball.xm), top: toY(ph.ball.dym) }); ball.setCoords(); }
         }
 
-        // Hiq shigjetat e fazës së mëparshme, shto të reja
-        canvas.getObjects()
-            .filter(o => o._type === 'arrow')
-            .forEach(o => { removeFromAllKeyframes(o._kfId); canvas.remove(o); });
-
-        const phaseIIds = [];
-        (ph.arrows || []).forEach(({ x1m, dy1m, x2m, dy2m, style }) => {
-            const a = addArrowRaw(toX(x1m), toY(dy1m), toX(x2m), toY(dy2m), style);
-            if (a) phaseIIds.push(a._kfId);
-        });
-        phaseArrowKfIds.push(phaseIIds);
-
         captureKF();
     }
 
-    // Pastro: hiq shigjetat nga KF-të ku nuk i përkasin
-    const allArrowIds = phaseArrowKfIds.flat();
-    for (let i = 0; i < keyframes.length; i++) {
-        const ownIds = new Set(phaseArrowKfIds[i] || []);
-        allArrowIds.forEach(id => { if (!ownIds.has(id)) delete keyframes[i].state[id]; });
+    // ── Kalon 2: shigjeta lëvizjeje automatike për të dy ekipet ──────
+    const MIN_MOVE  = 8;
+    const teamColor = { red: '#e24b4a', blue: '#185fa5' };
+    const ballColor = '#f5a623';
+
+    for (let i = 0; i < phases.length - 1; i++) {
+        const curr = phases[i];
+        const next = phases[i + 1];
+
+        ['red', 'blue'].forEach(t => {
+            (curr[t] || []).forEach(({ num, xm: x1m, dym: dy1m }) => {
+                const nxt = (next[t] || []).find(p => p.num === num);
+                if (!nxt) return;
+                const x1 = toX(x1m), y1 = toY(dy1m);
+                const x2 = toX(nxt.xm), y2 = toY(nxt.dym);
+                if (Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2) < MIN_MOVE) return;
+                addArrowToKF(x1, y1, x2, y2, 'solid', i, teamColor[t]);
+            });
+        });
+
+        if (curr.ball && next.ball) {
+            const x1 = toX(curr.ball.xm), y1 = toY(curr.ball.dym);
+            const x2 = toX(next.ball.xm), y2 = toY(next.ball.dym);
+            if (Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2) >= MIN_MOVE) {
+                addArrowToKF(x1, y1, x2, y2, 'dashed', i, ballColor);
+            }
+        }
     }
 
-    // Kthehu te Faza 1
     restoreKF(0);
     renderTimeline();
     commitChange();
@@ -2765,6 +3042,282 @@ function applyAiSuggestion(data, team) {
     canvas.renderAll();
     hasUnsavedChanges = true;
 }
+
+// ── Vulnerability Scanner ─────────────────────────────────────
+
+function vulnShowSetup() {
+    document.getElementById('vuln-setup').style.display   = 'block';
+    document.getElementById('vuln-results').style.display = 'none';
+    document.getElementById('vuln-panel').classList.add('open');
+    const btn = document.getElementById('btn-vuln-scan');
+    btn.style.background  = 'rgba(245,166,35,.15)';
+    btn.style.borderColor = '#f5a62388';
+    btn.style.color       = '#f5a623';
+    btn.textContent       = '🛡 Skanon';
+    btn.disabled          = false;
+}
+
+function vulnShowResults() {
+    document.getElementById('vuln-setup').style.display   = 'none';
+    document.getElementById('vuln-results').style.display = 'block';
+}
+
+function clearVulnerabilityZones() {
+    canvas.getObjects().filter(o => o._isVulnZone).forEach(o => canvas.remove(o));
+    canvas.renderAll();
+    currentVulnZones   = [];
+    currentVulnSummary = '';
+    document.getElementById('vuln-panel').classList.remove('open');
+    const btn = document.getElementById('btn-vuln-scan');
+    btn.style.background  = '';
+    btn.style.borderColor = '';
+    btn.style.color       = '#f5a623';
+    btn.textContent       = '🛡 Skanon';
+    btn.disabled          = false;
+}
+
+function drawVulnerabilityZones(zones, summary) {
+    canvas.getObjects().filter(o => o._isVulnZone).forEach(o => canvas.remove(o));
+
+    const sxM = (CANVAS_W - 50) / 105;
+    const syM = (CANVAS_H - 50) / 68;
+    const toX  = xm  => 25 + xm  * sxM;
+    const toY  = dym => CANVAS_H / 2 + dym * syM;
+
+    const palette = {
+        critical: { fill:'rgba(226,75,74,.22)', stroke:'#e24b4a' },
+        warning:  { fill:'rgba(245,166,35,.18)', stroke:'#f5a623' },
+    };
+
+    zones.forEach(zone => {
+        const c  = palette[zone.severity] || palette.warning;
+        const cx = toX(zone.xm);
+        const cy = toY(zone.dym);
+        const rx = (zone.rx || 10) * sxM;
+        const ry = (zone.ry ||  8) * syM;
+
+        canvas.add(new fabric.Ellipse({
+            left: cx, top: cy, rx, ry,
+            originX:'center', originY:'center',
+            fill: c.fill, stroke: c.stroke, strokeWidth:2,
+            strokeDashArray:[8,5],
+            selectable:false, evented:false, _isVulnZone:true,
+        }));
+
+        canvas.add(new fabric.Text(zone.label || '', {
+            left: cx, top: cy,
+            originX:'center', originY:'center',
+            fontSize:10, fontFamily:'Arial', fontWeight:'700',
+            fill: c.stroke,
+            selectable:false, evented:false, _isVulnZone:true,
+            shadow: new fabric.Shadow({ color:'rgba(0,0,0,.9)', blur:4 }),
+        }));
+    });
+
+    canvas.renderAll();
+
+    currentVulnZones   = zones;
+    currentVulnSummary = summary || '';
+
+    document.getElementById('vuln-summary').textContent = summary || '';
+    document.getElementById('vuln-fix-status').textContent = '';
+
+    const list = document.getElementById('vuln-zones-list');
+    list.innerHTML = zones.map(z => {
+        const dot     = z.severity === 'critical' ? '#e24b4a' : '#f5a623';
+        const stepStr = z.step ? `<span style="background:#185fa520;color:#185fa5;border-radius:3px;padding:0 4px;font-size:8px;font-weight:700;margin-left:4px;">Hapi ${z.step}</span>` : '';
+        return `<div class="vuln-zone-row">
+            <div class="vuln-dot" style="background:${dot};"></div>
+            <div>
+                <div style="color:#e2e8f0;font-weight:700;">${z.label}${stepStr} <span style="font-size:9px;color:#4a5568;">${z.type||''}</span></div>
+                <div style="color:#718096;margin-top:1px;">${z.description||''}</div>
+            </div>
+        </div>`;
+    }).join('');
+
+    vulnShowResults();
+
+    const btn = document.getElementById('btn-vuln-scan');
+    btn.style.background  = 'rgba(226,75,74,.2)';
+    btn.style.borderColor = '#e24b4a';
+    btn.style.color       = '#e24b4a';
+    btn.textContent       = '🛡 Aktiv';
+    btn.disabled          = false;
+}
+
+function runVulnerabilityScan() {
+    let allPhases = getCanvasAllPhases();
+    if (!allPhases.length) {
+        alert('Vendos lojtarët në fushë para skanimit.');
+        return;
+    }
+
+    // Filter out goal keyframes: ball.xm >= 103 (right goal) or ball.xm <= 2 (left goal)
+    allPhases = allPhases.filter(phase => {
+        if (!phase.ball) return true;
+        return !(phase.ball.xm >= 103 || phase.ball.xm <= 2);
+    });
+
+    if (!allPhases.length) {
+        alert('Nuk ka faza të analizueshme (vetëm goli u gjet).');
+        return;
+    }
+
+    const runBtn = document.getElementById('btn-vuln-run');
+    runBtn.disabled    = true;
+    runBtn.textContent = `⏳ Skanon ${allPhases.length} hap${allPhases.length !== 1 ? 'a' : ''}...`;
+
+    const attackingTeam = document.querySelector('.ai-team-btn.active')?.dataset.team || 'red';
+    const scanType      = document.getElementById('vuln-scan-type')?.value || 'all';
+
+    fetch('/trainer/tactical/vulnerability-scan', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'X-CSRF-TOKEN': CSRF },
+        body: JSON.stringify({ keyframes: allPhases, team: attackingTeam, scan_type: scanType }),
+    })
+    .then(r => r.json())
+    .then(resp => {
+        runBtn.disabled    = false;
+        runBtn.textContent = '🛡 Skanon Tani';
+        if (!resp.success) { alert('Gabim: ' + (resp.error||'gabim i panjohur')); return; }
+        drawVulnerabilityZones(resp.data.zones || [], resp.data.summary || '');
+    })
+    .catch(err => {
+        runBtn.disabled    = false;
+        runBtn.textContent = '🛡 Skanon Tani';
+        alert('Gabim: ' + err.message);
+    });
+}
+
+function saveVulnerabilityScan() {
+    if (!SCENE_ID) { alert('Ruaj skenën fillimisht.'); return; }
+    const saveBtn = document.getElementById('btn-vuln-save');
+    if (!saveBtn) return;
+    saveBtn.disabled    = true;
+    saveBtn.textContent = '⏳...';
+
+    fetch(`/trainer/tactical/${SCENE_ID}/vulnerability-save`, {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'X-CSRF-TOKEN': CSRF },
+        body: JSON.stringify({ zones: currentVulnZones, summary: currentVulnSummary }),
+    })
+    .then(r => r.json())
+    .then(resp => {
+        saveBtn.disabled = false;
+        if (resp.success) {
+            saveBtn.textContent = '✓ Ruajtur';
+            saveBtn.style.color = '#1a9e5c';
+            const ind = document.getElementById('vuln-saved-indicator');
+            if (ind) ind.style.display = 'block';
+            setTimeout(() => { saveBtn.textContent = '💾 Ruaj'; saveBtn.style.color = ''; }, 2500);
+        } else {
+            saveBtn.textContent = '💾 Ruaj';
+            alert('Gabim gjatë ruajtjes: ' + resp.error);
+        }
+    })
+    .catch(() => { saveBtn.disabled = false; saveBtn.textContent = '💾 Ruaj'; });
+}
+
+function applyVulnerabilityFix(adjustments) {
+    captureKF();
+
+    const sxM = (CANVAS_W - 50) / 105;
+    const syM = (CANVAS_H - 50) / 68;
+    const toX  = xm  => 25 + xm  * sxM;
+    const toY  = dym => CANVAS_H / 2 + dym * syM;
+
+    const newState = {};
+    Object.entries(keyframes[currentKF].state).forEach(([k, v]) => { newState[k] = { ...v }; });
+
+    adjustments.forEach(adj => {
+        const player = canvas.getObjects().find(
+            o => o._type === 'player' && o._team === adj.team && o._num === adj.num
+        );
+        if (!player) return;
+        newState[player._kfId] = {
+            ...(newState[player._kfId] || {}),
+            left: toX(adj.xm), top: toY(adj.dym),
+            angle: 0, scaleX: 1, scaleY: 1, visible: true,
+        };
+    });
+
+    const newKF = {
+        id: uid(),
+        label: 'Permisuar',
+        duration: keyframes[currentKF]?.duration || 800,
+        state: newState,
+    };
+
+    keyframes.splice(currentKF + 1, 0, newKF);
+    currentKF = currentKF + 1;
+    renderTimeline();
+    restoreKF(currentKF);
+    updateKFThumb(currentKF);
+    hasUnsavedChanges = true;
+}
+
+function fixFromVulnerability() {
+    if (!currentVulnZones.length) return;
+
+    const fixBtn = document.getElementById('btn-vuln-fix');
+    fixBtn.disabled    = true;
+    fixBtn.textContent = '⏳...';
+
+    const pos           = getCanvasStartingPositions();
+    const attackingTeam = document.querySelector('.ai-team-btn.active')?.dataset.team || 'red';
+
+    fetch('/trainer/tactical/vulnerability-fix', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'X-CSRF-TOKEN': CSRF },
+        body: JSON.stringify({ positions: pos, zones: currentVulnZones, team: attackingTeam }),
+    })
+    .then(r => r.json())
+    .then(resp => {
+        fixBtn.disabled    = false;
+        fixBtn.textContent = '🔧 Permisoje';
+        if (!resp.success) { alert('Gabim: ' + resp.error); return; }
+
+        applyVulnerabilityFix(resp.data.adjustments || []);
+
+        const st = document.getElementById('vuln-fix-status');
+        st.textContent = '✓ ' + (resp.data.summary || 'Hap i ri u krijua');
+        st.style.color = '#1a9e5c';
+    })
+    .catch(err => {
+        fixBtn.disabled    = false;
+        fixBtn.textContent = '🔧 Permisoje';
+        alert('Gabim: ' + err.message);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Toolbar button — toggle panel
+    document.getElementById('btn-vuln-scan').addEventListener('click', () => {
+        const panel = document.getElementById('vuln-panel');
+        if (panel.classList.contains('open')) {
+            clearVulnerabilityZones();
+        } else {
+            vulnShowSetup();
+        }
+    });
+
+    document.getElementById('btn-vuln-close').addEventListener('click', clearVulnerabilityZones);
+    document.getElementById('btn-vuln-run').addEventListener('click', runVulnerabilityScan);
+    document.getElementById('btn-vuln-rescan').addEventListener('click', vulnShowSetup);
+
+    const saveBtn = document.getElementById('btn-vuln-save');
+    if (saveBtn) saveBtn.addEventListener('click', saveVulnerabilityScan);
+
+    document.getElementById('btn-vuln-fix').addEventListener('click', fixFromVulnerability);
+
+    // Restore saved scan on load
+    if (SAVED_VULN && SAVED_VULN.zones && SAVED_VULN.zones.length) {
+        const ind = document.getElementById('vuln-saved-indicator');
+        if (ind) ind.style.display = 'block';
+        // Defer until canvas is ready
+        setTimeout(() => drawVulnerabilityZones(SAVED_VULN.zones, SAVED_VULN.summary || ''), 800);
+    }
+});
 
 document.addEventListener('DOMContentLoaded', () => { bindAiPanel(); });
 </script>

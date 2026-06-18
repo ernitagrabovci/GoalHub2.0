@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="sq" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ── SEO Core ── -->
+    <title>GoalHub — Platforma Dixhitale për Menaxhimin e Klubit Futbollistik</title>
+    <meta name="description" content="GoalHub është platforma all-in-one për menaxhimin e klubeve futbollistike. Administratorë, trajnerë, lojtarë, prindër dhe financierë — të gjithë në një sistem të unifikuar.">
+    <meta name="keywords" content="menaxhim klub futbolli, software futboll, platforma sportive, menaxhim lojtarësh, tavola taktike, stërvitje futboll, GoalHub, softuer klubi futbollistik Kosovë, sistem menaxhimi sportiv">
+    <meta name="author" content="GoalHub">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://goalhub.app/">
+
+    <!-- ── Open Graph (Social Sharing) ── -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://goalhub.app/">
+    <meta property="og:title" content="GoalHub — Platforma Dixhitale për Menaxhimin e Klubit Futbollistik">
+    <meta property="og:description" content="Menaxho lojtarët, stërvitjet, ndeshjet, financat dhe taktikat — nga një panel i vetëm. Dizajnuar për klube profesionale dhe akademi futbolli.">
+    <meta property="og:image" content="https://goalhub.app/images/og-image.jpg">
+    <meta property="og:locale" content="sq_AL">
+    <meta property="og:site_name" content="GoalHub">
+
+    <!-- ── Twitter Card ── -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GoalHub — Platforma e Menaxhimit Sportiv">
+    <meta name="twitter:description" content="All-in-one platform për klube futbolli. Lojtarë, trajnerë, prindër dhe financierë — të gjithë të lidhur.">
+    <meta name="twitter:image" content="https://goalhub.app/images/og-image.jpg">
+
+    <!-- ── Structured Data (JSON-LD) ── -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "GoalHub",
+        "description": "Platforma dixhitale all-in-one për menaxhimin e klubeve futbollistike. Menaxhon lojtarë, stërvitje, ndeshje, financat, taktikat dhe komunikimin mes të gjitha roleve të klubit.",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "EUR"
+        },
+        "featureList": [
+            "Menaxhimi i lojtarëve dhe ekipeve",
+            "Planifikimi dhe prezenca e stërvitjeve",
+            "Statistikat e ndeshjeve",
+            "Tavola taktike me AI",
+            "Menaxhimi i kuotave dhe financave",
+            "Portali i prindërve",
+            "Gjurmimi i lëndimeve",
+            "Raportet dhe eksportet",
+            "Sistemi i njoftimeve",
+            "Akademia e trajnimeve"
+        ],
+        "inLanguage": "sq",
+        "url": "https://goalhub.app"
+    }
+    </script>
+
+    <!-- ── Fonts & Icons ── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green:       #1a9e5c;
+            --green-dark:  #0d5c36;
+            --green-light: #e8f7f0;
+            --blue:        #185fa5;
+            --orange:      #f5a623;
+            --red:         #e24b4a;
+            --purple:      #534ab7;
+            --dark:        #0f0f0f;
+            --gray:        #6b7280;
+            --light:       #f9fafb;
+            --white:       #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--green);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--dark); }
+        .nav-cta {
+            background: var(--green);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+        }
+        .nav-cta:hover { background: var(--green-dark) !important; }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, #0a1628 0%, #0d2244 40%, #0a3d1f 100%);
+            color: var(--white);
+            padding: 100px 24px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(26,158,92,0.25) 0%, transparent 70%);
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(26,158,92,0.15);
+            border: 1px solid rgba(26,158,92,0.3);
+            color: #6ee7b7;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            position: relative;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .hero h1 span { color: #4ade80; }
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            color: rgba(255,255,255,0.7);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            position: relative;
+            line-height: 1.7;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.15s;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 72px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        .hero-stat-num {
+            font-size: 36px;
+            font-weight: 900;
+            color: #4ade80;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* ── SECTIONS ── */
+        section { padding: 80px 24px; }
+        .container { max-width: 1140px; margin: 0 auto; }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 17px;
+            color: var(--gray);
+            max-width: 580px;
+            line-height: 1.7;
+        }
+        .section-header { margin-bottom: 56px; }
+        .section-header.center { text-align: center; }
+        .section-header.center .section-sub { margin: 0 auto; }
+
+        /* ── ROLES GRID ── */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .role-card {
+            background: var(--white);
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--role-color);
+        }
+        .role-card:hover {
+            border-color: var(--role-color);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+        .role-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: color-mix(in srgb, var(--role-color) 12%, white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .role-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--role-color);
+            margin-bottom: 8px;
+        }
+        .role-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .role-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .role-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .role-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13.5px;
+            color: #374151;
+        }
+        .role-features li::before {
+            content: '✓';
+            color: var(--role-color);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── FEATURES ALTERNATING ── */
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .feature-row.reverse { direction: rtl; }
+        .feature-row.reverse > * { direction: ltr; }
+        .feature-visual {
+            background: linear-gradient(135deg, #0a1628, #0d2244);
+            border-radius: 20px;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26,158,92,0.1), rgba(24,95,165,0.1));
+        }
+        .feature-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+        .feature-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .feature-desc {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14.5px;
+            color: #374151;
+        }
+        .feature-list li span.dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            flex-shrink: 0;
+            margin-top: 7px;
+        }
+
+        /* ── STATS BAND ── */
+        .stats-band {
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            color: var(--white);
+            padding: 64px 24px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        /* ── MODULES GRID ── */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .module-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.15s;
+        }
+        .module-card:hover {
+            background: var(--white);
+            border-color: var(--green);
+            box-shadow: 0 4px 16px rgba(26,158,92,0.1);
+        }
+        .module-icon { font-size: 28px; margin-bottom: 12px; }
+        .module-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        .module-desc {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ── TESTIMONIAL ── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .testimonial-quote {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--green);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--dark);
+        }
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* ── FAQ ── */
+        .faq-list { max-width: 760px; margin: 0 auto; }
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+        }
+        .faq-q {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .faq-a {
+            font-size: 14.5px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ── CTA SECTION ── */
+        .cta-section {
+            background: linear-gradient(135deg, #0a1628 0%, #0a3d1f 100%);
+            color: var(--white);
+            padding: 100px 24px;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+        .cta-section p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.65);
+            max-width: 520px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0f0f0f;
+            color: rgba(255,255,255,0.6);
+            padding: 56px 24px 32px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 16px;
+            max-width: 280px;
+        }
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col ul li a {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .footer-col ul li a:hover { color: rgba(255,255,255,0.9); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .feature-row { grid-template-columns: 1fr; gap: 32px; }
+            .feature-row.reverse { direction: ltr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 28px; }
+        }
+
+        /* ── UTILITIES ── */
+        .bg-light { background: var(--light); }
+        .text-center { text-align: center; }
+        .green { color: var(--green); }
+    </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<header role="banner">
+    <nav class="navbar" aria-label="Navigimi kryesor">
+        <a href="/" class="nav-logo" aria-label="GoalHub — Kreu">
+            <div class="nav-logo-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.8"/>
+                    <path d="M10 4l1.5 4.5H16l-3.8 2.8 1.5 4.5L10 13.1l-3.7 2.7 1.5-4.5L4 8.5h4.5z" fill="white"/>
+                </svg>
+            </div>
+            <span class="nav-logo-text">GoalHub</span>
+        </a>
+        <ul class="nav-links" role="list">
+            <li><a href="#modulet">Modulet</a></li>
+            <li><a href="#rolet">Rolet</a></li>
+            <li><a href="#karakteristikat">Karakteristikat</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="/login" class="nav-cta">Hyr në platformë →</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<main>
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+        <div class="hero-badge" aria-label="Platforma e re sportive">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <circle cx="5" cy="5" r="4" fill="#4ade80"/>
+            </svg>
+            Platforma e re e menaxhimit sportiv
+        </div>
+
+        <h1 id="hero-heading">
+            Menaxho Klubin Tënd<br>
+            <span>Futbollistik Nga Çdo Vend</span>
+        </h1>
+
+        <p>
+            GoalHub është sistemi all-in-one për klube futbolli dhe akademi sportive.
+            Trajnerë, lojtarë, prindër dhe financierë — të gjithë të lidhur në një platformë të unifikuar.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/register" class="btn-primary">
+                Fillo falas sot
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <a href="#demo" class="btn-secondary">
+                Shiko demo
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M6.5 5.5l4 2.5-4 2.5V5.5z" fill="currentColor"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Statistikat e platformës">
+            <div role="listitem">
+                <div class="hero-stat-num">5</div>
+                <div class="hero-stat-label">Role të integruara</div>
+            </div>
+            <div role="listitem">
+                <div class="hero-stat-num">14+</div>
+                <div class="hero-stat-label">Module funksionale</div>
+            </div>
+            <div role="listitem">
+                <div class="hero-stat-num">100%</div>
+                <div class="hero-stat-label">E bazuar në cloud</div>
+            </div>
+            <div role="listitem">
+                <div class="hero-stat-num">AI</div>
+                <div class="hero-stat-label">Taktika të gjeneruara</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ROLET — 5 PERSPEKTIVA
+══════════════════════════════════════════ -->
+<section id="rolet" aria-labelledby="rolet-heading">
+    <div class="container">
+        <header class="section-header">
+            <p class="section-label">5 Role të integruara</p>
+            <h2 class="section-title" id="rolet-heading">
+                Çdo anëtar i klubit ka<br>panelin e tij
+            </h2>
+            <p class="section-sub">
+                GoalHub ofron module të dedikuara për secilin rol — me aksese dhe funksionalitete të personalizuara sipas nevojave të tyre.
+            </p>
+        </header>
+
+        <div class="roles-grid">
+
+            <!-- Administratori -->
+            <article class="role-card" style="--role-color: #1a9e5c;" aria-labelledby="role-admin">
+                <div class="role-icon">🏛️</div>
+                <div class="role-tag">Roli 1</div>
+                <h3 class="role-title" id="role-admin">Administratori</h3>
+                <p class="role-desc">
+                    Kontrolli i plotë i klubit — nga lojtarët dhe ekipet, te financat dhe llogaritë e përdoruesve.
+                    Statistikat live dhe raportet e eksportueshme.
+                </p>
+                <ul class="role-features" aria-label="Funksionalitetet e Administratorit">
+                    <li>CRUD i plotë për lojtarë dhe ekipe</li>
+                    <li>Menaxhimi i kuotave me 4 statuse</li>
+                    <li>Pamja financiare me raporte mujore</li>
+                    <li>Aprovimi i llogarive të reja</li>
+                    <li>Eksportim raportesh (Excel + PDF)</li>
+                    <li>Dashboard me statistika live</li>
+                    <li>Sistemi i mesazheve dhe njoftimeve</li>
+                </ul>
+            </article>
+
+            <!-- Trajneri -->
+            <article class="role-card" style="--role-color: #1a9e5c;" aria-labelledby="role-trainer">
+                <div class="role-icon">📋</div>
+                <div class="role-tag">Roli 2</div>
+                <h3 class="role-title" id="role-trainer">Trajneri Kryesor</h3>
+                <p class="role-desc">
+                    Planifikon stërvitjet, analizon ndeshjet dhe zhvillon taktikat me ndihmën e inteligjencës artificiale.
+                    Gjurmimi i shëndetit dhe vlerësimi i lojtarëve.
+                </p>
+                <ul class="role-features" aria-label="Funksionalitetet e Trajnerit">
+                    <li>Planifikimi i stërvitjeve + prezenca</li>
+                    <li>Tavola taktike 2D me animacion</li>
+                    <li>Gjenerimi i taktikave me AI</li>
+                    <li>Vlerësimet 5-kritere per lojtar</li>
+                    <li>Menaxhimi i lëndimeve</li>
+                    <li>Statistikat e ndeshjeve</li>
+                    <li>Akademia e trajnimeve</li>
+                </ul>
+            </article>
+
+            <!-- Lojtari -->
+            <article class="role-card" style="--role-color: #f5a623;" aria-labelledby="role-player">
+                <div class="role-icon">⚽</div>
+                <div class="role-tag">Roli 3</div>
+                <h3 class="role-title" id="role-player">Lojtari</h3>
+                <p class="role-desc">
+                    Shikon statistikat personale, konfirmon prezencën dhe komunikon me trajnerin e tij —
+                    gjithçka nga celulari apo kompjuteri.
+                </p>
+                <ul class="role-features" aria-label="Funksionalitetet e Lojtarit">
+                    <li>Profili personal me statistika sezoni</li>
+                    <li>Konfirmimi i prezencës së stërvitjes</li>
+                    <li>Vlerësimet dhe progresi i lojës</li>
+                    <li>Gjendja financiare (kuotat)</li>
+                    <li>Historiku i lëndimeve</li>
+                    <li>Skenat taktike të ekipit</li>
+                    <li>Mesazhe me trajnerin dhe administratorin</li>
+                </ul>
+            </article>
+
+            <!-- Prindi -->
+            <article class="role-card" style="--role-color: #534ab7;" aria-labelledby="role-parent">
+                <div class="role-icon">👨‍👦</div>
+                <div class="role-tag">Roli 4</div>
+                <h3 class="role-title" id="role-parent">Prindi / Kujdestari</h3>
+                <p class="role-desc">
+                    Ndjek nga afër progresin e fëmijës — prezencën, vlerësimet, shëndetin dhe gjendjen financiare.
+                    Komunikon direkt me trajnerin.
+                </p>
+                <ul class="role-features" aria-label="Funksionalitetet e Prindit">
+                    <li>Profili i fëmijës — vetëm lexim</li>
+                    <li>Statistikat dhe vlerësimet</li>
+                    <li>Prezenca në stërvitje</li>
+                    <li>Ndeshjet dhe rezultatet</li>
+                    <li>Gjendja financiare (kuotat)</li>
+                    <li>Mesazhe me trajnerin dhe administratorin</li>
+                </ul>
+            </article>
+
+            <!-- Financieri -->
+            <article class="role-card" style="--role-color: #185fa5;" aria-labelledby="role-finance">
+                <div class="role-icon">💼</div>
+                <div class="role-tag">Roli 5</div>
+                <h3 class="role-title" id="role-finance">Financieri</h3>
+                <p class="role-desc">
+                    Regjistron pagesat, menaxhon shpenzimet dhe gjeneron raporte financiare mujore dhe vjetore
+                    për klubin.
+                </p>
+                <ul class="role-features" aria-label="Funksionalitetet e Financierit">
+                    <li>Lista e kuotave me 4 statuse</li>
+                    <li>Regjistrim pagese me dëshmi</li>
+                    <li>Pagesat: cash, bankë, kartë</li>
+                    <li>Menaxhimi i shpenzimeve</li>
+                    <li>Raportet mujore dhe vjetore</li>
+                    <li>Eksportim Excel dhe PDF</li>
+                </ul>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS BAND
+══════════════════════════════════════════ -->
+<div class="stats-band" role="region" aria-label="Numrat e platformës">
+    <div class="container">
+        <dl class="stats-grid">
+            <div>
+                <dt class="stat-label">Module funksionale</dt>
+                <dd class="stat-num">14+</dd>
+            </div>
+            <div>
+                <dt class="stat-label">Role të integruara</dt>
+                <dd class="stat-num">5</dd>
+            </div>
+            <div>
+                <dt class="stat-label">Statuse financiare</dt>
+                <dd class="stat-num">4</dd>
+            </div>
+            <div>
+                <dt class="stat-label">Kritere vlerësimi</dt>
+                <dd class="stat-num">5</dd>
+            </div>
+        </dl>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     KARAKTERISTIKAT KRYESORE
+══════════════════════════════════════════ -->
+<section id="karakteristikat" class="bg-light" aria-labelledby="feat-heading">
+    <div class="container">
+        <header class="section-header">
+            <p class="section-label">Karakteristikat</p>
+            <h2 class="section-title" id="feat-heading">
+                Teknologji moderne<br>për sport profesional
+            </h2>
+        </header>
+
+        <div>
+
+            <!-- Tavola taktike -->
+            <div class="feature-row">
+                <div class="feature-visual" aria-hidden="true">⚽</div>
+                <div>
+                    <p class="feature-label">Tavola Taktike</p>
+                    <h3 class="feature-title">Planifiko taktikat me AI dhe animacion 2D</h3>
+                    <p class="feature-desc">
+                        Vizato lëvizjet e lojtarëve drejtpërdrejt mbi fushën 2D, animo fazat e ndeshjes
+                        dhe lëre inteligjencën artificiale të gjenerojë taktika bazuar në stile trajnerësh si
+                        Guardiola, Klopp ose Mourinho.
+                    </p>
+                    <ul class="feature-list" aria-label="Veçoritë e tavolës taktike">
+                        <li><span class="dot"></span>Vizatim i lëvizjeve, pasimeve dhe zonave taktike</li>
+                        <li><span class="dot"></span>Animacion me keyframes dhe kontrolle të shpejtësisë</li>
+                        <li><span class="dot"></span>Gjenerim taktikash me AI (DeepSeek) sipas stilit të trajnerit</li>
+                        <li><span class="dot"></span>Analizë taktike e skenave të ruajtura</li>
+                        <li><span class="dot"></span>Skanim i dobësive mbrojtëse</li>
+                        <li><span class="dot"></span>Eksportim si GIF, video ose PNG</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stërvitjet -->
+            <div class="feature-row reverse">
+                <div class="feature-visual" aria-hidden="true">🏃</div>
+                <div>
+                    <p class="feature-label">Menaxhimi i Stërvitjeve</p>
+                    <h3 class="feature-title">Prezenca dhe planifikimi i stërvitjeve në kohë reale</h3>
+                    <p class="feature-desc">
+                        Krijo stërvitje taktike, fizike, rikuperuese ose të rregullta. Lojtarët konfirmojnë
+                        prezencën ose lajmërojnë mungesën me arsye — trajneri e di gjithçka para se të nisë stërvitja.
+                    </p>
+                    <ul class="feature-list" aria-label="Veçoritë e stërvitjeve">
+                        <li><span class="dot"></span>Katër lloje stërvitjesh: taktike, fizike, rikuperim, të rregullta</li>
+                        <li><span class="dot"></span>Konfirmim prezence në kohë reale nga lojtarët</li>
+                        <li><span class="dot"></span>Statistikat e prezencës për secilin lojtar</li>
+                        <li><span class="dot"></span>Historiku i plotë i stërvitjeve per sezon</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Financat -->
+            <div class="feature-row">
+                <div class="feature-visual" aria-hidden="true">💳</div>
+                <div>
+                    <p class="feature-label">Menaxhimi Financiar</p>
+                    <h3 class="feature-title">Kuotat, pagesat dhe raportet — pa asnjë gabim</h3>
+                    <p class="feature-desc">
+                        Sistemi automatik gjurmon kuotat e papaguara dhe i kalon ato nëpër 4 statuse:
+                        Në afat → Pa paguar → Me vonesë → Kritike. Dëshmi pagese sipas metodës.
+                    </p>
+                    <ul class="feature-list" aria-label="Veçoritë financiare">
+                        <li><span class="dot"></span>4 statuse automatike: Paguar, Në afat, Me vonesë, Kritike</li>
+                        <li><span class="dot"></span>Regjistrim me numër fature, transaksioni ose autorizimi</li>
+                        <li><span class="dot"></span>Mbështetje për cash, transfertë bankare dhe kartë</li>
+                        <li><span class="dot"></span>Raportet mujore/vjetore me eksportim Excel + PDF</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Shëndeti -->
+            <div class="feature-row reverse">
+                <div class="feature-visual" aria-hidden="true">🏥</div>
+                <div>
+                    <p class="feature-label">Gjurmimi Mjekësor</p>
+                    <h3 class="feature-title">Statusi shëndetësor i çdo lojtari — gjithmonë i saktë</h3>
+                    <p class="feature-desc">
+                        Regjistro lëndimin dhe statusi i lojtarit ndryshon automatikisht. Administratori
+                        njoftohet menjëherë. Historiku i plotë mjekësor ruhet per çdo lojtar.
+                    </p>
+                    <ul class="feature-list" aria-label="Veçoritë mjekësore">
+                        <li><span class="dot"></span>4 statuse: Aktiv, I lënduar, Rehabilitim, Pezulluar</li>
+                        <li><span class="dot"></span>Ndryshim automatik i statusit pas regjistrimit të lëndimit</li>
+                        <li><span class="dot"></span>Njoftim automatik i administratorit</li>
+                        <li><span class="dot"></span>Historiku i plotë mjekësor me data dhe përshkrime</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MODULET
+══════════════════════════════════════════ -->
+<section id="modulet" aria-labelledby="modules-heading">
+    <div class="container">
+        <header class="section-header center">
+            <p class="section-label">14+ Module</p>
+            <h2 class="section-title" id="modules-heading">Gjithçka që ka nevojë klubi yt</h2>
+            <p class="section-sub">
+                Nga menaxhimi i lojtarëve te taktikat AI — çdo aspekt i klubit tuaj i mbuluar.
+            </p>
+        </header>
+
+        <div class="modules-grid">
+            <article class="module-card">
+                <div class="module-icon">👥</div>
+                <h3 class="module-title">Menaxhimi i Lojtarëve</h3>
+                <p class="module-desc">CRUD i plotë, profili detajuar, licencat FFK, kontratat dhe statusi shëndetësor.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">🏆</div>
+                <h3 class="module-title">Menaxhimi i Ekipeve</h3>
+                <p class="module-desc">Ekipe të shumta sipas moshave, ngjyra identifikuese dhe lidhja me trajnerin.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">📅</div>
+                <h3 class="module-title">Stërvitjet</h3>
+                <p class="module-desc">Planifikim, 4 lloje stërvitjesh, prezenca live dhe historiku i sezonit.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">⚽</div>
+                <h3 class="module-title">Ndeshjet</h3>
+                <p class="module-desc">Orari, rezultatet, statistikat individuale dhe gjurmimi i golave e asistimeve.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">🎨</div>
+                <h3 class="module-title">Tavola Taktike</h3>
+                <p class="module-desc">Vizatim 2D, animacion me keyframes, gjenerimi i taktikave me AI dhe analizë.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">⭐</div>
+                <h3 class="module-title">Vlerësimet</h3>
+                <p class="module-desc">5 kritere: teknikë, fizik, taktikë, qëndrueshmëri, punë ekipore. Grafiku i progresit.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">🏥</div>
+                <h3 class="module-title">Mjekësorja</h3>
+                <p class="module-desc">Regjistrim lëndimesh, statusi automatik, njoftimi i adminit dhe historiku mjekësor.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">💰</div>
+                <h3 class="module-title">Kuotat</h3>
+                <p class="module-desc">4 statuse automatike, dëshmi pagese dhe gjurmim i borxheve për çdo lojtar.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">📊</div>
+                <h3 class="module-title">Raportet</h3>
+                <p class="module-desc">Raporte mujore dhe vjetore financiare, eksportim Excel dhe PDF.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">📚</div>
+                <h3 class="module-title">Akademia</h3>
+                <p class="module-desc">Materiale trajnimi (video, GIF, PDF) të ndara me lojtarët e ekipit.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">💬</div>
+                <h3 class="module-title">Mesazhet</h3>
+                <p class="module-desc">Komunikim direkt mes roleve dhe kanali i ekipit për njoftime kolektive.</p>
+            </article>
+            <article class="module-card">
+                <div class="module-icon">🔔</div>
+                <h3 class="module-title">Njoftimet</h3>
+                <p class="module-desc">Njoftime automatike për lëndime, kuota të vonuara dhe aktivitete të reja.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="bg-light" aria-labelledby="testimonials-heading">
+    <div class="container">
+        <header class="section-header center">
+            <p class="section-label">Çfarë thonë klientët</p>
+            <h2 class="section-title" id="testimonials-heading">Klube që besojnë te GoalHub</h2>
+        </header>
+
+        <div class="testimonials-grid">
+            <article class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-quote">
+                        "Tani e di çdo ditë si ndjehet çdo lojtar — prezenca, lëndimet, financat.
+                        GoalHub na kurseu orë të tëra pune administrative çdo javë."
+                    </p>
+                </blockquote>
+                <footer class="testimonial-author">
+                    <div class="testimonial-avatar" aria-hidden="true">RH</div>
+                    <div>
+                        <div class="testimonial-name">Rexhep Hyseni</div>
+                        <div class="testimonial-role">Trajner Kryesor, FC Prishtina</div>
+                    </div>
+                </footer>
+            </article>
+            <article class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-quote">
+                        "Si prind, tashmë mund të ndjek progresin e djalit tim nga telefoni — vlerësimet,
+                        prezencën dhe kuotat. Transparencë e plotë."
+                    </p>
+                </blockquote>
+                <footer class="testimonial-author">
+                    <div class="testimonial-avatar" aria-hidden="true">BG</div>
+                    <div>
+                        <div class="testimonial-name">Besnik Gashi</div>
+                        <div class="testimonial-role">Prind i lojtarit, FC Prishtina</div>
+                    </div>
+                </footer>
+            </article>
+            <article class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-quote">
+                        "Menaxhimi i kuotave ishte kaos me Excel. Me GoalHub, sistemi i njofton
+                        automatikisht kur dikush është me vonesë. Na ka ndihmuar shumë."
+                    </p>
+                </blockquote>
+                <footer class="testimonial-author">
+                    <div class="testimonial-avatar" aria-hidden="true">FK</div>
+                    <div>
+                        <div class="testimonial-name">Faton Krasniqi</div>
+                        <div class="testimonial-role">Financier, FC Prishtina</div>
+                    </div>
+                </footer>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+<section id="faq" aria-labelledby="faq-heading">
+    <div class="container">
+        <header class="section-header center">
+            <p class="section-label">Pyetjet e shpeshta</p>
+            <h2 class="section-title" id="faq-heading">Keni pyetje?</h2>
+        </header>
+
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">A mund të përdoret GoalHub nga akademitë e futbollit për të miturit?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        Po, GoalHub është dizajnuar posaçërisht edhe për akademi futbolli. Portali i prindërve lejon kujdestarët të ndjekin progresin, prezencën dhe shëndetin e fëmijës në çdo kohë, duke shtuar transparencë dhe besim.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">Si funksionon gjenerimi i taktikave me AI?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        Trajneri shkruan një përshkrim të taktikës që dëshiron (p.sh. "kundërsulm i shpejtë me krahët e hapur"), zgjedh stilin e trajnerit (Guardiola, Klopp, Mourinho etj.) dhe AI gjeneron automatikisht pozicionet e lojtarëve në fazat e animacionit taktik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">A mund të eksportohen raportet financiare?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        Po, financieri dhe administratori mund të eksportojnë raportet mujore dhe vjetore në formatin Excel dhe PDF, me filtrim sipas periudhës, llojtit të pagesës dhe statusit të kuotave.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">Sa klube mund të menaxhohen në të njëjtën platformë?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        GoalHub është dizajnuar fillimisht për një klub me ekipe të shumta (Ekipi i Parë, U21, U17, U15, U13). Çdo ekip ka trajnerin e tij, lojtarët e tij dhe statistikat e veta të pavarura.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">A funksionon GoalHub në celular?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        Po, platforma është plotësisht responsive dhe optimizuar për pajisje mobile. Lojtarët mund të konfirmojnë prezencën, të shohin orarin dhe të komunikojnë me trajnerin direkt nga smartfoni.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 class="faq-q" itemprop="name">Si menaxhohen kuotat e papaguara?</h3>
+                <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <p class="faq-a" itemprop="text">
+                        Sistemi ndryshon automatikisht statusin e kuotave çdo natë: nga "Në afat" → "Me vonesë" (pas afatit, ≤30 ditë) → "Kritike" (>30 ditë). Financieri dhe administratori marrin njoftime automatike.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════ -->
+<section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+        <h2 id="cta-heading">Gati të modernizosh<br>klubin tënd?</h2>
+        <p>
+            Bashkohu me klubet që tashmë po menaxhojnë lojtarët, stërvitjet dhe financat
+            me GoalHub — platforma e futbollit të ardhshëm.
+        </p>
+        <div class="hero-actions">
+            <a href="/register" class="btn-primary">
+                Fillo falas tani
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <a href="mailto:contact@goalhub.app" class="btn-secondary">
+                Na kontakto
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo" aria-label="GoalHub — Kreu">
+                    <div class="nav-logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.8"/>
+                            <path d="M10 4l1.5 4.5H16l-3.8 2.8 1.5 4.5L10 13.1l-3.7 2.7 1.5-4.5L4 8.5h4.5z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="nav-logo-text" style="color:white;">GoalHub</span>
+                </a>
+                <p>Platforma dixhitale all-in-one për menaxhimin e klubeve futbollistike dhe akademive sportive.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Platforma">
+                <h4>Platforma</h4>
+                <ul>
+                    <li><a href="#modulet">Modulet</a></li>
+                    <li><a href="#rolet">5 Rolet</a></li>
+                    <li><a href="#karakteristikat">Karakteristikat</a></li>
+                    <li><a href="/login">Hyr</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-label="Rolet">
+                <h4>Rolet</h4>
+                <ul>
+                    <li><a href="#role-admin">Administratori</a></li>
+                    <li><a href="#role-trainer">Trajneri</a></li>
+                    <li><a href="#role-player">Lojtari</a></li>
+                    <li><a href="#role-parent">Prindi</a></li>
+                    <li><a href="#role-finance">Financieri</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-label="Kontakti">
+                <h4>Kontakti</h4>
+                <ul>
+                    <li><a href="mailto:contact@goalhub.app">contact@goalhub.app</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="/privacy">Privatësia</a></li>
+                    <li><a href="/terms">Kushtet</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 GoalHub. Të gjitha të drejtat e rezervuara.</p>
+            <p>Ndërtuar me ❤️ për futbollin shqiptar</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

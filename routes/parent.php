@@ -13,6 +13,8 @@ Route::get('/child/{player}',             [ChildController::class, 'show'])->nam
 Route::get('/child/{player}/attendance',  [ChildController::class, 'attendance'])->name('parent.child.attendance');
 Route::get('/child/{player}/ratings',     [ChildController::class, 'ratings'])->name('parent.child.ratings');
 Route::get('/child/{player}/fees',        [ChildController::class, 'fees'])->name('parent.child.fees');
+Route::get('/child/{player}/trainings',   [ChildController::class, 'trainings'])->name('parent.child.trainings');
+Route::get('/child/{player}/matches',     [ChildController::class, 'matches'])->name('parent.child.matches');
 
 /* ── Communication ── */
 Route::get('/messages',                [CommunicationController::class, 'index'])->name('parent.communication.index');

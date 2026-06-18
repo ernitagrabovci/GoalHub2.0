@@ -160,30 +160,67 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
     <div class="md:col-span-2 space-y-4">
 
         {{-- Financial summary --}}
-        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
+        @php
+            $feeGroups = [
+                'paid'     => ['label'=>'Paguar',              'labelColor'=>'#065f46', 'numColor'=>'#1a9e5c', 'bg'=>'#f0fdf4', 'border'=>'#bbf7d0', 'rowBg'=>'#f0fdf4', 'rowBorder'=>'#bbf7d0', 'rowText'=>'#1a9e5c'],
+                'unpaid'   => ['label'=>'Në afat për pagesë',  'labelColor'=>'#92400e', 'numColor'=>'#d97706', 'bg'=>'#fffbeb', 'border'=>'#fde68a', 'rowBg'=>'#fffbeb', 'rowBorder'=>'#fde68a', 'rowText'=>'#d97706'],
+                'delayed'  => ['label'=>'Me vonesë',           'labelColor'=>'#9a3412', 'numColor'=>'#ea580c', 'bg'=>'#fff7ed', 'border'=>'#fed7aa', 'rowBg'=>'#fff7ed', 'rowBorder'=>'#fed7aa', 'rowText'=>'#ea580c'],
+                'critical' => ['label'=>'Kritike',             'labelColor'=>'#991b1b', 'numColor'=>'#dc2626', 'bg'=>'#fef2f2', 'border'=>'#fecaca', 'rowBg'=>'#fef2f2', 'rowBorder'=>'#fecaca', 'rowText'=>'#dc2626'],
+            ];
+        @endphp
+        <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;" x-data="{ open: null }">
             <h3 class="font-semibold mb-4" style="color:#111827;">Gjendja Financiare</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                <div class="rounded-xl p-3 text-center" style="background:#f0fdf4;border:1px solid #bbf7d0;">
-                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#065f46;">Paguar</div>
-                    <div class="text-2xl font-bold" style="color:#1a9e5c;">{{ $feeSummary['paid'] }}</div>
-                </div>
-                <div class="rounded-xl p-3 text-center" style="background:#fffbeb;border:1px solid #fde68a;">
-                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#92400e;">Pa paguar</div>
-                    <div class="text-2xl font-bold" style="color:#d97706;">{{ $feeSummary['unpaid'] }}</div>
-                </div>
-                <div class="rounded-xl p-3 text-center" style="background:#fff7ed;border:1px solid #fed7aa;">
-                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#9a3412;">Me vonesë</div>
-                    <div class="text-2xl font-bold" style="color:#ea580c;">{{ $feeSummary['delayed'] }}</div>
-                </div>
-                <div class="rounded-xl p-3 text-center" style="background:#fef2f2;border:1px solid #fecaca;">
-                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:#991b1b;">Kritike</div>
-                    <div class="text-2xl font-bold" style="color:#dc2626;">{{ $feeSummary['critical'] }}</div>
-                </div>
+                @foreach($feeGroups as $status => $cfg)
+                @php $count = $feeSummary[$status] ?? 0; @endphp
+                <button
+                    type="button"
+                    @click="{{ $count }} > 0 ? (open === '{{ $status }}' ? open = null : open = '{{ $status }}') : null"
+                    class="rounded-xl p-3 text-center w-full transition-all duration-150"
+                    style="background:{{ $cfg['bg'] }};border:2px solid {{ $cfg['border'] }};{{ $count > 0 ? 'cursor:pointer;' : 'opacity:0.5;cursor:default;' }}"
+                    :style="open === '{{ $status }}' ? 'box-shadow:0 0 0 3px {{ $cfg['border'] }};' : ''"
+                >
+                    <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:{{ $cfg['labelColor'] }};">{{ $cfg['label'] }}</div>
+                    <div class="text-2xl font-bold" style="color:{{ $cfg['numColor'] }};">{{ $count }}</div>
+                    @if($count > 0)
+                    <div class="text-xs mt-1" style="color:{{ $cfg['labelColor'] }};" x-text="open === '{{ $status }}' ? '▲ mbyll' : '▼ shfaq'"></div>
+                    @endif
+                </button>
+                @endforeach
             </div>
-            <div class="rounded-lg px-4 py-3 flex justify-between items-center" style="background:#f9fafb;">
-                <span class="text-sm" style="color:#6b7280;">Totali i paguar</span>
-                <span class="text-lg font-bold" style="color:#1a9e5c;">€{{ number_format($feeSummary['total_paid'], 2) }}</span>
+
+            {{-- Accordion lists --}}
+            @foreach($feeGroups as $status => $cfg)
+            @php $fees = $player->fees->where('status', $status)->sortByDesc('month'); @endphp
+            @if($fees->count())
+            <div x-show="open === '{{ $status }}'" x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                 class="mb-3 space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wide mb-2" style="color:#9ca3af;">{{ $cfg['label'] }}</div>
+                @foreach($fees as $fee)
+                <div class="flex items-center justify-between rounded-lg px-4 py-3"
+                     style="background:{{ $cfg['rowBg'] }};border:1px solid {{ $cfg['rowBorder'] }};">
+                    <div>
+                        <div class="text-sm font-semibold" style="color:#111827;">
+                            {{ \Carbon\Carbon::parse($fee->month)->translatedFormat('F Y') }}
+                        </div>
+                        <div class="text-xs mt-0.5" style="color:#9ca3af;">
+                            Afati: {{ \Carbon\Carbon::parse($fee->due_date)->format('d M Y') }}
+                            @if($fee->paid_at)
+                                · Paguar: {{ \Carbon\Carbon::parse($fee->paid_at)->format('d M Y') }}
+                            @endif
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold" style="color:#111827;">€{{ number_format($fee->amount, 2) }}</div>
+                        <div class="text-xs font-semibold mt-0.5" style="color:{{ $cfg['rowText'] }};">{{ $cfg['label'] }}</div>
+                    </div>
+                </div>
+                @endforeach
             </div>
+            @endif
+            @endforeach
+
         </div>
 
         {{-- Latest ratings --}}

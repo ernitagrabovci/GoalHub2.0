@@ -83,6 +83,7 @@ class AcademyController extends Controller
                     'source'     => 'trainer',
                     'title'      => 'Material i ri në librari: ' . $material->title,
                     'body'       => 'Trajneri shtoi material të ri për ekipin ' . $team->name . '.',
+                    'link'       => route('player.academy.show', $material->id),
                     'created_at' => now(),
                 ]);
             }
@@ -119,7 +120,9 @@ class AcademyController extends Controller
             'description'    => ['nullable', 'string', 'max:1000'],
             'shared_team_id' => ['nullable', 'exists:teams,id'],
         ]);
-        $sharedTeamId = $request->filled('shared_team_id') ? $request->shared_team_id : null;
+        $sharedTeamId    = $request->filled('shared_team_id') ? $request->shared_team_id : null;
+        $oldSharedTeamId = $academy->shared_team_id;
+
         $academy->update([
             'title'          => $request->title,
             'level'          => $request->level,
@@ -128,6 +131,23 @@ class AcademyController extends Controller
             'shared_team_id' => $sharedTeamId,
             'is_shared'      => (bool) $sharedTeamId,
         ]);
+
+        // Send notifications when sharing to a new team (or switching teams)
+        if ($sharedTeamId && $sharedTeamId != $oldSharedTeamId) {
+            $team = Team::with('players')->find($sharedTeamId);
+            foreach ($team->players as $player) {
+                Notification::create([
+                    'user_id'    => $player->user_id,
+                    'type'       => 'academy_material',
+                    'source'     => 'trainer',
+                    'title'      => 'Material i ri në librari: ' . $academy->title,
+                    'body'       => 'Trajneri ndau material trajnimi për ekipin ' . $team->name . '.',
+                    'link'       => route('player.academy.show', $academy->id),
+                    'created_at' => now(),
+                ]);
+            }
+        }
+
         return redirect()->route('trainer.academy.show', $academy)->with('success', 'Materiali u përditësua.');
     }
 

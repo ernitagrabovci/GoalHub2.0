@@ -8,7 +8,7 @@ class Notification extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['user_id', 'type', 'title', 'body', 'source', 'is_read', 'read_at', 'created_at'];
+    protected $fillable = ['user_id', 'type', 'title', 'body', 'link', 'source', 'is_read', 'read_at', 'created_at'];
 
     protected function casts(): array
     {

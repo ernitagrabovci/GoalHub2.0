@@ -22,10 +22,14 @@
             $srcLabel = ['admin'=>'Admin','trainer'=>'Trajner','platform'=>'Sistem'][$n->source] ?? $n->source;
             $srcColor = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#6b6b6b'][$n->source] ?? '#6b6b6b';
         @endphp
+        @if($n->link)
+        <a href="{{ $n->link }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid #f5f5f5;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background=''">
+        @else
         <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid #f5f5f5;">
+        @endif
             <span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;background:#d0d0d0;"></span>
             <div style="flex:1;min-width:0;">
-                <div style="font-size:13px;font-weight:500;color:#1a1a1a;line-height:1.4;">{{ $n->title }}</div>
+                <div style="font-size:13px;font-weight:500;color:#1a1a1a;line-height:1.4;">{{ $n->title }}@if($n->link)<span style="font-size:11px;color:#1a9e5c;margin-left:6px;">→</span>@endif</div>
                 @if($n->body)
                 <div style="font-size:12px;color:#6b6b6b;margin-top:3px;line-height:1.5;">{{ $n->body }}</div>
                 @endif
@@ -34,7 +38,11 @@
                     <span style="font-size:10px;color:#9b9b9b;">{{ $n->created_at?->format('d/m/Y H:i') ?? '—' }}</span>
                 </div>
             </div>
+        @if($n->link)
+        </a>
+        @else
         </div>
+        @endif
         @endforeach
     </div>
     <div class="p-4">{{ $notifications->links() }}</div>

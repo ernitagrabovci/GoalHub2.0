@@ -32,17 +32,36 @@ $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#
     {{-- Skedari --}}
     <div style="display:flex;flex-direction:column;gap:12px;">
         @if($material->file_path)
-        <div class="card" style="overflow:hidden;padding:0;border:1.5px solid #1a9e5c;">
+        <div class="card" style="padding:0;border:1.5px solid #1a9e5c;overflow:visible;">
             @if($material->file_type === 'mp4')
-            <video src="{{ asset('storage/'.$material->file_path) }}" controls
-                   style="width:100%;max-height:420px;display:block;background:#000;border-radius:10px;"></video>
+            <div id="video-wrap" style="position:relative;background:#000;border-radius:10px;overflow:hidden;">
+                <video id="academy-video" src="{{ asset('storage/'.$material->file_path) }}" controls
+                       style="width:100%;max-height:420px;display:block;background:#000;"></video>
+                <button id="btn-fs" onclick="openFullscreen()"
+                        title="Ekran i plotë"
+                        style="position:absolute;bottom:12px;right:12px;width:34px;height:34px;border-radius:7px;
+                               background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);
+                               color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;
+                               justify-content:center;z-index:10;transition:background .15s;"
+                        onmouseover="this.style.background='rgba(26,158,92,.75)'"
+                        onmouseout="this.style.background='rgba(0,0,0,.55)'">⛶</button>
+            </div>
             @elseif($material->file_type === 'gif')
-            <div style="background:#f8f8f8;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:12px;">
-                <img src="{{ asset('storage/'.$material->file_path) }}" alt="{{ $material->title }}"
-                     style="max-width:100%;max-height:400px;object-fit:contain;display:block;border-radius:8px;">
+            <div style="background:#f8f8f8;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:12px;position:relative;">
+                <img id="academy-gif" src="{{ asset('storage/'.$material->file_path) }}" alt="{{ $material->title }}"
+                     style="max-width:100%;max-height:400px;object-fit:contain;display:block;border-radius:8px;cursor:zoom-in;"
+                     onclick="openGifFullscreen(this.src)">
+                <button onclick="openGifFullscreen('{{ asset('storage/'.$material->file_path) }}')"
+                        title="Ekran i plotë"
+                        style="position:absolute;bottom:20px;right:20px;width:34px;height:34px;border-radius:7px;
+                               background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);
+                               color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;
+                               justify-content:center;transition:background .15s;"
+                        onmouseover="this.style.background='rgba(26,158,92,.75)'"
+                        onmouseout="this.style.background='rgba(0,0,0,.45)'">⛶</button>
             </div>
             @elseif($material->file_type === 'pdf')
-            <div style="padding:32px 24px;text-align:center;background:#f8f8f8;">
+            <div style="padding:32px 24px;text-align:center;background:#f8f8f8;border-radius:10px;">
                 <div style="font-size:40px;margin-bottom:12px;">📄</div>
                 <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:12px;">{{ $material->title }}.pdf</div>
                 <a href="{{ asset('storage/'.$material->file_path) }}" target="_blank"
@@ -80,5 +99,54 @@ $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#
     </div>
 
 </div>
+
+{{-- Lightbox për GIF --}}
+<div id="gif-lightbox" onclick="closeGifFullscreen()"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;
+            align-items:center;justify-content:center;cursor:zoom-out;">
+    <img id="gif-lightbox-img" src="" alt=""
+         style="max-width:95vw;max-height:95vh;object-fit:contain;border-radius:8px;
+                box-shadow:0 8px 40px rgba(0,0,0,.6);">
+    <button onclick="closeGifFullscreen()"
+            style="position:fixed;top:16px;right:16px;width:38px;height:38px;border-radius:8px;
+                   background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+                   color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;
+                   justify-content:center;">✕</button>
+</div>
+
+@push('scripts')
+<script>
+function openFullscreen() {
+    const video = document.getElementById('academy-video');
+    if (!video) return;
+    if (video.requestFullscreen)          video.requestFullscreen();
+    else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    else if (video.msRequestFullscreen)   video.msRequestFullscreen();
+}
+
+document.addEventListener('fullscreenchange', function () {
+    const btn = document.getElementById('btn-fs');
+    if (!btn) return;
+    btn.textContent = document.fullscreenElement ? '✕' : '⛶';
+    btn.title       = document.fullscreenElement ? 'Dil nga ekrani i plotë' : 'Ekran i plotë';
+});
+
+function openGifFullscreen(src) {
+    const lb = document.getElementById('gif-lightbox');
+    document.getElementById('gif-lightbox-img').src = src;
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeGifFullscreen() {
+    document.getElementById('gif-lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeGifFullscreen();
+});
+</script>
+@endpush
 
 @endsection

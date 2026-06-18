@@ -113,6 +113,7 @@ class TrainingController extends Controller
                 'source'  => 'trainer',
                 'title'   => 'Stërvitje e re e planifikuar',
                 'body'    => "Stërvitja e radhës: {$when}" . ($training->field ? " · {$training->field}" : '') . ". Lloji: {$training->type}.",
+                'link'    => route('player.trainings.show', $training->id),
             ]);
         });
 

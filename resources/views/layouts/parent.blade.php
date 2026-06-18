@@ -245,32 +245,32 @@ $_unreadM       = \App\Models\Message::where('receiver_id', auth()->id())->where
 
     <div class="modules-wrap">
 
-    {{-- Fëmija im --}}
-    @if($parentChildren->count())
-    <div class="module {{ $mod==='femija' ? 'active' : '' }}">
-    <button class="mod-head" data-key="femija">
+    {{-- Një modul për çdo lojtar --}}
+    @foreach($parentChildren as $ch)
+    @php
+        $chIsActive = request()->routeIs('parent.child.*') && request()->route('player') == $ch->id;
+    @endphp
+    <div class="module {{ $chIsActive ? 'active' : '' }}">
+    <button class="mod-head" data-key="child-{{ $ch->id }}">
         <div class="mod-icon-wrap" style="background:#534ab7;">
             <svg class="mod-icon" viewBox="0 0 13 13" fill="none">
                 <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/>
                 <path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
         </div>
-        Fëmija im
+        {{ $ch->user->name ?? 'Lojtar' }}
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        @foreach($parentChildren as $ch)
-        @php $chActive = request()->routeIs('parent.child.*') && request()->route('player') == $ch->id; @endphp
-        <a href="{{ route('parent.child.show', $ch->id) }}" class="mod-sub {{ $chActive ? 'act':'' }}">{{ $ch->user->name ?? 'Fëmija' }}</a>
-        @if($chActive)
-        <a href="{{ route('parent.child.attendance', $ch->id) }}"  class="mod-sub {{ request()->routeIs('parent.child.attendance') ? 'act':'' }}" style="padding-left:34px;">Prezenca</a>
-        <a href="{{ route('parent.child.ratings', $ch->id) }}"     class="mod-sub {{ request()->routeIs('parent.child.ratings') ? 'act':'' }}" style="padding-left:34px;">Vlerësimet</a>
-        <a href="{{ route('parent.child.fees', $ch->id) }}"        class="mod-sub {{ request()->routeIs('parent.child.fees') ? 'act':'' }}" style="padding-left:34px;">Kuotat</a>
-        @endif
-        @endforeach
+        <a href="{{ route('parent.child.show',       $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.show')       && $chIsActive ? 'act':'' }}">Profili</a>
+        <a href="{{ route('parent.child.attendance', $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.attendance') && $chIsActive ? 'act':'' }}">Prezenca</a>
+        <a href="{{ route('parent.child.ratings',    $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.ratings')    && $chIsActive ? 'act':'' }}">Vlerësimet</a>
+        <a href="{{ route('parent.child.fees',       $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.fees')       && $chIsActive ? 'act':'' }}">Kuotat</a>
+        <a href="{{ route('parent.child.trainings',  $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.trainings')  && $chIsActive ? 'act':'' }}">Stërvitjet</a>
+        <a href="{{ route('parent.child.matches',    $ch->id) }}" class="mod-sub {{ request()->routeIs('parent.child.matches')    && $chIsActive ? 'act':'' }}">Ndeshjet</a>
     </div>
     </div>
-    @endif
+    @endforeach
 
     {{-- Komunikimet --}}
     <div class="module {{ $mod==='komunikimet' ? 'active' : '' }}">

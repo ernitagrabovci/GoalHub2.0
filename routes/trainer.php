@@ -72,16 +72,23 @@ Route::get('communication/{user}', [CommunicationController::class, 'conversatio
 // Tactical Board
 Route::get('tactical',                           [TacticalController::class, 'index'])->name('trainer.tactical.index');
 Route::get('tactical/create',                    [TacticalController::class, 'create'])->name('trainer.tactical.create');
+Route::get('tactical/team-data',                 [TacticalController::class, 'teamData'])->name('trainer.tactical.team-data');
 Route::post('tactical',                          [TacticalController::class, 'store'])->name('trainer.tactical.store');
+Route::post('tactical/save-as-template',          [TacticalController::class, 'saveAsTemplate'])->name('trainer.tactical.save-template');
+Route::post('tactical/ai-suggest',               [TacticalController::class, 'aiSuggest'])->name('trainer.tactical.ai-suggest');
+Route::post('tactical/vulnerability-scan',             [TacticalController::class, 'vulnerabilityScan'])->name('trainer.tactical.vulnerability-scan');
+Route::post('tactical/vulnerability-fix',              [TacticalController::class, 'fixFromVulnerability'])->name('trainer.tactical.vulnerability-fix');
+Route::post('tactical/{tacticalScene}/vulnerability-save',  [TacticalController::class, 'saveVulnerabilityScan'])->name('trainer.tactical.vulnerability-save');
+Route::delete('tactical/{tacticalScene}/vulnerability-scan', [TacticalController::class, 'clearVulnerabilityScan'])->name('trainer.tactical.vulnerability-clear');
+Route::post('tactical/{tacticalScene}/analyze',    [TacticalController::class, 'analyzeScene'])->name('trainer.tactical.analyze');
+Route::delete('tactical/{tacticalScene}/analysis', [TacticalController::class, 'clearAnalysis'])->name('trainer.tactical.clear-analysis');
 Route::get('tactical/{tacticalScene}',           [TacticalController::class, 'show'])->name('trainer.tactical.show');
 Route::get('tactical/{tacticalScene}/edit',      [TacticalController::class, 'edit'])->name('trainer.tactical.edit');
+Route::get('tactical/{tacticalScene}/data',       [TacticalController::class, 'dataJson'])->name('trainer.tactical.data');
 Route::put('tactical/{tacticalScene}',           [TacticalController::class, 'update'])->name('trainer.tactical.update');
 Route::patch('tactical/{tacticalScene}/share',   [TacticalController::class, 'toggleShare'])->name('trainer.tactical.share');
 Route::delete('tactical/{tacticalScene}',        [TacticalController::class, 'destroy'])->name('trainer.tactical.destroy');
-Route::post('tactical/save-as-template',          [TacticalController::class, 'saveAsTemplate'])->name('trainer.tactical.save-template');
-Route::get('tactical/{tacticalScene}/data',       [TacticalController::class, 'dataJson'])->name('trainer.tactical.data');
 Route::delete('tactical/{tacticalScene}/template', [TacticalController::class, 'deleteTemplate'])->name('trainer.tactical.delete-template');
-Route::post('tactical/ai-suggest',               [TacticalController::class, 'aiSuggest'])->name('trainer.tactical.ai-suggest');
 
 // Groups
 Route::get('groups', [GroupController::class, 'index'])->name('trainer.groups.index');

@@ -1,0 +1,1225 @@
+
+══════════════════════════════════════════════════════════════════════════════════
+  GOALHUB — WEBSITE CONTENT STRATEGY
+  Teksti i plotë për të gjitha faqet e website-it
+  Gjuhët: Shqip (SQ) + Anglisht (EN)
+  Version: 1.0 | 2026
+══════════════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────────────
+UDHËZIME PËR PËRDORIMIN E KËTIJ DOKUMENTI
+────────────────────────────────────────────────────────────────────────────────
+
+Ky dokument përmban:
+  • Titujt SEO (Title Tag) — max 60 karaktere
+  • Meta përshkrimet (Meta Description) — max 160 karaktere
+  • Keywords (fjalët kyçe) për çdo faqe
+  • Strukturën e titujve (H1, H2, H3)
+  • Tekstin e plotë të trupit të faqes
+  • Tekstin e butonave dhe Call-to-Action
+  • Alt tekstin për imazhet
+  • Tekstin e footer-it
+
+Faqet e përfshira:
+  1. Landing Page / Kryefaqja
+  2. Features / Karakteristikat
+  3. Pricing / Çmimet
+  4. About / Rreth nesh
+  5. Contact / Kontakti
+  6. Blog / Artikujt (temat e sugjeruara)
+  7. Privacy Policy / Politika e Privatësisë
+  8. Terms of Service / Kushtet e Shërbimit
+  9. Login / Hyrja
+  10. Register / Regjistrimi
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 1 — LANDING PAGE / KRYEFAQJA
+════════════════════════════════════════════════════════════════════════════════
+
+────────────────────────────────
+  SEO META — SHQIP
+────────────────────────────────
+
+Title Tag (SQ):
+  GoalHub — Platforma Dixhitale për Menaxhimin e Klubit Futbollistik
+
+Meta Description (SQ):
+  GoalHub është sistemi all-in-one për klube futbolli dhe akademi sportive.
+  Trajnerë, lojtarë, prindër dhe financierë — të gjithë të lidhur në një platformë.
+  Fillo falas sot.
+
+Keywords (SQ):
+  menaxhim klub futbolli, software futboll shqip, platforma sportive Kosovë,
+  sistem menaxhimi akademie futbolli, menaxhim lojtarësh, tavola taktike AI,
+  stërvitje futboll, kuota futbolli, vlerësim lojtarësh, GoalHub
+
+────────────────────────────────
+  SEO META — ANGLISHT
+────────────────────────────────
+
+Title Tag (EN):
+  GoalHub — Football Club Management Platform | All-in-One Sports Software
+
+Meta Description (EN):
+  GoalHub is the all-in-one platform for football clubs and sports academies.
+  Manage players, training, tactics, finances and more. Start free today.
+
+Keywords (EN):
+  football club management software, soccer club platform, sports academy management,
+  player management system, tactical board AI, football training management,
+  membership fee tracking, GoalHub, club administration software
+
+────────────────────────────────
+  NAVBAR
+────────────────────────────────
+
+SQ: Kryefaqja | Karakteristikat | Çmimet | Rreth nesh | Kontakti | Hyr | Fillo falas
+EN: Home | Features | Pricing | About | Contact | Login | Start Free
+
+────────────────────────────────
+  HERO SECTION
+────────────────────────────────
+
+[BADGE]
+SQ: Platforma e re e menaxhimit sportiv
+EN: The modern sports management platform
+
+[H1 — SQ]
+Menaxho Klubin Tënd Futbollistik
+Nga Çdo Vend, Në Çdo Kohë
+
+[H1 — EN]
+Manage Your Football Club
+From Anywhere, At Any Time
+
+[NËNTITULLI — SQ]
+GoalHub është sistemi all-in-one për klube profesionale dhe akademi futbolli.
+Trajnerë, lojtarë, prindër dhe financierë — të gjithë të lidhur në një platformë
+të unifikuar, të sigurt dhe të lehtë për t'u përdorur.
+
+[NËNTITULLI — EN]
+GoalHub is the all-in-one system for professional clubs and football academies.
+Coaches, players, parents and accountants — all connected in one unified,
+secure and easy-to-use platform.
+
+[BUTON KRYESOR — SQ]: Fillo falas sot →
+[BUTON DYTËSOR — SQ]: Shiko demo
+
+[BUTON KRYESOR — EN]: Start Free Today →
+[BUTON DYTËSOR — EN]: Watch Demo
+
+[STATISTIKAT HERO]
+SQ: 5 Role të integruara | 14+ Module | 100% Cloud | AI-Powered
+EN: 5 Integrated Roles | 14+ Modules | 100% Cloud | AI-Powered
+
+[SOCIAL PROOF]
+SQ: I besuar nga klube futbolli në të gjithë Shqipërinë dhe Kosovën
+EN: Trusted by football clubs across Albania and Kosovo
+
+────────────────────────────────
+  SECTION — 5 ROLET
+────────────────────────────────
+
+[H2 — SQ]: Çdo anëtar i klubit ka panelin e tij
+[H2 — EN]: Every club member has their own dashboard
+
+[NËNTITULLI — SQ]:
+GoalHub ofron module të dedikuara për secilin rol — me aksese dhe funksionalitete
+të personalizuara sipas nevojave specifike të çdo pozicioni në klub.
+
+[NËNTITULLI — EN]:
+GoalHub provides dedicated modules for each role — with access levels and
+features tailored to the specific needs of each position within the club.
+
+---
+
+[ROLI 1 — ADMINISTRATORI]
+
+SQ:
+  Titulli: Administratori
+  Përshkrimi: Kontrolli i plotë i klubit — nga lojtarët dhe ekipet, te financat dhe
+  llogaritë e përdoruesve. Statistikat live dhe raportet e eksportueshme.
+
+  Funksionalitetet:
+  • CRUD i plotë për lojtarë dhe ekipe
+  • Menaxhimi i llogarive të përdoruesve (aprovim, çaktivizim)
+  • Pamja financiare me statistika mujore dhe vjetore
+  • Menaxhimi i kuotave me 4 statuse automatike
+  • Eksportim raportesh në Excel dhe PDF
+  • Dashboard live me statistika klubi
+  • Njoftimet dhe mesazhet e integruara
+  • Konfigurimi i cilësimeve të platformës
+
+EN:
+  Title: Administrator
+  Description: Full club control — from players and teams to finances and user accounts.
+  Live statistics and exportable reports at your fingertips.
+
+  Features:
+  • Full CRUD for players and teams
+  • User account management (approval, deactivation)
+  • Financial overview with monthly and yearly statistics
+  • Membership fee management with 4 automatic statuses
+  • Report export in Excel and PDF
+  • Live club statistics dashboard
+  • Integrated notifications and messaging
+  • Platform settings configuration
+
+---
+
+[ROLI 2 — TRAJNERI KRYESOR]
+
+SQ:
+  Titulli: Trajneri Kryesor
+  Përshkrimi: Planifikon stërvitjet, analizon ndeshjet dhe zhvillon taktikat me
+  ndihmën e inteligjencës artificiale. Vlerëson lojtarët dhe gjurmon shëndetin e tyre.
+
+  Funksionalitetet:
+  • Planifikimi dhe menaxhimi i stërvitjeve
+  • Prezenca në kohë reale — konfirmim nga lojtarët
+  • Tavola taktike 2D me animacion dhe AI
+  • Vlerësimet 5-kritere për çdo lojtar
+  • Regjistrim lëndimesh dhe gjurmim shëndetësor
+  • Statistikat e ndeshjeve dhe formacionet
+  • Akademia e trajnimeve me materiale mediatike
+  • Kanali i komunikimit me ekipin
+
+EN:
+  Title: Head Coach
+  Description: Plans training sessions, analyzes matches and develops tactics
+  with AI assistance. Evaluates players and tracks their health and performance.
+
+  Features:
+  • Training planning and management
+  • Real-time attendance — confirmed by players
+  • 2D tactical board with animation and AI
+  • 5-criteria player ratings
+  • Injury registration and health tracking
+  • Match statistics and lineups
+  • Training academy with media materials
+  • Team communication channel
+
+---
+
+[ROLI 3 — LOJTARI]
+
+SQ:
+  Titulli: Lojtari
+  Përshkrimi: Shikon statistikat personale, konfirmon prezencën dhe komunikon me
+  trajnerin — gjithçka nga celulari apo kompjuteri, pa asnjë ndërlikim.
+
+  Funksionalitetet:
+  • Profili personal me statistikat e plotë të sezonit
+  • Konfirmimi i prezencës ose lajmërimi i mungesës
+  • Vlerësimet dhe grafiku i progresit
+  • Gjendja financiare — kuotat sipas statusit
+  • Historiku personal i lëndimeve
+  • Skenat taktike të ndara nga trajneri
+  • Materialet e Akademisë (video, GIF, PDF)
+  • Mesazhe me trajnerin dhe administratorin
+
+EN:
+  Title: Player
+  Description: Views personal statistics, confirms attendance and communicates
+  with the coach — all from mobile or desktop, with zero complexity.
+
+  Features:
+  • Personal profile with full season statistics
+  • Attendance confirmation or absence notification
+  • Ratings and progress chart
+  • Financial status — fees by status
+  • Personal injury history
+  • Tactical scenes shared by the coach
+  • Academy materials (video, GIF, PDF)
+  • Messages with coach and administrator
+
+---
+
+[ROLI 4 — PRINDI / KUJDESTARI]
+
+SQ:
+  Titulli: Prindi / Kujdestari
+  Përshkrimi: Ndjek nga afër progresin e fëmijës — prezencën, vlerësimet, shëndetin
+  dhe gjendjen financiare. Komunikon direkt me trajnerin kur ka nevojë.
+
+  Funksionalitetet:
+  • Profili i fëmijës — vetëm lexim, pa mundësi editimi
+  • Statistikat e fëmijës sipas sezonit
+  • Prezenca në stërvitje dhe ndeshje
+  • Vlerësimet dhe progresi i lojës
+  • Gjendja financiare (kuotat dhe pagesa)
+  • Historiku shëndetësor i fëmijës
+  • Mesazhe direkte me trajnerin dhe administratorin
+
+EN:
+  Title: Parent / Guardian
+  Description: Closely follows the child's progress — attendance, ratings, health
+  and financial status. Communicates directly with the coach when needed.
+
+  Features:
+  • Child's profile — read-only, no editing capability
+  • Child's statistics per season
+  • Training and match attendance
+  • Ratings and performance progress
+  • Financial status (fees and payments)
+  • Child's health history
+  • Direct messages with coach and administrator
+
+---
+
+[ROLI 5 — FINANCIERI]
+
+SQ:
+  Titulli: Financieri
+  Përshkrimi: Regjistron pagesat, menaxhon shpenzimet dhe gjeneron raporte financiare
+  mujore dhe vjetore — me mbështetje për të gjitha metodat e pagesës.
+
+  Funksionalitetet:
+  • Lista e kuotave me 4 statuse (paguar, në afat, me vonesë, kritike)
+  • Regjistrim pagese me dëshmi: cash, bankë, kartë
+  • Numrat e faturës, transaksionit dhe autorizimit
+  • Menaxhimi i shpenzimeve klubi me kategori
+  • Dashboard financiar me statistika live
+  • Raportet mujore dhe vjetore
+  • Eksportim Excel dhe PDF
+
+EN:
+  Title: Financial Manager
+  Description: Records payments, manages expenses and generates monthly and yearly
+  financial reports — with support for all payment methods.
+
+  Features:
+  • Fee list with 4 statuses (paid, on time, delayed, critical)
+  • Payment registration with proof: cash, bank transfer, card
+  • Invoice, transaction and authorization numbers
+  • Club expense management by category
+  • Financial dashboard with live statistics
+  • Monthly and yearly reports
+  • Excel and PDF export
+
+────────────────────────────────
+  SECTION — MODULET KRYESORE (14+)
+────────────────────────────────
+
+[H2 — SQ]: Gjithçka që ka nevojë klubi yt — në një vend
+[H2 — EN]: Everything your club needs — in one place
+
+[NËNTITULLI — SQ]:
+Nga menaxhimi i lojtarëve te taktikat AI, nga financat te komunikimi —
+çdo aspekt i klubit tuaj i mbuluar plotësisht.
+
+[NËNTITULLI — EN]:
+From player management to AI tactics, from finances to communication —
+every aspect of your club fully covered.
+
+MODULI 1 — Menaxhimi i Lojtarëve / Player Management
+  SQ: CRUD i plotë, profili detajuar, licencat FFK, kontratat, statusi shëndetësor
+  dhe statistikat e sezonit për çdo lojtar të regjistruar.
+  EN: Full CRUD, detailed profiles, FFK licenses, contracts, health status
+  and season statistics for every registered player.
+
+MODULI 2 — Menaxhimi i Ekipeve / Team Management
+  SQ: Ekipe të shumta sipas moshave (Ekipi i Parë, U21, U17, U15, U13),
+  ngjyrat identifikuese dhe lidhja me trajnerin e caktuar.
+  EN: Multiple age-group teams (First Team, U21, U17, U15, U13),
+  color identifiers and assignment to dedicated coaches.
+
+MODULI 3 — Stërvitjet / Training Sessions
+  SQ: Planifikim i stërvitjeve taktike, fizike, rikuperuese dhe të rregullta.
+  Prezenca live dhe historiku i plotë i sezonit.
+  EN: Planning of tactical, physical, recovery and regular training sessions.
+  Live attendance and full season history.
+
+MODULI 4 — Ndeshjet / Matches
+  SQ: Orari i ndeshjeve, rezultatet, statistikat individuale (gola, asiste,
+  kartona, minuta), formacionet dhe gjurmimi i kompeticionit.
+  EN: Match schedule, results, individual statistics (goals, assists,
+  cards, minutes), lineups and competition tracking.
+
+MODULI 5 — Tavola Taktike AI / AI Tactical Board
+  SQ: Vizatim 2D i lëvizjeve dhe zonave taktike, animacion me keyframes,
+  gjenerimi i taktikave me AI, analizë e skenave dhe skanim i dobësive.
+  EN: 2D drawing of movements and tactical zones, keyframe animation,
+  AI tactic generation, scene analysis and vulnerability scanning.
+
+MODULI 6 — Vlerësimet / Player Ratings
+  SQ: Vlerësime 5-kritere (teknikë, fizik, taktikë, qëndrueshmëri, punë ekipore)
+  me grafikë progresi dhe historik të plotë per sezon.
+  EN: 5-criteria ratings (technique, physical, tactics, consistency, teamwork)
+  with progress charts and full season history.
+
+MODULI 7 — Mjekësorja / Medical Module
+  SQ: Regjistrim lëndimesh, ndryshim automatik i statusit shëndetësor,
+  njoftim i adminit dhe historiku i plotë mjekësor.
+  EN: Injury registration, automatic health status change,
+  admin notification and complete medical history.
+
+MODULI 8 — Kuotat / Membership Fees
+  SQ: Gjurmim i kuotave me 4 statuse automatike, dëshmi pagese dhe
+  njoftime automatike kur kalon afati.
+  EN: Fee tracking with 4 automatic statuses, payment proof and
+  automatic notifications when deadlines pass.
+
+MODULI 9 — Financat dhe Shpenzimet / Finance & Expenses
+  SQ: Regjistrim shpenzimesh me kategori, pasqyra financiare,
+  raportet mujore/vjetore dhe eksportim.
+  EN: Expense registration by category, financial overview,
+  monthly/yearly reports and export.
+
+MODULI 10 — Raportet / Reports
+  SQ: Raporte të gjenerueshme për lojtarë, financa, prezencë dhe performancë.
+  Eksportim në Excel dhe PDF me filtrim sipas periudhës.
+  EN: Generatable reports for players, finances, attendance and performance.
+  Export to Excel and PDF with period filtering.
+
+MODULI 11 — Akademia e Trajnimeve / Training Academy
+  SQ: Materiale trajnimi (video MP4, GIF, PDF) të ngarkuara nga trajneri
+  dhe të ndara me lojtarët e ekipit sipas nivelit.
+  EN: Training materials (MP4 video, GIF, PDF) uploaded by the coach
+  and shared with team players by level.
+
+MODULI 12 — Mesazhet / Messages
+  SQ: Komunikim i drejtpërdrejtë mes roleve, kanali i ekipit për
+  njoftime kolektive dhe historia e plotë e bisedave.
+  EN: Direct communication between roles, team channel for
+  collective announcements and full conversation history.
+
+MODULI 13 — Njoftimet / Notifications
+  SQ: Njoftime automatike për lëndime, kuota të vonuara, stërvitje
+  të reja dhe aktivitete të rëndësishme të klubit.
+  EN: Automatic notifications for injuries, overdue fees, new
+  training sessions and important club activities.
+
+MODULI 14 — Cilësimet / Settings
+  SQ: Personalizimi i llogarisë, ndryshimi i fjalëkalimit, preferencat
+  e gjuhës dhe konfigurimi i platformës.
+  EN: Account customization, password change, language preferences
+  and platform configuration.
+
+────────────────────────────────
+  SECTION — KARAKTERISTIKAT TEKNIKE
+────────────────────────────────
+
+[H2 — SQ]: Teknologji moderne për sport profesional
+[H2 — EN]: Modern technology for professional sport
+
+KARAKTERISTIKA 1 — Tavola Taktike
+
+  [H3 — SQ]: Planifiko taktikat me AI dhe animacion 2D
+  [H3 — EN]: Plan tactics with AI and 2D animation
+
+  SQ:
+  Vizato lëvizjet e lojtarëve drejtpërdrejt mbi fushën 2D interaktive, animo
+  fazat e ndeshjes me sistem keyframes dhe lëre inteligjencën artificiale
+  të gjenerojë taktika bazuar në stile trajnerësh botërorë si Guardiola,
+  Klopp, Mourinho, Ancelotti, Zidane, Tuchel dhe Simeone.
+
+  Analizoji skenat e ruajtura për dobësi taktike, skano zonat mbrojtëse
+  të ekspozuara dhe eksporto rezultatin si GIF animacion, video WebM ose PNG.
+
+  EN:
+  Draw player movements directly on an interactive 2D pitch, animate match
+  phases with a keyframe system and let artificial intelligence generate tactics
+  based on the styles of world-class coaches like Guardiola, Klopp, Mourinho,
+  Ancelotti, Zidane, Tuchel and Simeone.
+
+  Analyze saved scenes for tactical weaknesses, scan exposed defensive zones
+  and export the result as a GIF animation, WebM video or PNG image.
+
+KARAKTERISTIKA 2 — Prezenca e Stërvitjeve
+
+  [H3 — SQ]: Prezenca dhe planifikimi i stërvitjeve në kohë reale
+  [H3 — EN]: Real-time training attendance and planning
+
+  SQ:
+  Krijo stërvitje taktike, fizike, rikuperuese ose të rregullta me disa klikime.
+  Lojtarët konfirmojnë prezencën ose lajmërojnë mungesën me arsye direkt nga
+  celulari — trajneri e di gjithçka para se të nisë stërvitja dhe mund të
+  planifikojë seancën sipas mungesave.
+
+  Histogramet e prezencës per lojtar dhe raporte statistikore të sezonit
+  ndihmojnë trajnerin të identifikojë lojtarët me probleme të prezencës.
+
+  EN:
+  Create tactical, physical, recovery or regular training sessions in a few clicks.
+  Players confirm attendance or report absences with reasons directly from their
+  phone — the coach knows everything before training begins and can plan the
+  session according to absences.
+
+  Per-player attendance histograms and season statistical reports help the coach
+  identify players with attendance issues.
+
+KARAKTERISTIKA 3 — Menaxhimi Financiar
+
+  [H3 — SQ]: Kuotat, pagesat dhe raportet — pa asnjë gabim
+  [H3 — EN]: Fees, payments and reports — with zero errors
+
+  SQ:
+  Sistemi automatik gjurmon kuotat e papaguara dhe i kalon ato nëpër katër
+  statuse të automatizuara: Në afat për pagesë → Me vonesë (pas afatit, deri
+  30 ditë) → Kritike (mbi 30 ditë vonesë).
+
+  Financieri regjistron pagesën me metodën e zgjedhur — cash (numri i faturës),
+  transfertë bankare (numri i transaksionit) ose kartë (numri i autorizimit).
+  Dokumente justifikuese mund të ngarkohen direkt në sistem.
+
+  EN:
+  The automatic system tracks unpaid fees and moves them through four automated
+  statuses: On Time → Delayed (after deadline, up to 30 days) → Critical (over
+  30 days late).
+
+  The financial manager records the payment with the chosen method — cash
+  (invoice number), bank transfer (transaction number) or card (authorization
+  number). Supporting documents can be uploaded directly to the system.
+
+KARAKTERISTIKA 4 — Gjurmimi Mjekësor
+
+  [H3 — SQ]: Statusi shëndetësor i çdo lojtari — gjithmonë i saktë
+  [H3 — EN]: Every player's health status — always accurate
+
+  SQ:
+  Regjistro lëndimin dhe statusi i lojtarit ndryshon automatikisht në sistemin
+  e menaxhimit: Aktiv → I Lënduar → Rehabilitim → Aktiv. Administratori
+  njoftohet menjëherë dhe kjo heq çdo mundësi lapsuse njerëzore.
+
+  Historiku i plotë mjekësor për çdo lojtar — lloji i lëndimit, data, kthimi
+  i pritshëm, trajtimi dhe statusi aktual — ruhet dhe është i aksesueshëm
+  në çdo kohë nga trajneri dhe administratori.
+
+  EN:
+  Register an injury and the player's status changes automatically in the
+  management system: Active → Injured → Rehabilitation → Active. The
+  administrator is notified immediately, eliminating any possibility of human error.
+
+  Complete medical history for every player — injury type, date, expected return,
+  treatment and current status — is saved and accessible at any time by the
+  coach and administrator.
+
+────────────────────────────────
+  SECTION — FAQ
+────────────────────────────────
+
+[H2 — SQ]: Pyetjet e shpeshta
+[H2 — EN]: Frequently Asked Questions
+
+Q1 SQ: A mund të përdoret GoalHub nga akademitë e futbollit për të miturit?
+A1 SQ: Po, GoalHub është dizajnuar posaçërisht edhe për akademi futbolli.
+  Portali i prindërve lejon kujdestarët të ndjekin progresin, prezencën dhe
+  shëndetin e fëmijës në çdo kohë, duke shtuar transparencë dhe besim
+  midis klubit dhe familjeve të lojtarëve.
+
+Q1 EN: Can GoalHub be used by youth football academies?
+A1 EN: Yes, GoalHub is specifically designed for football academies too.
+  The parent portal allows guardians to track their child's progress, attendance
+  and health at any time, adding transparency and trust between the club and
+  player families.
+
+---
+
+Q2 SQ: Si funksionon gjenerimi i taktikave me AI?
+A2 SQ: Trajneri shkruan një përshkrim të taktikës (p.sh. "kundërsulm i shpejtë
+  me krahët e hapur"), zgjedh stilin e trajnerit preferencial dhe AI gjeneron
+  automatikisht pozicionet e lojtarëve në fazat e animacionit taktik.
+  Gjithçka mund të editohet dhe personalizohet manualisht.
+
+Q2 EN: How does AI tactic generation work?
+A2 EN: The coach writes a tactic description (e.g. "fast counter-attack with
+  wide wings"), selects the preferred coaching style and AI automatically generates
+  player positions across tactical animation phases. Everything can be manually
+  edited and customized.
+
+---
+
+Q3 SQ: A mund të eksportohen raportet financiare?
+A3 SQ: Po, financieri dhe administratori mund të eksportojnë raportet mujore
+  dhe vjetore në formatin Excel dhe PDF, me filtrim sipas periudhës kohore,
+  llojtit të pagesës dhe statusit të kuotave.
+
+Q3 EN: Can financial reports be exported?
+A3 EN: Yes, the financial manager and administrator can export monthly and
+  yearly reports in Excel and PDF format, with filtering by time period,
+  payment type and fee status.
+
+---
+
+Q4 SQ: Sa klube mund të menaxhohen në të njëjtën platformë?
+A4 SQ: GoalHub është optimizuar për klube me ekipe të shumta sipas moshave
+  (Ekipi i Parë, U21, U17, U15, U13). Çdo ekip ka trajnerin e tij, lojtarët
+  e tij dhe statistikat e veta të pavarura.
+
+Q4 EN: How many teams can be managed on the same platform?
+A4 EN: GoalHub is optimized for clubs with multiple age-group teams
+  (First Team, U21, U17, U15, U13). Each team has its own coach, players
+  and independent statistics.
+
+---
+
+Q5 SQ: A funksionon GoalHub në celular?
+A5 SQ: Po, platforma është plotësisht responsive dhe optimizuar për pajisje
+  mobile. Lojtarët konfirmojnë prezencën, shohin orarin dhe komunikojnë me
+  trajnerin direkt nga smartfoni, pa nevojë për instalim aplikacioni.
+
+Q5 EN: Does GoalHub work on mobile?
+A5 EN: Yes, the platform is fully responsive and optimized for mobile devices.
+  Players confirm attendance, view schedules and communicate with the coach
+  directly from their smartphone, with no app installation required.
+
+---
+
+Q6 SQ: Si menaxhohen kuotat e vonuara automatikisht?
+A6 SQ: Sistemi ndryshon automatikisht statusin e kuotave çdo natë: nga
+  "Në afat" kalohet te "Me vonesë" (1–30 ditë pas afatit) dhe pastaj te
+  "Kritike" (mbi 30 ditë). Financieri dhe administratori marrin njoftime
+  automatike dhe lista e borxheve është gjithmonë e saktë.
+
+Q6 EN: How are overdue fees managed automatically?
+A6 EN: The system automatically changes fee statuses every night: from
+  "On Time" to "Delayed" (1–30 days after deadline) and then to "Critical"
+  (over 30 days). The financial manager and administrator receive automatic
+  notifications and the debt list is always accurate.
+
+---
+
+Q7 SQ: A ofron GoalHub mbështetje teknike?
+A7 SQ: Po, ofrojmë mbështetje teknike nëpërmjet email-it dhe chat-it.
+  Klientët e planeve profesionale marrin përparësi në trajtimin e kërkesave
+  dhe kanë akses te onboarding i dedikuar.
+
+Q7 EN: Does GoalHub offer technical support?
+A7 EN: Yes, we provide technical support via email and chat. Professional
+  plan clients receive priority in request handling and have access to
+  dedicated onboarding.
+
+────────────────────────────────
+  SECTION — CTA FINAL
+────────────────────────────────
+
+[H2 — SQ]: Gati të modernizosh klubin tënd?
+[H2 — EN]: Ready to modernize your club?
+
+SQ:
+  Bashkohu me klubet futbollistike që tashmë po menaxhojnë lojtarët, stërvitjet
+  dhe financat me GoalHub. Fillimi është falas — pa kartë krediti, pa kontratë.
+
+EN:
+  Join the football clubs already managing players, training and finances
+  with GoalHub. Getting started is free — no credit card, no contract.
+
+[BUTON — SQ]: Fillo falas sot →
+[BUTON — EN]: Start Free Today →
+
+[LINK DYTËSOR — SQ]: Ose na kontakto për demo të personalizuar
+[LINK DYTËSOR — EN]: Or contact us for a personalized demo
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 2 — FEATURES / KARAKTERISTIKAT
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Karakteristikat e GoalHub — Modulet dhe Funksionalitetet
+Title Tag (EN): GoalHub Features — Modules, Tools & Capabilities
+
+Meta Description (SQ):
+  Zbuloni të gjitha modulet e GoalHub: tavola taktike AI, stërvitjet, financat,
+  mjekësorja dhe shumë më tepër. Platforma e plotë per klube futbolli.
+
+Meta Description (EN):
+  Discover all GoalHub modules: AI tactical board, training management, finances,
+  medical tracking and much more. The complete platform for football clubs.
+
+[H1 — SQ]: Çdo mjet që nevojitet për të drejtuar një klub modern
+[H1 — EN]: Every tool needed to run a modern club
+
+[NËNTITULLI — SQ]:
+  Njëmbëdhjetë module të integruara, pesë role të personalizuara dhe
+  inteligjencë artificiale — të gjitha brenda një platforme të unifikuar.
+
+[NËNTITULLI — EN]:
+  Eleven integrated modules, five customized roles and artificial intelligence —
+  all within one unified platform.
+
+[H2 — SQ]: Karakteristika kryesore
+[H2 — EN]: Core Features
+
+[KARAKTERISTIKA A — Tavola Taktike AI]
+  [H3 — SQ]: Tavola Taktike me Inteligjencë Artificiale
+  [H3 — EN]: AI-Powered Tactical Board
+
+  SQ: Vizatim 2D interaktiv i pozicioneve, shigjeta lëvizjesh, zona taktike
+  dhe animacion me keyframes. Gjeneroni taktika me AI duke zgjedhur stilin
+  e trajnerit të preferuar dhe merrni sugjerime taktike në sekonda.
+
+  EN: Interactive 2D drawing of positions, movement arrows, tactical zones
+  and keyframe animation. Generate tactics with AI by choosing your preferred
+  coaching style and receive tactical suggestions in seconds.
+
+[KARAKTERISTIKA B — Vlerësimet e Lojtarëve]
+  [H3 — SQ]: Vlerësimet 5-Kritere
+  [H3 — EN]: 5-Criteria Player Ratings
+
+  SQ: Vlerëso çdo lojtar sipas pesë kritereve: teknikë, fizik, taktikë,
+  qëndrueshmëri dhe punë ekipore. Grafiku i progresit tregon evoluimin
+  e lojëtarit gjatë gjithë sezonit.
+
+  EN: Rate every player on five criteria: technique, physical fitness, tactics,
+  consistency and teamwork. The progress chart shows player evolution
+  throughout the entire season.
+
+[KARAKTERISTIKA C — Akademia e Trajnimeve]
+  [H3 — SQ]: Akademia Dixhitale e Trajnimeve
+  [H3 — EN]: Digital Training Academy
+
+  SQ: Ngarko dhe organizo materiale trajnimi — video MP4, animacione GIF
+  dhe dokumente PDF. Ndaji materialet me lojtarët sipas nivelit (fillestar,
+  të mesëm, të avancuar) dhe ekipit specifik.
+
+  EN: Upload and organize training materials — MP4 videos, GIF animations
+  and PDF documents. Share materials with players by level (beginner,
+  intermediate, advanced) and specific team.
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 3 — PRICING / ÇMIMET
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Çmimet e GoalHub — Zgjidhja e Duhur për Çdo Klub
+Title Tag (EN): GoalHub Pricing — The Right Plan for Every Club
+
+Meta Description (SQ):
+  Zgjidhni planin e GoalHub që i përshtatet klubit tuaj. Fillo falas,
+  hiq dorë kur të duash. Çmime transparente pa surpriza.
+
+Meta Description (EN):
+  Choose the GoalHub plan that fits your club. Start free, cancel anytime.
+  Transparent pricing with no surprises.
+
+[H1 — SQ]: Çmime të thjeshta, transparente dhe të drejta
+[H1 — EN]: Simple, transparent and fair pricing
+
+[NËNTITULLI — SQ]:
+  Fillo falas. Kaloje planin vetëm kur je gati.
+  Asnjë kartë krediti, asnjë kontratë, asnjë surprizë.
+
+[NËNTITULLI — EN]:
+  Start for free. Upgrade only when you're ready.
+  No credit card, no contract, no surprises.
+
+---
+
+[PLAN 1 — FALAS / FREE]
+  [H3 — SQ]: Falas / Free
+  [H3 — EN]: Free / Falas
+
+  Çmimi: €0 / muaj
+  Për kë: Klube të vogla dhe akademi që fillojnë
+
+  SQ — Përfshihet:
+  • Deri 15 lojtarë
+  • 1 ekip
+  • Modulet bazë (stërvitjet, prezenca, profili)
+  • Mbështetje komunitetare
+
+  EN — Includes:
+  • Up to 15 players
+  • 1 team
+  • Basic modules (training, attendance, profile)
+  • Community support
+
+---
+
+[PLAN 2 — PROFESIONAL]
+  [H3 — SQ]: Profesional
+  [H3 — EN]: Professional
+
+  Çmimi: €49 / muaj
+  Për kë: Klube aktive me nevojë për të gjitha modulet
+
+  SQ — Përfshihet:
+  • Lojtarë të pakufizuar
+  • Ekipe të pakufizuara
+  • Të gjitha 14+ modulet
+  • Tavola taktike me AI
+  • Raportet dhe eksportimet
+  • Portali i prindërve
+  • Mbështetje prioritare 24/7
+
+  EN — Includes:
+  • Unlimited players
+  • Unlimited teams
+  • All 14+ modules
+  • AI tactical board
+  • Reports and exports
+  • Parent portal
+  • Priority 24/7 support
+
+---
+
+[PLAN 3 — ENTERPRISE]
+  [H3 — SQ]: Enterprise
+  [H3 — EN]: Enterprise
+
+  Çmimi: Me marrëveshje
+  Për kë: Ligat, federatat dhe strukturat e mëdha sportive
+
+  SQ — Përfshihet:
+  • Gjithçka nga Profesionali
+  • Klube të shumta nën të njëjtin account
+  • API e personalizuar
+  • Integrime me sisteme të treta
+  • Onboarding i dedikuar
+  • SLA e garantuar
+  • Account manager personal
+
+  EN — Includes:
+  • Everything in Professional
+  • Multiple clubs under one account
+  • Custom API
+  • Third-party integrations
+  • Dedicated onboarding
+  • Guaranteed SLA
+  • Personal account manager
+
+---
+
+[CTA ÇMIMET]
+  SQ: Nuk je i sigurt? Fillo me planin falas — pa rrezik.
+  EN: Not sure? Start with the free plan — no risk.
+
+  [BUTON — SQ]: Fillo falas →
+  [BUTON — EN]: Start Free →
+
+  SQ: Të gjitha planet përfshijnë: SSL të sigurt, backup ditor, GDPR compliant
+  EN: All plans include: SSL security, daily backup, GDPR compliant
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 4 — ABOUT / RRETH NESH
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Rreth GoalHub — Misioni dhe Historia Jonë
+Title Tag (EN): About GoalHub — Our Mission and Story
+
+Meta Description (SQ):
+  GoalHub u krijua nga pasioni për futbollin dhe teknologjinë. Zbuloni misionin,
+  vlerat dhe ekipin pas platformës que revolucionon menaxhimin e klubeve.
+
+Meta Description (EN):
+  GoalHub was created from passion for football and technology. Discover the
+  mission, values and team behind the platform revolutionizing club management.
+
+[H1 — SQ]: Ne u ndërtua nga dashuria për futbollin
+[H1 — EN]: We were built from love for football
+
+[HISTORIA — SQ]:
+  GoalHub lindi nga një problem real: trajnerët dhe administratorët e klubeve
+  futbollistike shpenzonin orë të tëra duke menaxhuar spreadsheets Excel,
+  grupe WhatsApp dhe njoftime manuale. Informacioni ishte i shpërndarë,
+  komunikimi i fragmentuar dhe gabimet të pashmangshme.
+
+  Ne ndërtuan një platformë që bashkon të gjithë — administratorin, trajnerin,
+  lojtarin, prindin dhe financierin — në një sistem të vetëm, intuitiv dhe
+  të besueshëm. Çdo rol ka panelin e tij, çdo informacion është në vendin
+  e duhur, dhe çdo vendim merret mbi bazën e të dhënave të sakta.
+
+[HISTORIA — EN]:
+  GoalHub was born from a real problem: football club coaches and administrators
+  were spending hours managing Excel spreadsheets, WhatsApp groups and manual
+  notifications. Information was scattered, communication fragmented and
+  mistakes unavoidable.
+
+  We built a platform that brings everyone together — administrator, coach,
+  player, parent and financial manager — in one single, intuitive and reliable
+  system. Every role has its own dashboard, every piece of information is in
+  the right place, and every decision is made based on accurate data.
+
+[H2 — SQ]: Vlerat tona
+[H2 — EN]: Our values
+
+  VLERA 1
+  SQ: Thjeshtësi — Çdo veçori dizajnohet fillimisht me pyetjen: "A e kupton
+  dikush që nuk është teknolog?" Nëse jo, e ridizajnojmë.
+  EN: Simplicity — Every feature is designed starting with the question:
+  "Can someone who isn't a tech person understand this?" If not, we redesign it.
+
+  VLERA 2
+  SQ: Besueshmëri — Të dhënat e klubit tuaj janë kritike. Backup ditor,
+  enkriptim SSL dhe infrastrukturë e sigurt — gjithmonë.
+  EN: Reliability — Your club's data is critical. Daily backups, SSL encryption
+  and secure infrastructure — always.
+
+  VLERA 3
+  SQ: Inovacion — Futbolli po ndryshon. AI, analiza e të dhënave dhe
+  vizualizimi taktik janë tani të aksesueshme edhe për klubet e vogla.
+  EN: Innovation — Football is changing. AI, data analytics and tactical
+  visualization are now accessible to small clubs too.
+
+[H2 — SQ]: Teknologjia
+[H2 — EN]: Technology
+
+  SQ: GoalHub është ndërtuar mbi Laravel 11 (PHP 8.3+), Blade + Tailwind CSS,
+  MySQL 8.0 dhe integrim me DeepSeek AI për gjenerimin e taktikave.
+  Platforma funksionon 100% në cloud dhe aksesohet nga çdo pajisje me browser.
+
+  EN: GoalHub is built on Laravel 11 (PHP 8.3+), Blade + Tailwind CSS,
+  MySQL 8.0 and DeepSeek AI integration for tactic generation.
+  The platform runs 100% in the cloud and is accessed from any device with a browser.
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 5 — CONTACT / KONTAKTI
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Kontakti — Na Shkruani | GoalHub
+Title Tag (EN): Contact Us — Get in Touch | GoalHub
+
+Meta Description (SQ):
+  Na kontaktoni për pyetje, demo të personalizuar ose mbështetje teknike.
+  Ekipi i GoalHub është gati t'ju ndihmojë.
+
+Meta Description (EN):
+  Contact us for questions, personalized demo or technical support.
+  The GoalHub team is ready to help you.
+
+[H1 — SQ]: Si mund t'ju ndihmojmë?
+[H1 — EN]: How can we help you?
+
+[NËNTITULLI — SQ]:
+  Jeni trajner, administrator klubi apo menaxher akademie?
+  Na tregoni situatën tuaj dhe do t'ju ofrojmë zgjidhjen e duhur.
+
+[NËNTITULLI — EN]:
+  Are you a coach, club administrator or academy manager?
+  Tell us your situation and we'll offer you the right solution.
+
+FORMA — Fushat:
+  SQ: Emri | Email-i | Roli (Trajner / Administrator / Tjetër) | Mesazhi
+  EN: Name | Email | Role (Coach / Administrator / Other) | Message
+
+  [BUTON — SQ]: Dërgo mesazhin →
+  [BUTON — EN]: Send Message →
+
+KONTAKTI DIREKT:
+  Email: contact@goalhub.app
+  SQ: Orari i mbështetjes: E Hënë — E Premte, 09:00 – 18:00 (CET)
+  EN: Support hours: Monday — Friday, 09:00 – 18:00 (CET)
+
+  SQ: Për çështje urgjente nga klientët profesionalë: support@goalhub.app
+  EN: For urgent matters from professional clients: support@goalhub.app
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 6 — BLOG (TEMAT E SUGJERUARA PËR SEO)
+════════════════════════════════════════════════════════════════════════════════
+
+Shënim: Blog-u ndihmon SEO organik duke targetuar fjalë kyçe long-tail.
+Temat janë zgjedhur sipas kërkimeve të mundshme të target audiencës.
+
+ARTIKULLI 1
+  Slug: si-te-menaxhosh-kuotat-e-nje-klubi-futbolli
+  SQ — Titulli: Si të Menaxhosh Kuotat e Një Klubi Futbolli pa Humbur Kohë
+  EN — Title: How to Manage Football Club Membership Fees Without Wasting Time
+  Keywords: kuota futbolli, menaxhim financiar klubi, borxhe kuota
+
+ARTIKULLI 2
+  Slug: tavola-taktike-dixhitale-per-trajnere
+  SQ — Titulli: Tavola Taktike Dixhitale — Mjeti i Ri i Çdo Trajneri Modern
+  EN — Title: Digital Tactical Board — The New Tool for Every Modern Coach
+  Keywords: tavola taktike, software taktik futboll, vizualizim formacioni
+
+ARTIKULLI 3
+  Slug: prezenca-lojtareve-si-te-gjurmohet
+  SQ — Titulli: Prezenca e Lojtarëve: Si ta Gjurmosh dhe Çfarë Tregon ajo
+  EN — Title: Player Attendance: How to Track It and What It Reveals
+  Keywords: prezenca stërvitje, gjurmim lojtarësh, menaxhim ekipi
+
+ARTIKULLI 4
+  Slug: ai-ne-futboll-gjenerimi-i-taktikave
+  SQ — Titulli: Inteligjenca Artificiale në Futboll — Gjenero Taktika në Sekonda
+  EN — Title: Artificial Intelligence in Football — Generate Tactics in Seconds
+  Keywords: AI futboll, taktika inteligjencë artificiale, automatizim taktik
+
+ARTIKULLI 5
+  Slug: portali-i-prinderve-transparenca-ne-akademite-sportive
+  SQ — Titulli: Portali i Prindërve — Si Rrit Transparencën në Akademitë Sportive
+  EN — Title: Parent Portal — How It Increases Transparency in Sports Academies
+  Keywords: portal prindëve, akademi futbolli fëmijë, komunikim prind trajner
+
+ARTIKULLI 6
+  Slug: vleresimi-i-lojtareve-kriteret-5
+  SQ — Titulli: Si të Vlerësosh Lojtarët Sipas 5 Kritereve Kryesore
+  EN — Title: How to Rate Players Using 5 Key Criteria
+  Keywords: vlerësim lojtar futboll, kritere vlerësimi, analiza performancë
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 7 — PRIVACY POLICY / POLITIKA E PRIVATËSISË
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Politika e Privatësisë | GoalHub
+Title Tag (EN): Privacy Policy | GoalHub
+
+Meta Description (SQ):
+  Lexoni politikën e privatësisë së GoalHub. Si i mbledhim, ruajmë dhe
+  mbrojmë të dhënat tuaja personale sipas GDPR.
+
+Meta Description (EN):
+  Read GoalHub's privacy policy. How we collect, store and protect your
+  personal data in compliance with GDPR.
+
+[H1 — SQ]: Politika e Privatësisë
+[H1 — EN]: Privacy Policy
+
+Seksionet kryesore:
+
+  [H2 — SQ]: 1. Të dhënat që mbledhim
+  [H2 — EN]: 1. Data we collect
+
+  SQ: Mbledhim të dhëna identifikuese (emri, email-i), të dhëna sportive
+  (statistikat, prezenca, vlerësimet) dhe të dhëna financiare (pagesat dhe
+  statuset e kuotave). Nuk shesim dhe nuk ndajmë të dhëna me palë të treta.
+
+  EN: We collect identifying data (name, email), sports data (statistics,
+  attendance, ratings) and financial data (payments and fee statuses).
+  We do not sell or share data with third parties.
+
+  [H2 — SQ]: 2. Si i ruajmë të dhënat
+  [H2 — EN]: 2. How we store data
+
+  SQ: Të dhënat ruhen në servera të sigurt me enkriptim SSL. Backup automatik
+  ditor. Konforme me rregulloret GDPR dhe legjislacionin e Bashkimit Europian.
+
+  EN: Data is stored on secure servers with SSL encryption. Automatic daily
+  backup. Compliant with GDPR regulations and European Union legislation.
+
+  [H2 — SQ]: 3. Të drejtat tuaja
+  [H2 — EN]: 3. Your rights
+
+  SQ: Keni të drejtën të aksesoni, korrigjoni ose fshini të dhënat tuaja
+  personale në çdo kohë. Kontaktoni: privacy@goalhub.app
+
+  EN: You have the right to access, correct or delete your personal data
+  at any time. Contact: privacy@goalhub.app
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 8 — TERMS OF SERVICE / KUSHTET E SHËRBIMIT
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Kushtet e Shërbimit | GoalHub
+Title Tag (EN): Terms of Service | GoalHub
+
+Meta Description (SQ):
+  Kushtet e shërbimit të GoalHub. Lexoni kushtet e përdorimit të platformës
+  para se të regjistroheni.
+
+Meta Description (EN):
+  GoalHub Terms of Service. Read the platform usage terms before registering.
+
+[H1 — SQ]: Kushtet e Shërbimit
+[H1 — EN]: Terms of Service
+
+Seksionet kryesore:
+  1. SQ: Pranimi i kushteve | EN: Acceptance of Terms
+  2. SQ: Përdorimi i lejuar i platformës | EN: Permitted use of platform
+  3. SQ: Llogaritë dhe siguria | EN: Accounts and security
+  4. SQ: Pronësia intelektuale | EN: Intellectual property
+  5. SQ: Kufizimi i përgjegjësisë | EN: Limitation of liability
+  6. SQ: Ndryshimet e kushteve | EN: Changes to terms
+  7. SQ: Kontakti për çështje ligjore | EN: Contact for legal matters
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 9 — LOGIN / HYRJA
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Hyr në GoalHub — Platforma e Menaxhimit Sportiv
+Title Tag (EN): Login to GoalHub — Sports Management Platform
+
+Meta Description (SQ):
+  Hyr në llogarinë tënde GoalHub. Akses i sigurt për administratorë,
+  trajnerë, lojtarë, prindër dhe financierë.
+
+Meta Description (EN):
+  Log in to your GoalHub account. Secure access for administrators,
+  coaches, players, parents and financial managers.
+
+[H1 — SQ]: Mirë se u ktheve
+[H1 — EN]: Welcome back
+
+Fushat e formës:
+  SQ: Email-i | Fjalëkalimi | Mbaj mend | Harrova fjalëkalimin
+  EN: Email | Password | Remember me | Forgot password
+
+  [BUTON — SQ]: Hyr →
+  [BUTON — EN]: Log In →
+
+  SQ: Nuk ke llogari? Regjistrohu falas
+  EN: Don't have an account? Register for free
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FAQJA 10 — REGISTER / REGJISTRIMI
+════════════════════════════════════════════════════════════════════════════════
+
+Title Tag (SQ): Regjistrohu Falas — GoalHub | Platforma Futbollistike
+Title Tag (EN): Register Free — GoalHub | Football Club Platform
+
+Meta Description (SQ):
+  Krijo llogarinë tënde GoalHub falas. Fillo të menaxhosh klubin tënd
+  futbollistik brenda minutave. Asnjë kartë krediti nuk kërkohet.
+
+Meta Description (EN):
+  Create your free GoalHub account. Start managing your football club
+  within minutes. No credit card required.
+
+[H1 — SQ]: Krijo llogarinë tënde falas
+[H1 — EN]: Create your free account
+
+Fushat e formës:
+  SQ: Emri i plotë | Email-i | Fjalëkalimi | Konfirmo fjalëkalimin |
+      Roli (zgjidhni: Trajner / Administrator / Lojtar / Prind / Financier)
+  EN: Full Name | Email | Password | Confirm Password |
+      Role (select: Coach / Administrator / Player / Parent / Financial Manager)
+
+  [BUTON — SQ]: Krijo llogari →
+  [BUTON — EN]: Create Account →
+
+  SQ: Duke u regjistruar, pranoni Kushtet e Shërbimit dhe Politikën e Privatësisë.
+  EN: By registering, you agree to the Terms of Service and Privacy Policy.
+
+  SQ: Tashmë ke llogari? Hyr
+  EN: Already have an account? Log In
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FOOTER — TEKSTI I PLOTË
+════════════════════════════════════════════════════════════════════════════════
+
+[PËRSHKRIMI I SHKURTËR — SQ]:
+  GoalHub është platforma dixhitale all-in-one për menaxhimin e klubeve
+  futbollistike dhe akademive sportive. Ndërtuar me pasion për futbollin shqiptar.
+
+[PËRSHKRIMI I SHKURTËR — EN]:
+  GoalHub is the all-in-one digital platform for managing football clubs
+  and sports academies. Built with passion for Albanian football.
+
+NAVIGIMI:
+  SQ: Platforma | Karakteristikat | Çmimet | Rreth nesh | Blog | Kontakti
+  EN: Platform | Features | Pricing | About | Blog | Contact
+
+ROLET:
+  SQ: Administratori | Trajneri | Lojtari | Prindi | Financieri
+  EN: Administrator | Trainer | Player | Parent | Financial Manager
+
+LIGJORE:
+  SQ: Privatësia | Kushtet | Cookies | GDPR
+  EN: Privacy | Terms | Cookies | GDPR
+
+COPYRIGHT:
+  SQ: © 2026 GoalHub. Të gjitha të drejtat e rezervuara. Ndërtuar me ❤️ për futbollin shqiptar.
+  EN: © 2026 GoalHub. All rights reserved. Built with ❤️ for Albanian football.
+
+
+════════════════════════════════════════════════════════════════════════════════
+  ALT TEKSTI PËR IMAZHET (SEO)
+════════════════════════════════════════════════════════════════════════════════
+
+hero-dashboard.png
+  SQ: Dashboard i GoalHub — pamja kryesore e platformës për administratorin
+  EN: GoalHub dashboard — main platform view for the administrator
+
+tactical-board-ai.png
+  SQ: Tavola taktike 2D e GoalHub me gjenerimin e taktikave me AI
+  EN: GoalHub 2D tactical board with AI tactic generation
+
+player-profile.png
+  SQ: Profili i lojtarit në GoalHub — statistikat dhe vlerësimet e sezonit
+  EN: Player profile in GoalHub — season statistics and ratings
+
+parent-portal.png
+  SQ: Portali i prindërve — ndjekja e progresit të fëmijës nga GoalHub
+  EN: Parent portal — tracking child progress through GoalHub
+
+training-attendance.png
+  SQ: Menaxhimi i prezencës në stërvitje — sistemi i konfirmimit live
+  EN: Training attendance management — live confirmation system
+
+finance-fees.png
+  SQ: Menaxhimi i kuotave në GoalHub — 4 statuset automatike financiare
+  EN: Fee management in GoalHub — 4 automatic financial statuses
+
+mobile-responsive.png
+  SQ: GoalHub në celular — platforma responsive për lojtarët dhe prindërit
+  EN: GoalHub on mobile — responsive platform for players and parents
+
+
+════════════════════════════════════════════════════════════════════════════════
+  FJALË KYÇE — GRUPIMET PËR SEO
+════════════════════════════════════════════════════════════════════════════════
+
+GROUP 1 — KRYESORE (High Volume)
+  SQ: software futboll, menaxhim klub futbolli, platforma sportive, sistem futbolli
+  EN: football club software, football management platform, sports club system
+
+GROUP 2 — LONG-TAIL (Konvertim i lartë)
+  SQ: softuer per menaxhim akademie futbolli Kosove, sistem gjurmimi lojtaresh shqip,
+      tavola taktike online per trajnere, menaxhim kuotave klubi futbollistik
+  EN: football academy management software Kosovo Albania, player tracking system,
+      online tactical board for coaches, football club membership fee management
+
+GROUP 3 — LOKALE
+  SQ: GoalHub Kosovë, GoalHub Shqipëri, softuer futbolli Prishtinë,
+      platforma sportive ballkan, klubi futbollistik dixhital
+  EN: GoalHub Kosovo, GoalHub Albania, football software Pristina,
+      Balkan sports platform, digital football club
+
+GROUP 4 — KONKURTUESE (alternativë ndaj)
+  EN: alternative to TeamSnap, alternative to Pitch Hero, football club management
+      software Europe, sports team management app
+
+
+════════════════════════════════════════════════════════════════════════════════
+  SCHEMA MARKUP — LLOJET E REKOMANDUARA
+════════════════════════════════════════════════════════════════════════════════
+
+Landing Page: SoftwareApplication, WebSite, Organization
+Pricing Page: Product, Offer, PriceSpecification
+About Page: Organization, AboutPage
+Blog Articles: Article, BlogPosting, BreadcrumbList
+FAQ Page: FAQPage, Question, Answer
+Contact Page: ContactPage, LocalBusiness
+
+
+════════════════════════════════════════════════════════════════════════════════
+  SOCIAL MEDIA — TEKSTI PËR POSTIME
+════════════════════════════════════════════════════════════════════════════════
+
+LINKEDIN (SQ):
+  GoalHub sjell revolucion në menaxhimin e klubeve futbollistike.
+  5 role, 14+ module, taktika me AI — gjithçka në një platformë.
+  Trajnerët planifikojnë. Lojtarët konfirmojnë. Prindërit ndjekin. Financierët gjurmojnë.
+  🔗 goalhub.app
+
+FACEBOOK (SQ):
+  ⚽ Menaxho klubin tënd futbollistik si profesionist!
+  GoalHub është platforma që bashkon të gjithë — trajnerin, lojtarët, prindërit dhe financierin.
+  Fillo falas sot 👉 goalhub.app
+
+INSTAGRAM (Caption SQ):
+  Tavola taktike + AI = taktika perfekte ⚽🤖
+  Vizato lëvizjet. Animo fazat. Lëre AI-n të sugjerojë.
+  GoalHub — futbolli modern fillon këtu.
+  #GoalHub #futboll #taktika #AI #menaxhimklubi
+
+TWITTER/X (SQ):
+  Menaxho lojtarët, stërvitjet dhe financat e klubit tënd nga një platformë.
+  GoalHub — all-in-one për klube futbolli 🏆
+  Fillo falas: goalhub.app
+
+──────────────────────────────────────────────────────────────────────────────
+  FUND I DOKUMENTIT
+  GoalHub Website Content Strategy v1.0
+  Krijuar: 2026 | Gjuhët: SQ + EN
+──────────────────────────────────────────────────────────────────────────────

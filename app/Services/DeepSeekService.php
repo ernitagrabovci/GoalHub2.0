@@ -24,13 +24,15 @@ class DeepSeekService
     /**
      * Send a prompt and get a text response.
      *
-     * @param  string       $prompt   User message
-     * @param  string|null  $system   Optional system prompt
+     * @param  string       $prompt         User message
+     * @param  string|null  $system         Optional system prompt
      * @param  int          $maxTokens
+     * @param  float        $temperature    Sampling temperature (0–2)
+     * @param  array|null   $responseFormat e.g. ['type' => 'json_object']
      * @return string
      * @throws Exception
      */
-    public function chat(string $prompt, ?string $system = null, int $maxTokens = 1024): string
+    public function chat(string $prompt, ?string $system = null, int $maxTokens = 1024, float $temperature = 0.7, ?array $responseFormat = null): string
     {
         $messages = [];
 
@@ -40,14 +42,22 @@ class DeepSeekService
 
         $messages[] = ['role' => 'user', 'content' => $prompt];
 
+        $body = [
+            'model'       => $this->model,
+            'messages'    => $messages,
+            'max_tokens'  => $maxTokens,
+            'temperature' => $temperature,
+            'top_p'       => 0.9,
+        ];
+
+        if ($responseFormat !== null) {
+            $body['response_format'] = $responseFormat;
+        }
+
         try {
             $response = Http::withToken($this->apiKey)
                 ->timeout($this->timeout)
-                ->post("{$this->baseUrl}/chat/completions", [
-                    'model'      => $this->model,
-                    'messages'   => $messages,
-                    'max_tokens' => $maxTokens,
-                ]);
+                ->post("{$this->baseUrl}/chat/completions", $body);
 
             if ($response->failed()) {
                 $error = $response->json('error.message') ?? $response->body();
@@ -90,13 +100,13 @@ class DeepSeekService
 
     /**
      * Send a prompt and get a JSON-decoded response.
-     * Useful when you ask DeepSeek to return structured data.
+     * Forces JSON output via response_format when supported.
      *
      * @throws Exception
      */
-    public function chatJson(string $prompt, ?string $system = null, int $maxTokens = 1024): array
+    public function chatJson(string $prompt, ?string $system = null, int $maxTokens = 1024, float $temperature = 0.7): array
     {
-        $text = $this->chat($prompt, $system, $maxTokens);
+        $text = $this->chat($prompt, $system, $maxTokens, $temperature, ['type' => 'json_object']);
 
         Log::info('DeepSeek raw response', ['raw' => $text]);
 
