@@ -62,11 +62,14 @@
         <button class="d-btn" id="btn-play">▶</button>
         <button class="d-btn" id="btn-stop">⏹</button>
         <select id="speed-select" style="background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:10px;padding:4px;border-radius:4px;">
+            <option value="0.10">0.10×</option>
             <option value="0.25">0.25×</option>
             <option value="0.5">0.5×</option>
             <option value="0.75">0.75×</option>
             <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
             <option value="1.5">1.5×</option>
+            <option value="1.75">1.75×</option>
             <option value="2">2×</option>
         </select>
         <div class="sep"></div>
@@ -241,16 +244,17 @@ function initCanvas() {
         var np=new fabric.Path(d,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:_gK});
         canvas.remove(_gL);_gL=np;canvas.add(_gL);canvas.renderAll();
     }
-    function _rebP(){if(!_gS||!_gE||!_gT)return;
+    function _rebP(){if(!_gS||!_gE||!_gK)return;
+        var tgt=canvas.getObjects().find(function(o){return o._kfId===_gK;});if(!tgt)return;
         var sx=_gS.x,sy=_gS.y,ex=_gE.x,ey=_gE.y,c1x=_c1? _c1.left:sx+(ex-sx)*0.33,c1y=_c1? _c1.top:sy+(ey-sy)*0.33,c2x=_c2? _c2.left:sx+(ex-sx)*0.66,c2y=_c2? _c2.top:sy+(ey-sy)*0.66;
         var pts=[{x:sx,y:sy},{x:c1x,y:c1y},{x:c2x,y:c2y},{x:ex,y:ey}],np=[];capturePhase();
         np.push({id:'p1',label:'Gati',duration:300,state:JSON.parse(JSON.stringify(phases[currentPhase]?.state||{}))});
-        for(var f=1;f<=25;f++){var t=f/26,st=t*3,si=Math.min(Math.floor(st),2),lt=st-si;
+        for(var f=1;f<=60;f++){var rawT=f/61;var et=rawT<0.5?2*rawT*rawT:1-Math.pow(-2*rawT+2,2)/2;var st=et*3,si=Math.min(Math.floor(st),2),lt=st-si;
             var p0=pts[Math.max(0,si-1)],p1=pts[si],p2=pts[Math.min(si+1,3)],p3=pts[Math.min(si+2,3)]||p2;
             var cx=p1.x+(p2.x-p0.x)/6,cy=p1.y+(p2.y-p0.y)/6,cx2_=p2.x-(p3.x-p1.x)/6,cy2_=p2.y-(p3.y-p1.y)/6;
             var u=1-lt,px=u*u*u*p1.x+3*u*u*lt*cx+3*u*lt*lt*cx2_+lt*lt*lt*p2.x,py=u*u*u*p1.y+3*u*u*lt*cy+3*u*lt*lt*cy2_+lt*lt*lt*p2.y;
-            var st2=JSON.parse(JSON.stringify(np[0].state));if(st2[_gT._kfId]){st2[_gT._kfId].left=px;st2[_gT._kfId].top=py;}
-            np.push({id:'p'+(f+1),label:'',duration:60,state:st2});}
+            var st2=JSON.parse(JSON.stringify(np[0].state));if(st2[tgt._kfId]){st2[tgt._kfId].left=px;st2[tgt._kfId].top=py;}
+            np.push({id:'p'+(f+1),label:'',duration:17,state:st2});}
         np[np.length-1].duration=400;np[np.length-1].label='Stop';phases=np;currentPhase=0;renderTimeline();restorePhase(0);canvas.renderAll();
     }
     canvas.on('object:moving',function(e){
@@ -263,7 +267,7 @@ function initCanvas() {
             canvas.add(_gL);
             _c1=new fabric.Circle({left:gx+dx*0.33,top:gy+dy*0.33,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
             _c2=new fabric.Circle({left:gx+dx*0.66,top:gy+dy*0.66,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
-            _c1.on('moving',_rebC);_c2.on('moving',_rebC);
+            _c1.on('moving',function(){_rebC();_rebP();});_c2.on('moving',function(){_rebC();_rebP();});
             canvas.add(_c1,_c2);canvas.renderAll();
         }else{_gE={x:tgt.left,y:tgt.top};var dx=_gE.x-_gS.x,dy=_gE.y-_gS.y;_c1.left=_gS.x+dx*0.33;_c1.top=_gS.y+dy*0.33;_c1.setCoords();_c2.left=_gS.x+dx*0.66;_c2.top=_gS.y+dy*0.66;_c2.setCoords();_rebC();}
     });
@@ -806,6 +810,9 @@ async function saveDrill() {
     const reps = document.getElementById('drill-reps').value;
     const thumb = canvas.toDataURL({ format:'jpeg', quality:0.3, multiplier:0.2 });
 
+    // Pastro ghost/line/pika para ruajtjes
+    ['ghost','drag-line','ctrl-point'].forEach(function(t){canvas.getObjects().filter(function(o){return o._type===t;}).forEach(function(o){canvas.remove(o);});});
+    canvas.renderAll();
     const objects = canvas.getObjects().filter(o => !o._isPitch).map(o => o.toJSON(['_kfId','_type','_team','_num','_style','_color']));
     const data = JSON.stringify({ version:'1.0', objects, phases });
 
