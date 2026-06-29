@@ -2,7 +2,7 @@
 @section('title', 'Shto Stërvitje')
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.trainings.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+    <a href="{{ route('trainer.trainings.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Shto Stërvitje të Re</h1>
 </div>
 

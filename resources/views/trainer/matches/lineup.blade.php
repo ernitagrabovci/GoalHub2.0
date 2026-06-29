@@ -16,14 +16,15 @@
 
 @section('content')
 @php
-    $positions = config('positions.standard');
-    $posColors = config('positions.colors');
+    $allPositions = \App\Models\Position::orderBy('id')->get();
+    $positions = $allPositions->pluck('name', 'code')->all();
+    $posColors = array_merge(config('positions.colors'), $allPositions->whereNotNull('color')->pluck('color', 'code')->all());
     $starters  = $lineup->where('type','starter');
     $subs      = $lineup->where('type','substitute');
 @endphp
 
 <div class="mb-5 flex items-center gap-3">
-    <a href="{{ route('trainer.matches.show', $match) }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+    <a href="{{ route('trainer.matches.show', $match) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
     <h1 class="text-xl font-bold" style="color:#1a1a1a">Formacioni — vs {{ $match->opponent }}</h1>
     <span class="text-sm" style="color:#9b9b9b">{{ $match->scheduled_at->format('d M Y, H:i') }}</span>
 </div>

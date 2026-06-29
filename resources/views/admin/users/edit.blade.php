@@ -33,16 +33,19 @@ $roleLabels = [
     'administrator'    => 'Administrator',
     'trainer'          => 'Trajner kryesor',
     'assistant_trainer'=> 'Asistent Trajner',
+    'technical_staff'  => 'Staf Teknik',
     'player'           => 'Lojtar',
     'parent'           => 'Prind / Kujdestar',
     'financier'        => 'Financier',
 ];
 $roleAvatarColors = [
-    'administrator' => ['#e8f7f0','#1a9e5c'],
-    'trainer'       => ['#e8f7f0','#1a9e5c'],
-    'player'        => ['#fff3e0','#7a4000'],
-    'parent'        => ['#e6f1fb','#0c447c'],
-    'financier'     => ['#e6f1fb','#0c447c'],
+    'administrator'    => ['#e8f7f0','#1a9e5c'],
+    'trainer'          => ['#e8f7f0','#1a9e5c'],
+    'assistant_trainer'=> ['#e8f7f0','#1a9e5c'],
+    'technical_staff'  => ['#efefe6','#7a7a40'],
+    'player'           => ['#fff3e0','#7a4000'],
+    'parent'           => ['#e6f1fb','#0c447c'],
+    'financier'        => ['#e6f1fb','#0c447c'],
 ];
 $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
 @endphp
@@ -135,6 +138,25 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
                         @endforeach
                     </select>
                 </div>
+                <div id="field-player" style="display:none;">
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Fëmijët (lojtarët)</label>
+                    <div style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto;padding:4px 0;">
+                        @php $oldIds = old('player_ids', $selectedChildren ?? []); @endphp
+                        @foreach($players as $p)
+                        <label style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;{{ in_array($p->id, $oldIds) ? 'background:#e8f7f0;' : '' }}" onmouseenter="this.style.background='#f5f5f5'" onmouseleave="this.style.background={{ in_array($p->id, $oldIds) ? "'#e8f7f0'" : "'transparent'" }}">
+                            <input type="checkbox" name="player_ids[]" value="{{ $p->id }}"
+                                   {{ in_array($p->id, $oldIds) ? 'checked' : '' }}
+                                   onchange="this.parentElement.style.background=this.checked?'#e8f7f0':'transparent'"
+                                   style="accent-color:#1a9e5c;">
+                            <span style="font-size:12px;color:#1a1a1a;">{{ $p->user->name }}</span>
+                            @if($p->team)
+                            <span style="font-size:10px;color:#9a9a9a;">· {{ $p->team->name }}</span>
+                            @endif
+                        </label>
+                        @endforeach
+                    </div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Zgjidh një ose më shumë fëmijë për këtë prind.</div>
+                </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#f8f8f8;border-radius:7px;">
                     <div>
                         <div style="font-size:11px;font-weight:500;color:#1a1a1a;">Statusi i llogarisë</div>
@@ -187,6 +209,8 @@ $av = $roleAvatarColors[$user->role] ?? ['#f5f5f4','#6b6b6b'];
 function updateRoleFields(role) {
     document.getElementById('field-team').style.display =
         ['trainer','assistant_trainer','technical_staff'].includes(role) ? 'block' : 'none';
+    document.getElementById('field-player').style.display =
+        role === 'parent' ? 'block' : 'none';
 }
 updateRoleFields(document.querySelector('[name="role"]').value);
 </script>

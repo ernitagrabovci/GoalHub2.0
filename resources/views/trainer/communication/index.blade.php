@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Mesazhet')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 @php
 $roleLabels = [

@@ -212,7 +212,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
                         </div>
                     </div>
                     <div class="text-right">
-                        <div class="text-sm font-bold" style="color:#111827;">€{{ number_format($fee->amount, 2) }}</div>
+                        <div class="text-sm font-bold" style="color:#111827;">€{{ number_format($fee->final_amount, 2) }}</div>
                         <div class="text-xs font-semibold mt-0.5" style="color:{{ $cfg['rowText'] }};">{{ $cfg['label'] }}</div>
                     </div>
                 </div>

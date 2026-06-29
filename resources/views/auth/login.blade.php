@@ -35,6 +35,9 @@
                 <input type="password" name="password" required
                     class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2"
                     placeholder="••••••••">
+                <div class="text-right mt-1">
+                    <a href="{{ route('password.request') }}" class="text-xs hover:underline" style="color:#1a9e5c;">Keni harruar fjalëkalimin?</a>
+                </div>
             </div>
             <div class="flex items-center gap-2">
                 <input type="checkbox" name="remember" id="remember" class="w-4 h-4 rounded">

@@ -70,11 +70,9 @@ class UserController extends Controller
             $user->update(['team_id' => $request->team_id]);
         }
 
-        if ($request->role === 'parent' && $request->player_id) {
-            DB::table('parent_player')->insert([
-                'parent_id' => $user->id,
-                'player_id' => $request->player_id,
-            ]);
+        if ($request->role === 'parent' && $request->filled('player_ids')) {
+            $rows = array_map(fn($pid) => ['parent_id' => $user->id, 'player_id' => $pid], $request->player_ids);
+            DB::table('parent_player')->insert($rows);
         }
 
         return redirect()->route('admin.users.roles')->with('success', 'Llogaria u krijua.');
@@ -82,8 +80,9 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        $teams = \App\Models\Team::orderBy('name')->get();
-        $stats = $this->getStats();
+        $teams   = \App\Models\Team::orderBy('name')->get();
+        $players = Player::with('user')->orderBy('id')->get();
+        $stats   = $this->getStats();
 
         // Gjej ekipin aktual sipas rolit
         $currentTeamId = null;
@@ -93,7 +92,10 @@ class UserController extends Controller
             $currentTeamId = Team::where('assistant_trainer_id', $user->id)->value('id');
         }
 
-        return view('admin.users.edit', compact('user', 'teams', 'stats', 'currentTeamId'));
+        // Fëmijët e prindit (për parent)
+        $selectedChildren = DB::table('parent_player')->where('parent_id', $user->id)->pluck('player_id')->toArray();
+
+        return view('admin.users.edit', compact('user', 'teams', 'players', 'stats', 'currentTeamId', 'selectedChildren'));
     }
 
     public function update(UpdateUserRequest $request, User $user)
@@ -118,6 +120,13 @@ class UserController extends Controller
             Team::find($request->team_id)->update(['trainer_id' => $user->id]);
         } elseif ($request->role === 'assistant_trainer' && $request->team_id) {
             Team::find($request->team_id)->update(['assistant_trainer_id' => $user->id]);
+        }
+
+        // Përditëso fëmijët e prindit
+        DB::table('parent_player')->where('parent_id', $user->id)->delete();
+        if ($request->role === 'parent' && $request->filled('player_ids')) {
+            $rows = array_map(fn($pid) => ['parent_id' => $user->id, 'player_id' => $pid], $request->player_ids);
+            DB::table('parent_player')->insert($rows);
         }
 
         return redirect()->route('admin.users.roles')->with('success', 'Llogaria u përditësua.');

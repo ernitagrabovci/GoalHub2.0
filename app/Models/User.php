@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'role_label', 'team_id', 'avatar', 'language',
@@ -64,6 +65,8 @@ class User extends Authenticatable
 
     public function isAdmin(): bool      { return $this->role === 'administrator'; }
     public function isTrainer(): bool    { return $this->role === 'trainer'; }
+    public function isAssistantTrainer(): bool { return $this->role === 'assistant_trainer'; }
+    public function isTechnicalStaff(): bool   { return $this->role === 'technical_staff'; }
     public function isPlayer(): bool     { return $this->role === 'player'; }
     public function isParent(): bool     { return $this->role === 'parent'; }
     public function isFinancier(): bool  { return $this->role === 'financier'; }

@@ -7,6 +7,7 @@
 @endsection
 
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 @php
 $levelMap = [

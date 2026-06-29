@@ -5,7 +5,8 @@
 <script>if(localStorage.getItem('tac_fullscreen')){document.documentElement.style.visibility='hidden';}</script>
 <style>
 /* ── Layout ── */
-.tac-wrap { display:flex;flex-direction:column;height:calc(100vh - 60px);background:#1a1a2e;border-radius:12px;overflow:hidden;user-select:none; }
+.content { padding: 0 !important; }
+.tac-wrap { display:flex;flex-direction:column;height:calc(100vh - 54px);background:#1a1a2e;border-radius:0;overflow:hidden;user-select:none; }
 
 /* ── Top Toolbar ── */
 .tac-toolbar { display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16213e;border-bottom:1px solid #0f3460;flex-shrink:0; }
@@ -104,7 +105,7 @@
 .vuln-dot { width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:2px; }
 
 /* ── Export Modal ── */
-.export-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:999; }
+.export-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:99999; }
 .export-box { background:#16213e;border:1px solid #0f3460;border-radius:12px;padding:20px;width:340px; }
 .export-box h3 { color:#e2e8f0;font-size:14px;font-weight:600;margin-bottom:16px; }
 .export-opt { display:flex;flex-direction:column;gap:8px;margin-bottom:16px; }
@@ -446,7 +447,6 @@
             <input type="number" class="kf-dur-input" id="kf-duration" value="800" min="200" max="5000" step="100">
         </div>
     </div>
-</div>
 
 {{-- Name Scene Modal --}}
 <div class="export-modal" id="name-scene-modal" onclick="if(event.target===this)this.style.display='none'">
@@ -498,7 +498,6 @@
     </div>
 </div>
 
-
 {{-- Export Modal --}}
 <div class="export-modal" id="export-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="export-box">
@@ -532,6 +531,7 @@
         </div>
     </div>
 </div>
+</div>{{-- /tac-editor --}}
 
 @endsection
 
@@ -585,9 +585,7 @@ let arrowColor    = '#ffffff';
 // ── Init ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     // Move modal to body so it's always above fullscreen overlay (root stacking context)
-    document.body.appendChild(document.getElementById('modal-unsaved'));
-
-    initCanvas();
+        initCanvas();
     drawPitchHorizontal();
     initKeyframes();
     bindToolbar();
@@ -1494,7 +1492,7 @@ function bindTools() {
 
 // ── Keyframe System ────────────────────────────────────────────
 function initKeyframes() {
-    keyframes = [{ id: uid(), label:'Hapi 1', duration:800, state:{} }];
+    keyframes = [{ id: uid(), label:'Faza 1', duration:800, state:{} }];
     currentKF = 0;
     renderTimeline();
 }
@@ -1588,7 +1586,7 @@ function addKeyframe() {
     // Clone state of current keyframe into new one
     const newState = {};
     Object.entries(keyframes[currentKF].state).forEach(([k,v]) => { newState[k] = {...v}; });
-    const kf = { id: uid(), label: 'Hapi ' + (keyframes.length+1), duration: parseInt(document.getElementById('kf-duration').value) || 800, state: newState };
+    const kf = { id: uid(), label: 'Faza ' + (keyframes.length+1), duration: parseInt(document.getElementById('kf-duration').value) || 800, state: newState };
     keyframes.push(kf);
     currentKF = keyframes.length - 1;
     renderTimeline();
@@ -1609,7 +1607,7 @@ function duplicateKeyframe(idx) {
     Object.entries(keyframes[idx].state).forEach(([k,v]) => { newState[k] = {...v}; });
     const kf = {
         id: uid(),
-        label: 'Hapi ' + (keyframes.length + 1),
+        label: 'Faza ' + (keyframes.length + 1),
         duration: keyframes[idx].duration,
         state: newState,
     };
@@ -1672,7 +1670,7 @@ async function playAnimation() {
         captureKF();
         const newState = {};
         Object.entries(keyframes[0].state).forEach(([k,v]) => { newState[k] = {...v}; });
-        keyframes.push({ id: uid(), label: 'Hapi 2', duration: 800, state: newState });
+        keyframes.push({ id: uid(), label: 'Faza 2', duration: 800, state: newState });
         renderTimeline();
     }
     isPlaying = true;
@@ -2516,7 +2514,7 @@ async function exportVideo() {
     await delay(200);
     for (let i = 0; i < keyframes.length - 1; i++) {
         await animateToKF(i, i+1, speed);
-        setProgress(10 + Math.round(80 * (i+1) / (keyframes.length-1)), `Hapi ${i+2} / ${keyframes.length}...`);
+        setProgress(10 + Math.round(80 * (i+1) / (keyframes.length-1)), `Faza ${i+2} / ${keyframes.length}...`);
     }
     await delay(500);
     rec.stop();
@@ -3125,7 +3123,7 @@ function drawVulnerabilityZones(zones, summary) {
     const list = document.getElementById('vuln-zones-list');
     list.innerHTML = zones.map(z => {
         const dot     = z.severity === 'critical' ? '#e24b4a' : '#f5a623';
-        const stepStr = z.step ? `<span style="background:#185fa520;color:#185fa5;border-radius:3px;padding:0 4px;font-size:8px;font-weight:700;margin-left:4px;">Hapi ${z.step}</span>` : '';
+        const stepStr = z.step ? `<span style="background:#185fa520;color:#185fa5;border-radius:3px;padding:0 4px;font-size:8px;font-weight:700;margin-left:4px;">Faza ${z.step}</span>` : '';
         return `<div class="vuln-zone-row">
             <div class="vuln-dot" style="background:${dot};"></div>
             <div>

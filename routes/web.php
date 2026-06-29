@@ -1,12 +1,20 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
 use Illuminate\Support\Facades\Route;
 
 // Auth routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
 Route::post('/login', [LoginController::class, 'login'])->middleware('guest');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// Password reset
+Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request')->middleware('guest');
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('guest');
+Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset')->middleware('guest');
+Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store')->middleware('guest');
 
 // Redirect root
 Route::get('/', function () {

@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Prezenca në Stërvitje')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 @php
     $typeLabels = ['tactical' => 'Taktikë', 'physical' => 'Fizike', 'recovery' => 'Rikuperim', 'regular' => 'Rregullt'];

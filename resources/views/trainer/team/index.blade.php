@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Lista e Lojtarëve')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 <style>
 .filter-select {

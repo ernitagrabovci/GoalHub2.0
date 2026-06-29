@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Ndeshjet')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 {{-- Header --}}
 <div class="flex justify-between items-center mb-5">

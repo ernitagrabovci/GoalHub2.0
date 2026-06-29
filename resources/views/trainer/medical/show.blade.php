@@ -3,7 +3,7 @@
 @section('content')
 <div class="mb-6 flex items-center justify-between">
     <div class="flex items-center gap-3">
-        <a href="{{ route('trainer.medical.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+        <a href="{{ route('trainer.medical.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
         <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ $injury->player->user->name }} — {{ $injury->injury_type }}</h1>
     </div>
     <div class="flex gap-2">

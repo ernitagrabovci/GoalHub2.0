@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Tavola Taktike')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 <div class="flex justify-between items-center mb-5">
     <div>
@@ -33,7 +34,7 @@
     <div class="bg-white rounded-lg shadow-sm flex flex-col" style="border-top:2px solid #1a9e5c;">
 
         {{-- Thumbnail --}}
-        <a href="{{ route('trainer.tactical.show', $scene) }}"
+        <a href="{{ route('trainer.tactical.edit', $scene) }}"
            style="display:flex;align-items:center;justify-content:center;height:40px;background:#0d1a2a;position:relative;text-decoration:none;">
             @if($scene->thumbnail)
                 <img src="{{ $scene->thumbnail }}" alt="" style="width:100%;height:100%;object-fit:cover;">
@@ -67,7 +68,7 @@
                 </button>
             </form>
             <form method="POST" action="{{ route('trainer.tactical.destroy', $scene) }}" style="margin-left:auto;" class="inline"
-                  onsubmit="return confirm('Fshi skenën?')">
+                  onsubmit="return confirm('Fshi skenën \'{{ $scene->title }}\'? Ky veprim është i pakthyeshëm.')">
                 @csrf @method('DELETE')
                 <button type="submit"
                         style="font-size:9px;padding:2px 5px;border-radius:4px;border:none;cursor:pointer;background:#fff0f0;color:#e24b4a;">🗑</button>

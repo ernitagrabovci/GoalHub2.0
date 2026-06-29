@@ -17,7 +17,7 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.trainings.show', $training) }}" class="text-sm" style="color:#1a9e5c">← Kthehu te stërvitja</a>
+        <a href="{{ route('trainer.trainings.show', $training) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te stërvitja</a>
         <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">
             Prezenca — {{ $training->scheduled_at->format('d M Y') }}
         </h1>

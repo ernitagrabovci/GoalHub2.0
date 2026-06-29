@@ -90,6 +90,12 @@ Route::patch('tactical/{tacticalScene}/share',   [TacticalController::class, 'to
 Route::delete('tactical/{tacticalScene}',        [TacticalController::class, 'destroy'])->name('trainer.tactical.destroy');
 Route::delete('tactical/{tacticalScene}/template', [TacticalController::class, 'deleteTemplate'])->name('trainer.tactical.delete-template');
 
+// Drills (Stërvitjet)
+Route::post('drills/ai-generate', [\App\Http\Controllers\Trainer\DrillController::class, 'aiGenerate'])->name('trainer.drills.ai-generate');
+Route::resource('drills', \App\Http\Controllers\Trainer\DrillController::class)
+    ->except(['edit'])
+    ->names('trainer.drills');
+
 // Groups
 Route::get('groups', [GroupController::class, 'index'])->name('trainer.groups.index');
 Route::post('groups', [GroupController::class, 'store'])->name('trainer.groups.store');

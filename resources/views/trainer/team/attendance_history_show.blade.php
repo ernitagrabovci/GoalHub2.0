@@ -14,7 +14,7 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.team.attendance.history') }}" class="text-sm" style="color:#1a9e5c">← Kthehu te historia</a>
+        <a href="{{ route('trainer.team.attendance.history') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te historia</a>
         <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">
             {{ $training->scheduled_at->format('d M Y') }} — {{ $typeLabels[$training->type] ?? $training->type }}
         </h1>

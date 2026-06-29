@@ -2,7 +2,7 @@
 @section('title', 'Edito Lëndimin')
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.medical.show', $injury) }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+    <a href="{{ route('trainer.medical.show', $injury) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Edito Lëndimin</h1>
 </div>
 

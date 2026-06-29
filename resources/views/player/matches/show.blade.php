@@ -3,8 +3,9 @@
 @section('title', 'Ndeshja vs ' . $match->opponent)
 
 @php
-    $posLabels  = config('positions.standard');
-    $posColors  = config('positions.colors');
+    $allPos     = \App\Models\Position::orderBy('id')->get();
+    $posLabels  = $allPos->pluck('name', 'code')->all();
+    $posColors  = array_merge(config('positions.colors'), $allPos->whereNotNull('color')->pluck('color', 'code')->all());
     $myPlayerId = $player?->id;
     $starters   = $match->lineup->where('type','starter');
     $subs       = $match->lineup->where('type','substitute');

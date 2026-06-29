@@ -9,9 +9,12 @@ use App\Models\MessageGroup;
 use App\Models\Notification;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\NotificationService;
 
 class CommunicationController extends Controller
 {
+    public function __construct(private NotificationService $notificationService) {}
+
     private function allowedContactIds(): array
     {
         $player = auth()->user()->player;
@@ -122,6 +125,30 @@ class CommunicationController extends Controller
             'body'      => $request->body,
         ]);
 
+        // Njofto të gjithë anëtarët e ekipit (përveç dërguesit)
+        $team = Team::with('players.user')->find($player->team_id);
+        if ($team) {
+            foreach ($team->players as $p) {
+                if ($p->user_id !== auth()->id()) {
+                    $this->notificationService->send(
+                        'team_channel', 'player',
+                        "Mesazh i ri në kanalin [{$team->name}]",
+                        $p->user_id,
+                        $request->body
+                    );
+                }
+            }
+            // Njofto edhe trajnerin dhe stafin
+            collect([$team->trainer_id, $team->assistant_trainer_id])
+                ->filter(fn($id) => $id && $id !== auth()->id())
+                ->each(fn($id) => $this->notificationService->send(
+                    'team_channel', 'player',
+                    "Mesazh i ri në kanalin [{$team->name}]",
+                    $id,
+                    $request->body
+                ));
+        }
+
         return back();
     }
 
@@ -134,6 +161,14 @@ class CommunicationController extends Controller
             'receiver_id' => $contact->id,
             'body'        => $request->validated('body'),
         ]);
+
+        // Njofto marrësin
+        $this->notificationService->send(
+            'direct_message', 'player',
+            'Mesazh i ri nga ' . auth()->user()->name,
+            $contact->id,
+            $request->validated('body')
+        );
 
         return back()->with('success', 'Mesazhi u dërgua.');
     }

@@ -30,18 +30,22 @@
 
 @php
 $roleLabels = [
-    'administrator' => 'Administrator',
-    'trainer'       => 'Trajner kryesor',
-    'player'        => 'Lojtar',
-    'parent'        => 'Prind',
-    'financier'     => 'Financier',
+    'administrator'    => 'Administrator',
+    'trainer'          => 'Trajner kryesor',
+    'assistant_trainer'=> 'Asistent Trajner',
+    'technical_staff'  => 'Staf Teknik',
+    'player'           => 'Lojtar',
+    'parent'           => 'Prind',
+    'financier'        => 'Financier',
 ];
 $roleColors = [
-    'administrator' => '#1a9e5c',
-    'trainer'       => '#1a9e5c',
-    'player'        => '#ba7517',
-    'parent'        => '#185fa5',
-    'financier'     => '#534ab7',
+    'administrator'    => '#1a9e5c',
+    'trainer'          => '#1a9e5c',
+    'assistant_trainer'=> '#1a9e5c',
+    'technical_staff'  => '#ba7517',
+    'player'           => '#ba7517',
+    'parent'           => '#185fa5',
+    'financier'        => '#534ab7',
 ];
 @endphp
 

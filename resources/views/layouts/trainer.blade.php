@@ -409,6 +409,7 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
         <a href="{{ route('trainer.academy.videos') }}"   class="mod-sub {{ request()->routeIs('trainer.academy.videos') ? 'act':'' }}">Video strategjia</a>
         <a href="{{ route('trainer.academy.sessions') }}" class="mod-sub {{ request()->routeIs('trainer.academy.sessions') ? 'act':'' }}">Planet e sesioneve</a>
         <a href="{{ route('trainer.tactical.index') }}"   class="mod-sub {{ request()->routeIs('trainer.tactical.*') ? 'act':'' }}">Tavola Taktike</a>
+        <a href="{{ route('trainer.drills.index') }}"     class="mod-sub {{ request()->routeIs('trainer.drills.*') ? 'act':'' }}">🏋️ Stërvitjet</a>
     </div>
     </div>
 

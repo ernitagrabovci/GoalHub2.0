@@ -6,10 +6,13 @@ use App\Models\Message;
 use App\Models\Notification;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 
 class CommunicationController extends Controller
 {
+    public function __construct(private NotificationService $notificationService) {}
+
     public function index()
     {
         $me       = auth()->id();
@@ -29,6 +32,15 @@ class CommunicationController extends Controller
             'receiver_id' => $request->receiver_id,
             'body'        => $request->body,
         ]);
+
+        // Njofto marrësin
+        $this->notificationService->send(
+            'direct_message', 'trainer',
+            'Mesazh i ri nga trajneri',
+            $request->receiver_id,
+            $request->body
+        );
+
         return back()->with('success', 'Mesazhi u dërgua.');
     }
 
@@ -53,11 +65,35 @@ class CommunicationController extends Controller
             : Team::where('trainer_id', $user->id)->firstOrFail();
         $request->validate(['body' => 'required|string|max:2000']);
 
-        Message::create([
+        $msg = Message::create([
             'sender_id' => auth()->id(),
             'team_id'   => $team->id,
             'body'      => $request->body,
         ]);
+
+        // Njofto të gjithë lojtarët e ekipit
+        $team->load('players.user');
+        foreach ($team->players as $player) {
+            $this->notificationService->send(
+                'team_channel', 'trainer',
+                "Mesazh i ri në kanalin [{$team->name}]",
+                $player->user_id,
+                $request->body
+            );
+        }
+
+        // Njofto edhe asistentin dhe stafin teknik të ekipit
+        $staffIds = collect([$team->trainer_id, $team->assistant_trainer_id])
+            ->filter(fn($id) => $id && $id !== auth()->id())
+            ->unique();
+        foreach ($staffIds as $sid) {
+            $this->notificationService->send(
+                'team_channel', 'trainer',
+                "Mesazh i ri në kanalin [{$team->name}]",
+                $sid,
+                $request->body
+            );
+        }
 
         return back()->with('success', 'Mesazhi u dërgua në kanal.');
     }

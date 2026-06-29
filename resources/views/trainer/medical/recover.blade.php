@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="mb-5">
-    <a href="{{ route('trainer.medical.show', $injury) }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+    <a href="{{ route('trainer.medical.show', $injury) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
     <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">Regjistro Shërim</h1>
     <p class="text-xs mt-0.5" style="color:#9b9b9b">
         {{ $injury->player->user->name }} · {{ $injury->injury_type }} · Lënduar {{ $injury->injury_date->format('d M Y') }}

@@ -44,13 +44,20 @@ class FeeService
                     // First future period: from nextStart to end of that calendar month
                     $periodStart = $nextStart->copy();
                     $periodEnd   = $nextStart->copy()->endOfMonth()->startOfDay();
+
+                    // Nëse nextStart është tashmë fundmuaji, periodStart == periodEnd (0 ditë)
+                    // Kapërce këtë dhe fillo nga muaji i ardhshëm
+                    if ($periodStart->eq($periodEnd)) {
+                        $nextStart   = $nextStart->copy()->addMonth()->startOfMonth();
+                        $periodStart = $nextStart->copy();
+                        $periodEnd   = $nextStart->copy()->endOfMonth()->startOfDay();
+                    }
                 } else {
                     // Subsequent: full calendar months from 1st
                     $periodStart = $nextStart->copy()->addMonths($i)->startOfMonth();
                     $periodEnd   = $periodStart->copy()->endOfMonth()->startOfDay();
                 }
-                $dueDay  = \App\Models\Club::dueDay();
-                $dueDate = $periodEnd->copy()->addDay()->startOfMonth()->day($dueDay);
+                $dueDate = $periodStart->copy()->addDays($deadlineDays);
             } else {
                 // Anniversary billing
                 $periodStart = $i === 0 ? $nextStart->copy() : $nextStart->copy()->addMonths($i);
@@ -75,6 +82,11 @@ class FeeService
                 $prorated = round(($amount / 30) * $daysInPeriod, 2);
                 $discount = round($amount - $prorated, 2);
                 $note     = "{$daysInPeriod}/30 ditë";
+            }
+
+            // Nëse periudha ka 0 ditë dhe 0 shumë, mos e shfaq fare
+            if ($daysInPeriod === 0 && $discount === $amount) {
+                continue;
             }
 
             $periods[] = [

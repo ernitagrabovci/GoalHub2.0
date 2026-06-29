@@ -108,31 +108,25 @@
                     </div>
                     <div>
                         <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Pozicioni *</label>
-                        @php
-                        $stdPositions = collect(config('positions.standard'))->mapWithKeys(fn($l,$v) => [$v => "$l ($v)"])->all();
-                        $oldPos  = old('position');
-                        $isCustom = $oldPos && !array_key_exists($oldPos, $stdPositions);
-                        @endphp
-                        <input type="hidden" name="position" id="pos-hidden" value="{{ $oldPos }}">
-                        <select id="pos-select" class="select" style="width:100%;" onchange="posChange(this.value)">
-                            <option value="">— Zgjidh —</option>
-                            @foreach($stdPositions as $v=>$l)
-                            <option value="{{ $v }}" {{ (!$isCustom && $oldPos===$v) ? 'selected' : '' }}>{{ $l }}</option>
-                            @endforeach
-                            <option value="tjeter" {{ $isCustom ? 'selected' : '' }}>Tjetër...</option>
-                        </select>
-                        <input type="text" id="pos-custom" class="input" style="margin-top:6px;{{ $isCustom ? '' : 'display:none;' }}"
-                               placeholder="Shkruaj pozicionin..." value="{{ $isCustom ? $oldPos : '' }}"
-                               oninput="document.getElementById('pos-hidden').value=this.value.trim()"
-                               maxlength="50">
-                        <script>
-                        function posChange(val){
-                            var h=document.getElementById('pos-hidden');
-                            var c=document.getElementById('pos-custom');
-                            if(val==='tjeter'){c.style.display='';c.focus();h.value=c.value.trim();}
-                            else{c.style.display='none';h.value=val;}
-                        }
-                        </script>
+                        <input type="hidden" name="position" id="pos-hidden" value="{{ old('position') }}">
+                        <div style="display:flex;gap:6px;">
+                            <select id="pos-select" class="select" style="flex:1;" onchange="onPosSelect(this)">
+                                <option value="">— Zgjidh —</option>
+                                @foreach($positions as $p)
+                                <option value="{{ $p->code }}" {{ old('position')===$p->code ? 'selected' : '' }}>{{ $p->name }} ({{ $p->code }})</option>
+                                @endforeach
+                            </select>
+                            <button type="button" onclick="openPosModal()" title="Shto pozicion të ri"
+                                    style="padding:6px 10px;border:1px solid #1a9e5c;border-radius:8px;background:#e8f7f0;color:#1a9e5c;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                E re
+                            </button>
+                        </div>
+                        <div id="pos-actions" style="display:none;margin-top:6px;padding:6px 10px;background:#f8f8f8;border-radius:7px;align-items:center;gap:8px;">
+                            <span id="pos-badge" style="font-size:11px;font-weight:600;color:#1a1a1a;"></span>
+                            <button type="button" id="pos-edit-btn" onclick="editSelectedPos()" style="background:none;border:none;cursor:pointer;color:#185fa5;font-size:11px;padding:2px 6px;text-decoration:underline;">Edito</button>
+                            <button type="button" id="pos-delete-btn" onclick="deleteSelectedPos()" style="background:none;border:none;cursor:pointer;color:#e24b4a;font-size:11px;padding:2px 6px;text-decoration:underline;">Fshi</button>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -281,8 +275,7 @@ updateContractType();
         <div style="padding:14px;" id="confirm-content"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" class="btn-o" onclick="backStep1()">← Kthehu</button>
-        <button type="submit" class="btn">Regjistro lojtarin</button>
+        <button type="submit" class="btn" style="min-width:140px;">Konfirmo</button>
     </div>
 </div>
 
@@ -306,12 +299,21 @@ function goStep2() {
     if (pwd.length < 8) { alert('Fjalëkalimi duhet të ketë minimum 8 karaktere.'); return; }
     if (pwd !== cpwd)   { alert('Fjalëkalimet nuk përputhen.'); return; }
 
+    // Sigurohu që datat të jenë ndërtuar në fushat e fshehura
+    syncDateField('dob', 'dob-val');
+    syncDateField('cs', 'cs-val');
+    syncDateField('ce', 'ce-val');
+
+    var dob = document.querySelector('[name="date_of_birth"]').value;
+    var cs  = document.querySelector('[name="contract_start"]').value;
+    var ce  = document.querySelector('[name="contract_end"]').value;
+
+    if (!cs) { alert('Plotëso datën e fillimit të kontratës.'); return; }
+
     document.getElementById('step1').style.display = 'none';
     document.getElementById('step2').style.display = 'block';
     document.getElementById('step-sub').textContent = 'Hapi 2 nga 2 — Konfirmimi';
 
-    var dob = document.querySelector('[name="date_of_birth"]').value;
-    var ce  = document.querySelector('[name="contract_end"]').value;
     var lic = document.querySelector('[name="ffk_license"]').value || '—';
     var ct  = document.querySelector('[name="contract_type"]:checked').value;
     var amt = document.querySelector('[name="monthly_amount"]').value || '—';
@@ -344,6 +346,17 @@ function backStep1() {
     document.getElementById('step2').style.display = 'none';
     document.getElementById('step1').style.display = 'block';
     document.getElementById('step-sub').textContent = 'Hapi 1 nga 2 — Të dhënat personale & sportive';
+}
+
+// ── Siguron që fusha e fshehur e datës të ketë vlerën e saktë ──
+function syncDateField(prefix, hiddenId) {
+    var d = document.getElementById(prefix + '_d').value;
+    var m = document.getElementById(prefix + '_m').value;
+    var y = document.getElementById(prefix + '_y').value;
+    if (d && m && y && y.length === 4) {
+        var pad = function(n){ return String(n).padStart(2, '0'); };
+        document.getElementById(hiddenId).value = y + '-' + pad(m) + '-' + pad(d);
+    }
 }
 
 // ── Date auto-advance helper ────────────────────────────
@@ -387,6 +400,196 @@ _dateFields('dob','dob-val');
 document.getElementById('dob-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('dob_d').value=p[2];document.getElementById('dob_m').value=p[1];document.getElementById('dob_y').value=p[0];document.getElementById('dob-val').value=this.value;});
 document.getElementById('cs-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('cs_d').value=p[2];document.getElementById('cs_m').value=p[1];document.getElementById('cs_y').value=p[0];document.getElementById('cs-val').value=this.value;});
 document.getElementById('ce-picker').addEventListener('change',function(){if(!this.value)return;var p=this.value.split('-');document.getElementById('ce_d').value=p[2];document.getElementById('ce_m').value=p[1];document.getElementById('ce_y').value=p[0];document.getElementById('ce-val').value=this.value;});
+</script>
+
+{{-- Modal për shtimin/editimin e pozicionit --}}
+<div id="posModalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;" onclick="closePosModal(event)"></div>
+<div id="posModal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:#fff;border-radius:12px;padding:20px;width:340px;max-width:90vw;box-shadow:0 8px 40px rgba(0,0,0,.18);">
+    <div style="font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:14px;" id="pos-modal-title">Shto pozicion të ri</div>
+    <div>
+        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i pozicionit *</label>
+        <input type="text" id="pos-name" class="input" style="width:100%;" placeholder="p.sh. Sulmues i Majtë" maxlength="100" onkeydown="if(event.key==='Enter'){event.preventDefault();savePosition();}">
+        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">Kodi dhe ngjyra caktohen automatikisht.</div>
+        <div id="pos-error" style="display:none;font-size:11px;color:#e24b4a;background:#fff0f0;border-radius:6px;padding:8px 10px;margin-top:8px;"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
+        <button type="button" class="btn-o" onclick="closePosModal()">Anulo</button>
+        <button type="button" class="btn" onclick="savePosition()" id="pos-save-btn">Shto</button>
+    </div>
+</div>
+
+<script>
+var posModalOpen = false;
+var posEditCode = null; // nese != null, po editojme
+var posList = []; // cache per te gjetur emrin nga kodi
+@foreach($positions as $p)
+posList.push({code:'{{ $p->code }}', name:'{{ $p->name }}'});
+@endforeach
+
+function onPosSelect(sel) {
+    var h = document.getElementById('pos-hidden');
+    var actions = document.getElementById('pos-actions');
+    var badge = document.getElementById('pos-badge');
+    h.value = sel.value;
+    if (sel.value) {
+        var opt = sel.options[sel.selectedIndex];
+        badge.textContent = sel.value + ' · ' + opt.textContent.split(' (')[0];
+        actions.style.display = 'flex';
+    } else {
+        actions.style.display = 'none';
+    }
+}
+
+function editSelectedPos() {
+    var sel = document.getElementById('pos-select');
+    var code = sel.value;
+    var opt = sel.options[sel.selectedIndex];
+    var name = opt.textContent.split(' (')[0];
+    posEditCode = code;
+    document.getElementById('pos-modal-title').textContent = 'Edito pozicionin';
+    document.getElementById('pos-save-btn').textContent = 'Ruaj';
+    document.getElementById('pos-name').value = name;
+    document.getElementById('pos-error').style.display = 'none';
+    document.getElementById('posModalOverlay').style.display = 'block';
+    document.getElementById('posModal').style.display = 'block';
+    document.getElementById('pos-name').focus();
+    posModalOpen = true;
+}
+
+function deleteSelectedPos() {
+    var sel = document.getElementById('pos-select');
+    var code = sel.value;
+    var opt = sel.options[sel.selectedIndex];
+    var name = opt.textContent.split(' (')[0];
+    if (!confirm('Fshi pozicionin "' + name + '" (' + code + ')?\n\nLojtarët ekzistues do ta mbajnë pozicionin, por nuk do të shfaqet më në listë.')) return;
+
+    var btn = document.getElementById('pos-delete-btn');
+    btn.disabled = true;
+    btn.textContent = '...';
+
+    fetch('/admin/players/positions/' + code, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (!d.success) throw new Error('Gabim gjatë fshirjes.');
+        // Hiq opsionin nga dropdown
+        sel.remove(sel.selectedIndex);
+        sel.value = '';
+        document.getElementById('pos-hidden').value = '';
+        document.getElementById('pos-actions').style.display = 'none';
+        btn.disabled = false;
+        btn.textContent = 'Fshi';
+    })
+    .catch(function(err) {
+        alert(err.message || 'Gabim gjatë fshirjes.');
+        btn.disabled = false;
+        btn.textContent = 'Fshi';
+    });
+}
+
+function openPosModal() {
+    posEditCode = null;
+    posModalOpen = true;
+    document.getElementById('pos-modal-title').textContent = 'Shto pozicion të ri';
+    document.getElementById('pos-save-btn').textContent = 'Shto';
+    document.getElementById('posModalOverlay').style.display = 'block';
+    document.getElementById('posModal').style.display = 'block';
+    document.getElementById('pos-name').value = '';
+    document.getElementById('pos-error').style.display = 'none';
+    document.getElementById('pos-save-btn').disabled = false;
+    document.getElementById('pos-name').focus();
+}
+
+function closePosModal(e) {
+    if (e && e.target !== document.getElementById('posModalOverlay')) return;
+    posModalOpen = false;
+    posEditCode = null;
+    document.getElementById('posModalOverlay').style.display = 'none';
+    document.getElementById('posModal').style.display = 'none';
+}
+
+function savePosition() {
+    var name = document.getElementById('pos-name').value.trim();
+    var errEl = document.getElementById('pos-error');
+    var btn   = document.getElementById('pos-save-btn');
+
+    if (!name) { errEl.textContent = 'Shkruaj emrin e pozicionit.'; errEl.style.display = 'block'; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Duke u ruajtur...';
+    errEl.style.display = 'none';
+
+    var url, method;
+    if (posEditCode) {
+        url = '/admin/players/positions/' + posEditCode;
+        method = 'PUT';
+    } else {
+        url = '{{ route("admin.players.positions.store") }}';
+        method = 'POST';
+    }
+
+    fetch(url, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json',
+        },
+        body: JSON.stringify({ name: name }),
+    })
+    .then(function(r) { return r.json().then(function(d) { return { status: r.status, data: d }; }); })
+    .then(function(resp) {
+        if (!resp.data.success) {
+            var msg = resp.data.errors ? Object.values(resp.data.errors).flat().join(', ') : 'Gabim gjatë ruajtjes.';
+            throw new Error(msg);
+        }
+        var p = resp.data.position;
+        var sel = document.getElementById('pos-select');
+
+        if (posEditCode) {
+            // Ndërro emrin te option-i ekzistues
+            for (var i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === p.code) {
+                    sel.options[i].textContent = p.name + ' (' + p.code + ')';
+                    break;
+                }
+            }
+            // Përditëso badge
+            document.getElementById('pos-badge').textContent = p.code + ' · ' + p.name;
+        } else {
+            // Shto option të ri
+            var opt = document.createElement('option');
+            opt.value = p.code;
+            opt.textContent = p.name + ' (' + p.code + ')';
+            sel.appendChild(opt);
+            sel.value = p.code;
+            document.getElementById('pos-hidden').value = p.code;
+            // Shfaq actions
+            document.getElementById('pos-badge').textContent = p.code + ' · ' + p.name;
+            document.getElementById('pos-actions').style.display = 'flex';
+        }
+        closePosModal();
+    })
+    .catch(function(err) {
+        errEl.textContent = err.message || 'Gabim gjatë ruajtjes.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = posEditCode ? 'Ruaj' : 'Shto';
+    });
+}
+
+// Mbyll me Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && posModalOpen) closePosModal();
+});
+
+// Nëse ka pozicion të selektuar në fillim (edit) shfaq actions
+(function() {
+    var sel = document.getElementById('pos-select');
+    if (sel.value) onPosSelect(sel);
+})();
 </script>
 
 @endsection

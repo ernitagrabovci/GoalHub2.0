@@ -6,8 +6,9 @@
 @php
     $homeTeam  = $match->venue === 'home' ? $club?->name : $match->opponent;
     $awayTeam  = $match->venue === 'home' ? $match->opponent : $club?->name;
-    $posLabels = config('positions.standard');
-    $posColors = config('positions.colors');
+    $allPos    = \App\Models\Position::orderBy('id')->get();
+    $posLabels = $allPos->pluck('name', 'code')->all();
+    $posColors = array_merge(config('positions.colors'), $allPos->whereNotNull('color')->pluck('color', 'code')->all());
     $starters  = $match->lineup->where('type','starter');
     $subs      = $match->lineup->where('type','substitute');
 @endphp
@@ -18,12 +19,16 @@
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $homeTeam }} — {{ $awayTeam }}</div>
     </div>
     <div style="display:flex;gap:8px;">
+        @if($match->status !== 'played')
         <a href="{{ route('admin.matches.edit', $match) }}" class="btn">Edito</a>
         <form method="POST" action="{{ route('admin.matches.destroy', $match) }}"
               onsubmit="return confirm('A je i sigurt?')">
             @csrf @method('DELETE')
             <button type="submit" class="btn-o" style="color:#e24b4a;border-color:#fcc;">Fshi</button>
         </form>
+        @else
+        <span style="font-size:11px;color:#9a9a9a;padding:6px 0;">Rezultati i vendosur nga trajneri</span>
+        @endif
     </div>
 </div>
 

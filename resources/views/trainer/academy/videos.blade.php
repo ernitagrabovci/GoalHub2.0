@@ -7,6 +7,7 @@
 @endsection
 
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 {{-- Header --}}
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">

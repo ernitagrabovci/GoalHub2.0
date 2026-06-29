@@ -970,9 +970,9 @@ $_unreadM = \App\Models\Message::where('receiver_id', auth()->id())->where('is_r
     </button>
     <div class="mod-body">
         <a href="{{ route('admin.club.profili') }}"        class="mod-sub {{ request()->routeIs('admin.club.profili') ? 'act':'' }}">Profili i klubit</a>
+        <a href="{{ route('admin.competitions.index') }}"  class="mod-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
         <a href="{{ route('admin.club.sezoni') }}"         class="mod-sub {{ request()->routeIs('admin.club.sezoni') ? 'act':'' }}">Sezoni</a>
         <a href="{{ route('admin.club.fushat') }}"         class="mod-sub {{ request()->routeIs('admin.club.fushat') ? 'act':'' }}">Fushat e stërvitjes</a>
-        <a href="{{ route('admin.competitions.index') }}"  class="mod-sub {{ request()->routeIs('admin.competitions.*') ? 'act':'' }}">Kompeticionet</a>
     </div>
     </div>
 

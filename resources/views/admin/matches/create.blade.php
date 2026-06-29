@@ -12,7 +12,7 @@
 <div style="background:#fff0f0;border:1px solid #fcc;border-radius:8px;padding:10px 14px;font-size:12px;color:#e24b4a;margin-bottom:14px;">{{ $errors->first() }}</div>
 @endif
 
-<form method="POST" action="{{ route('admin.matches.store') }}" style="max-width:560px;">
+<form method="POST" action="{{ route('admin.matches.store') }}" style="max-width:560px;" id="matchForm">
     @csrf
     <div class="card">
         <div style="padding:16px;display:flex;flex-direction:column;gap:14px;">
@@ -112,7 +112,7 @@ function buildDatetime(d,m,y,h,min){
     return y+'-'+pad(m)+'-'+pad(d)+' '+pad(h)+':'+pad(min)+':00';
 }
 
-document.querySelector('form').addEventListener('submit', function(e){
+document.getElementById('matchForm').addEventListener('submit', function(e){
     var saVal = buildDatetime(
         document.getElementById('sa_d').value,
         document.getElementById('sa_m').value,
@@ -123,6 +123,12 @@ document.querySelector('form').addEventListener('submit', function(e){
     if(!saVal){
         e.preventDefault();
         alert('Plotëso datën dhe orën e ndeshjes.');
+        return;
+    }
+    // Kontrollo që data të jetë në të ardhmen
+    if (new Date(saVal.replace(' ', 'T')) <= new Date()) {
+        e.preventDefault();
+        alert('Data dhe ora e ndeshjes duhet të jenë në të ardhmen.');
         return;
     }
     document.getElementById('scheduled_at').value = saVal;

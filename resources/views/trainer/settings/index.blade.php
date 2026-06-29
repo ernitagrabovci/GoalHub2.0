@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Cilësimet')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div class="mb-6">
     <h1 class="text-2xl font-bold" style="color:#1a1a1a">Cilësimet e Llogarisë</h1>
 </div>

@@ -27,7 +27,7 @@
 
 {{-- Kthehu --}}
 <div class="mb-4">
-    <a href="{{ route('trainer.team.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu te lista</a>
+    <a href="{{ route('trainer.team.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te lista</a>
 </div>
 
 {{-- Dropdown lojtar --}}

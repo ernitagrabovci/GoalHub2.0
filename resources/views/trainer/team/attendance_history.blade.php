@@ -5,7 +5,7 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.team.attendance') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+        <a href="{{ route('trainer.team.attendance') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
         <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">Historia e prezencës</h1>
     </div>
 </div>

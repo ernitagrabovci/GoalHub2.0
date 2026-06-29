@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', 'Vlerësimet e Lojtarëve')
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 @php
     $posColors = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];

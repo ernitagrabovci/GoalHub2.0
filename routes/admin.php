@@ -21,6 +21,9 @@ Route::get('players/medical',          [PlayerController::class, 'medical'])->na
 Route::get('players/statistics',       [PlayerController::class, 'statistics'])->name('admin.players.statistics');
 Route::get('players/ratings',          [PlayerController::class, 'ratings'])->name('admin.players.ratings');
 Route::post('players/{player}/injury', [PlayerController::class, 'storeInjury'])->name('admin.players.storeInjury');
+Route::post('players/positions',                 [PlayerController::class, 'storePosition'])->name('admin.players.positions.store');
+Route::put('players/positions/{position}',        [PlayerController::class, 'updatePosition'])->name('admin.players.positions.update');
+Route::delete('players/positions/{position}',     [PlayerController::class, 'destroyPosition'])->name('admin.players.positions.destroy');
 Route::post('players/{player}/rating', [PlayerController::class, 'storeRating'])->name('admin.players.storeRating');
 Route::resource('players', PlayerController::class)->names('admin.players');
 Route::patch('players/{player}/health',        [PlayerController::class, 'updateHealth'])->name('admin.players.health');

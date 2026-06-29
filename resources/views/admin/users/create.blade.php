@@ -119,15 +119,23 @@
                     </select>
                 </div>
                 <div id="field-player" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fëmija (lojtari)</label>
-                    <select name="player_id" class="select" style="width:100%;">
-                        <option value="">-- Zgjidh lojtarin --</option>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Fëmijët (lojtarët) *</label>
+                    <div style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto;padding:4px 0;">
+                        @php $oldIds = old('player_ids', []); @endphp
                         @foreach($players as $p)
-                        <option value="{{ $p->id }}" {{ old('player_id')==$p->id ? 'selected' : '' }}>
-                            {{ $p->user->name }}{{ $p->team ? ' · '.$p->team->name : '' }}
-                        </option>
+                        <label style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;{{ in_array($p->id, $oldIds) ? 'background:#e8f7f0;' : '' }}" onmouseenter="this.style.background='#f5f5f5'" onmouseleave="this.style.background={{ in_array($p->id, $oldIds) ? "'#e8f7f0'" : "'transparent'" }}">
+                            <input type="checkbox" name="player_ids[]" value="{{ $p->id }}"
+                                   {{ in_array($p->id, $oldIds) ? 'checked' : '' }}
+                                   onchange="this.parentElement.style.background=this.checked?'#e8f7f0':'transparent'"
+                                   style="accent-color:#1a9e5c;">
+                            <span style="font-size:12px;color:#1a1a1a;">{{ $p->user->name }}</span>
+                            @if($p->team)
+                            <span style="font-size:10px;color:#9a9a9a;">· {{ $p->team->name }}</span>
+                            @endif
+                        </label>
                         @endforeach
-                    </select>
+                    </div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Zgjidh një ose më shumë fëmijë për këtë prind.</div>
                 </div>
             </div>
         </div>

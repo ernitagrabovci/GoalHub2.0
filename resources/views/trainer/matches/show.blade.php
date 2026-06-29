@@ -4,14 +4,15 @@
 @php
     $homeTeam  = $match->venue === 'home' ? ($club?->name ?? $match->team->name) : $match->opponent;
     $awayTeam  = $match->venue === 'home' ? $match->opponent : ($club?->name ?? $match->team->name);
-    $posLabels = config('positions.standard');
-    $posColors = config('positions.colors');
+    $allPos    = \App\Models\Position::orderBy('id')->get();
+    $posLabels = $allPos->pluck('name', 'code')->all();
+    $posColors = array_merge(config('positions.colors'), $allPos->whereNotNull('color')->pluck('color', 'code')->all());
     $starters  = $match->lineup->where('type','starter');
     $subs      = $match->lineup->where('type','substitute');
 @endphp
 <div class="mb-6 flex items-center justify-between flex-wrap gap-3">
     <div class="flex items-center gap-3">
-        <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">← Kthehu</a>
+        <a href="{{ route('trainer.matches.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
         <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ $homeTeam }} — {{ $awayTeam }}</h1>
     </div>
     <div class="flex gap-2 flex-wrap">

@@ -48,7 +48,7 @@ class MatchController extends Controller
             'opponent'     => 'required|string|max:100',
             'competition'  => 'nullable|string|max:100',
             'venue'        => 'required|in:home,away',
-            'scheduled_at' => 'required|date',
+            'scheduled_at' => 'required|date|after:now',
             'transport_at' => 'nullable|date',
             'notes'        => 'nullable|string|max:1000',
         ]);
@@ -68,6 +68,11 @@ class MatchController extends Controller
 
     public function edit(GameMatch $match)
     {
+        if ($match->status === 'played') {
+            return redirect()->route('admin.matches.show', $match)
+                ->with('error', 'Ndeshjet e luajtura nuk mund të editohen. Rezultati vendoset nga trajneri.');
+        }
+
         $teams        = Team::orderBy('name')->get();
         $competitions = Competition::where('is_active', true)->orderBy('name')->get();
         $club         = Club::first();
@@ -76,6 +81,11 @@ class MatchController extends Controller
 
     public function update(Request $request, GameMatch $match)
     {
+        if ($match->status === 'played') {
+            return redirect()->route('admin.matches.show', $match)
+                ->with('error', 'Ndeshjet e luajtura nuk mund të ndryshohen.');
+        }
+
         $data = $request->validate([
             'team_id'      => 'required|exists:teams,id',
             'opponent'     => 'required|string|max:100',
@@ -102,6 +112,11 @@ class MatchController extends Controller
 
     public function destroy(GameMatch $match)
     {
+        if ($match->status === 'played') {
+            return redirect()->route('admin.matches.index')
+                ->with('error', 'Ndeshjet e luajtura nuk mund të fshihen.');
+        }
+
         $match->delete();
         return redirect()->route('admin.matches.index')
             ->with('success', 'Ndeshja u fshi.');

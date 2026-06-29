@@ -46,25 +46,31 @@
 
 @php
 $roleLabels = [
-    'administrator' => 'Administrator',
-    'trainer'       => 'Trajner kryesor',
-    'player'        => 'Lojtar',
-    'parent'        => 'Prind',
-    'financier'     => 'Financier',
+    'administrator'    => 'Administrator',
+    'trainer'          => 'Trajner kryesor',
+    'assistant_trainer'=> 'Asistent Trajner',
+    'technical_staff'  => 'Staf Teknik',
+    'player'           => 'Lojtar',
+    'parent'           => 'Prind',
+    'financier'        => 'Financier',
 ];
 $rolePills = [
-    'administrator' => 'pill-g',
-    'trainer'       => 'pill-g',
-    'player'        => 'pill-y',
-    'parent'        => 'pill-p',
-    'financier'     => 'pill-b',
+    'administrator'    => 'pill-g',
+    'trainer'          => 'pill-g',
+    'assistant_trainer'=> 'pill-g',
+    'technical_staff'  => 'pill-y',
+    'player'           => 'pill-y',
+    'parent'           => 'pill-p',
+    'financier'        => 'pill-b',
 ];
 $roleAvatarColors = [
-    'administrator' => ['#e8f7f0','#1a9e5c'],
-    'trainer'       => ['#e8f7f0','#1a9e5c'],
-    'player'        => ['#fff3e0','#c25a00'],
-    'parent'        => ['#f0f0ff','#534ab7'],
-    'financier'     => ['#e6f1fb','#185fa5'],
+    'administrator'    => ['#e8f7f0','#1a9e5c'],
+    'trainer'          => ['#e8f7f0','#1a9e5c'],
+    'assistant_trainer'=> ['#e8f7f0','#1a9e5c'],
+    'technical_staff'  => ['#efefe6','#7a7a40'],
+    'player'           => ['#fff3e0','#c25a00'],
+    'parent'           => ['#f0f0ff','#534ab7'],
+    'financier'        => ['#e6f1fb','#185fa5'],
 ];
 @endphp
 

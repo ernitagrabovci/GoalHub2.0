@@ -2,6 +2,7 @@
 @section('title', 'Kanali i ekipit')
 
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div class="mb-6 flex items-center justify-between">
     <div>
         <h1 class="text-2xl font-bold" style="color:#1a1a1a">Kanali i ekipit</h1>

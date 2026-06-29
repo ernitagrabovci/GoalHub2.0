@@ -1,6 +1,7 @@
 @extends('layouts.trainer')
 @section('title', $group->name)
 @section('content')
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 <div class="flex gap-5" style="height:calc(100vh - 120px)">
 

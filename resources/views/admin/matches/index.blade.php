@@ -119,12 +119,7 @@
                 <td>
                     <div style="display:flex;gap:6px;">
                         <a href="{{ route('admin.matches.show', $m) }}" class="pill pill-g">Shiko</a>
-                        <a href="{{ route('admin.matches.edit', $m) }}" class="pill" style="background:#f0f0f0;color:#6b6b6b;">Edito</a>
-                        <form method="POST" action="{{ route('admin.matches.destroy', $m) }}"
-                              onsubmit="return confirm('A je i sigurt?')" style="display:inline">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="pill" style="background:#fff0f0;color:#e24b4a;border:none;cursor:pointer;">Fshi</button>
-                        </form>
+                        <span style="font-size:10px;color:#9a9a9a;font-style:italic;">Rezultati nga trajneri</span>
                     </div>
                 </td>
             </tr>

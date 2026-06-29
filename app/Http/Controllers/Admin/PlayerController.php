@@ -11,6 +11,7 @@ use App\Models\MembershipFee;
 use App\Models\Notification;
 use App\Models\Player;
 use App\Models\PlayerRating;
+use App\Models\Position;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -45,9 +46,10 @@ class PlayerController extends Controller
 
     public function create()
     {
-        $teams = Team::orderBy('name')->get();
-        $stats = $this->buildStats();
-        return view('admin.players.create', compact('teams', 'stats'));
+        $teams     = Team::orderBy('name')->get();
+        $positions = Position::where('is_active', true)->orderBy('id')->get();
+        $stats     = $this->buildStats();
+        return view('admin.players.create', compact('teams', 'positions', 'stats'));
     }
 
     public function store(StorePlayerRequest $request)
@@ -216,9 +218,10 @@ class PlayerController extends Controller
     public function edit(Player $player)
     {
         $player->load('user');
-        $teams = Team::orderBy('name')->get();
-        $stats = $this->buildStats();
-        return view('admin.players.edit', compact('player', 'teams', 'stats'));
+        $teams     = Team::orderBy('name')->get();
+        $positions = Position::where('is_active', true)->orderBy('id')->get();
+        $stats     = $this->buildStats();
+        return view('admin.players.edit', compact('player', 'teams', 'positions', 'stats'));
     }
 
     public function update(UpdatePlayerRequest $request, Player $player)
@@ -376,6 +379,66 @@ class PlayerController extends Controller
         ]);
 
         return back()->with('success', "Vlerësimi i {$player->user->name} u ruajt.");
+    }
+
+    public function storePosition(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:100', 'unique:positions,name'],
+        ]);
+
+        // Gjenero kodin nga emri: shkronja e parë e secilës fjalë
+        $words = explode(' ', $request->name);
+        $code = '';
+        foreach ($words as $w) {
+            $code .= mb_substr($w, 0, 1);
+        }
+        $code = strtoupper($code);
+
+        // Sigurohu që kodi të jetë unik (shto numër nëse ekziston)
+        $baseCode = $code;
+        $i = 1;
+        while (\App\Models\Position::where('code', $code)->exists()) {
+            $code = $baseCode . $i;
+            $i++;
+        }
+
+        // Ngjyra nga lista rrotulluese
+        $palette = ['#e24b4a', '#1a9e5c', '#185fa5', '#f5a623', '#534ab7', '#0ea5e9', '#e879a0', '#ba7517'];
+        $maxPos = \App\Models\Position::count();
+        $color  = $palette[$maxPos % count($palette)];
+
+        $position = Position::create([
+            'code'  => $code,
+            'name'  => $request->name,
+            'color' => $color,
+        ]);
+
+        return response()->json([
+            'success'  => true,
+            'position' => $position,
+        ]);
+    }
+
+    public function updatePosition(Request $request, \App\Models\Position $position)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:100', 'unique:positions,name,' . $position->id],
+        ]);
+
+        $position->update(['name' => $request->name]);
+
+        return response()->json([
+            'success'  => true,
+            'position' => $position->fresh(),
+        ]);
+    }
+
+    public function destroyPosition(\App\Models\Position $position)
+    {
+        $position->update(['is_active' => false]);
+
+        return response()->json(['success' => true]);
     }
 
     private function buildStats(): array
