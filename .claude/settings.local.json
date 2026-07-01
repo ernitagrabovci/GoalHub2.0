@@ -97,8 +97,7 @@
       "PowerShell(php -l app/Http/Controllers/Trainer/DrillController.php 2>&1)",
       "WebFetch(domain:rapidapi.com)",
       "WebFetch(domain:tactical-board.com)",
-      "Bash(git commit *)",
-      "Bash(git checkout *)"
+      "Bash(git commit *)"
     ]
   },
   "enableAllProjectMcpServers": true,

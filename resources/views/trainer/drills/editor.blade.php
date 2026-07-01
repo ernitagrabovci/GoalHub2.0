@@ -64,14 +64,11 @@
         <button class="d-btn" id="btn-play">▶</button>
         <button class="d-btn" id="btn-stop">⏹</button>
         <select id="speed-select" style="background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:10px;padding:4px;border-radius:4px;">
-            <option value="0.10">0.10×</option>
             <option value="0.25">0.25×</option>
             <option value="0.5">0.5×</option>
             <option value="0.75">0.75×</option>
             <option value="1" selected>1×</option>
-            <option value="1.25">1.25×</option>
             <option value="1.5">1.5×</option>
-            <option value="1.75">1.75×</option>
             <option value="2">2×</option>
         </select>
         <div class="sep"></div>
@@ -834,9 +831,6 @@ async function saveDrill() {
     const reps = document.getElementById('drill-reps').value;
     const thumb = canvas.toDataURL({ format:'jpeg', quality:0.3, multiplier:0.2 });
 
-    // Pastro ghost/line/pika para ruajtjes
-    ['ghost','drag-line','ctrl-point'].forEach(function(t){canvas.getObjects().filter(function(o){return o._type===t;}).forEach(function(o){canvas.remove(o);});});
-    canvas.renderAll();
     const objects = canvas.getObjects().filter(o => !o._isPitch).map(o => o.toJSON(['_kfId','_type','_team','_num','_style','_color']));
     const data = JSON.stringify({ version:'1.0', objects, phases, phaseMovements });
 
