@@ -33,8 +33,10 @@
 
 .drill-timeline { height:70px;background:#16213e;border-top:1px solid #0f3460;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;overflow-x:auto; }
 .phase-item { display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;cursor:pointer; }
-.phase-thumb { width:70px;height:40px;border-radius:5px;border:2px solid #0f3460;background:#0d1117;overflow:hidden;transition:border-color .15s; }
+.phase-thumb { width:70px;height:40px;border-radius:5px;border:2px solid #0f3460;background:#0d1117;overflow:hidden;transition:border-color .15s;position:relative; }
 .phase-thumb.active-phase { border-color:#1a9e5c; }
+.phase-del { position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#e24b4a;color:#fff;border:none;font-size:9px;line-height:16px;text-align:center;cursor:pointer;display:none;z-index:5; }
+.phase-item:hover .phase-del { display:block; }
 .phase-label { font-size:8px;color:#718096; }
 .phase-add { width:70px;height:40px;border-radius:5px;border:2px dashed #0f3460;background:transparent;color:#4a5568;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
 .phase-add:hover { border-color:#1a9e5c;color:#1a9e5c; }
@@ -97,7 +99,8 @@
     <div class="drill-main">
         {{-- Left tools --}}
         <div class="drill-tools">
-            <div class="d-tool active" data-tool="select"><span class="icon">↖</span>Select</div>
+            <div class="d-tool active" data-tool="select"><span class="icon">↖</span>Poziciono</div>
+            <div class="d-tool" data-tool="animate"><span class="icon">🎬</span>Animo</div>
             <div class="d-tool" data-tool="player-red"><span class="icon" style="color:#e24b4a;">🔴</span>Shtëpi</div>
             <div class="d-tool" data-tool="player-blue"><span class="icon" style="color:#185fa5;">🔵</span>Mysafir</div>
             <div class="d-tool" data-tool="player-yellow"><span class="icon" style="color:#f5a623;">🟡</span>Portier</div>
@@ -196,13 +199,10 @@ const W = 800, H = 560, pad = 25;
 let canvas, currentTool = 'select', arrowColor = '#ffffff', isHalfPitch = false;
 // Minimum 5 faza për çdo stërvitje
 function initDefaultPhases() {
-    const p = [];
-    for (let i = 0; i < 5; i++) {
-        p.push({ id: 'p'+(i+1), label: 'Faza '+(i+1), duration: 1500, state: {} });
-    }
-    return p;
+    return [{ id: 'p1', label: 'Faza 1', duration: 3000, state: {} }];
 }
 let phases = initDefaultPhases();
+let phaseMovements = {};
 let currentPhase = 0, isPlaying = false;
 let undoStack = [], redoStack = [], _lastState = null;
 let hasUnsaved = false, _idCnt = 0;
@@ -227,14 +227,13 @@ function initCanvas() {
     canvas.on('mouse:up', onMouseUp);
     canvas.on('selection:created', onSelection);
     canvas.on('selection:updated', onSelection);
-    canvas.on('selection:cleared', () => { document.getElementById('prop-no-sel').style.display = 'block'; document.getElementById('prop-selected').style.display = 'none'; });
+    canvas.on('selection:cleared', () => { document.getElementById('prop-no-sel').style.display = 'block'; document.getElementById('prop-selected').style.display = 'none'; canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});canvas.renderAll(); });
     canvas.on('object:modified', () => { pushUndo(); commit(); });
     // 👻 Ghost + vijë + pika kontrolli + Catmull-Rom + faza
     let _gT=null,_gS=null,_gE=null,_gK=null,_gSh=false,_gL=null,_c1=null,_c2=null;
     canvas.on('mouse:down',function(o){
-        if(currentTool==='select'&&o&&o.target&&o.target._type==='player'){
-            ['drag-line','ctrl-point','ghost'].forEach(function(t){canvas.getObjects().filter(function(x){return x._type===t;}).forEach(function(x){canvas.remove(x);});});
-            _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;_gL=null;_c1=null;_c2=null;_gE=null;
+        if(currentTool==='animate'&&o&&o.target&&o.target._type==='player'){
+            _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
         }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;_gL=null;_c1=null;_c2=null;_gE=null;}
     });
     function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
@@ -255,7 +254,10 @@ function initCanvas() {
             var u=1-lt,px=u*u*u*p1.x+3*u*u*lt*cx+3*u*lt*lt*cx2_+lt*lt*lt*p2.x,py=u*u*u*p1.y+3*u*u*lt*cy+3*u*lt*lt*cy2_+lt*lt*lt*p2.y;
             var st2=JSON.parse(JSON.stringify(np[0].state));if(st2[tgt._kfId]){st2[tgt._kfId].left=px;st2[tgt._kfId].top=py;}
             np.push({id:'p'+(f+1),label:'',duration:17,state:st2});}
-        np[np.length-1].duration=400;np[np.length-1].label='Stop';phases=np;currentPhase=0;renderTimeline();restorePhase(0);canvas.renderAll();
+        np[np.length-1].duration=400;np[np.length-1].label='Stop';
+        phaseMovements[currentPhase]=phaseMovements[currentPhase]||{};var frames=[{left:_gS.x,top:_gS.top}];for(var fi=1;fi<np.length;fi++){var s=np[fi].state[tgt._kfId];if(s)frames.push({left:s.left,top:s.top});}
+        phaseMovements[currentPhase][tgt._kfId]=frames;
+        renderTimeline();restorePhase(currentPhase);canvas.renderAll();
     }
     canvas.on('object:moving',function(e){
         // Nëse po tërhiqet pika e kontrollit, mos ndërhy
@@ -401,6 +403,7 @@ function toggleHalfPitch() {
 
     // Restauro objektet e lojtarëve nëse ka
     phases = initDefaultPhases();
+    phaseMovements = {};
     currentPhase = 0;
     renderTimeline();
     canvas.renderAll();
@@ -410,9 +413,10 @@ function toggleHalfPitch() {
 function setTool(name) {
     currentTool = name;
     document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
+    var isSel=name==='select'||name==='animate';
     canvas.selection = name === 'select';
-    canvas.defaultCursor = name === 'select' ? 'default' : 'crosshair';
-    canvas.getObjects().forEach(o => { if (!o._isPitch) { o.selectable = name === 'select'; o.evented = name === 'select'; } });
+    canvas.defaultCursor = isSel ? 'default' : 'crosshair';
+    canvas.getObjects().forEach(o => { if (!o._isPitch) { o.selectable = isSel; o.evented = isSel; } });
     canvas.discardActiveObject();
     canvas.renderAll();
 }
@@ -437,14 +441,14 @@ function bindTools() {
 }
 
 // ── Mouse ──
-let isDrawing = false, drawStart = null, previewObj = null, playerCounter = { red:1, blue:1, yellow:1 };
+let isDrawing = false, drawStart = null, previewObj = null;
 
 function onMouseDown(e) {
     const ptr = canvas.getPointer(e.e);
     if (currentTool === 'select') return;
     if (['player-red','player-blue','player-yellow'].includes(currentTool)) {
         const team = currentTool.split('-')[1];
-        addPlayer(team, team === 'yellow' ? 1 : playerCounter[team]++, ptr.x, ptr.y);
+        addPlayer(team, team === 'yellow' ? 1 : getNextPlayerNum(team), ptr.x, ptr.y);
         return;
     }
     if (currentTool === 'ball') { addBall(ptr.x, ptr.y); setTool('select'); return; }
@@ -506,6 +510,12 @@ function playerShape(team, num) {
     ];
 }
 
+function getNextPlayerNum(team) {
+    var used=[];canvas.getObjects().filter(function(o){return o._type==='player'&&o._team===team;}).forEach(function(o){used.push(o._num);});
+    used.sort(function(a,b){return a-b;});var n=1;
+    for(var i=0;i<used.length;i++){if(used[i]===n)n++;else if(used[i]>n)break;}
+    return n;
+}
 function addPlayer(team, num, x, y) {
     const g = new fabric.Group(playerShape(team, num), {
         left: x, top: y, originX:'center', originY:'center',
@@ -657,6 +667,14 @@ function addPhase() {
     currentPhase = phases.length - 1;
     renderTimeline();
 }
+function deletePhase(idx) {
+    if(phases.length<=1)return;
+    phases.splice(idx,1);
+    var newM={};Object.keys(phaseMovements).forEach(function(k){var ki=parseInt(k);if(ki<idx)newM[k]=phaseMovements[k];else if(ki>idx)newM[ki-1]=phaseMovements[k];});
+    phaseMovements=newM;
+    if(currentPhase>=phases.length)currentPhase=phases.length-1;
+    renderTimeline();restorePhase(currentPhase);canvas.renderAll();
+}
 
 function bindTimeline() {
     document.getElementById('btn-add-phase').addEventListener('click', addPhase);
@@ -669,9 +687,12 @@ function renderTimeline() {
         const item = document.createElement('div');
         item.className = 'phase-item';
         item.innerHTML = `
-            <div class="phase-thumb ${i===currentPhase?'active-phase':''}"></div>
+            <div class="phase-thumb ${i===currentPhase?'active-phase':''}">
+                ${phases.length>1?'<button class="phase-del" data-idx="'+i+'">✕</button>':''}
+            </div>
             <span class="phase-label">${p.label}</span>`;
-        item.querySelector('.phase-thumb').addEventListener('click', () => { capturePhase(); currentPhase = i; restorePhase(i); renderTimeline(); });
+        item.querySelector('.phase-thumb').addEventListener('click', (e) => { if(e.target.classList.contains('phase-del'))return;capturePhase();var switched=i!==currentPhase;currentPhase=i;restorePhase(i);renderTimeline();if(switched){['drag-line','ctrl-point','ghost'].forEach(function(t){canvas.getObjects().filter(function(x){return x._type===t;}).forEach(function(x){canvas.remove(x);});});canvas.renderAll();} });
+        var delBtn=item.querySelector('.phase-del');if(delBtn)delBtn.addEventListener('click',function(e){e.stopPropagation();deletePhase(parseInt(this.dataset.idx));});
         list.appendChild(item);
     });
 }
@@ -681,14 +702,17 @@ async function togglePlay() {
     if (isPlaying) { stopPlay(); return; }
     isPlaying = true;
     document.getElementById('btn-play').textContent = '⏸';
+    canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});
     const speed = parseFloat(document.getElementById('speed-select').value) || 1;
+    restorePhase(0);
     for (let i = 0; i < phases.length; i++) {
         if (!isPlaying) break;
-        restorePhase(i);
         currentPhase = i;
         renderTimeline();
         canvas.renderAll();
-        // Më ngadalë = speed më e ulët = kohë më e gjatë
+        const moves=phaseMovements[i];if(moves){var kfIds=Object.keys(moves),maxFrames=0;kfIds.forEach(function(k){var fr=(moves[k].frames||moves[k]);if(fr.length>maxFrames)maxFrames=fr.length;});
+        if(maxFrames>0){kfIds.forEach(function(k){var fr=(moves[k].frames||moves[k]);var obj=canvas.getObjects().find(function(o){return o._kfId===k;});if(obj&&fr[0]){obj.set({left:fr[0].left,top:fr[0].top,visible:true});obj.setCoords();}});canvas.renderAll();var base=phases[i].duration/speed;for(var f=0;f<maxFrames;f++){if(!isPlaying)break;kfIds.forEach(function(k){var fr=(moves[k].frames||moves[k]);var fi=Math.min(f,fr.length-1);var obj=canvas.getObjects().find(function(o){return o._kfId===k;});if(obj&&fr[fi]){obj.set({left:fr[fi].left,top:fr[fi].top,visible:true});obj.setCoords();}});canvas.renderAll();await new Promise(function(r){return setTimeout(r,base/maxFrames);});}continue;}
+        }
         await new Promise(r => setTimeout(r, phases[i].duration / speed));
     }
     stopPlay();
@@ -814,7 +838,7 @@ async function saveDrill() {
     ['ghost','drag-line','ctrl-point'].forEach(function(t){canvas.getObjects().filter(function(o){return o._type===t;}).forEach(function(o){canvas.remove(o);});});
     canvas.renderAll();
     const objects = canvas.getObjects().filter(o => !o._isPitch).map(o => o.toJSON(['_kfId','_type','_team','_num','_style','_color']));
-    const data = JSON.stringify({ version:'1.0', objects, phases });
+    const data = JSON.stringify({ version:'1.0', objects, phases, phaseMovements });
 
     const body = { title, description:desc, category:cat, duration_minutes:dur, repetitions:reps, data, thumbnail:thumb, _method: DRILL_ID ? 'PUT' : 'POST' };
 
@@ -858,6 +882,7 @@ function loadDrill() {
         }
         if (data.phases && data.phases.length) {
             phases = data.phases;
+            phaseMovements = data.phaseMovements || {};
             currentPhase = 0;
             renderTimeline();
             restorePhase(0);
