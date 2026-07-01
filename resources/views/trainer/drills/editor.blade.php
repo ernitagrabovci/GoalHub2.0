@@ -231,7 +231,8 @@ function initCanvas() {
     canvas.on('mouse:down',function(o){
         if(currentTool==='animate'&&o&&o.target&&o.target._type==='player'){
             canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===o.target._kfId;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();
-            _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
+            var _gh=canvas.getObjects().find(function(x){return x._type==='ghost'&&x._parentKfId===o.target._kfId;});
+            _gT=o.target;_gS=_gh?{x:_gh.left,y:_gh.top}:{x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
         }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;}
     });
     function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
