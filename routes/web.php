@@ -15,6 +15,14 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->midd
 Route::post('/auth/google/signup', [GoogleAuthController::class, 'signup'])->middleware('guest');
 Route::post('/auth/google/login', [GoogleAuthController::class, 'login'])->middleware('guest');
 
+// Auth bridge — handles redirect from old React app's OAuth flow
+Route::get('/auth/bridge/{token}', function () {
+    if (auth()->check()) {
+        return redirect('/');
+    }
+    return redirect()->route('login');
+});
+
 // Password reset
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request')->middleware('guest');
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('guest');
