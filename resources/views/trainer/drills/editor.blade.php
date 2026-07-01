@@ -230,8 +230,9 @@ function initCanvas() {
     let _gT=null,_gS=null,_gE=null,_gK=null,_gSh=false,_gL=null,_c1=null,_c2=null;
     canvas.on('mouse:down',function(o){
         if(currentTool==='animate'&&o&&o.target&&o.target._type==='player'){
+            canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===o.target._kfId;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();
             _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
-        }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;_gL=null;_c1=null;_c2=null;_gE=null;}
+        }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;}
     });
     function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
         var p=[{x:_gS.x,y:_gS.y},{x:_c1.left,y:_c1.top},{x:_c2.left,y:_c2.top},{x:_gE.x,y:_gE.y}];
