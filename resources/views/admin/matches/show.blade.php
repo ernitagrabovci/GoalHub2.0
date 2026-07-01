@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', __('Ndeshja'))
-@section('module-label', __('Ndeshjet'))
+@section('title', 'Ndeshja')
+@section('module-label', 'Ndeshjet')
 
 @section('content')
 @php
@@ -13,21 +13,21 @@
     $subs      = $match->lineup->where('type','substitute');
 @endphp
 
-<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
         <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $homeTeam }} — {{ $awayTeam }}</div>
     </div>
     <div style="display:flex;gap:8px;">
         @if($match->status !== 'played')
-        <a href="{{ route('admin.matches.edit', $match) }}" class="btn">{{ __('Edito') }}</a>
+        <a href="{{ route('admin.matches.edit', $match) }}" class="btn">Edito</a>
         <form method="POST" action="{{ route('admin.matches.destroy', $match) }}"
-              onsubmit="return confirm('{{ __('A je i sigurt?') }}')">
+              onsubmit="return confirm('A je i sigurt?')">
             @csrf @method('DELETE')
-            <button type="submit" class="btn-o" style="color:#e24b4a;border-color:#fcc;">{{ __('Fshi') }}</button>
+            <button type="submit" class="btn-o" style="color:#e24b4a;border-color:#fcc;">Fshi</button>
         </form>
         @else
-        <span style="font-size:11px;color:#9a9a9a;padding:6px 0;">{{ __('Rezultati i vendosur nga trajneri') }}</span>
+        <span style="font-size:11px;color:#9a9a9a;padding:6px 0;">Rezultati i vendosur nga trajneri</span>
         @endif
     </div>
 </div>
@@ -39,22 +39,22 @@
 <div style="display:grid;grid-template-columns:1fr 2fr;gap:14px;">
     {{-- Info --}}
     <div class="card">
-        <div class="card-head"><span class="card-title">{{ __('Informacioni') }}</span>
+        <div class="card-head"><span class="card-title">Informacioni</span>
             @php
-                $sc = ['upcoming'=>['#e6f0ff','#185fa5',__('E ardhshme')],'played'=>['#e8f7f0','#1a9e5c',__('E luajtur')],'cancelled'=>['#fff0f0','#e24b4a',__('E anuluar')]];
+                $sc = ['upcoming'=>['#e6f0ff','#185fa5','E ardhshme'],'played'=>['#e8f7f0','#1a9e5c','E luajtur'],'cancelled'=>['#fff0f0','#e24b4a','E anuluar']];
                 $s  = $sc[$match->status] ?? ['#f0f0f0','#6b6b6b','?'];
             @endphp
             <span class="pill" style="background:{{ $s[0] }};color:{{ $s[1] }};">{{ $s[2] }}</span>
         </div>
         <div style="padding:6px 14px 14px;">
             @php $rows = [
-                [__('Ekipi'),         $match->team->name],
-                [__('Vendndodhja'),   $match->venue === 'home' ? __('Shtëpi') : __('Mysafir')],
-                [__('Gara'),          $match->competition ?? '—'],
-                [__('Data'),          $match->scheduled_at->format('d M Y, H:i')],
+                ['Ekipi',         $match->team->name],
+                ['Vendndodhja',   $match->venue === 'home' ? 'Shtëpi' : 'Mysafir'],
+                ['Gara',          $match->competition ?? '—'],
+                ['Data',          $match->scheduled_at->format('d M Y, H:i')],
             ]; @endphp
             @if($match->transport_at)
-                @php $rows[] = [__('Transporti'), $match->transport_at->format('d M Y, H:i')]; @endphp
+                @php $rows[] = ['Transporti', $match->transport_at->format('d M Y, H:i')]; @endphp
             @endif
             @foreach($rows as [$label,$val])
             <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f5f5;font-size:12px;">
@@ -67,7 +67,7 @@
             <div style="text-align:center;padding:14px 0 4px;">
                 <div style="font-size:28px;font-weight:700;color:#1a1a1a;">{{ $match->goals_for }} — {{ $match->goals_against }}</div>
                 <div style="font-size:12px;margin-top:4px;color:{{ $match->goals_for > $match->goals_against ? '#1a9e5c' : ($match->goals_for < $match->goals_against ? '#e24b4a' : '#f5a623') }}">
-                    {{ $match->goals_for > $match->goals_against ? __('Fitoi') : ($match->goals_for < $match->goals_against ? __('Humbi') : __('Barazim')) }}
+                    {{ $match->goals_for > $match->goals_against ? 'Fitoi' : ($match->goals_for < $match->goals_against ? 'Humbi' : 'Barazim') }}
                 </div>
             </div>
             @endif
@@ -76,22 +76,22 @@
 
     {{-- Stats --}}
     <div class="card">
-        <div class="card-head"><span class="card-title">{{ __('Statistikat e Lojtarëve') }}</span></div>
+        <div class="card-head"><span class="card-title">Statistikat e Lojtarëve</span></div>
         @if($match->playerStats->isEmpty())
         <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">
-            {{ $match->status === 'upcoming' ? __('Statistikat regjistrohen pas ndeshjës nga trajneri.') : __('Trajneri nuk ka shtuar statistika ende.') }}
+            {{ $match->status === 'upcoming' ? 'Statistikat regjistrohen pas ndeshjës nga trajneri.' : 'Trajneri nuk ka shtuar statistika ende.' }}
         </div>
         @else
         <div style="overflow-x:auto;">
             <table class="tbl">
                 <thead><tr>
-                    <th style="padding-left:14px;">{{ __('Lojtari') }}</th>
+                    <th style="padding-left:14px;">Lojtari</th>
                     <th style="text-align:center;">⚽</th>
                     <th style="text-align:center;">🅰️</th>
-                    <th style="text-align:center;">{{ __('Min') }}</th>
+                    <th style="text-align:center;">Min</th>
                     <th style="text-align:center;">🟨</th>
                     <th style="text-align:center;">🟥</th>
-                    <th style="text-align:center;">{{ __('Nota') }}</th>
+                    <th style="text-align:center;">Nota</th>
                 </tr></thead>
                 <tbody>
                 @foreach($match->playerStats as $s)
@@ -114,13 +114,13 @@
 
 {{-- Formacioni --}}
 <div class="card" style="margin-top:14px;">
-    <div class="card-head"><span class="card-title">{{ __('Formacioni') }}</span></div>
+    <div class="card-head"><span class="card-title">Formacioni</span></div>
     @if($match->lineup->isEmpty())
-    <div style="padding:20px;text-align:center;font-size:12px;color:#9a9a9a;">{{ __('Formacioni nuk është caktuar nga trajneri.') }}</div>
+    <div style="padding:20px;text-align:center;font-size:12px;color:#9a9a9a;">Formacioni nuk është caktuar nga trajneri.</div>
     @else
     <div style="padding:10px 14px 14px;">
         @if($starters->isNotEmpty())
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">{{ __('Startuesit') }} ({{ $starters->count() }})</div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">Startuesit ({{ $starters->count() }})</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px;">
             @foreach($starters as $entry)
             <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#f0fdf4;border:1px solid #bbf7d0;">
@@ -134,7 +134,7 @@
         </div>
         @endif
         @if($subs->isNotEmpty())
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">{{ __('Rezervat') }} ({{ $subs->count() }})</div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">Rezervat ({{ $subs->count() }})</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
             @foreach($subs as $entry)
             <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;">

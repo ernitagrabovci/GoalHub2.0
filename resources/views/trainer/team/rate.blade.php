@@ -1,5 +1,5 @@
 @extends('layouts.trainer')
-@section('title', __('Vlerëso Lojtarin'))
+@section('title', 'Vlerëso Lojtarin')
 @section('content')
 @php
     $contextType  = $contextType  ?? 'general';
@@ -13,14 +13,14 @@
     };
 
     $backLabel = match($contextType) {
-        'training' => __('← Kthehu te Stërvitja'),
-        'match'    => __('← Kthehu te Ndeshja'),
-        default    => __('← Kthehu te Vlerësimet'),
+        'training' => '← Kthehu te Stërvitja',
+        'match'    => '← Kthehu te Ndeshja',
+        default    => '← Kthehu te Vlerësimet',
     };
 @endphp
 <div class="mb-6 flex items-center gap-3">
     <a href="{{ $backRoute }}" class="text-sm" style="color:#1a9e5c">{{ $backLabel }}</a>
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ __('Vlerëso: :name', ['name' => $player->user->name]) }}</h1>
+    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Vlerëso: {{ $player->user->name }}</h1>
 </div>
 
 @if($contextLabel)
@@ -47,7 +47,7 @@
     <input type="hidden" name="context_id" value="{{ $contextId }}">
     @endif
     <div class="space-y-5">
-        @foreach(['technique'=>__('Teknikë'),'physical'=>__('Fizik'),'tactics'=>__('Taktikë'),'consistency'=>__('Vazhdimësi'),'teamwork'=>__('Punë Ekipi')] as $field => $label)
+        @foreach(['technique'=>'Teknikë','physical'=>'Fizik','tactics'=>'Taktikë','consistency'=>'Vazhdimësi','teamwork'=>'Punë Ekipi'] as $field => $label)
         <div>
             <div class="flex justify-between items-center mb-2">
                 <label class="text-sm font-medium" style="color:#1a1a1a">{{ $label }}</label>
@@ -61,7 +61,7 @@
         @endforeach
 
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Data e Vlerësimit') }} *</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Data e Vlerësimit *</label>
             @php $ratD = old('rated_at') ? \Carbon\Carbon::parse(old('rated_at')) : today(); @endphp
             <input type="hidden" name="rated_at" id="rat-val" value="{{ old('rated_at', today()->format('Y-m-d')) }}" required>
             <div style="display:flex;align-items:center;gap:4px;">
@@ -77,13 +77,13 @@
             </div>
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Koment') }}</label>
-            <textarea name="comment" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none" placeholder="{{ __('Vërejtje, rekomandime...') }}">{{ old('comment') }}</textarea>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Koment</label>
+            <textarea name="comment" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none" placeholder="Vërejtje, rekomandime...">{{ old('comment') }}</textarea>
         </div>
     </div>
     <div class="mt-6 flex gap-3 justify-end">
-        <a href="{{ $backRoute }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">{{ __('Anulo') }}</a>
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">⭐ {{ __('Ruaj Vlerësimin') }}</button>
+        <a href="{{ $backRoute }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">⭐ Ruaj Vlerësimin</button>
     </div>
 </form>
 @push('scripts')

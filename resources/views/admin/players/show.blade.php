@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('title', $player->user->name)
-@section('module-label', __('Lojtarët'))
+@section('module-label', 'Lojtarët')
 
 @section('sidebar-nav')
 @include('admin.players._sidebar')
@@ -33,16 +33,16 @@
 
 @php
 $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
-$posLabels    = ['PO'=>__('Portier'),'MB'=>__('Mbrojtës'),'ML'=>__('Mesfushor'),'SU'=>__('Sulmues')];
+$posLabels    = ['PO'=>'Portier','MB'=>'Mbrojtës','ML'=>'Mesfushor','SU'=>'Sulmues'];
 $posColor     = $posColors[$player->position] ?? '#6b6b6b';
 $statusColors = ['active'=>'#1a9e5c','injured'=>'#e24b4a','rehabilitation'=>'#185fa5','suspended'=>'#d97706'];
-$statusLabels = ['active'=>__('Aktiv'),'injured'=>__('I Lënduar'),'rehabilitation'=>__('Rehabilitim'),'suspended'=>__('Pezulluar')];
+$statusLabels = ['active'=>'Aktiv','injured'=>'I Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
 $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani'] >= 50 ? '#d97706' : '#dc2626');
 @endphp
 
 {{-- Back link --}}
 <div style="margin-bottom:12px;">
-    <a href="javascript:history.back()" style="font-size:12.5px;color:#1a9e5c;text-decoration:none;">{{ __('← Kthehu') }}</a>
+    <a href="javascript:history.back()" style="font-size:12.5px;color:#1a9e5c;text-decoration:none;">← Kthehu</a>
 </div>
 
 {{-- Player switcher --}}
@@ -98,7 +98,7 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
                 <div style="text-align:center;margin-bottom:12px;">
                     <div style="font-size:16px;font-weight:700;color:#111827;">{{ $player->user->name }}</div>
                     <div style="font-size:11.5px;color:#9ca3af;margin-top:3px;">
-                        {{ __('Nr.') }}{{ $player->jersey_number ?? '—' }} · {{ $posLabels[$player->position] ?? $player->position }} · {{ $player->team?->name ?? '—' }}
+                        Nr.{{ $player->jersey_number ?? '—' }} · {{ $posLabels[$player->position] ?? $player->position }} · {{ $player->team?->name ?? '—' }}
                     </div>
                 </div>
 
@@ -113,17 +113,17 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
 
         {{-- Stat cards 2×3 --}}
         <div class="stat-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-            <div class="scard"><div class="sv" style="color:#111827;">{{ $playerStats['matches'] }}</div><div class="sl">{{ __('Ndeshjet') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#1a9e5c;">{{ $playerStats['goals'] }}</div><div class="sl">{{ __('Golat') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#185fa5;">{{ $playerStats['assists'] }}</div><div class="sl">{{ __('Asiste') }}</div></div>
-            <div class="scard"><div class="sv" style="color:{{ $praniaColor }};">{{ $playerStats['prani'] }}%</div><div class="sl">{{ __('Prani') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#d97706;">{{ $playerStats['yellow_cards'] }}</div><div class="sl">{{ __('K. Verdha') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#dc2626;">{{ $playerStats['red_cards'] }}</div><div class="sl">{{ __('K. Kuq') }}</div></div>
+            <div class="scard"><div class="sv" style="color:#111827;">{{ $playerStats['matches'] }}</div><div class="sl">Ndeshjet</div></div>
+            <div class="scard"><div class="sv" style="color:#1a9e5c;">{{ $playerStats['goals'] }}</div><div class="sl">Golat</div></div>
+            <div class="scard"><div class="sv" style="color:#185fa5;">{{ $playerStats['assists'] }}</div><div class="sl">Asiste</div></div>
+            <div class="scard"><div class="sv" style="color:{{ $praniaColor }};">{{ $playerStats['prani'] }}%</div><div class="sl">Prani</div></div>
+            <div class="scard"><div class="sv" style="color:#d97706;">{{ $playerStats['yellow_cards'] }}</div><div class="sl">K. Verdha</div></div>
+            <div class="scard"><div class="sv" style="color:#dc2626;">{{ $playerStats['red_cards'] }}</div><div class="sl">K. Kuq</div></div>
         </div>
 
         {{-- Minutes --}}
         <div class="scard" style="text-align:left;">
-            <div class="sl">{{ __('Minutat e luajtura') }}</div>
+            <div class="sl">Minutat e luajtura</div>
             <div class="sv" style="color:#111827;font-size:22px;margin-top:4px;">{{ number_format($playerStats['minutes']) }}'</div>
         </div>
 
@@ -135,7 +135,7 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
         @endphp
         <div style="background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #f3f4f6;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span style="font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#6b7280;">{{ __('Prezenca') }}</span>
+                <span style="font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#6b7280;">Prezenca</span>
                 <span style="font-size:17px;font-weight:700;color:{{ $praniaColor }};">{{ $playerStats['prani'] }}%</span>
             </div>
             <div style="height:6px;background:#f3f4f6;border-radius:4px;overflow:hidden;margin-bottom:12px;">
@@ -145,26 +145,26 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <div style="display:flex;align-items:center;gap:7px;">
                         <span style="width:7px;height:7px;border-radius:50%;background:#1a9e5c;display:inline-block;"></span>
-                        <span style="font-size:11.5px;color:#6b7280;">{{ __('Prezent') }}</span>
+                        <span style="font-size:11.5px;color:#6b7280;">Prezent</span>
                     </div>
                     <span style="font-size:11.5px;font-weight:600;color:#111827;">{{ $attPresent }}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <div style="display:flex;align-items:center;gap:7px;">
                         <span style="width:7px;height:7px;border-radius:50%;background:#dc2626;display:inline-block;"></span>
-                        <span style="font-size:11.5px;color:#6b7280;">{{ __('Mungues') }}</span>
+                        <span style="font-size:11.5px;color:#6b7280;">Mungues</span>
                     </div>
                     <span style="font-size:11.5px;font-weight:600;color:#111827;">{{ $attAbsent }}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <div style="display:flex;align-items:center;gap:7px;">
                         <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block;"></span>
-                        <span style="font-size:11.5px;color:#6b7280;">{{ __('Pa status') }}</span>
+                        <span style="font-size:11.5px;color:#6b7280;">Pa status</span>
                     </div>
                     <span style="font-size:11.5px;font-weight:600;color:#111827;">{{ $attUnconfirmed }}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #f3f4f6;">
-                    <span style="font-size:11px;color:#9ca3af;">{{ __('Total stërvitje') }}</span>
+                    <span style="font-size:11px;color:#9ca3af;">Total stërvitje</span>
                     <span style="font-size:11.5px;font-weight:600;color:#111827;">{{ $totalTrainings }}</span>
                 </div>
             </div>
@@ -174,35 +174,35 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
         <div style="background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #f3f4f6;display:flex;flex-direction:column;gap:6px;">
             @if($player->date_of_birth)
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f9fafb;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Mosha') }}</span>
-                <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->date_of_birth->age }} {{ __('vjeç') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Mosha</span>
+                <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->date_of_birth->age }} vjeç</span>
             </div>
             @endif
             @if($player->nationality)
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f9fafb;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Kombësia') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Kombësia</span>
                 <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->nationality }}</span>
             </div>
             @endif
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f9fafb;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Email') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Email</span>
                 <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->user->email }}</span>
             </div>
             @if($player->ffk_license)
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f9fafb;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Licenca FFK') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Licenca FFK</span>
                 <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->ffk_license }}</span>
             </div>
             @endif
             @if($player->contract_start)
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f9fafb;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Kontrata nga') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Kontrata nga</span>
                 <span style="font-size:11.5px;font-weight:500;color:#111827;">{{ $player->contract_start->format('d M Y') }}</span>
             </div>
             @endif
             @if($player->contract_end)
             <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;">
-                <span style="font-size:11.5px;color:#9ca3af;">{{ __('Kontrata deri') }}</span>
+                <span style="font-size:11.5px;color:#9ca3af;">Kontrata deri</span>
                 <span style="font-size:11.5px;font-weight:500;color:{{ $player->contract_end->isPast() ? '#dc2626' : '#111827' }};">
                     {{ $player->contract_end->format('d M Y') }}
                 </span>
@@ -218,28 +218,28 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
         {{-- ── Financial summary (admin-exclusive) ── --}}
         <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #f3f4f6;">
             <div style="margin-bottom:14px;">
-                <h3 style="font-size:14px;font-weight:700;color:#111827;">{{ __('Gjendja Financiare') }}</h3>
+                <h3 style="font-size:14px;font-weight:700;color:#111827;">Gjendja Financiare</h3>
             </div>
             <div class="fee-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
                 <div class="fee-box">
-                    <div class="fl" style="color:#065f46;">{{ __('Paguar') }}</div>
+                    <div class="fl" style="color:#065f46;">Paguar</div>
                     <div class="fv" style="color:#1a9e5c;">{{ $feeSummary['paid'] }}</div>
                 </div>
                 <div class="fee-box">
-                    <div class="fl" style="color:#92400e;">{{ __('Pa paguar') }}</div>
+                    <div class="fl" style="color:#92400e;">Pa paguar</div>
                     <div class="fv" style="color:#d97706;">{{ $feeSummary['unpaid'] }}</div>
                 </div>
                 <div class="fee-box">
-                    <div class="fl" style="color:#b45309;">{{ __('Me vonesë') }}</div>
+                    <div class="fl" style="color:#b45309;">Me vonesë</div>
                     <div class="fv" style="color:#f59e0b;">{{ $feeSummary['delayed'] }}</div>
                 </div>
                 <div class="fee-box">
-                    <div class="fl" style="color:#991b1b;">{{ __('Kritike') }}</div>
+                    <div class="fl" style="color:#991b1b;">Kritike</div>
                     <div class="fv" style="color:#dc2626;">{{ $feeSummary['critical'] }}</div>
                 </div>
             </div>
             <div style="background:#f9fafb;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;color:#6b7280;">{{ __('Totali i paguar') }}</span>
+                <span style="font-size:12px;color:#6b7280;">Totali i paguar</span>
                 <span style="font-size:17px;font-weight:700;color:#1a9e5c;">€{{ number_format($feeSummary['total_paid'], 2) }}</span>
             </div>
         </div>
@@ -247,7 +247,7 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
         {{-- ── Latest ratings ── --}}
         <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #f3f4f6;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-                <h3 style="font-size:14px;font-weight:700;color:#111827;">{{ __('Vlerësimet e fundit') }}</h3>
+                <h3 style="font-size:14px;font-weight:700;color:#111827;">Vlerësimet e fundit</h3>
                 @if($lastRating)
                 <span style="font-size:28px;font-weight:800;color:#1a9e5c;line-height:1;">{{ number_format($lastRating->average, 1) }}</span>
                 @endif
@@ -256,11 +256,11 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
             @if($lastRating)
             @php
                 $criteria = [
-                    'technique'   => __('Teknika'),
-                    'physical'    => __('Fiziku'),
-                    'tactics'     => __('Taktika'),
-                    'consistency' => __('Qëndrueshmëria'),
-                    'teamwork'    => __('Puna ekipore'),
+                    'technique'   => 'Teknika',
+                    'physical'    => 'Fiziku',
+                    'tactics'     => 'Taktika',
+                    'consistency' => 'Qëndrueshmëria',
+                    'teamwork'    => 'Puna ekipore',
                 ];
             @endphp
             <div style="display:flex;flex-direction:column;gap:14px;">
@@ -276,12 +276,12 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
                 @endforeach
             </div>
             <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f3f4f6;font-size:11px;color:#9ca3af;">
-                {{ $player->ratings->count() }} {{ __('vlerësime gjithsej') }} · {{ __('I fundit') }}: {{ $lastRating->rated_at->format('d M Y') }}
+                {{ $player->ratings->count() }} vlerësime gjithsej · I fundit: {{ $lastRating->rated_at->format('d M Y') }}
             </div>
             @else
             <div style="text-align:center;padding:24px 0;color:#9ca3af;">
                 <div style="font-size:28px;margin-bottom:8px;">⭐</div>
-                <p style="font-size:12.5px;">{{ __('Nuk ka vlerësime akoma.') }}</p>
+                <p style="font-size:12.5px;">Nuk ka vlerësime akoma.</p>
             </div>
             @endif
         </div>
@@ -291,9 +291,9 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
         @php $ratingsChart = $player->ratings->sortBy('rated_at')->values(); @endphp
         <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #f3f4f6;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-                <h3 style="font-size:14px;font-weight:700;color:#111827;">{{ __('Progresi i vlerësimeve') }}</h3>
+                <h3 style="font-size:14px;font-weight:700;color:#111827;">Progresi i vlerësimeve</h3>
                 <span style="font-size:11px;padding:3px 9px;border-radius:20px;background:#ecfdf5;color:#1a9e5c;font-weight:500;">
-                    {{ $ratingsChart->count() }} {{ __('vlerësime') }}
+                    {{ $ratingsChart->count() }} vlerësime
                 </span>
             </div>
             <canvas id="ratingsChart" height="120"></canvas>
@@ -302,26 +302,26 @@ $praniaColor  = $playerStats['prani'] >= 75 ? '#1a9e5c' : ($playerStats['prani']
 
         {{-- ── Injury history ── --}}
         <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #f3f4f6;">
-            <h3 style="font-size:14px;font-weight:700;color:#111827;margin-bottom:14px;">{{ __('Historiku i Lëndimeve') }}</h3>
+            <h3 style="font-size:14px;font-weight:700;color:#111827;margin-bottom:14px;">Historiku i Lëndimeve</h3>
             @forelse($player->injuries->sortByDesc('injury_date') as $inj)
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f9fafb;">
                 <div>
                     <div style="font-size:13px;font-weight:600;color:#111827;">{{ $inj->injury_type }}</div>
                     <div style="font-size:11px;color:#9ca3af;margin-top:2px;">
-                        {{ __('Lënduar') }}: {{ $inj->injury_date->format('d M Y') }}
+                        Lënduar: {{ $inj->injury_date->format('d M Y') }}
                         @if($inj->expected_return)
-                            · {{ __('Kthim i pritshëm') }}: {{ $inj->expected_return->format('d M Y') }}
+                            · Kthim i pritshëm: {{ $inj->expected_return->format('d M Y') }}
                         @endif
                     </div>
                 </div>
                 <span style="font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;
                       background:{{ $inj->status==='recovered' ? '#ecfdf5' : '#fef2f2' }};
                       color:{{ $inj->status==='recovered' ? '#1a9e5c' : '#dc2626' }};">
-                    {{ $inj->status === 'recovered' ? __('I shëruar') : ($inj->status === 'injured' ? __('I lënduar') : __('Rehabilitim')) }}
+                    {{ $inj->status === 'recovered' ? 'I shëruar' : ($inj->status === 'injured' ? 'I lënduar' : 'Rehabilitim') }}
                 </span>
             </div>
             @empty
-            <p style="font-size:12.5px;color:#9ca3af;text-align:center;padding:16px 0;">{{ __('Nuk ka lëndime të regjistruara.') }}</p>
+            <p style="font-size:12.5px;color:#9ca3af;text-align:center;padding:16px 0;">Nuk ka lëndime të regjistruara.</p>
             @endforelse
         </div>
 
@@ -350,12 +350,12 @@ new Chart(document.getElementById('ratingsChart'), {
     data: {
         labels: {!! $rcLabels !!},
         datasets: [
-            { label:'{{ __('Mesatarja') }}',      data:{!! $rcAverages !!},  borderColor:'#1a9e5c', backgroundColor:'rgba(26,158,92,.08)', borderWidth:2.5, pointBackgroundColor:'#1a9e5c', pointRadius:4, pointHoverRadius:6, tension:.35, fill:true },
-            { label:'{{ __('Teknika') }}',        data:{!! $rcTechnique !!}, borderColor:'#185fa5', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
-            { label:'{{ __('Fiziku') }}',         data:{!! $rcPhysical !!},  borderColor:'#d97706', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
-            { label:'{{ __('Taktika') }}',        data:{!! $rcTactics !!},   borderColor:'#534ab7', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
-            { label:'{{ __('Qëndrueshmëria') }}', data:{!! $rcConsist !!},   borderColor:'#dc2626', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
-            { label:'{{ __('Puna ekipore') }}',   data:{!! $rcTeamwork !!},  borderColor:'#9ca3af', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Mesatarja',      data:{!! $rcAverages !!},  borderColor:'#1a9e5c', backgroundColor:'rgba(26,158,92,.08)', borderWidth:2.5, pointBackgroundColor:'#1a9e5c', pointRadius:4, pointHoverRadius:6, tension:.35, fill:true },
+            { label:'Teknika',        data:{!! $rcTechnique !!}, borderColor:'#185fa5', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Fiziku',         data:{!! $rcPhysical !!},  borderColor:'#d97706', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Taktika',        data:{!! $rcTactics !!},   borderColor:'#534ab7', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Qëndrueshmëria', data:{!! $rcConsist !!},   borderColor:'#dc2626', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
+            { label:'Puna ekipore',   data:{!! $rcTeamwork !!},  borderColor:'#9ca3af', borderWidth:1.5, pointRadius:3, borderDash:[4,3], tension:.35, fill:false },
         ]
     },
     options: {

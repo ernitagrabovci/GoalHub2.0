@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', __('Lojtarët'))
-@section('module-label', __('Lojtarët'))
+@section('title', 'Lojtarët')
+@section('module-label', 'Lojtarët')
 
 @section('sidebar-nav')
 @include('admin.players._sidebar')
@@ -11,14 +11,14 @@
 @php
 $posPills    = ['PO'=>'pill-gr','MB'=>'pill-g','ML'=>'pill-b','SU'=>'pill-y'];
 $posColors   = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
-$healthLabels= ['active'=>__('Aktiv'),'injured'=>__('Lënduar'),'rehabilitation'=>__('Rehabilitim'),'suspended'=>__('Pezulluar')];
+$healthLabels= ['active'=>'Aktiv','injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
 $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y','suspended'=>'pill-r'];
 @endphp
 
-<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="margin-bottom:14px;">
-    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Lista e lojtarëve') }}</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $stats['total'] }} {{ __('lojtarë gjithsej') }}</div>
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Lista e lojtarëve</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $stats['total'] }} lojtarë gjithsej</div>
 </div>
 
 @if(session('success'))
@@ -29,68 +29,68 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
 
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card" style="border-left:2px solid #185fa5;">
-        <div class="stat-label">{{ __('Gjithsej') }}</div>
+        <div class="stat-label">Gjithsej</div>
         <div class="stat-val">{{ $stats['total'] }}</div>
-        <div class="stat-sub" style="color:#9a9a9a;">{{ __('të gjitha ekipet') }}</div>
+        <div class="stat-sub" style="color:#9a9a9a;">të gjitha ekipet</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #1a9e5c;">
-        <div class="stat-label">{{ __('Aktivë') }}</div>
+        <div class="stat-label">Aktivë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['active'] }}</div>
-        <div class="stat-sub" style="color:#1a9e5c;">{{ __('gati për lojë') }}</div>
+        <div class="stat-sub" style="color:#1a9e5c;">gati për lojë</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #e24b4a;">
-        <div class="stat-label">{{ __('Lënduar') }}</div>
+        <div class="stat-label">Lënduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['injured'] }}</div>
-        <div class="stat-sub" style="color:#e24b4a;">+ {{ $stats['rehabilitation'] }} {{ __('rehab') }}</div>
+        <div class="stat-sub" style="color:#e24b4a;">+ {{ $stats['rehabilitation'] }} rehab</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #f5a623;">
-        <div class="stat-label">{{ __('Pezulluar') }}</div>
+        <div class="stat-label">Pezulluar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['suspended'] }}</div>
-        <div class="stat-sub" style="color:#f5a623;">{{ __('nga loja') }}</div>
+        <div class="stat-sub" style="color:#f5a623;">nga loja</div>
     </div>
 </div>
 
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">{{ __('Të gjithë lojtarët') }}</span>
-        <a href="#" class="btn-o" onclick="window.print()">{{ __('Eksporto listën') }}</a>
+        <span class="card-title">Të gjithë lojtarët</span>
+        <a href="#" class="btn-o" onclick="window.print()">Eksporto listën</a>
     </div>
     <form method="GET" action="{{ route('admin.players.index') }}"
           style="padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;flex-wrap:wrap;">
         <input type="text" name="search" value="{{ request('search') }}"
-               placeholder="{{ __('Kërko emër...') }}" class="input" style="flex:1;min-width:150px;">
+               placeholder="Kërko emër..." class="input" style="flex:1;min-width:150px;">
         <select name="team_id" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha ekipet') }}</option>
+            <option value="">Të gjitha ekipet</option>
             @foreach($teams as $t)
             <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
             @endforeach
         </select>
         <select name="position" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha pozicionet') }}</option>
+            <option value="">Të gjitha pozicionet</option>
             @foreach($positions as $pos)
             <option value="{{ $pos }}" {{ request('position')===$pos?'selected':'' }}>{{ $pos }}</option>
             @endforeach
         </select>
         <select name="health_status" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha statuset') }}</option>
+            <option value="">Të gjitha statuset</option>
             @foreach($healthLabels as $val=>$lbl)
             <option value="{{ $val }}" {{ request('health_status')===$val?'selected':'' }}>{{ $lbl }}</option>
             @endforeach
         </select>
         <select name="account_status" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha llogaritë') }}</option>
-            <option value="active"   {{ request('account_status')==='active'   ? 'selected' : '' }}>{{ __('Aktiv') }}</option>
-            <option value="inactive" {{ request('account_status')==='inactive' ? 'selected' : '' }}>{{ __('Çaktivizuar') }}</option>
+            <option value="">Të gjitha llogaritë</option>
+            <option value="active"   {{ request('account_status')==='active'   ? 'selected' : '' }}>Aktiv</option>
+            <option value="inactive" {{ request('account_status')==='inactive' ? 'selected' : '' }}>Çaktivizuar</option>
         </select>
         @if(request()->hasAny(['search','team_id','position','health_status','account_status']))
-        <a href="{{ route('admin.players.index') }}" class="btn-o">{{ __('Pastro') }}</a>
+        <a href="{{ route('admin.players.index') }}" class="btn-o">Pastro</a>
         @endif
     </form>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">{{ __('Nr.') }}</th><th>{{ __('Emri') }}</th><th>{{ __('Pozicioni') }}</th><th>{{ __('Ekipi') }}</th>
-                <th>{{ __('Statusi') }}</th><th>{{ __('Kontr. skadon') }}</th>
+                <th style="padding-left:14px;">Nr.</th><th>Emri</th><th>Pozicioni</th><th>Ekipi</th>
+                <th>Statusi</th><th>Kontr. skadon</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
@@ -110,7 +110,7 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                             <div>
                                 <span>{{ $p->user->name }}</span>
                                 @if(!$p->user->is_active)
-                                <span style="display:inline-block;margin-left:5px;font-size:9px;font-weight:600;padding:1px 6px;border-radius:10px;background:#fee2e2;color:#dc2626;">{{ __('Çaktivizuar') }}</span>
+                                <span style="display:inline-block;margin-left:5px;font-size:9px;font-weight:600;padding:1px 6px;border-radius:10px;background:#fee2e2;color:#dc2626;">Çaktivizuar</span>
                                 @endif
                             </div>
                         </div>
@@ -123,14 +123,14 @@ $healthPills = ['active'=>'pill-g','injured'=>'pill-r','rehabilitation'=>'pill-y
                     </td>
                     <td style="padding-right:14px;">
                         <div style="display:flex;gap:5px;justify-content:flex-end;">
-                            <a href="{{ route('admin.players.show', $p) . (request('team_id') ? '?team_id='.request('team_id') : '') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Shiko') }}</a>
-                            <a href="{{ route('admin.players.edit', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Edito') }}</a>
+                            <a href="{{ route('admin.players.show', $p) . (request('team_id') ? '?team_id='.request('team_id') : '') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
+                            <a href="{{ route('admin.players.edit', $p) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Edito</a>
                         </div>
                     </td>
                 </tr>
                 @empty
                 <tr><td colspan="7" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
-                    {{ __('Nuk u gjet asnjë lojtar.') }}
+                    Nuk u gjet asnjë lojtar.
                 </td></tr>
                 @endforelse
             </tbody>

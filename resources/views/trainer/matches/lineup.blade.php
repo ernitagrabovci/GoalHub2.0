@@ -1,5 +1,5 @@
 @extends('layouts.trainer')
-@section('title', __('Formacioni'))
+@section('title', 'Formacioni')
 
 @push('styles')
 <style>
@@ -24,8 +24,8 @@
 @endphp
 
 <div class="mb-5 flex items-center gap-3">
-    <a href="{{ route('trainer.matches.show', $match) }}" class="btn-back" style="margin-bottom:12px;">← {{ __('Kthehu') }}</a>
-    <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Formacioni') }} — vs {{ $match->opponent }}</h1>
+    <a href="{{ route('trainer.matches.show', $match) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
+    <h1 class="text-xl font-bold" style="color:#1a1a1a">Formacioni — vs {{ $match->opponent }}</h1>
     <span class="text-sm" style="color:#9b9b9b">{{ $match->scheduled_at->format('d M Y, H:i') }}</span>
 </div>
 
@@ -39,41 +39,41 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
     {{-- Statistika --}}
     <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:10px;padding:14px;">
-        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">{{ __('Përmbledhje') }}</div>
+        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">Përmbledhje</div>
         <div class="flex justify-between items-center mb-2">
-            <span class="text-sm" style="color:#1a1a1a;">{{ __('Startuesit') }}</span>
+            <span class="text-sm" style="color:#1a1a1a;">Startuesit</span>
             <span id="cnt-starter" class="counter" style="background:#f0fdf4;color:#1a9e5c;">0 / 11</span>
         </div>
         <div class="flex justify-between items-center mb-2">
-            <span class="text-sm" style="color:#1a1a1a;">{{ __('Rezervat') }}</span>
+            <span class="text-sm" style="color:#1a1a1a;">Rezervat</span>
             <span id="cnt-sub" class="counter" style="background:#eff6ff;color:#185fa5;">0</span>
         </div>
         <div class="flex justify-between items-center">
-            <span class="text-sm" style="color:#1a1a1a;">{{ __('Jashtë') }}</span>
+            <span class="text-sm" style="color:#1a1a1a;">Jashtë</span>
             <span id="cnt-out" class="counter" style="background:#f3f4f6;color:#6b7280;">0</span>
         </div>
         <div class="mt-4 pt-4" style="border-top:1px solid #f0f0f0;">
             <button type="submit" class="btn w-full justify-center">
-                {{ __('Publiko formacionin') }}
+                Publiko formacionin
             </button>
         </div>
     </div>
 
     {{-- Legjenda --}}
     <div class="lg:col-span-2" style="background:#fff;border:1px solid #f0f0f0;border-radius:10px;padding:14px;">
-        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">{{ __('Udhëzim') }}</div>
+        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">Udhëzim</div>
         <div class="grid grid-cols-2 gap-2 text-xs" style="color:#6b7280;">
-            <div>— {{ __('Zgjedh') }} <strong>{{ __('Startues') }}</strong> {{ __('për 11 lojtarët kryesorë') }}</div>
-            <div>— {{ __('Zgjedh') }} <strong>{{ __('Rezervë') }}</strong> {{ __('për lojtarët e bankës') }}</div>
-            <div>— {{ __('Zgjedh') }} <strong>{{ __('Jashtë') }}</strong> {{ __('për lojtar të pa thirrur') }}</div>
-            <div>— {{ __('Kliko') }} <strong>{{ __('Publiko') }}</strong> {{ __('për t\'i njoftuar lojtarët') }}</div>
+            <div>— Zgjedh <strong>Startues</strong> për 11 lojtarët kryesorë</div>
+            <div>— Zgjedh <strong>Rezervë</strong> për lojtarët e bankës</div>
+            <div>— Zgjedh <strong>Jashtë</strong> për lojtar të pa thirrur</div>
+            <div>— Kliko <strong>Publiko</strong> për t'i njoftuar lojtarët</div>
         </div>
     </div>
 </div>
 
 {{-- Lista e lojtarëve --}}
 <div style="background:#fff;border:1.5px solid #1a9e5c;border-radius:10px;padding:16px;">
-    <div class="text-xs font-semibold uppercase mb-4" style="color:#6b7280;">{{ __('Lojtarët e ekipit') }} ({{ $players->count() }})</div>
+    <div class="text-xs font-semibold uppercase mb-4" style="color:#6b7280;">Lojtarët e ekipit ({{ $players->count() }})</div>
 
     @forelse($players as $player)
     @php
@@ -97,23 +97,23 @@
         <select name="lineup[{{ $player->id }}][type]"
                 class="type-select"
                 onchange="onTypeChange({{ $player->id }}, this.value)">
-            <option value="out"       {{ $currentType === 'out'       ? 'selected' : '' }}>{{ __('Jashtë') }}</option>
-            <option value="starter"   {{ $currentType === 'starter'   ? 'selected' : '' }}>{{ __('Startues') }}</option>
-            <option value="substitute"{{ $currentType === 'substitute'? 'selected' : '' }}>{{ __('Rezervë') }}</option>
+            <option value="out"       {{ $currentType === 'out'       ? 'selected' : '' }}>Jashtë</option>
+            <option value="starter"   {{ $currentType === 'starter'   ? 'selected' : '' }}>Startues</option>
+            <option value="substitute"{{ $currentType === 'substitute'? 'selected' : '' }}>Rezervë</option>
         </select>
 
         {{-- Pozicioni --}}
         <select name="lineup[{{ $player->id }}][position]"
                 class="pos-select pos-sel-{{ $player->id }}"
                 {{ in_array($currentType, ['starter','substitute']) ? '' : 'disabled' }}>
-            <option value="">{{ __('Pozicioni') }}</option>
+            <option value="">Pozicioni</option>
             @foreach($positions as $code => $label)
             <option value="{{ $code }}" {{ $currentPos === $code ? 'selected' : '' }}>{{ $code }} — {{ $label }}</option>
             @endforeach
         </select>
     </div>
     @empty
-    <p class="text-sm text-center py-6" style="color:#9b9b9b;">{{ __('Nuk ka lojtarë në ekip.') }}</p>
+    <p class="text-sm text-center py-6" style="color:#9b9b9b;">Nuk ka lojtarë në ekip.</p>
     @endforelse
 </div>
 
@@ -152,7 +152,7 @@ function updateCounters() {
 document.getElementById('lineup-form').addEventListener('submit', function(e) {
     var cntS = 0;
     document.querySelectorAll('.type-select').forEach(function(s){ if(s.value==='starter') cntS++; });
-    if (cntS > 11) { e.preventDefault(); alert('{{ __("Maksimumi 11 startues!") }}'); }
+    if (cntS > 11) { e.preventDefault(); alert('Maksimumi 11 startues!'); }
 });
 
 updateCounters();

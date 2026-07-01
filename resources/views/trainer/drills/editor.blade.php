@@ -1,5 +1,5 @@
 @extends('layouts.trainer')
-@section('title', $drill->title ?? __('Stërvitje e re'))
+@section('title', $drill->title ?? 'Stërvitje e re')
 @section('content')
 
 <style>
@@ -62,14 +62,11 @@
         <button class="d-btn" id="btn-play">▶</button>
         <button class="d-btn" id="btn-stop">⏹</button>
         <select id="speed-select" style="background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:10px;padding:4px;border-radius:4px;">
-            <option value="0.10">0.10×</option>
             <option value="0.25">0.25×</option>
             <option value="0.5">0.5×</option>
             <option value="0.75">0.75×</option>
             <option value="1" selected>1×</option>
-            <option value="1.25">1.25×</option>
             <option value="1.5">1.5×</option>
-            <option value="1.75">1.75×</option>
             <option value="2">2×</option>
         </select>
         <div class="sep"></div>
@@ -79,36 +76,36 @@
                style="width:36px;background:#1a1a2e;border:1px solid #0f3460;color:#a0aec0;font-size:11px;padding:3px 5px;border-radius:4px;text-align:center;">
         <div class="sep"></div>
 
-        <button class="d-btn" id="btn-half-pitch" title="{{ __('Gjysmë fushë') }}" style="flex-shrink:0;">½ {{ __('Fushë') }}</button>
-        <button class="d-btn" id="btn-fullscreen" title="{{ __('Ekran i plotë') }}" style="flex-shrink:0;">⛶</button>
+        <button class="d-btn" id="btn-half-pitch" title="Gjysmë fushë" style="flex-shrink:0;">½ Fushë</button>
+        <button class="d-btn" id="btn-fullscreen" title="Ekran i plotë" style="flex-shrink:0;">⛶</button>
         <div class="sep"></div>
-        <button class="d-btn" id="btn-undo" title="{{ __('Mbrapa') }}">↩</button>
-        <button class="d-btn" id="btn-redo" title="{{ __('Para') }}">↪</button>
-        <button class="d-btn" id="btn-del" title="{{ __('Fshi') }}" style="color:#e24b4a;">🗑</button>
+        <button class="d-btn" id="btn-undo" title="Mbrapa">↩</button>
+        <button class="d-btn" id="btn-redo" title="Para">↪</button>
+        <button class="d-btn" id="btn-del" title="Fshi" style="color:#e24b4a;">🗑</button>
         <div class="sep"></div>
 
-        <button class="d-btn save" id="btn-save">💾 {{ __('Ruaj') }}</button>
+        <button class="d-btn save" id="btn-save">💾 Ruaj</button>
         <span id="save-status">✓</span>
         <div class="sep"></div>
-        <button class="d-btn" id="btn-ai-generate" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#534ab7;color:#a78bfa;">🤖 {{ __('Gjenero me AI') }}</button>
+        <button class="d-btn" id="btn-ai-generate" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#534ab7;color:#a78bfa;">🤖 Gjenero me AI</button>
     </div>
 
     {{-- Main --}}
     <div class="drill-main">
         {{-- Left tools --}}
         <div class="drill-tools">
-            <div class="d-tool active" data-tool="select"><span class="icon">↖</span>{{ __('Select') }}</div>
-            <div class="d-tool" data-tool="player-red"><span class="icon" style="color:#e24b4a;">🔴</span>{{ __('Shtëpi') }}</div>
-            <div class="d-tool" data-tool="player-blue"><span class="icon" style="color:#185fa5;">🔵</span>{{ __('Mysafir') }}</div>
-            <div class="d-tool" data-tool="player-yellow"><span class="icon" style="color:#f5a623;">🟡</span>{{ __('Portier') }}</div>
-            <div class="d-tool" data-tool="ball"><span class="icon">⚽</span>{{ __('Top') }}</div>
-            <div class="d-tool" data-tool="cone"><span class="icon">🟧</span>{{ __('Kon') }}</div>
-            <div class="d-tool" data-tool="arrow-solid"><span class="icon">➡</span>{{ __('Lëvizje') }}</div>
-            <div class="d-tool" data-tool="arrow-dashed"><span class="icon">⤑</span>{{ __('Pasim') }}</div>
-            <div class="d-tool" data-tool="line"><span class="icon">╱</span>{{ __('Vijë') }}</div>
-            <div class="d-tool" data-tool="zone-rect"><span class="icon">▭</span>{{ __('Zonë') }}</div>
-            <div class="d-tool" data-tool="text"><span class="icon">T</span>{{ __('Tekst') }}</div>
-            <div class="d-tool" data-tool="cone-small"><span class="icon">🟠</span>{{ __('Kon i vogël') }}</div>
+            <div class="d-tool active" data-tool="select"><span class="icon">↖</span>Select</div>
+            <div class="d-tool" data-tool="player-red"><span class="icon" style="color:#e24b4a;">🔴</span>Shtëpi</div>
+            <div class="d-tool" data-tool="player-blue"><span class="icon" style="color:#185fa5;">🔵</span>Mysafir</div>
+            <div class="d-tool" data-tool="player-yellow"><span class="icon" style="color:#f5a623;">🟡</span>Portier</div>
+            <div class="d-tool" data-tool="ball"><span class="icon">⚽</span>Top</div>
+            <div class="d-tool" data-tool="cone"><span class="icon">🟧</span>Kon</div>
+            <div class="d-tool" data-tool="arrow-solid"><span class="icon">➡</span>Lëvizje</div>
+            <div class="d-tool" data-tool="arrow-dashed"><span class="icon">⤑</span>Pasim</div>
+            <div class="d-tool" data-tool="line"><span class="icon">╱</span>Vijë</div>
+            <div class="d-tool" data-tool="zone-rect"><span class="icon">▭</span>Zonë</div>
+            <div class="d-tool" data-tool="text"><span class="icon">T</span>Tekst</div>
+            <div class="d-tool" data-tool="cone-small"><span class="icon">🟠</span>Kon i vogël</div>
         </div>
 
         {{-- Canvas --}}
@@ -118,41 +115,41 @@
 
         {{-- Sidebar --}}
         <div class="drill-sidebar">
-            <div class="side-title">{{ __('DETAJET E USHTRIMIT') }}</div>
-            <input type="text" id="drill-title" class="side-input" placeholder="{{ __('Titulli...') }}"
+            <div class="side-title">DETAJET E USHTRIMIT</div>
+            <input type="text" id="drill-title" class="side-input" placeholder="Titulli..."
                    value="{{ $drill->title ?? '' }}" maxlength="200">
-            <textarea id="drill-desc" class="side-textarea" rows="3" placeholder="{{ __('Përshkrimi...') }}">{{ $drill->description ?? '' }}</textarea>
+            <textarea id="drill-desc" class="side-textarea" rows="3" placeholder="Përshkrimi...">{{ $drill->description ?? '' }}</textarea>
 
-            <div class="side-label">{{ __('Kategoria') }}</div>
+            <div class="side-label">Kategoria</div>
             <select id="drill-category" class="side-input">
-                <option value="">{{ __('— Zgjidh —') }}</option>
-                <option value="passing" {{ ($drill->category ?? '') === 'passing' ? 'selected' : '' }}>{{ __('Pasim') }}</option>
-                <option value="shooting" {{ ($drill->category ?? '') === 'shooting' ? 'selected' : '' }}>{{ __('Goditje') }}</option>
-                <option value="dribbling" {{ ($drill->category ?? '') === 'dribbling' ? 'selected' : '' }}>{{ __('Dribling') }}</option>
-                <option value="defense" {{ ($drill->category ?? '') === 'defense' ? 'selected' : '' }}>{{ __('Mbrojtje') }}</option>
-                <option value="fitness" {{ ($drill->category ?? '') === 'fitness' ? 'selected' : '' }}>{{ __('Fizik') }}</option>
-                <option value="possession" {{ ($drill->category ?? '') === 'possession' ? 'selected' : '' }}>{{ __('Topmbajtje') }}</option>
-                <option value="coordination" {{ ($drill->category ?? '') === 'coordination' ? 'selected' : '' }}>{{ __('Koordinim') }}</option>
-                <option value="other" {{ ($drill->category ?? '') === 'other' ? 'selected' : '' }}>{{ __('Tjetër') }}</option>
+                <option value="">— Zgjidh —</option>
+                <option value="passing" {{ ($drill->category ?? '') === 'passing' ? 'selected' : '' }}>Pasim</option>
+                <option value="shooting" {{ ($drill->category ?? '') === 'shooting' ? 'selected' : '' }}>Goditje</option>
+                <option value="dribbling" {{ ($drill->category ?? '') === 'dribbling' ? 'selected' : '' }}>Dribling</option>
+                <option value="defense" {{ ($drill->category ?? '') === 'defense' ? 'selected' : '' }}>Mbrojtje</option>
+                <option value="fitness" {{ ($drill->category ?? '') === 'fitness' ? 'selected' : '' }}>Fizik</option>
+                <option value="possession" {{ ($drill->category ?? '') === 'possession' ? 'selected' : '' }}>Topmbajtje</option>
+                <option value="coordination" {{ ($drill->category ?? '') === 'coordination' ? 'selected' : '' }}>Koordinim</option>
+                <option value="other" {{ ($drill->category ?? '') === 'other' ? 'selected' : '' }}>Tjetër</option>
             </select>
 
             <div class="side-row">
                 <div style="flex:1">
-                    <div class="side-label">{{ __('Koha (min)') }}</div>
+                    <div class="side-label">Koha (min)</div>
                     <input type="number" id="drill-duration" class="side-input" value="{{ $drill->duration_minutes ?? 10 }}" min="1" max="180">
                 </div>
                 <div style="flex:1">
-                    <div class="side-label">{{ __('Përsëritje') }}</div>
+                    <div class="side-label">Përsëritje</div>
                     <input type="number" id="drill-reps-side" value="{{ $drill->repetitions ?? 5 }}" min="1" max="99" class="side-input">
                 </div>
             </div>
 
-            <div class="side-title" style="margin-top:12px;">{{ __('VETITË') }}</div>
+            <div class="side-title" style="margin-top:12px;">VETITË</div>
             <div id="prop-no-sel" style="font-size:10px;color:#4a5568;text-align:center;padding:8px 0;">
-                {{ __('Zgjidh një objekt për të parë vetitë') }}
+                Zgjidh një objekt për të parë vetitë
             </div>
             <div id="prop-selected" style="display:none">
-                <div class="side-label">{{ __('Ngjyra') }}</div>
+                <div class="side-label">Ngjyra</div>
                 <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;" id="color-swatches">
                     <div class="color-swatch" data-color="#e24b4a" style="width:18px;height:18px;border-radius:3px;background:#e24b4a;cursor:pointer;border:2px solid transparent;"></div>
                     <div class="color-swatch" data-color="#185fa5" style="width:18px;height:18px;border-radius:3px;background:#185fa5;cursor:pointer;border:2px solid transparent;"></div>
@@ -162,7 +159,7 @@
                     <div class="color-swatch" data-color="#534ab7" style="width:18px;height:18px;border-radius:3px;background:#534ab7;cursor:pointer;border:2px solid transparent;"></div>
                     <div class="color-swatch" data-color="#0ea5e9" style="width:18px;height:18px;border-radius:3px;background:#0ea5e9;cursor:pointer;border:2px solid transparent;"></div>
                 </div>
-                <button id="btn-del-sel" style="width:100%;padding:5px;background:#e24b4a20;border:1px solid #e24b4a;color:#e24b4a;border-radius:5px;font-size:10px;cursor:pointer;">🗑 {{ __('Fshi objektin') }}</button>
+                <button id="btn-del-sel" style="width:100%;padding:5px;background:#e24b4a20;border:1px solid #e24b4a;color:#e24b4a;border-radius:5px;font-size:10px;cursor:pointer;">🗑 Fshi objektin</button>
             </div>
         </div>
     </div>
@@ -177,11 +174,11 @@
 {{-- Save Modal --}}
 <div id="save-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:99999;" onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#16213e;border:1px solid #0f3460;border-radius:12px;padding:20px;width:340px;">
-        <h3 style="color:#e2e8f0;font-size:14px;font-weight:600;margin-bottom:14px;">💾 {{ __('Ruaj ushtrimin') }}</h3>
-        <input id="save-title" type="text" class="side-input" placeholder="{{ __('Titulli i ushtrimit...') }}" style="margin-bottom:10px;">
+        <h3 style="color:#e2e8f0;font-size:14px;font-weight:600;margin-bottom:14px;">💾 Ruaj ushtrimin</h3>
+        <input id="save-title" type="text" class="side-input" placeholder="Titulli i ushtrimit..." style="margin-bottom:10px;">
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button onclick="document.getElementById('save-modal').style.display='none'" class="d-btn">{{ __('Anulo') }}</button>
-            <button id="btn-confirm-save" class="d-btn save">{{ __('Ruaj') }}</button>
+            <button onclick="document.getElementById('save-modal').style.display='none'" class="d-btn">Anulo</button>
+            <button id="btn-confirm-save" class="d-btn save">Ruaj</button>
         </div>
     </div>
 </div>
@@ -198,7 +195,7 @@ let canvas, currentTool = 'select', arrowColor = '#ffffff', isHalfPitch = false;
 function initDefaultPhases() {
     const p = [];
     for (let i = 0; i < 5; i++) {
-        p.push({ id: 'p'+(i+1), label: '{{ __('Faza') }} '+(i+1), duration: 1500, state: {} });
+        p.push({ id: 'p'+(i+1), label: 'Faza '+(i+1), duration: 1500, state: {} });
     }
     return p;
 }
@@ -229,48 +226,6 @@ function initCanvas() {
     canvas.on('selection:updated', onSelection);
     canvas.on('selection:cleared', () => { document.getElementById('prop-no-sel').style.display = 'block'; document.getElementById('prop-selected').style.display = 'none'; });
     canvas.on('object:modified', () => { pushUndo(); commit(); });
-    // Ghost + vijë + pika kontrolli + Catmull-Rom + faza
-    let _gT=null,_gS=null,_gE=null,_gK=null,_gSh=false,_gL=null,_c1=null,_c2=null;
-    canvas.on('mouse:down',function(o){
-        if(currentTool==='select'&&o&&o.target&&o.target._type==='player'){
-            ['drag-line','ctrl-point','ghost'].forEach(function(t){canvas.getObjects().filter(function(x){return x._type===t;}).forEach(function(x){canvas.remove(x);});});
-            _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;_gL=null;_c1=null;_c2=null;_gE=null;
-        }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;_gL=null;_c1=null;_c2=null;_gE=null;}
-    });
-    function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
-        var p=[{x:_gS.x,y:_gS.y},{x:_c1.left,y:_c1.top},{x:_c2.left,y:_c2.top},{x:_gE.x,y:_gE.y}];
-        var d='M '+p[0].x+' '+p[0].y;for(var i=0;i<3;i++){var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
-        d+=' C '+(p1.x+(p2.x-p0.x)/6)+' '+(p1.y+(p2.y-p0.y)/6)+', '+(p2.x-(p3.x-p1.x)/6)+' '+(p2.y-(p3.y-p1.y)/6)+', '+p2.x+' '+p2.y;}
-        var np=new fabric.Path(d,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:_gK});
-        canvas.remove(_gL);_gL=np;canvas.add(_gL);canvas.renderAll();
-    }
-    function _rebP(){if(!_gS||!_gE||!_gK)return;
-        var tgt=canvas.getObjects().find(function(o){return o._kfId===_gK;});if(!tgt)return;
-        var sx=_gS.x,sy=_gS.y,ex=_gE.x,ey=_gE.y,c1x=_c1? _c1.left:sx+(ex-sx)*0.33,c1y=_c1? _c1.top:sy+(ey-sy)*0.33,c2x=_c2? _c2.left:sx+(ex-sx)*0.66,c2y=_c2? _c2.top:sy+(ey-sy)*0.66;
-        var pts=[{x:sx,y:sy},{x:c1x,y:c1y},{x:c2x,y:c2y},{x:ex,y:ey}],np=[];capturePhase();
-        np.push({id:'p1',label:'Gati',duration:300,state:JSON.parse(JSON.stringify(phases[currentPhase]?.state||{}))});
-        for(var f=1;f<=60;f++){var rawT=f/61;var et=rawT<0.5?2*rawT*rawT:1-Math.pow(-2*rawT+2,2)/2;var st=et*3,si=Math.min(Math.floor(st),2),lt=st-si;
-            var p0=pts[Math.max(0,si-1)],p1=pts[si],p2=pts[Math.min(si+1,3)],p3=pts[Math.min(si+2,3)]||p2;
-            var cx=p1.x+(p2.x-p0.x)/6,cy=p1.y+(p2.y-p0.y)/6,cx2_=p2.x-(p3.x-p1.x)/6,cy2_=p2.y-(p3.y-p1.y)/6;
-            var u=1-lt,px=u*u*u*p1.x+3*u*u*lt*cx+3*u*lt*lt*cx2_+lt*lt*lt*p2.x,py=u*u*u*p1.y+3*u*u*lt*cy+3*u*lt*lt*cy2_+lt*lt*lt*p2.y;
-            var st2=JSON.parse(JSON.stringify(np[0].state));if(st2[tgt._kfId]){st2[tgt._kfId].left=px;st2[tgt._kfId].top=py;}
-            np.push({id:'p'+(f+1),label:'',duration:17,state:st2});}
-        np[np.length-1].duration=400;np[np.length-1].label='Stop';phases=np;currentPhase=0;renderTimeline();restorePhase(0);canvas.renderAll();
-    }
-    canvas.on('object:moving',function(e){
-        var movingObj=e?e.target||e:null;if(movingObj&&movingObj._type==='ctrl-point')return;
-        if(!_gS||!_gK)return;var tgt=canvas.getObjects().find(function(o){return o._kfId===_gK;});if(!tgt)return;
-        if(!_gSh){_gSh=true;var gx=_gS.x,gy=_gS.y;_gE={x:tgt.left,y:tgt.top};
-            tgt.clone(function(c){if(!c)return;c.set({opacity:0.30,selectable:false,evented:false,hasControls:false,hasBorders:false,left:gx,top:gy,_type:'ghost',_parentKfId:_gK});canvas.add(c);canvas.renderAll();});
-            var dx=_gE.x-gx,dy=_gE.y-gy;_gL=new fabric.Path('M '+gx+' '+gy+' L '+_gE.x+' '+_gE.y,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:_gK});
-            canvas.add(_gL);
-            _c1=new fabric.Circle({left:gx+dx*0.33,top:gy+dy*0.33,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
-            _c2=new fabric.Circle({left:gx+dx*0.66,top:gy+dy*0.66,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
-            _c1.on('moving',function(){_rebC();_rebP();});_c2.on('moving',function(){_rebC();_rebP();});
-            canvas.add(_c1,_c2);canvas.renderAll();
-        }else{_gE={x:tgt.left,y:tgt.top};var dx=_gE.x-_gS.x,dy=_gE.y-_gS.y;_c1.left=_gS.x+dx*0.33;_c1.top=_gS.y+dy*0.33;_c1.setCoords();_c2.left=_gS.x+dx*0.66;_c2.top=_gS.y+dy*0.66;_c2.setCoords();_rebC();}
-    });
-    canvas.on('mouse:up',function(){if(_gT&&_gS){_gE={x:_gT.left,y:_gT.top};_rebP();}_gT=null;_gSh=false;});
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 }
@@ -541,6 +496,7 @@ function addConeSmall(x, y) {
 function addLine(x1, y1, x2, y2) {
     const len = Math.sqrt((x2-x1)**2+(y2-y1)**2);
     if (len < 10) return;
+    // Vija fillon nga (x1,y1) — përdorim koordinata absolute brenda grupit
     const g = new fabric.Group([
         new fabric.Line([0, 0, len, 0], { stroke:arrowColor, strokeWidth:2, originX:'left', originY:'center' }),
     ], { left:x1, top:y1, angle:Math.atan2(y2-y1, x2-x1)*180/Math.PI, originX:'left', originY:'center', hasControls:true, hasBorders:true, cornerSize:7, cornerStyle:'circle', cornerColor:'#1a9e5c', _kfId:uid(), _type:'line', _color:arrowColor });
@@ -552,6 +508,7 @@ function addArrow(x1, y1, x2, y2, style) {
     if (len < 10) return;
     const a = Math.atan2(y2-y1, x2-x1);
     const headLen = 14;
+    // Vijë nga fillimi deri para majës së shigjetës
     const lineLen = len - headLen;
     const g = new fabric.Group([
         new fabric.Line([0, 0, lineLen, 0], { stroke:arrowColor, strokeWidth:2.5, strokeDashArray: style==='dashed'?[10,7]:[], originX:'left', originY:'center' }),
@@ -568,7 +525,7 @@ function addZone(x, y, w, h) {
 }
 
 function addText(x, y) {
-    const t = new fabric.IText('{{ __('Tekst') }}', { left:x, top:y, fontSize:16, fontFamily:'Arial', fontWeight:'bold', fill:'white', hasControls:true, hasBorders:true, cornerSize:7, _kfId:uid(), _type:'text' });
+    const t = new fabric.IText('Tekst', { left:x, top:y, fontSize:16, fontFamily:'Arial', fontWeight:'bold', fill:'white', hasControls:true, hasBorders:true, cornerSize:7, _kfId:uid(), _type:'text' });
     pushUndo(); canvas.add(t); canvas.setActiveObject(t); t.enterEditing(); commit(); addToPhase(t); canvas.renderAll();
 }
 
@@ -650,7 +607,7 @@ function addPhase() {
     canvas.getObjects().filter(o => !o._isPitch && o._kfId).forEach(o => {
         newState[o._kfId] = { left:o.left, top:o.top, angle:o.angle||0, scaleX:o.scaleX||1, scaleY:o.scaleY||1, visible:o.visible!==false };
     });
-    phases.push({ id: uid(), label: '{{ __('Faza') }} ' + (phases.length+1), duration: 1500, state: newState });
+    phases.push({ id: uid(), label: 'Faza ' + (phases.length+1), duration: 1500, state: newState });
     currentPhase = phases.length - 1;
     renderTimeline();
 }
@@ -685,6 +642,7 @@ async function togglePlay() {
         currentPhase = i;
         renderTimeline();
         canvas.renderAll();
+        // Më ngadalë = speed më e ulët = kohë më e gjatë
         await new Promise(r => setTimeout(r, phases[i].duration / speed));
     }
     stopPlay();
@@ -717,7 +675,7 @@ function _enterLayoutFullscreen() {
     el.style.cssText = 'position:fixed;inset:0;z-index:9998;height:100vh;width:100vw;border-radius:0;';
     el._cssFs = true;
     btn.textContent = '✕';
-    btn.title = '{{ __('Dil nga ekrani i plotë (ESC)') }}';
+    btn.title = 'Dil nga ekrani i plotë (ESC)';
     requestAnimationFrame(() => {
         resizeCanvas();
         setTimeout(resizeCanvas, 150);
@@ -734,7 +692,7 @@ function _exitLayoutFullscreen() {
     if (topnav) topnav.style.display = '';
     if (aside)  aside.style.display  = '';
     btn.textContent = '⛶';
-    btn.title = '{{ __('Ekran i plotë') }}';
+    btn.title = 'Ekran i plotë';
     requestAnimationFrame(() => {
         resizeCanvas();
         setTimeout(resizeCanvas, 150);
@@ -790,16 +748,16 @@ function bindSidebar() {
 // ── Save ──
 function showSaveModal() {
     const t = document.getElementById('drill-title').value.trim();
-    document.getElementById('save-title').value = t || '{{ __('Stërvitje e re') }}';
+    document.getElementById('save-title').value = t || 'Stërvitje e re';
     document.getElementById('save-modal').style.display = 'flex';
 }
 
 async function saveDrill() {
     capturePhase();
     const btn = document.getElementById('btn-confirm-save');
-    btn.disabled = true; btn.textContent = '{{ __('Duke ruajtur...') }}';
+    btn.disabled = true; btn.textContent = 'Duke ruajtur...';
 
-    const title = document.getElementById('save-title').value.trim() || document.getElementById('drill-title').value.trim() || '{{ __('Stërvitje') }}';
+    const title = document.getElementById('save-title').value.trim() || document.getElementById('drill-title').value.trim() || 'Stërvitje';
     const desc = document.getElementById('drill-desc').value;
     const cat = document.getElementById('drill-category').value;
     const dur = document.getElementById('drill-duration').value;
@@ -825,11 +783,11 @@ async function saveDrill() {
             status.style.display = 'inline';
             setTimeout(() => status.style.display = 'none', 2000);
             if (json.id && !DRILL_ID) window.history.replaceState(null, '', '/trainer/drills/'+json.id);
-        } else throw new Error('{{ __('Gabim') }}');
+        } else throw new Error('Gabim');
     } catch(e) {
-        alert('{{ __('Gabim gjatë ruajtjes.') }}');
+        alert('Gabim gjatë ruajtjes.');
     }
-    btn.disabled = false; btn.textContent = '{{ __('Ruaj') }}';
+    btn.disabled = false; btn.textContent = 'Ruaj';
 }
 
 // ── Load ──
@@ -860,12 +818,12 @@ function loadDrill() {
 
 // ── AI Generate ──
 document.getElementById('btn-ai-generate').addEventListener('click', async function() {
-    const userText = prompt('{{ __("Përshkruaj stërvitjen që dëshiron të gjenerosh") }}:\n(p.sh. "{{ __('Pasime në trekëndësh me 3 lojtarë dhe 3 konë') }}")');
+    const userText = prompt('Përshkruaj stërvitjen që dëshiron të gjenerosh:\n(p.sh. "Pasime në trekëndësh me 3 lojtarë dhe 3 konë")');
     if (!userText) return;
 
     const btn = this;
     btn.disabled = true;
-    btn.textContent = '⏳ {{ __('Duke gjeneruar...') }}';
+    btn.textContent = '⏳ Duke gjeneruar...';
 
     try {
         const res = await fetch('{{ route("trainer.drills.ai-generate") }}', {
@@ -874,7 +832,7 @@ document.getElementById('btn-ai-generate').addEventListener('click', async funct
             body: JSON.stringify({ prompt: userText }),
         });
         const data = await res.json();
-        if (!data.success) throw new Error(data.error || '{{ __('Gabim') }}');
+        if (!data.success) throw new Error(data.error || 'Gabim');
 
         document.getElementById('drill-title').value = data.title || '';
         document.getElementById('drill-desc').value = data.description || '';
@@ -885,6 +843,7 @@ document.getElementById('btn-ai-generate').addEventListener('click', async funct
 
         canvas.getObjects().filter(o => !o._isPitch).forEach(o => canvas.remove(o));
 
+        // Ruaj referencat e objekteve për shigjeta dhe faza
         const objRefs = [];
 
         if (data.objects && data.objects.length) {
@@ -896,8 +855,10 @@ document.getElementById('btn-ai-generate').addEventListener('click', async funct
                     const from = objRefs[o.from];
                     const to = objRefs[o.to];
                     if (from && to) {
+                        // Ruaj arrowColor-en aktuale, ndrysho, krijo shigjetën, kthe mbrapsht
                         const oldColor = arrowColor;
                         if (o.color) arrowColor = o.color;
+                        // Pozicionet nga qendra e objekteve
                         const fx = from.left + (from.width || 0) / 2;
                         const fy = from.top;
                         const tx = to.left;
@@ -909,13 +870,14 @@ document.getElementById('btn-ai-generate').addEventListener('click', async funct
             });
         }
 
+        // Krijo minimumi 5 faza
         phases = [];
         const aiPhases = data.phases && data.phases.length > 0 ? data.phases : [];
 
         for (let pi = 0; pi < Math.max(5, aiPhases.length); pi++) {
             const ph = aiPhases[pi] || {};
             if (pi === 0) {
-                phases.push({ id:'p1', label: ph.label || '{{ __('Faza') }} 1', duration:1500, state: {} });
+                phases.push({ id:'p1', label: ph.label || 'Faza 1', duration:1500, state: {} });
                 currentPhase = 0;
                 capturePhase();
             } else {
@@ -929,18 +891,18 @@ document.getElementById('btn-ai-generate').addEventListener('click', async funct
                         }
                     });
                 }
-                phases.push({ id:'p'+(pi+1), label: ph.label || '{{ __('Faza') }} '+(pi+1), duration:1500, state: prevState });
+                phases.push({ id:'p'+(pi+1), label: ph.label || 'Faza '+(pi+1), duration:1500, state: prevState });
             }
         }
 
         renderTimeline();
         canvas.renderAll();
-        alert('✅ {{ __('Stërvitja u gjenerua! Rregullo sipas nevojës dhe ruaj.') }}');
+        alert('✅ Stërvitja u gjenerua! Rregullo sipas nevojës dhe ruaj.');
     } catch(e) {
-        alert('{{ __('Gabim') }}: ' + (e.message || '{{ __('Provoni përsëri') }}'));
+        alert('Gabim: ' + (e.message || 'Provoni përsëri'));
     }
     btn.disabled = false;
-    btn.textContent = '🤖 {{ __('Gjenero me AI') }}';
+    btn.textContent = '🤖 Gjenero me AI';
 });
 </script>
 @endsection

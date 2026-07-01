@@ -1,16 +1,16 @@
 @extends('layouts.trainer')
-@section('title', __('Grupet'))
+@section('title', 'Grupet')
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 <div class="flex justify-between items-center mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Grupet e komunikimit') }}</h1>
-        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ __('Krijo grupe të personalizuara me lojtarë të zgjedhur') }}</p>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Grupet e komunikimit</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">Krijo grupe të personalizuara me lojtarë të zgjedhur</p>
     </div>
     <button onclick="document.getElementById('modal-group').style.display='flex'"
             class="px-4 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-        + {{ __('Grup i ri') }}
+        + Grup i ri
     </button>
 </div>
 
@@ -21,8 +21,8 @@
 @if($groups->isEmpty())
 <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <div class="text-4xl mb-3">👥</div>
-    <p class="text-sm font-medium" style="color:#1a1a1a">{{ __('Nuk ka grupe të krijuara.') }}</p>
-    <p class="text-xs mt-1" style="color:#9b9b9b">{{ __('Krijo grupin e parë duke klikuar "+ Grup i ri".') }}</p>
+    <p class="text-sm font-medium" style="color:#1a1a1a">Nuk ka grupe të krijuara.</p>
+    <p class="text-xs mt-1" style="color:#9b9b9b">Krijo grupin e parë duke klikuar "+ Grup i ri".</p>
 </div>
 @else
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -34,7 +34,7 @@
             <div class="flex items-start justify-between mb-2">
                 <h3 class="font-semibold text-sm" style="color:#1a1a1a">{{ $g->name }}</h3>
                 <span class="text-xs px-2 py-0.5 rounded-full font-medium"
-                      style="background:#e8f7f0;color:#1a9e5c">{{ $g->members->count() }} {{ __('lojtarë') }}</span>
+                      style="background:#e8f7f0;color:#1a9e5c">{{ $g->members->count() }} lojtarë</span>
             </div>
             <p class="text-xs mb-3" style="color:#9b9b9b">{{ $g->team->name }}</p>
             <div class="flex flex-wrap gap-1">
@@ -61,7 +61,7 @@
                 <span class="text-xs" style="color:#c0c0c0">{{ $g->lastMessage->created_at?->diffForHumans() ?? '—' }}</span>
             </div>
             @else
-            <span class="text-xs" style="color:#c0c0c0">{{ __('Asnjë mesazh akoma') }}</span>
+            <span class="text-xs" style="color:#c0c0c0">Asnjë mesazh akoma</span>
             @endif
         </div>
     </a>
@@ -73,23 +73,23 @@
 <div id="modal-group" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;"
      onclick="if(event.target===this)this.style.display='none'">
     <div class="bg-white rounded-xl p-6 shadow-xl" style="width:480px;max-height:90vh;overflow-y:auto;border:1.5px solid #1a9e5c;">
-        <h2 class="font-semibold mb-4" style="color:#1a1a1a">{{ __('Krijo grup të ri') }}</h2>
+        <h2 class="font-semibold mb-4" style="color:#1a1a1a">Krijo grup të ri</h2>
         <form method="POST" action="{{ route('trainer.groups.store') }}" id="form-group">
             @csrf
             <div class="mb-4">
-                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">{{ __('Emri i grupit *') }}</label>
+                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">Emri i grupit *</label>
                 <input type="text" name="name" required
                        class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none"
-                       style="border-color:#e0e0e0" placeholder="{{ __('p.sh. Mbrojtësit, Sulmuesit...') }}">
+                       style="border-color:#e0e0e0" placeholder="p.sh. Mbrojtësit, Sulmuesit...">
             </div>
 
             @if($teams->count() > 1)
             <div class="mb-4">
-                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">{{ __('Ekipi *') }}</label>
+                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">Ekipi *</label>
                 <select name="team_id" id="modal-team-select" required
                         class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none"
                         style="border-color:#e0e0e0" onchange="loadPlayers(this.value)">
-                    <option value="">{{ __('Zgjedh ekipin') }}</option>
+                    <option value="">Zgjedh ekipin</option>
                     @foreach($teams as $t)
                     <option value="{{ $t->id }}">{{ $t->name }}</option>
                     @endforeach
@@ -100,7 +100,7 @@
             @endif
 
             <div class="mb-4">
-                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">{{ __('Zgjedh lojtarët * (min. 2)') }}</label>
+                <label class="block text-xs font-medium mb-1" style="color:#6b6b6b">Zgjedh lojtarët * (min. 2)</label>
                 <div id="player-list" class="space-y-1 max-h-52 overflow-y-auto border rounded-lg p-2" style="border-color:#e0e0e0">
                     @foreach($teams->first()?->players ?? [] as $pl)
                     <label class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-gray-50 cursor-pointer text-sm" style="color:#1a1a1a">
@@ -115,10 +115,10 @@
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="document.getElementById('modal-group').style.display='none'"
                         class="px-4 py-2 rounded-lg border text-sm" style="border-color:#e0e0e0;color:#6b6b6b">
-                    {{ __('Anulo') }}
+                    Anulo
                 </button>
                 <button type="submit" class="px-4 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-                    {{ __('Krijo grupin') }}
+                    Krijo grupin
                 </button>
             </div>
         </form>

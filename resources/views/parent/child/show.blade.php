@@ -15,16 +15,16 @@
 
 @php
 $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
-$posLabels    = ['PO'=>__('Portier'),'MB'=>__('Mbrojtës'),'ML'=>__('Mesfushor'),'SU'=>__('Sulmues')];
+$posLabels    = ['PO'=>'Portier','MB'=>'Mbrojtës','ML'=>'Mesfushor','SU'=>'Sulmues'];
 $posColor     = $posColors[$child->position] ?? '#6b6b6b';
 $statusColors = ['active'=>'#1a9e5c','injured'=>'#e24b4a','rehabilitation'=>'#185fa5','suspended'=>'#d97706'];
-$statusLabels = ['active'=>__('Aktiv'),'injured'=>__('I Lënduar'),'rehabilitation'=>__('Rehabilitim'),'suspended'=>__('Pezulluar')];
+$statusLabels = ['active'=>'Aktiv','injured'=>'I Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
 $praniaColor  = $attendanceRate >= 75 ? '#1a9e5c' : ($attendanceRate >= 50 ? '#d97706' : '#dc2626');
 $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
 @endphp
 
 <div class="mb-4">
-    <a href="{{ route('parent.dashboard') }}" class="text-sm" style="color:#1a9e5c;">{{ __('← Kthehu') }}</a>
+    <a href="{{ route('parent.dashboard') }}" class="text-sm" style="color:#1a9e5c;">← Kthehu</a>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -72,24 +72,24 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
 
         {{-- Stat cards 2×3 --}}
         <div class="grid grid-cols-2 gap-2">
-            <div class="scard"><div class="sv" style="color:#111827;">{{ $totalMatches }}</div><div class="sl">{{ __('Ndeshjet') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#1a9e5c;">{{ $totalGoals }}</div><div class="sl">{{ __('Golat') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#185fa5;">{{ $totalAssists }}</div><div class="sl">{{ __('Asiste') }}</div></div>
-            <div class="scard"><div class="sv" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</div><div class="sl">{{ __('Prani') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#d97706;">{{ $totalYellow }}</div><div class="sl">{{ __('K. Verdha') }}</div></div>
-            <div class="scard"><div class="sv" style="color:#dc2626;">{{ $totalRed }}</div><div class="sl">{{ __('K. Kuq') }}</div></div>
+            <div class="scard"><div class="sv" style="color:#111827;">{{ $totalMatches }}</div><div class="sl">Ndeshjet</div></div>
+            <div class="scard"><div class="sv" style="color:#1a9e5c;">{{ $totalGoals }}</div><div class="sl">Golat</div></div>
+            <div class="scard"><div class="sv" style="color:#185fa5;">{{ $totalAssists }}</div><div class="sl">Asiste</div></div>
+            <div class="scard"><div class="sv" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</div><div class="sl">Prani</div></div>
+            <div class="scard"><div class="sv" style="color:#d97706;">{{ $totalYellow }}</div><div class="sl">K. Verdha</div></div>
+            <div class="scard"><div class="sv" style="color:#dc2626;">{{ $totalRed }}</div><div class="sl">K. Kuq</div></div>
         </div>
 
         {{-- Minutes --}}
         <div class="scard" style="text-align:left;">
-            <div class="sl">{{ __('Minutat e luajtura') }}</div>
+            <div class="sl">Minutat e luajtura</div>
             <div class="sv mt-1" style="color:#111827;font-size:22px;">{{ number_format($totalMinutes) }}'</div>
         </div>
 
         {{-- Attendance breakdown --}}
         <div class="bg-white rounded-xl p-4 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex justify-between items-center mb-3">
-                <span class="text-xs font-semibold tracking-wide uppercase" style="color:#6b7280;">{{ __('Prezenca') }}</span>
+                <span class="text-xs font-semibold tracking-wide uppercase" style="color:#6b7280;">Prezenca</span>
                 <span class="text-lg font-bold" style="color:{{ $praniaColor }};">{{ $attendanceRate }}%</span>
             </div>
             <div style="height:6px;background:#f3f4f6;border-radius:4px;overflow:hidden;margin-bottom:12px;">
@@ -99,26 +99,26 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#1a9e5c;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b7280;">{{ __('Prezent') }}</span>
+                        <span class="text-xs" style="color:#6b7280;">Prezent</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#111827;">{{ $attendancePresent }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#dc2626;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b7280;">{{ __('Mungues') }}</span>
+                        <span class="text-xs" style="color:#6b7280;">Mungues</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#111827;">{{ $attendanceAbsent }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b7280;">{{ __('Pa status') }}</span>
+                        <span class="text-xs" style="color:#6b7280;">Pa status</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#111827;">{{ $attUnconfirmed }}</span>
                 </div>
                 <div class="flex justify-between items-center pt-2" style="border-top:1px solid #f3f4f6;">
-                    <span class="text-xs" style="color:#9ca3af;">{{ __('Total stërvitje') }}</span>
+                    <span class="text-xs" style="color:#9ca3af;">Total stërvitje</span>
                     <span class="text-xs font-semibold" style="color:#111827;">{{ $attendanceTotal }}</span>
                 </div>
             </div>
@@ -128,25 +128,25 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-1.5" style="border:1.5px solid #1a9e5c;">
             @if($child->date_of_birth)
             <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
-                <span style="color:#9ca3af;">{{ __('Mosha') }}</span>
-                <span class="font-medium" style="color:#111827;">{{ __(':age vjeç', ['age' => $child->date_of_birth->age]) }}</span>
+                <span style="color:#9ca3af;">Mosha</span>
+                <span class="font-medium" style="color:#111827;">{{ $child->date_of_birth->age }} vjeç</span>
             </div>
             @endif
             @if($child->nationality)
             <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
-                <span style="color:#9ca3af;">{{ __('Kombësia') }}</span>
+                <span style="color:#9ca3af;">Kombësia</span>
                 <span class="font-medium" style="color:#111827;">{{ $child->nationality }}</span>
             </div>
             @endif
             @if($child->ffk_license)
             <div class="flex justify-between py-1" style="border-bottom:1px solid #f9fafb;">
-                <span style="color:#9ca3af;">{{ __('Licenca FFK') }}</span>
+                <span style="color:#9ca3af;">Licenca FFK</span>
                 <span class="font-medium" style="color:#111827;">{{ $child->ffk_license }}</span>
             </div>
             @endif
             @if($child->contract_end)
             <div class="flex justify-between py-1">
-                <span style="color:#9ca3af;">{{ __('Kontrata deri') }}</span>
+                <span style="color:#9ca3af;">Kontrata deri</span>
                 <span class="font-medium" style="color:{{ $child->contract_end->isPast() ? '#dc2626' : '#111827' }};">
                     {{ $child->contract_end->format('d M Y') }}
                 </span>
@@ -162,14 +162,14 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         {{-- Financial summary --}}
         @php
             $feeGroups = [
-                'paid'     => ['label'=>__('Paguar'),             'labelColor'=>'#065f46','numColor'=>'#1a9e5c','bg'=>'#f0fdf4','border'=>'#bbf7d0','rowBg'=>'#f0fdf4','rowBorder'=>'#bbf7d0','rowText'=>'#1a9e5c'],
-                'unpaid'   => ['label'=>__('Në afat për pagesë'), 'labelColor'=>'#92400e','numColor'=>'#d97706','bg'=>'#fffbeb','border'=>'#fde68a','rowBg'=>'#fffbeb','rowBorder'=>'#fde68a','rowText'=>'#d97706'],
-                'delayed'  => ['label'=>__('Me vonesë'),          'labelColor'=>'#9a3412','numColor'=>'#ea580c','bg'=>'#fff7ed','border'=>'#fed7aa','rowBg'=>'#fff7ed','rowBorder'=>'#fed7aa','rowText'=>'#ea580c'],
-                'critical' => ['label'=>__('Kritike'),            'labelColor'=>'#991b1b','numColor'=>'#dc2626','bg'=>'#fef2f2','border'=>'#fecaca','rowBg'=>'#fef2f2','rowBorder'=>'#fecaca','rowText'=>'#dc2626'],
+                'paid'     => ['label'=>'Paguar',             'labelColor'=>'#065f46','numColor'=>'#1a9e5c','bg'=>'#f0fdf4','border'=>'#bbf7d0','rowBg'=>'#f0fdf4','rowBorder'=>'#bbf7d0','rowText'=>'#1a9e5c'],
+                'unpaid'   => ['label'=>'Në afat për pagesë', 'labelColor'=>'#92400e','numColor'=>'#d97706','bg'=>'#fffbeb','border'=>'#fde68a','rowBg'=>'#fffbeb','rowBorder'=>'#fde68a','rowText'=>'#d97706'],
+                'delayed'  => ['label'=>'Me vonesë',          'labelColor'=>'#9a3412','numColor'=>'#ea580c','bg'=>'#fff7ed','border'=>'#fed7aa','rowBg'=>'#fff7ed','rowBorder'=>'#fed7aa','rowText'=>'#ea580c'],
+                'critical' => ['label'=>'Kritike',            'labelColor'=>'#991b1b','numColor'=>'#dc2626','bg'=>'#fef2f2','border'=>'#fecaca','rowBg'=>'#fef2f2','rowBorder'=>'#fecaca','rowText'=>'#dc2626'],
             ];
         @endphp
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;" x-data="{ open: null }">
-            <h3 class="font-semibold mb-4" style="color:#111827;">{{ __('Gjendja Financiare') }}</h3>
+            <h3 class="font-semibold mb-4" style="color:#111827;">Gjendja Financiare</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                 @foreach($feeGroups as $status => $cfg)
                 @php $count = $feeSummary[$status] ?? 0; @endphp
@@ -181,7 +181,7 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
                     <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color:{{ $cfg['labelColor'] }};">{{ $cfg['label'] }}</div>
                     <div class="text-2xl font-bold" style="color:{{ $cfg['numColor'] }};">{{ $count }}</div>
                     @if($count > 0)
-                    <div class="text-xs mt-1" style="color:{{ $cfg['labelColor'] }};" x-text="open === '{{ $status }}' ? '{{ __("▲ mbyll") }}' : '{{ __("▼ shfaq") }}'"></div>
+                    <div class="text-xs mt-1" style="color:{{ $cfg['labelColor'] }};" x-text="open === '{{ $status }}' ? '▲ mbyll' : '▼ shfaq'"></div>
                     @endif
                 </button>
                 @endforeach
@@ -201,9 +201,9 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
                             {{ \Carbon\Carbon::parse($fee->month)->translatedFormat('F Y') }}
                         </div>
                         <div class="text-xs mt-0.5" style="color:#9ca3af;">
-                            {{ __('Afati:') }} {{ \Carbon\Carbon::parse($fee->due_date)->format('d M Y') }}
+                            Afati: {{ \Carbon\Carbon::parse($fee->due_date)->format('d M Y') }}
                             @if($fee->paid_at)
-                                · {{ __('Paguar:') }} {{ \Carbon\Carbon::parse($fee->paid_at)->format('d M Y') }}
+                                · Paguar: {{ \Carbon\Carbon::parse($fee->paid_at)->format('d M Y') }}
                             @endif
                         </div>
                     </div>
@@ -221,14 +221,14 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         {{-- Latest ratings --}}
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex items-center justify-between mb-5">
-                <h3 class="font-semibold" style="color:#111827;">{{ __('Vlerësimet e fundit') }}</h3>
+                <h3 class="font-semibold" style="color:#111827;">Vlerësimet e fundit</h3>
                 @if($lastRating)
                 <span class="text-3xl font-bold" style="color:#1a9e5c;">{{ number_format($lastRating->average, 1) }}</span>
                 @endif
             </div>
             @if($lastRating)
             @php
-                $criteria = ['technique'=>__('Teknika'),'physical'=>__('Fiziku'),'tactics'=>__('Taktika'),'consistency'=>__('Qëndrueshmëria'),'teamwork'=>__('Puna ekipore')];
+                $criteria = ['technique'=>'Teknika','physical'=>'Fiziku','tactics'=>'Taktika','consistency'=>'Qëndrueshmëria','teamwork'=>'Puna ekipore'];
             @endphp
             <div class="space-y-4">
                 @foreach($criteria as $key => $label)
@@ -243,12 +243,12 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
                 @endforeach
             </div>
             <div class="mt-4 pt-3 text-xs" style="border-top:1px solid #f3f4f6;color:#9ca3af;">
-                {{ __(':count vlerësime gjithsej', ['count' => $child->ratings->count()]) }} · {{ __('I fundit:') }} {{ $lastRating->rated_at->format('d M Y') }}
+                {{ $child->ratings->count() }} vlerësime gjithsej · I fundit: {{ $lastRating->rated_at->format('d M Y') }}
             </div>
             @else
             <div class="text-center py-8" style="color:#9ca3af;">
                 <div class="text-3xl mb-2">⭐</div>
-                <p class="text-sm">{{ __('Nuk ka vlerësime akoma.') }}</p>
+                <p class="text-sm">Nuk ka vlerësime akoma.</p>
             </div>
             @endif
         </div>
@@ -258,9 +258,9 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
         @php $ratingsChart = $child->ratings->sortBy('rated_at')->values(); @endphp
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-semibold" style="color:#111827;">{{ __('Progresi i vlerësimeve') }}</h3>
+                <h3 class="font-semibold" style="color:#111827;">Progresi i vlerësimeve</h3>
                 <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#ecfdf5;color:#1a9e5c;">
-                    {{ __(':count vlerësime', ['count' => $ratingsChart->count()]) }}
+                    {{ $ratingsChart->count() }} vlerësime
                 </span>
             </div>
             <canvas id="ratingsChart" height="120"></canvas>
@@ -269,25 +269,25 @@ $attUnconfirmed = $attendanceTotal - $attendancePresent - $attendanceAbsent;
 
         {{-- Injury history --}}
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c;">
-            <h3 class="font-semibold mb-4" style="color:#111827;">{{ __('Historiku i Lëndimeve') }}</h3>
+            <h3 class="font-semibold mb-4" style="color:#111827;">Historiku i Lëndimeve</h3>
             @forelse($child->injuries->sortByDesc('injury_date') as $inj)
             <div class="flex items-center justify-between py-2.5 text-sm" style="border-bottom:1px solid #f9fafb;">
                 <div>
                     <div class="font-medium" style="color:#111827;">{{ $inj->injury_type }}</div>
                     <div class="text-xs mt-0.5" style="color:#9ca3af;">
-                        {{ __('Lënduar:') }} {{ $inj->injury_date->format('d M Y') }}
+                        Lënduar: {{ $inj->injury_date->format('d M Y') }}
                         @if($inj->expected_return)
-                            · {{ __('Kthim i pritshëm:') }} {{ $inj->expected_return->format('d M Y') }}
+                            · Kthim i pritshëm: {{ $inj->expected_return->format('d M Y') }}
                         @endif
                     </div>
                 </div>
                 <span class="text-xs font-semibold px-2 py-1 rounded-full ml-3"
                       style="background:{{ $inj->status==='recovered'?'#ecfdf5':'#fef2f2' }};color:{{ $inj->status==='recovered'?'#1a9e5c':'#dc2626' }};">
-                    {{ $inj->status==='recovered' ? __('I shëruar') : ($inj->status==='injured' ? __('I lënduar') : __('Rehabilitim')) }}
+                    {{ $inj->status==='recovered' ? 'I shëruar' : ($inj->status==='injured' ? 'I lënduar' : 'Rehabilitim') }}
                 </span>
             </div>
             @empty
-            <p class="text-sm text-center py-4" style="color:#9ca3af;">{{ __('Nuk ka lëndime të regjistruara.') }}</p>
+            <p class="text-sm text-center py-4" style="color:#9ca3af;">Nuk ka lëndime të regjistruara.</p>
             @endforelse
         </div>
 

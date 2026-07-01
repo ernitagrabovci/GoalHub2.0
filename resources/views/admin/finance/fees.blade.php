@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', __('Kuotat e anëtarësisë'))
-@section('module-label', __('Pagesat'))
+@section('title', 'Kuotat e anëtarësisë')
+@section('module-label', 'Pagesat')
 
 @section('sidebar-nav')
 @include('admin.finance._sidebar')
@@ -12,11 +12,11 @@
     $isDrillDown = isset($player);
     $statusOrder = ['overdue' => 0, 'unpaid' => 1, 'paid' => 2];
     $statusPill  = ['paid'=>'pill-g','unpaid'=>'pill-y','overdue'=>'pill-r'];
-    $statusLabel = ['paid'=>__('Paguar'),'unpaid'=>__('Pa paguar'),'overdue'=>__('Skaduar')];
+    $statusLabel = ['paid'=>'Paguar','unpaid'=>'Pa paguar','overdue'=>'Skaduar'];
 @endphp
 
 <a href="{{ $isDrillDown ? route('admin.finance.fees', array_filter(['team_id'=>request('team_id'),'search'=>request('search')])) : 'javascript:history.back()' }}" class="btn-back">
-    {{ __('←') }} {{ $isDrillDown ? __('Kthehu te lista') : __('Kthehu') }}
+    ← {{ $isDrillDown ? 'Kthehu te lista' : 'Kthehu' }}
 </a>
 
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
@@ -28,15 +28,15 @@
             </div>
             <div>
                 <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ $player->user->name }}</div>
-                <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $player->team?->name ?? '—' }} · {{ __('Të gjitha kuotat') }}</div>
+                <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $player->team?->name ?? '—' }} · Të gjitha kuotat</div>
             </div>
         </div>
         @else
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Kuotat e anëtarësisë') }}</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Menaxhimi i pagesave të lojtarëve') }} · {{ __('Toleranca:') }} <strong>{{ $graceDays }} {{ __('ditë') }}</strong></div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kuotat e anëtarësisë</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Menaxhimi i pagesave të lojtarëve · Toleranca: <strong>{{ $graceDays }} ditë</strong></div>
         @endif
     </div>
-    <button class="btn" onclick="openPayModal()">{{ __('+ Regjistro pagesën') }}</button>
+    <button class="btn" onclick="openPayModal()">+ Regjistro pagesën</button>
 </div>
 
 @if(session('success'))
@@ -48,19 +48,19 @@
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card" style="border-left:2px solid #1a9e5c;">
-        <div class="stat-label">{{ $isDrillDown ? __('Paguar') : __('Kuota të mbledhura') }}</div>
-        <div class="stat-val" style="color:#1a9e5c;">{{ $isDrillDown ? $stats['paid'].' '.__('kuota') : '€'.number_format($stats['collected'],0) }}</div>
-        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['collected'],2).' '.__('gjithsej') : $stats['paid'].' '.__('pagesa të kryera') }}</div>
+        <div class="stat-label">{{ $isDrillDown ? 'Paguar' : 'Kuota të mbledhura' }}</div>
+        <div class="stat-val" style="color:#1a9e5c;">{{ $isDrillDown ? $stats['paid'].' kuota' : '€'.number_format($stats['collected'],0) }}</div>
+        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['collected'],2).' gjithsej' : $stats['paid'].' pagesa të kryera' }}</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #f5a623;">
-        <div class="stat-label">{{ __('Pa paguar') }}</div>
+        <div class="stat-label">Pa paguar</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['unpaid'] }}</div>
-        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['pending'],2).' '.__('në pritje') : __('brenda afatit') }}</div>
+        <div class="stat-sub">{{ $isDrillDown ? '€'.number_format($stats['pending'],2).' në pritje' : 'brenda afatit' }}</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #e24b4a;">
-        <div class="stat-label">{{ __('Skaduar') }}</div>
+        <div class="stat-label">Skaduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['overdue'] }}</div>
-        <div class="stat-sub" style="color:#e24b4a;">{{ __('pas') }} {{ $graceDays }} {{ __('ditësh tolerancë') }}</div>
+        <div class="stat-sub" style="color:#e24b4a;">pas {{ $graceDays }} ditësh tolerancë</div>
     </div>
 </div>
 
@@ -68,7 +68,7 @@
 @if($isDrillDown)
 <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
     @php $activeStatus = request('status'); @endphp
-    @foreach(['' => __('Të gjitha'), 'paid' => __('Paguar'), 'unpaid' => __('Pa paguar'), 'overdue' => __('Skaduar')] as $val => $label)
+    @foreach(['' => 'Të gjitha', 'paid' => 'Paguar', 'unpaid' => 'Pa paguar', 'overdue' => 'Skaduar'] as $val => $label)
     <a href="{{ route('admin.finance.fees', ['player_id' => $player->id, 'status' => $val]) }}"
        style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:500;text-decoration:none;
               border:1px solid {{ $activeStatus === $val ? '#1a9e5c' : '#e0e0e0' }};
@@ -81,16 +81,16 @@
 @else
 <form method="GET" action="{{ route('admin.finance.fees') }}" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
     <select name="team_id" class="select" onchange="this.form.submit()">
-        <option value="">{{ __('Të gjitha ekipet') }}</option>
+        <option value="">Të gjitha ekipet</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
     </select>
-    <input type="text" name="search" class="input" placeholder="{{ __('Kërko me emër lojtari...') }}"
+    <input type="text" name="search" class="input" placeholder="Kërko me emër lojtari..."
            value="{{ request('search') }}" style="min-width:200px;">
-    <button type="submit" class="btn-o">{{ __('Kërko') }}</button>
+    <button type="submit" class="btn-o">Kërko</button>
     @if(request('team_id') || request('search'))
-    <a href="{{ route('admin.finance.fees') }}" class="btn-o">{{ __('Pastro') }}</a>
+    <a href="{{ route('admin.finance.fees') }}" class="btn-o">Pastro</a>
     @endif
 </form>
 @endif
@@ -101,18 +101,18 @@
 @if(!$isDrillDown)
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">{{ __('Lojtarët') }}</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} {{ $players->count()===1 ? __('lojtar') : __('lojtarë') }}</span>
+        <span class="card-title">Lojtarët</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} lojtar{{ $players->count()===1?'':'ë' }}</span>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">{{ __('Lojtari') }}</th>
-                <th>{{ __('Ekipi') }}</th>
-                <th>{{ __('Kuotat') }}</th>
-                <th>{{ __('Mbledhur') }}</th>
-                <th>{{ __('Në pritje') }}</th>
-                <th style="padding-right:14px;">{{ __('Statuset') }}</th>
+                <th style="padding-left:14px;">Lojtari</th>
+                <th>Ekipi</th>
+                <th>Kuotat</th>
+                <th>Mbledhur</th>
+                <th>Në pritje</th>
+                <th style="padding-right:14px;">Statuset</th>
             </tr></thead>
             <tbody>
                 @forelse($players as $p)
@@ -143,7 +143,7 @@
                         <span style="font-size:11px;color:#9a9a9a;">—</span>
                         @else
                         <span style="font-size:12px;font-weight:500;color:#1a1a1a;">{{ $paidCnt }}/{{ $totalCnt }}</span>
-                        <span style="font-size:10px;color:#9a9a9a;margin-left:4px;">{{ __('paguar') }}</span>
+                        <span style="font-size:10px;color:#9a9a9a;margin-left:4px;">paguar</span>
                         @endif
                     </td>
                     <td style="font-size:12px;font-weight:500;color:#1a9e5c;">
@@ -155,22 +155,22 @@
                     <td style="padding-right:14px;">
                         <div style="display:flex;gap:4px;flex-wrap:wrap;">
                             @if($overdueCnt > 0)
-                            <span class="pill pill-r">{{ $overdueCnt }} {{ __('skaduar') }}</span>
+                            <span class="pill pill-r">{{ $overdueCnt }} skaduar</span>
                             @endif
                             @if($unpaidCnt > 0)
-                            <span class="pill pill-y">{{ $unpaidCnt }} {{ __('papaguar') }}</span>
+                            <span class="pill pill-y">{{ $unpaidCnt }} papaguar</span>
                             @endif
                             @if($paidCnt > 0)
-                            <span class="pill pill-g">{{ $paidCnt }} {{ __('paguar') }}</span>
+                            <span class="pill pill-g">{{ $paidCnt }} paguar</span>
                             @endif
                             @if($totalCnt === 0)
-                            <span style="font-size:11px;color:#9a9a9a;">{{ __('Pa kuota') }}</span>
+                            <span style="font-size:11px;color:#9a9a9a;">Pa kuota</span>
                             @endif
                         </div>
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">{{ __('Nuk u gjet asnjë lojtar.') }}</td></tr>
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">Nuk u gjet asnjë lojtar.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -183,17 +183,17 @@
 @else
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">{{ __('Kuotat e') }} {{ $player->user->name }}</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $fees->count() }} {{ __('gjithsej') }}</span>
+        <span class="card-title">Kuotat e {{ $player->user->name }}</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $fees->count() }} gjithsej</span>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">{{ __('Periudha') }}</th>
-                <th>{{ __('Shuma') }}</th>
-                <th>{{ __('Afati') }}</th>
-                <th>{{ __('U pagua') }}</th>
-                <th>{{ __('Statusi') }}</th>
+                <th style="padding-left:14px;">Periudha</th>
+                <th>Shuma</th>
+                <th>Afati</th>
+                <th>U pagua</th>
+                <th>Statusi</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
@@ -214,11 +214,11 @@
                     </td>
                     <td><span class="pill {{ $statusPill[$fee->status] ?? 'pill-gr' }}">{{ $statusLabel[$fee->status] ?? '—' }}</span></td>
                     <td style="padding-right:14px;">
-                        <a href="{{ route('admin.finance.show',$fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;" onclick="event.stopPropagation()">{{ __('Detajet') }}</a>
+                        <a href="{{ route('admin.finance.show',$fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;" onclick="event.stopPropagation()">Detajet</a>
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">{{ __('Nuk ka kuota të regjistruara.') }}</td></tr>
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">Nuk ka kuota të regjistruara.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -229,26 +229,26 @@
 {{-- Modal: Regjistro pagesën --}}
 <div id="modal-fee" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
     <div style="background:#fff;border-radius:12px;border:1.5px solid #1a9e5c;padding:20px;width:460px;max-height:90vh;overflow-y:auto;">
-        <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">{{ __('Regjistro pagesën') }}</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">{{ __('Zgjedh lojtarin dhe shëno datën e dokumentit të pagesës') }}</div>
+        <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Regjistro pagesën</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Zgjedh lojtarin dhe shëno datën e dokumentit të pagesës</div>
 
         <form method="POST" action="{{ route('admin.finance.store') }}" enctype="multipart/form-data" id="fee-form">
         @csrf
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
             <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Ekipi') }}</label>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ekipi</label>
                 <select id="reg-team" class="select" style="width:100%;" onchange="filterPlayers(this.value)">
-                    <option value="">{{ __('— Të gjitha —') }}</option>
+                    <option value="">— Të gjitha —</option>
                     @foreach($teams as $t)
                     <option value="{{ $t->id }}">{{ $t->name }}</option>
                     @endforeach
                 </select>
             </div>
             <div>
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Lojtari') }} *</label>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Lojtari *</label>
                 <select name="player_id" id="reg-player" class="select" style="width:100%;" required onchange="loadUnpaidFees(this.value)">
-                    <option value="">{{ __('— Zgjidh lojtarin —') }}</option>
+                    <option value="">— Zgjidh lojtarin —</option>
                     @foreach($allPlayers as $p)
                     <option value="{{ $p->id }}" data-team="{{ $p->team_id }}">{{ $p->user->name }}</option>
                     @endforeach
@@ -257,24 +257,24 @@
         </div>
 
         <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">{{ __('Zgjedh periudhat') }} *</label>
-            <div id="fees-empty" style="font-size:11px;color:#9a9a9a;padding:6px 0;">{{ __('Zgjidh lojtarin për të parë kuotat.') }}</div>
-            <div id="fees-loading" style="display:none;font-size:11px;color:#9a9a9a;padding:6px 0;">{{ __('Duke ngarkuar...') }}</div>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Zgjedh periudhat *</label>
+            <div id="fees-empty" style="font-size:11px;color:#9a9a9a;padding:6px 0;">Zgjidh lojtarin për të parë kuotat.</div>
+            <div id="fees-loading" style="display:none;font-size:11px;color:#9a9a9a;padding:6px 0;">Duke ngarkuar...</div>
             <div id="section-unpaid" style="display:none;margin-bottom:8px;">
-                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">{{ __('Kuota të hapura') }}</div>
+                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Kuota të hapura</div>
                 <div id="list-unpaid" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;"></div>
             </div>
             <div id="section-future" style="display:none;">
-                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">{{ __('Periudha të ardhshme (parapagim)') }}</div>
+                <div style="font-size:10px;font-weight:600;color:#6b6b6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Periudha të ardhshme (parapagim)</div>
                 <div id="list-future" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;max-height:240px;overflow-y:auto;"></div>
             </div>
             <div id="fees-total" style="display:none;margin-top:8px;font-size:12px;font-weight:600;color:#1a1a1a;text-align:right;">
-                {{ __('Totali:') }} <span id="total-val" style="color:#1a9e5c;">€0.00</span>
+                Totali: <span id="total-val" style="color:#1a9e5c;">€0.00</span>
             </div>
         </div>
 
         <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Data e dokumentit të pagesës') }} *</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e dokumentit të pagesës *</label>
             <input type="hidden" name="paid_at" id="paid-val" value="{{ date('Y-m-d') }}">
             <div style="display:flex;align-items:center;gap:4px;">
                 <input type="text" inputmode="numeric" id="paid_d" maxlength="2" placeholder="DD"
@@ -288,33 +288,33 @@
             </div>
         </div>
         <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Metoda e pagesës') }} *</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Metoda e pagesës *</label>
             <select name="payment_method" class="select" style="width:100%;" id="reg-method" onchange="toggleMethodFields(this.value)" required>
-                <option value="cash">{{ __('Kesh') }}</option>
-                <option value="bank_transfer">{{ __('Transfer Bankar') }}</option>
-                <option value="card">{{ __('Kartë') }}</option>
+                <option value="cash">Kesh</option>
+                <option value="bank_transfer">Transfer Bankar</option>
+                <option value="card">Kartë</option>
             </select>
         </div>
         <div id="reg-field-cash" style="margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Nr. Fatura') }}</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Fatura</label>
             <input type="text" name="invoice_number" class="input" style="width:100%;" placeholder="F-2025-001">
         </div>
         <div id="reg-field-bank" style="display:none;margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Nr. Transaksioni') }}</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Transaksioni</label>
             <input type="text" name="transaction_number" class="input" style="width:100%;" placeholder="TRX-...">
         </div>
         <div id="reg-field-card" style="display:none;margin-bottom:10px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Nr. Autorizimi') }}</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. Autorizimi</label>
             <input type="text" name="authorization_number" class="input" style="width:100%;" placeholder="AUTH-...">
         </div>
         <div style="margin-bottom:16px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Dokumenti i pagesës') }}</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Dokumenti i pagesës</label>
             <input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png" style="font-size:12px;width:100%;">
-            <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('PDF, JPG ose PNG · maks. 5MB') }}</div>
+            <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">PDF, JPG ose PNG · maks. 5MB</div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" class="btn-o" onclick="closePayModal()">{{ __('Anulo') }}</button>
-            <button type="submit" class="btn" id="submit-btn" disabled>{{ __('Regjistro pagesën') }}</button>
+            <button type="button" class="btn-o" onclick="closePayModal()">Anulo</button>
+            <button type="submit" class="btn" id="submit-btn" disabled>Regjistro pagesën</button>
         </div>
         </form>
     </div>

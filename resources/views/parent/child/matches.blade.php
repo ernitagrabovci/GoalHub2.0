@@ -3,25 +3,25 @@
 
 @section('content')
 <div class="mb-5">
-    <a href="{{ route('parent.child.show', $child->id) }}" class="text-sm" style="color:#1a9e5c;">{{ __('← Kthehu') }}</a>
-    <h1 class="text-xl font-bold mt-2" style="color:#1a1a1a;">{{ __('Ndeshjet e :name', ['name' => $child->user->name ?? '—']) }}</h1>
-    <p class="text-xs mt-0.5" style="color:#9ca3af;">{{ __('Orari dhe rezultatet e sezonit') }}</p>
+    <a href="{{ route('parent.child.show', $child->id) }}" class="text-sm" style="color:#1a9e5c;">← Kthehu</a>
+    <h1 class="text-xl font-bold mt-2" style="color:#1a1a1a;">Ndeshjet e {{ $child->user->name ?? '—' }}</h1>
+    <p class="text-xs mt-0.5" style="color:#9ca3af;">Orari dhe rezultatet e sezonit</p>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($matches->isEmpty())
         <div class="p-10 text-center">
-            <p class="text-sm" style="color:#9ca3af;">{{ __('Asnjë ndeshje e regjistruar.') }}</p>
+            <p class="text-sm" style="color:#9ca3af;">Asnjë ndeshje e regjistruar.</p>
         </div>
     @else
         <div style="overflow-x:auto;">
         <table class="w-full text-sm" style="min-width:540px;">
             <thead>
                 <tr style="background:#f8f8f8;border-bottom:1px solid #f0f0f0;">
-                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">{{ __('NDESHJA') }}</th>
-                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">{{ __('DATA') }}</th>
-                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">{{ __('VENDNDODHJA') }}</th>
-                    <th class="px-5 py-3 text-center font-medium text-xs" style="color:#9b9b9b;">{{ __('REZULTATI') }}</th>
+                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">NDESHJA</th>
+                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">DATA</th>
+                    <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b;">VENDNDODHJA</th>
+                    <th class="px-5 py-3 text-center font-medium text-xs" style="color:#9b9b9b;">REZULTATI</th>
                 </tr>
             </thead>
             <tbody>
@@ -44,19 +44,19 @@
                     <td class="px-5 py-3" style="white-space:nowrap;">
                         <span class="text-xs px-2 py-0.5 rounded-full font-medium"
                               style="background:{{ $match->venue === 'home' ? '#e8f7f0' : '#fff8e6' }};color:{{ $match->venue === 'home' ? '#1a9e5c' : '#f5a623' }};">
-                            {{ $match->venue === 'home' ? __('Shtëpi') : __('Mysafir') }}
+                            {{ $match->venue === 'home' ? 'Shtëpi' : 'Mysafir' }}
                         </span>
                     </td>
                     <td class="px-5 py-3 text-center" style="white-space:nowrap;">
                         @if($isUpcoming)
-                            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#e6f0ff;color:#185fa5;">{{ __('E ardhshme') }}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#e6f0ff;color:#185fa5;">E ardhshme</span>
                         @elseif($match->goals_for !== null && $match->goals_against !== null)
                         @php
                             $isWin  = $match->goals_for > $match->goals_against;
                             $isDraw = $match->goals_for == $match->goals_against;
                             $rc = $isWin ? '#1a9e5c' : ($isDraw ? '#f5a623' : '#e24b4a');
                             $rb = $isWin ? '#e8f7f0' : ($isDraw ? '#fff8e6' : '#fef2f2');
-                            $rl = $isWin ? __('F') : ($isDraw ? __('B') : __('H'));
+                            $rl = $isWin ? 'F' : ($isDraw ? 'B' : 'H');
                         @endphp
                         <div class="inline-flex items-center gap-1.5">
                             <span class="font-bold" style="color:#1a1a1a;">{{ $match->goals_for }} — {{ $match->goals_against }}</span>

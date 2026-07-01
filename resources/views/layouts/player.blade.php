@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('Lojtar')) — {{ __('GoalHub') }}</title>
+    <title>@yield('title', 'Lojtar') — GoalHub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
@@ -238,11 +238,11 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         </div>
         GoalHub
     </a>
-    <button class="hamburger" id="sidebarToggle" aria-label="{{ __('Menu') }}">
+    <button class="hamburger" id="sidebarToggle" aria-label="Menu">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     </button>
-    <span class="role-badge">{{ __('Lojtar') }}</span>
-    <a href="{{ route('player.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">{{ __('Dashboard') }}</a>
+    <span class="role-badge">Lojtar</span>
+    <a href="{{ route('player.dashboard') }}" class="ntab {{ $mod==='dashboard' ? 'act':'' }}">Dashboard</a>
 
     <a href="{{ route('player.communication.notifications') }}" class="nav-icon-btn" style="position:relative;margin-left:10px;">
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="color:rgba(255,255,255,.85);">
@@ -265,12 +265,6 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
     </a>
 
     <div class="nav-right">
-        <a href="{{ route('lang.switch', app()->getLocale() === 'sq' ? 'en' : 'sq') }}"
-           style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);transition:all .15s;margin-right:4px;"
-           onmouseover="this.style.background='rgba(255,255,255,.2)';this.style.color='#fff'"
-           onmouseout="this.style.background='rgba(255,255,255,.12)';this.style.color='rgba(255,255,255,.85)'">
-            @if(app()->getLocale() === 'sq')<span>EN</span>@else<span>SQ</span>@endif
-        </a>
         <img src="/images/foto9.png" aria-hidden="true"
              style="height:54px;width:auto;object-fit:cover;object-position:center;display:block;pointer-events:none;">
     </div>
@@ -287,7 +281,7 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         @endif
         <div>
             <div class="club-name">{{ $club?->name ?? 'GoalHub' }}</div>
-            <div class="module-label">{{ __('Lojtar') }}</div>
+            <div class="module-label">Lojtar</div>
         </div>
     </div>
 
@@ -308,11 +302,11 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
                 <path d="M2 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
         </div>
-        {{ __('Profili im') }}
+        Profili im
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        <a href="{{ route('player.profile') }}" class="mod-sub {{ request()->routeIs('player.profile') ? 'act':'' }}">{{ __('Profili im') }}</a>
+        <a href="{{ route('player.profile') }}" class="mod-sub {{ request()->routeIs('player.profile') ? 'act':'' }}">Profili im</a>
     </div>
     </div>
 
@@ -330,7 +324,7 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        <a href="{{ route('player.trainings.index') }}" class="mod-sub {{ request()->routeIs('player.trainings.*') ? 'act':'' }}">{{ __('Stërvitjet e mia') }}</a>
+        <a href="{{ route('player.trainings.index') }}" class="mod-sub {{ request()->routeIs('player.trainings.*') ? 'act':'' }}">Stërvitjet e mia</a>
     </div>
     </div>
 
@@ -347,7 +341,7 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        <a href="{{ route('player.matches.index') }}" class="mod-sub {{ request()->routeIs('player.matches.*') ? 'act':'' }}">{{ __('Ndeshjet e ekipit') }}</a>
+        <a href="{{ route('player.matches.index') }}" class="mod-sub {{ request()->routeIs('player.matches.*') ? 'act':'' }}">Ndeshjet e ekipit</a>
     </div>
     </div>
 
@@ -364,8 +358,8 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        <a href="{{ route('player.academy.index') }}" class="mod-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">{{ __('Materialet') }}</a>
-        <a href="{{ route('player.tactical.index') }}" class="mod-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">{{ __('Tavola Taktike') }}</a>
+        <a href="{{ route('player.academy.index') }}" class="mod-sub {{ request()->routeIs('player.academy.*') ? 'act':'' }}">Materialet</a>
+        <a href="{{ route('player.tactical.index') }}" class="mod-sub {{ request()->routeIs('player.tactical.*') ? 'act':'' }}">Tavola Taktike</a>
     </div>
     </div>
 
@@ -383,19 +377,19 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
     </button>
     <div class="mod-body">
         <a href="{{ route('player.communication.notifications') }}" class="mod-sub {{ request()->routeIs('player.communication.notifications') ? 'act':'' }}">
-            {{ __('Njoftimet') }}
+            Njoftimet
             @if($unreadNotif > 0)<span class="sbadge">{{ $unreadNotif }}</span>@endif
         </a>
         <a href="{{ route('player.communication.index') }}" class="mod-sub {{ request()->routeIs('player.communication.index','player.communication.show') ? 'act':'' }}">
-            {{ __('Mesazhet') }}
+            Mesazhet
             @if($unreadM > 0)<span class="sbadge" style="background:#185fa5;">{{ $unreadM }}</span>@endif
         </a>
         <a href="{{ route('player.communication.channel') }}" class="mod-sub {{ request()->routeIs('player.communication.channel') ? 'act':'' }}">
-            {{ __('Kanali i ekipit') }}
+            Kanali i ekipit
             @if($unreadCh > 0)<span class="sbadge">{{ $unreadCh }}</span>@endif
         </a>
         <a href="{{ route('player.groups.index') }}" class="mod-sub {{ request()->routeIs('player.groups.*') ? 'act':'' }}">
-            {{ __('Grupet') }}
+            Grupet
             @if($unreadG > 0)<span class="sbadge">{{ $unreadG }}</span>@endif
         </a>
     </div>
@@ -414,7 +408,7 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
         <svg class="mod-arrow" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="mod-body">
-        <a href="{{ route('player.settings') }}" class="mod-sub {{ request()->routeIs('player.settings*') ? 'act':'' }}">{{ __('Cilësimet e llogarisë') }}</a>
+        <a href="{{ route('player.settings') }}" class="mod-sub {{ request()->routeIs('player.settings*') ? 'act':'' }}">Cilësimet e llogarisë</a>
     </div>
     </div>
 
@@ -427,14 +421,14 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
             <div class="user-av">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</div>
             <div style="min-width:0;flex:1;">
                 <div class="user-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ auth()->user()->name }}</div>
-                <div class="user-role">{{ auth()->user()->role_label ?? __('Lojtar') }}</div>
+                <div class="user-role">{{ auth()->user()->role_label ?? 'Lojtar' }}</div>
             </div>
         </div>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="logout-btn">
                 <svg viewBox="0 0 14 14" fill="none"><path d="M5.5 12H3a1 1 0 01-1-1V3a1 1 0 011-1h2.5M10 9.5l2.5-2.5L10 4.5M12.5 7H5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                {{ __('Dil nga llogaria') }}
+                Dil nga llogaria
             </button>
         </form>
     </div>
@@ -444,8 +438,8 @@ $_unreadM         = \App\Models\Message::where('receiver_id', auth()->id())->whe
     @if(auth()->user()->role === 'administrator')
     <div style="display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #f5d87a;border-left:3px solid #f5a623;border-radius:8px;padding:9px 14px;margin-bottom:16px;font-size:11.5px;color:#7a4f00;">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><circle cx="7" cy="7" r="6" fill="#f5a623"/><path d="M7 4v3M7 9.5v.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span>{{ __('Duke parë si') }} <strong>{{ __('Lojtar') }}</strong> — {{ __('jeni i kyçur si Administrator.') }}</span>
-        <a href="{{ route('admin.dashboard') }}" style="margin-left:auto;font-size:11px;font-weight:700;color:#f5a623;text-decoration:none;white-space:nowrap;">{{ __('← Kthehu te Admin') }}</a>
+        <span>Duke parë si <strong>Lojtar</strong> — jeni i kyçur si Administrator.</span>
+        <a href="{{ route('admin.dashboard') }}" style="margin-left:auto;font-size:11px;font-weight:700;color:#f5a623;text-decoration:none;white-space:nowrap;">← Kthehu te Admin</a>
     </div>
     @endif
     @if(session('success'))

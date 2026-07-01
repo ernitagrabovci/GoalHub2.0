@@ -1,17 +1,17 @@
 @extends('layouts.trainer')
-@section('title', __('Dashboard'))
+@section('title', 'Dashboard')
 @section('content')
 
 <div class="mb-6">
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ __('Dashboard') }}</h1>
-    <p class="text-sm" style="color:#6b6b6b">{{ __('Mirë se vini') }}, {{ auth()->user()->name }}</p>
+    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Dashboard</h1>
+    <p class="text-sm" style="color:#6b6b6b">Mirë se vini, {{ auth()->user()->name }}</p>
 </div>
 
 @if(!$team)
 <div class="bg-white rounded-xl p-8 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
     <div class="text-4xl mb-3">🏆</div>
-    <p class="font-medium" style="color:#1a1a1a">{{ __('Nuk keni asnjë ekip të caktuar.') }}</p>
-    <p class="text-sm mt-1" style="color:#6b6b6b">{{ __('Kontaktoni administratorin për të lidhur me ekipin tuaj.') }}</p>
+    <p class="font-medium" style="color:#1a1a1a">Nuk keni asnjë ekip të caktuar.</p>
+    <p class="text-sm mt-1" style="color:#6b6b6b">Kontaktoni administratorin për të lidhur me ekipin tuaj.</p>
 </div>
 @else
 
@@ -19,63 +19,63 @@
 <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
     <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #1a9e5c">
         <div class="text-3xl font-bold" style="color:#1a9e5c">{{ $stats['players'] }}</div>
-        <div class="text-sm mt-1" style="color:#6b6b6b">{{ __('Lojtarë Aktiv') }}</div>
+        <div class="text-sm mt-1" style="color:#6b6b6b">Lojtarë Aktiv</div>
     </div>
     <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #e24b4a">
         <div class="text-3xl font-bold" style="color:#e24b4a">{{ $stats['injured'] }}</div>
-        <div class="text-sm mt-1" style="color:#6b6b6b">{{ __('Të Lënduar') }}</div>
+        <div class="text-sm mt-1" style="color:#6b6b6b">Të Lënduar</div>
     </div>
     <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #f5a623">
         <div class="text-3xl font-bold" style="color:#f5a623">{{ $stats['trainings_month'] }}</div>
-        <div class="text-sm mt-1" style="color:#6b6b6b">{{ __('Stërvitje (muaj)') }}</div>
+        <div class="text-sm mt-1" style="color:#6b6b6b">Stërvitje (muaj)</div>
     </div>
     <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #185fa5">
         <div class="text-3xl font-bold" style="color:#185fa5">{{ $stats['matches_upcoming'] }}</div>
-        <div class="text-sm mt-1" style="color:#6b6b6b">{{ __('Ndeshje Ardhshme') }}</div>
+        <div class="text-sm mt-1" style="color:#6b6b6b">Ndeshje Ardhshme</div>
     </div>
     <div class="bg-white rounded-xl p-5 shadow-sm" style="border-left:2px solid #534ab7">
         <div class="text-3xl font-bold" style="color:#534ab7">{{ $stats['attendance_rate'] }}%</div>
-        <div class="text-sm mt-1" style="color:#6b6b6b">{{ __('Prani Mesatare') }}</div>
+        <div class="text-sm mt-1" style="color:#6b6b6b">Prani Mesatare</div>
     </div>
 </div>
 
 {{-- ===== 1.2 STËRVITJA E SOTME ===== --}}
 <div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c">
     <div class="flex justify-between items-center mb-4">
-        <h2 class="font-semibold" style="color:#1a1a1a">{{ __('Stërvitja e Sotme') }}</h2>
+        <h2 class="font-semibold" style="color:#1a1a1a">Stërvitja e Sotme</h2>
         @if($todayTraining)
-        <a href="{{ route('trainer.trainings.show', $todayTraining) }}" class="text-sm" style="color:#1a9e5c">{{ __('Shiko të gjitha') }} →</a>
+        <a href="{{ route('trainer.trainings.show', $todayTraining) }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
         @endif
     </div>
 
     @if(!$todayTraining)
     <div class="text-center py-6" style="color:#6b6b6b">
         <div class="text-2xl mb-2">📅</div>
-        <p class="text-sm">{{ __('Nuk ka stërvitje të planifikuar për sot.') }}</p>
+        <p class="text-sm">Nuk ka stërvitje të planifikuar për sot.</p>
     </div>
     @else
     <div class="flex flex-wrap gap-4 mb-4 p-3 rounded-lg" style="background:#f8f8f8">
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Ora') }}</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->scheduled_at->format('H:i') }}</div></div>
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Lloji') }}</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ ucfirst($todayTraining->type) }}</div></div>
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Fusha') }}</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->field ?? '—' }}</div></div>
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Kohëzgjatja') }}</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->duration_minutes }} {{ __('min') }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Ora</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->scheduled_at->format('H:i') }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Lloji</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ ucfirst($todayTraining->type) }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Fusha</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->field ?? '—' }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Kohëzgjatja</span><div class="font-medium text-sm" style="color:#1a1a1a">{{ $todayTraining->duration_minutes }} min</div></div>
         @php
             $presentCount = $todayAttendances->where('status','present')->count();
             $absentCount  = $todayAttendances->where('status','absent')->count();
             $unconfCount  = $todayAttendances->where('status','unconfirmed')->count();
         @endphp
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Prezent') }}</span><div class="font-bold text-sm" style="color:#1a9e5c">{{ $presentCount }}</div></div>
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Mungojnë') }}</span><div class="font-bold text-sm" style="color:#e24b4a">{{ $absentCount }}</div></div>
-        <div><span style="color:#6b6b6b;font-size:12px">{{ __('Pakonfirm.') }}</span><div class="font-bold text-sm" style="color:#f5a623">{{ $unconfCount }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Prezent</span><div class="font-bold text-sm" style="color:#1a9e5c">{{ $presentCount }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Mungojnë</span><div class="font-bold text-sm" style="color:#e24b4a">{{ $absentCount }}</div></div>
+        <div><span style="color:#6b6b6b;font-size:12px">Pakonfirm.</span><div class="font-bold text-sm" style="color:#f5a623">{{ $unconfCount }}</div></div>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead><tr style="background:#f8f8f8;border-bottom:1px solid #eee">
-                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">{{ __('Lojtari') }}</th>
-                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">{{ __('Pozicioni') }}</th>
-                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">{{ __('Statusi') }}</th>
-                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">{{ __('Veprimi') }}</th>
+                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">Lojtari</th>
+                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">Pozicioni</th>
+                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">Statusi</th>
+                <th class="px-3 py-2 text-left font-medium" style="color:#6b6b6b">Veprimi</th>
             </tr></thead>
             <tbody>
             @foreach($todayAttendances as $att)
@@ -86,9 +86,9 @@
                     default       => '#f5a623',
                 };
                 $statusLabel = match($att->status) {
-                    'present'  => __('Prezent'),
-                    'absent'   => __('Mungon'),
-                    default    => __('Pakonfirmuar'),
+                    'present'  => 'Prezent',
+                    'absent'   => 'Mungon',
+                    default    => 'Pakonfirmuar',
                 };
             @endphp
             <tr class="border-b" style="border-color:#f0f0f0">
@@ -109,14 +109,14 @@
                     <form method="POST" action="{{ route('trainer.trainings.attendance', $todayTraining) }}" class="inline">
                         @csrf
                         <input type="hidden" name="attendance[{{ $att->player_id }}][status]" value="present">
-                        <button type="submit" class="text-xs px-3 py-1 rounded font-medium mr-1" style="background:#e8f7f0;color:#1a9e5c">{{ __('✓ Prezent') }}</button>
+                        <button type="submit" class="text-xs px-3 py-1 rounded font-medium mr-1" style="background:#e8f7f0;color:#1a9e5c">✓ Prezent</button>
                     </form>
                     @endif
                     @if($att->status !== 'absent')
                     <form method="POST" action="{{ route('trainer.trainings.attendance', $todayTraining) }}" class="inline">
                         @csrf
                         <input type="hidden" name="attendance[{{ $att->player_id }}][status]" value="absent">
-                        <button type="submit" class="text-xs px-3 py-1 rounded font-medium" style="background:#fff0f0;color:#e24b4a">{{ __('✗ Mungon') }}</button>
+                        <button type="submit" class="text-xs px-3 py-1 rounded font-medium" style="background:#fff0f0;color:#e24b4a">✗ Mungon</button>
                     </form>
                     @endif
                 </td>
@@ -132,40 +132,40 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
     <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
-            <h2 class="font-semibold" style="color:#1a1a1a">{{ __('Stërvitjet e Ardhshme') }}</h2>
-            <a href="{{ route('trainer.trainings.index') }}" class="text-sm" style="color:#1a9e5c">{{ __('Shiko të gjitha') }} →</a>
+            <h2 class="font-semibold" style="color:#1a1a1a">Stërvitjet e Ardhshme</h2>
+            <a href="{{ route('trainer.trainings.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
         </div>
         @forelse($upcomingTrainings as $t)
         <div class="flex items-center justify-between py-2 border-b last:border-0" style="border-color:#f0f0f0">
             <div>
                 <div class="text-sm font-medium" style="color:#1a1a1a">{{ ucfirst($t->type) }}</div>
-                <div class="text-xs" style="color:#6b6b6b">{{ $t->field ?? __('Fushë') }} · {{ $t->duration_minutes }} {{ __('min') }}</div>
+                <div class="text-xs" style="color:#6b6b6b">{{ $t->field ?? 'Fushë' }} · {{ $t->duration_minutes }} min</div>
             </div>
             <div class="text-sm font-medium" style="color:#1a9e5c">{{ $t->scheduled_at->format('d M, H:i') }}</div>
         </div>
         @empty
-        <p class="text-sm" style="color:#6b6b6b">{{ __('Nuk ka stërvitje të planifikuara.') }}</p>
+        <p class="text-sm" style="color:#6b6b6b">Nuk ka stërvitje të planifikuara.</p>
         @endforelse
     </div>
 
     <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
-            <h2 class="font-semibold" style="color:#1a1a1a">{{ __('Ndeshjet e Ardhshme') }}</h2>
-            <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">{{ __('Shiko të gjitha') }} →</a>
+            <h2 class="font-semibold" style="color:#1a1a1a">Ndeshjet e Ardhshme</h2>
+            <a href="{{ route('trainer.matches.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
         </div>
         @forelse($upcomingMatches as $m)
         <div class="flex items-center justify-between py-2 border-b last:border-0" style="border-color:#f0f0f0">
             <div>
-                <div class="text-sm font-medium" style="color:#1a1a1a">{{ __('vs') }} {{ $m->opponent }}</div>
+                <div class="text-sm font-medium" style="color:#1a1a1a">vs {{ $m->opponent }}</div>
                 <div class="text-xs" style="color:#6b6b6b">
-                    <span class="px-1 py-0.5 rounded text-xs" style="background:{{ $m->venue==='home' ? '#e8f7f0' : '#fff3e0' }};color:{{ $m->venue==='home' ? '#1a9e5c' : '#f5a623' }}">{{ $m->venue === 'home' ? __('Shtëpi') : __('Jashtë') }}</span>
+                    <span class="px-1 py-0.5 rounded text-xs" style="background:{{ $m->venue==='home' ? '#e8f7f0' : '#fff3e0' }};color:{{ $m->venue==='home' ? '#1a9e5c' : '#f5a623' }}">{{ $m->venue === 'home' ? 'Shtëpi' : 'Jashtë' }}</span>
                     · {{ $m->competition }}
                 </div>
             </div>
             <div class="text-sm font-medium" style="color:#185fa5">{{ $m->scheduled_at->format('d M, H:i') }}</div>
         </div>
         @empty
-        <p class="text-sm" style="color:#6b6b6b">{{ __('Nuk ka ndeshje të planifikuara.') }}</p>
+        <p class="text-sm" style="color:#6b6b6b">Nuk ka ndeshje të planifikuara.</p>
         @endforelse
     </div>
 </div>
@@ -174,8 +174,8 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
     <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
         <div class="flex justify-between items-center mb-4">
-            <h2 class="font-semibold" style="color:#1a1a1a">{{ __('Lëndimet Aktive') }}</h2>
-            <a href="{{ route('trainer.medical.index') }}" class="text-sm" style="color:#1a9e5c">{{ __('Shiko') }} →</a>
+            <h2 class="font-semibold" style="color:#1a1a1a">Lëndimet Aktive</h2>
+            <a href="{{ route('trainer.medical.index') }}" class="text-sm" style="color:#1a9e5c">Shiko →</a>
         </div>
         @forelse($activeInjuries as $inj)
         <div class="flex items-center justify-between py-2 border-b last:border-0" style="border-color:#f0f0f0">
@@ -184,18 +184,18 @@
                 <div class="text-xs" style="color:#6b6b6b">{{ $inj->injury_type }} · {{ $inj->injury_date->format('d M Y') }}</div>
             </div>
             <span class="text-xs px-2 py-1 rounded-full" style="background:#fff0f0;color:#e24b4a">
-                {{ $inj->status === 'injured' ? __('I Lënduar') : __('Rehabilitim') }}
+                {{ $inj->status === 'injured' ? 'I Lënduar' : 'Rehabilitim' }}
             </span>
         </div>
         @empty
         <div class="text-center py-4">
-            <p class="text-sm" style="color:#1a9e5c">{{ __('✓ Asnjë lëndim aktiv') }}</p>
+            <p class="text-sm" style="color:#1a9e5c">✓ Asnjë lëndim aktiv</p>
         </div>
         @endforelse
     </div>
 
     <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
-        <h2 class="font-semibold mb-4" style="color:#1a1a1a">{{ __('Lojtarët Pezulluar') }}</h2>
+        <h2 class="font-semibold mb-4" style="color:#1a1a1a">Lojtarët Pezulluar</h2>
         @forelse($suspendedPlayers as $sp)
         <div class="flex items-center justify-between py-2 border-b last:border-0" style="border-color:#f0f0f0">
             <div class="flex items-center gap-2">
@@ -204,14 +204,14 @@
                 </div>
                 <div>
                     <div class="text-sm font-medium" style="color:#1a1a1a">{{ $sp->user->name }}</div>
-                    <div class="text-xs" style="color:#6b6b6b">{{ __('Nr.') }}{{ $sp->jersey_number }} · {{ $sp->position }}</div>
+                    <div class="text-xs" style="color:#6b6b6b">Nr.{{ $sp->jersey_number }} · {{ $sp->position }}</div>
                 </div>
             </div>
-            <span class="text-xs px-2 py-1 rounded-full" style="background:#fff8e0;color:#f5a623">{{ __('Pezulluar') }}</span>
+            <span class="text-xs px-2 py-1 rounded-full" style="background:#fff8e0;color:#f5a623">Pezulluar</span>
         </div>
         @empty
         <div class="text-center py-4">
-            <p class="text-sm" style="color:#1a9e5c">{{ __('✓ Asnjë lojtar i pezulluar') }}</p>
+            <p class="text-sm" style="color:#1a9e5c">✓ Asnjë lojtar i pezulluar</p>
         </div>
         @endforelse
     </div>
@@ -220,18 +220,18 @@
 {{-- ===== 1.4 KËRKESAT PËR KONFIRMIM ===== --}}
 @if($unconfirmedCount > 0 || $pendingMatchReports->isNotEmpty())
 <div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c">
-    <h2 class="font-semibold mb-4" style="color:#1a1a1a">{{ __('Kërkesat për Konfirmim') }}</h2>
+    <h2 class="font-semibold mb-4" style="color:#1a1a1a">Kërkesat për Konfirmim</h2>
     <div class="flex flex-col gap-3">
         @if($unconfirmedCount > 0)
         <div class="flex items-center justify-between p-3 rounded-lg" style="background:#fff8e0">
             <div class="flex items-center gap-3">
                 <span style="font-size:20px">⚠️</span>
                 <div>
-                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $unconfirmedCount }} {{ __('prezencë të pakonfirmuara') }}</div>
-                    <div class="text-xs" style="color:#6b6b6b">{{ __('Stërvitjet e 7 ditëve të fundit') }}</div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ $unconfirmedCount }} prezencë të pakonfirmuara</div>
+                    <div class="text-xs" style="color:#6b6b6b">Stërvitjet e 7 ditëve të fundit</div>
                 </div>
             </div>
-            <a href="{{ route('trainer.trainings.index') }}" class="text-xs px-3 py-1 rounded font-medium" style="background:#f5a623;color:#fff">{{ __('Konfirmo') }}</a>
+            <a href="{{ route('trainer.trainings.index') }}" class="text-xs px-3 py-1 rounded font-medium" style="background:#f5a623;color:#fff">Konfirmo</a>
         </div>
         @endif
 
@@ -240,7 +240,7 @@
             <div class="flex items-center gap-3">
                 <span style="font-size:20px">📋</span>
                 <div>
-                    <div class="text-sm font-medium" style="color:#1a1a1a">{{ __('Raport i munguar') }} — vs {{ $pm->opponent }}</div>
+                    <div class="text-sm font-medium" style="color:#1a1a1a">Raport i munguar — vs {{ $pm->opponent }}</div>
                     <div class="text-xs" style="color:#6b6b6b">{{ $pm->scheduled_at->format('d M Y') }} · {{ $pm->competition }}</div>
                 </div>
             </div>
@@ -254,9 +254,9 @@
 @if($overdueFeePlayers->isNotEmpty())
 <div class="bg-white rounded-xl p-6 shadow-sm mb-6" style="border:1.5px solid #1a9e5c;">
     <div class="flex items-center justify-between mb-4">
-        <h2 class="font-semibold" style="color:#1a1a1a;">{{ __('Pagesat e skaduara') }}</h2>
+        <h2 class="font-semibold" style="color:#1a1a1a;">Pagesat e skaduara</h2>
         <span class="text-xs px-2 py-1 rounded-full font-medium" style="background:#fff0f0;color:#e24b4a;">
-            {{ $overdueFeePlayers->count() }} {{ __('lojtar') }}
+            {{ $overdueFeePlayers->count() }} lojtar
         </span>
     </div>
     <div class="flex flex-col gap-2">
@@ -269,10 +269,10 @@
                 </div>
                 <div>
                     <div class="text-sm font-medium" style="color:#1a1a1a;">{{ $player->user->name }}</div>
-                    <div class="text-xs" style="color:#9a9a9a;">{{ $fees->count() }} {{ __('muaj') }} · €{{ number_format($fees->sum('amount'), 0) }}</div>
+                    <div class="text-xs" style="color:#9a9a9a;">{{ $fees->count() }} muaj · €{{ number_format($fees->sum('amount'), 0) }}</div>
                 </div>
             </div>
-            <span class="text-xs px-2 py-1 rounded-full" style="background:#fff0f0;color:#e24b4a;">{{ __('Skaduar') }}</span>
+            <span class="text-xs px-2 py-1 rounded-full" style="background:#fff0f0;color:#e24b4a;">Skaduar</span>
         </div>
         @endforeach
     </div>
@@ -282,8 +282,8 @@
 {{-- ===== 1.5 NJOFTIME TË FUNDIT ===== --}}
 <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
     <div class="flex justify-between items-center mb-4">
-        <h2 class="font-semibold" style="color:#1a1a1a">{{ __('Njoftime të Fundit') }}</h2>
-        <a href="{{ route('trainer.communication.index') }}" class="text-sm" style="color:#1a9e5c">{{ __('Shiko të gjitha') }} →</a>
+        <h2 class="font-semibold" style="color:#1a1a1a">Njoftime të Fundit</h2>
+        <a href="{{ route('trainer.communication.index') }}" class="text-sm" style="color:#1a9e5c">Shiko të gjitha →</a>
     </div>
     @forelse($recentNotifications as $notif)
     <div class="flex items-start gap-3 py-3 border-b last:border-0" style="border-color:#f0f0f0;{{ !$notif->is_read ? 'background:#fafff8' : '' }}">
@@ -297,14 +297,14 @@
         </div>
         @php
             $sourceColors = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#534ab7'];
-            $sourceLabels = ['admin'=>__('Admin'),'trainer'=>__('Trajner'),'platform'=>__('Sistem')];
+            $sourceLabels = ['admin'=>'Admin','trainer'=>'Trajner','platform'=>'Sistem'];
         @endphp
         <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0" style="background:{{ ($sourceColors[$notif->source] ?? '#9b9b9b') }}20;color:{{ $sourceColors[$notif->source] ?? '#9b9b9b' }}">
             {{ $sourceLabels[$notif->source] ?? $notif->source }}
         </span>
     </div>
     @empty
-    <p class="text-sm text-center py-4" style="color:#6b6b6b">{{ __('Nuk ka njoftime.') }}</p>
+    <p class="text-sm text-center py-4" style="color:#6b6b6b">Nuk ka njoftime.</p>
     @endforelse
 </div>
 

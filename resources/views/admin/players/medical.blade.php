@@ -1,13 +1,13 @@
 @extends('layouts.admin')
-@section('title', __('Kartela mjekësore'))
-@section('module-label', __('Mjeku'))
+@section('title', 'Kartela mjekësore')
+@section('module-label', 'Mjeku')
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="margin-bottom:14px;">
-    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Kartela mjekësore') }}</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Statusi shëndetësor i lojtarëve') }}</div>
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kartela mjekësore</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statusi shëndetësor i lojtarëve</div>
 </div>
 
 @if(session('success'))
@@ -19,36 +19,36 @@
 {{-- Stats --}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card" style="border-left:2px solid #1a9e5c;">
-        <div class="stat-label">{{ __('Aktivë') }}</div>
+        <div class="stat-label">Aktivë</div>
         <div class="stat-val" style="color:#1a9e5c;">{{ $stats['active'] }}</div>
-        <div class="stat-sub" style="color:#1a9e5c;">{{ __('gati për lojë') }}</div>
+        <div class="stat-sub" style="color:#1a9e5c;">gati për lojë</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #e24b4a;">
-        <div class="stat-label">{{ __('Lënduar') }}</div>
+        <div class="stat-label">Lënduar</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $stats['injured'] }}</div>
-        <div class="stat-sub" style="color:#e24b4a;">{{ __('pa lojë') }}</div>
+        <div class="stat-sub" style="color:#e24b4a;">pa lojë</div>
     </div>
     <div class="stat-card" style="border-left:2px solid #f5a623;">
-        <div class="stat-label">{{ __('Rehabilitim') }}</div>
+        <div class="stat-label">Rehabilitim</div>
         <div class="stat-val" style="color:#f5a623;">{{ $stats['rehabilitation'] }}</div>
-        <div class="stat-sub" style="color:#f5a623;">{{ __('kthim në progres') }}</div>
+        <div class="stat-sub" style="color:#f5a623;">kthim në progres</div>
     </div>
 </div>
 
 {{-- Players with issues --}}
 <div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
-    <div class="card-head"><span class="card-title">{{ __('Lojtarët me probleme mjekësore') }}</span></div>
+    <div class="card-head"><span class="card-title">Lojtarët me probleme mjekësore</span></div>
     @if($injured->isEmpty())
     <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">
-        {{ __('Të gjithë lojtarët janë aktivë. Asnjë lëndim i regjistruar.') }}
+        Të gjithë lojtarët janë aktivë. Asnjë lëndim i regjistruar.
     </div>
     @else
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
                 <th style="padding-left:14px;"></th>
-                <th>{{ __('Emri') }}</th><th>{{ __('Ekipi') }}</th><th>{{ __('Statusi') }}</th>
-                <th>{{ __('Lëndimi i fundit') }}</th><th>{{ __('Kthimi i pritshëm') }}</th>
+                <th>Emri</th><th>Ekipi</th><th>Statusi</th>
+                <th>Lëndimi i fundit</th><th>Kthimi i pritshëm</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
@@ -56,7 +56,7 @@
                 @php
                     $latestInj = $p->injuries->first();
                     $pill = $p->health_status==='injured' ? 'pill-r' : 'pill-y';
-                    $label= $p->health_status==='injured' ? __('Lënduar') : ($p->health_status==='rehabilitation' ? __('Rehabilitim') : __('Pezulluar'));
+                    $label= $p->health_status==='injured' ? 'Lënduar' : ($p->health_status==='rehabilitation' ? 'Rehabilitim' : 'Pezulluar');
                 @endphp
                 <tr>
                     <td style="padding-left:14px;">
@@ -82,41 +82,41 @@
 {{-- Lëndimet --}}
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">{{ __('Lëndimet') }}</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $injuries->total() }} {{ __('gjithsej') }}</span>
+        <span class="card-title">Lëndimet</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $injuries->total() }} gjithsej</span>
     </div>
     <form method="GET" action="{{ route('admin.players.medical') }}"
           style="padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;flex-wrap:wrap;">
         <select name="team_id" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha ekipet') }}</option>
+            <option value="">Të gjitha ekipet</option>
             @foreach($teams as $t)
             <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
             @endforeach
         </select>
         <select name="status" class="select" onchange="this.form.submit()">
-            <option value="">{{ __('Të gjitha statuset') }}</option>
-            <option value="injured"        {{ request('status')==='injured'        ?'selected':'' }}>{{ __('I Lënduar') }}</option>
-            <option value="rehabilitation" {{ request('status')==='rehabilitation' ?'selected':'' }}>{{ __('Rehabilitim') }}</option>
-            <option value="recovered"      {{ request('status')==='recovered'      ?'selected':'' }}>{{ __('Shëruar') }}</option>
+            <option value="">Të gjitha statuset</option>
+            <option value="injured"        {{ request('status')==='injured'        ?'selected':'' }}>I Lënduar</option>
+            <option value="rehabilitation" {{ request('status')==='rehabilitation' ?'selected':'' }}>Rehabilitim</option>
+            <option value="recovered"      {{ request('status')==='recovered'      ?'selected':'' }}>Shëruar</option>
         </select>
     </form>
     @if($injuries->isEmpty())
-    <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">{{ __('Asnjë lëndim i regjistruar.') }}</div>
+    <div style="padding:24px;text-align:center;color:#9a9a9a;font-size:12px;">Asnjë lëndim i regjistruar.</div>
     @else
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">{{ __('Lojtari') }}</th>
-                <th>{{ __('Ekipi') }}</th><th>{{ __('Lloji') }}</th><th>{{ __('Ndodhi gjatë') }}</th>
-                <th>{{ __('Data') }}</th><th>{{ __('Statusi') }}</th><th>{{ __('Kthimi') }}</th>
+                <th style="padding-left:14px;">Lojtari</th>
+                <th>Ekipi</th><th>Lloji</th><th>Ndodhi gjatë</th>
+                <th>Data</th><th>Statusi</th><th>Kthimi</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
                 @foreach($injuries as $inj)
                 @php
                     $sl = ['injured'=>'pill-r','rehabilitation'=>'pill-y','recovered'=>'pill-g'];
-                    $ll = ['injured'=>__('Lënduar'),'rehabilitation'=>__('Rehabilitim'),'recovered'=>__('Shëruar')];
-                    $dl = ['training'=>__('Stërvitje'),'match'=>__('Ndeshje'),'other'=>__('Tjetër')];
+                    $ll = ['injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','recovered'=>'Shëruar'];
+                    $dl = ['training'=>'Stërvitje','match'=>'Ndeshje','other'=>'Tjetër'];
                 @endphp
                 <tr>
                     <td style="padding-left:14px;font-size:12px;font-weight:500;color:#1a1a1a;">{{ $inj->player?->user?->name ?? '—' }}</td>
@@ -127,7 +127,7 @@
                     <td><span class="pill {{ $sl[$inj->status] ?? 'pill-gr' }}">{{ $ll[$inj->status] ?? '—' }}</span></td>
                     <td style="font-size:11px;color:#9a9a9a;">{{ $inj->expected_return?->format('d/m/Y') ?? '—' }}</td>
                     <td style="padding-right:14px;">
-                        <a href="{{ route('admin.medical.show', $inj) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Shiko') }}</a>
+                        <a href="{{ route('admin.medical.show', $inj) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko</a>
                     </td>
                 </tr>
                 @endforeach

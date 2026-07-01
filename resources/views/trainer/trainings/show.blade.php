@@ -5,8 +5,8 @@
 @php
     $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
     $statusColors = ['present'=>'#1a9e5c','absent'=>'#e24b4a','unconfirmed'=>'#9b9b9b'];
-    $statusLabels = ['present'=>__('Prezent'),'absent'=>__('Mungues'),'unconfirmed'=>__('Pa status')];
-    $typeLabels   = ['tactical'=>__('Taktikë'),'physical'=>__('Fizike'),'recovery'=>__('Rikuperim'),'regular'=>__('Rregullt')];
+    $statusLabels = ['present'=>'Prezent','absent'=>'Mungues','unconfirmed'=>'Pa status'];
+    $typeLabels   = ['tactical'=>'Taktikë','physical'=>'Fizike','recovery'=>'Rikuperim','regular'=>'Rregullt'];
     $finalized    = $training->attendance_finalized;
     $presentCount = $training->attendances->where('status','present')->count();
     $absentCount  = $training->attendances->where('status','absent')->count();
@@ -17,9 +17,9 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.trainings.index') }}" class="btn-back" style="margin-bottom:12px;">{{ __('← Kthehu te lista') }}</a>
+        <a href="{{ route('trainer.trainings.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te lista</a>
         <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">
-            {{ __('Stërvitja') }} — {{ $training->scheduled_at->format('d M Y') }}
+            Stërvitja — {{ $training->scheduled_at->format('d M Y') }}
         </h1>
         <p class="text-xs mt-0.5" style="color:#9b9b9b">
             {{ $training->scheduled_at->format('H:i') }}

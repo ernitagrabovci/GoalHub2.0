@@ -33,13 +33,13 @@
 
     {{-- Toolbar --}}
     <div class="show-toolbar">
-        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" style="padding:5px 8px">{{ __('← Kthehu') }}</a>
+        <a href="{{ route('trainer.tactical.index') }}" class="t-btn" style="padding:5px 8px">← Kthehu</a>
         <div class="t-sep"></div>
         <span style="font-size:14px;font-weight:600;color:#e2e8f0;flex:1;">{{ $scene->title }}</span>
         <div class="t-sep"></div>
 
         <button class="t-btn" id="btn-step-back">⏮</button>
-        <button class="t-btn active" id="btn-play">{{ __('▶ Ludo') }}</button>
+        <button class="t-btn active" id="btn-play">▶ Ludo</button>
         <button class="t-btn" id="btn-step-fwd">⏭</button>
         <button class="t-btn" id="btn-stop">⏹</button>
         <select class="speed-select" id="speed-select">
@@ -49,7 +49,7 @@
             <option value="2">2×</option>
         </select>
         <div class="t-sep"></div>
-        <button class="t-btn" id="btn-loop">{{ __('🔁 Cikël') }}</button>
+        <button class="t-btn" id="btn-loop">🔁 Cikël</button>
         <div class="t-sep"></div>
         <a href="{{ route('trainer.tactical.edit', $scene) }}" class="t-btn" style="background:#185fa5;border-color:#185fa5;color:#fff">✏ Edito</a>
         <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë">⛶</button>

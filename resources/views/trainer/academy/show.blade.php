@@ -1,6 +1,6 @@
 @extends('layouts.trainer')
 @section('title', $academy->title)
-@section('module-label', __('Akademia'))
+@section('module-label', 'Akademia')
 
 @section('sidebar-nav')
 @include('trainer.academy._sidebar')
@@ -10,15 +10,15 @@
 
 @php
 $levelMap = [
-    'beginner'     => ['label' => __('Fillestar'), 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
-    'intermediate' => ['label' => __('Mesëm'),      'color' => '#185fa5', 'bg' => '#e8f0fb'],
-    'advanced'     => ['label' => __('Avancuar'),   'color' => '#534ab7', 'bg' => '#eeedfb'],
+    'beginner'     => ['label' => 'Fillestar', 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
+    'intermediate' => ['label' => 'Mesëm',      'color' => '#185fa5', 'bg' => '#e8f0fb'],
+    'advanced'     => ['label' => 'Avancuar',   'color' => '#534ab7', 'bg' => '#eeedfb'],
 ];
 $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b6b6b', 'bg' => '#f5f5f5'];
 @endphp
 
 {{-- Header --}}
-<a href="javascript:history.back()" class="btn-back" style="margin-bottom:12px;">← {{ __('Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
 
 <div style="display:flex;align-items:flex-start;margin-bottom:16px;">
     <div style="display:flex;align-items:center;gap:12px;">
@@ -30,7 +30,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
             <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">
                 <span style="font-weight:500;color:{{ $lv['color'] }};">{{ $lv['label'] }}</span>
                 @if($academy->category) · {{ $academy->category }} @endif
-                · {{ __('Shtuar nga') }} {{ $academy->trainer->name }}
+                · Shtuar nga {{ $academy->trainer->name }}
                 · {{ $academy->created_at->format('d/m/Y') }}
             </div>
         </div>
@@ -61,7 +61,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
                 <div style="font-size:40px;margin-bottom:12px;">📄</div>
                 <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:12px;">{{ $academy->title }}.pdf</div>
                 <a href="{{ asset('storage/'.$academy->file_path) }}" target="_blank"
-                   class="btn" style="display:inline-block;">{{ __('Hap PDF-in') }}</a>
+                   class="btn" style="display:inline-block;">Hap PDF-in</a>
             </div>
             @endif
         </div>
@@ -69,7 +69,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
 
         @if($academy->description)
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">{{ __('Përshkrimi') }}</span></div>
+            <div class="card-head"><span class="card-title">Përshkrimi</span></div>
             <div style="padding:14px;font-size:12px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">{{ $academy->description }}</div>
         </div>
         @endif
@@ -81,21 +81,21 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">{{ __('Detajet') }}</span></div>
+            <div class="card-head"><span class="card-title">Detajet</span></div>
             <div style="padding:12px 14px;display:flex;flex-direction:column;gap:0;">
                 @php
                     $row = fn($l,$v) => "<div style='display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;'>
                         <span style='font-size:11px;color:#9a9a9a;'>$l</span>
                         <span style='font-size:11px;font-weight:500;color:#1a1a1a;'>$v</span></div>";
                 @endphp
-                {!! $row(__('Niveli'), $lv['label']) !!}
-                {!! $row(__('Kategoria'), $academy->category ?? '—') !!}
-                {!! $row(__('Lloji'), $academy->file_type ? strtoupper($academy->file_type) : '—') !!}
-                {!! $row(__('Trajneri'), $academy->trainer->name) !!}
+                {!! $row('Niveli', $lv['label']) !!}
+                {!! $row('Kategoria', $academy->category ?? '—') !!}
+                {!! $row('Lloji', $academy->file_type ? strtoupper($academy->file_type) : '—') !!}
+                {!! $row('Trajneri', $academy->trainer->name) !!}
                 <div style="display:flex;justify-content:space-between;padding:6px 0;">
-                    <span style="font-size:11px;color:#9a9a9a;">{{ __('Shpërndarë') }}</span>
+                    <span style="font-size:11px;color:#9a9a9a;">Shpërndarë</span>
                     <span style="font-size:11px;font-weight:500;color:{{ $academy->is_shared ? '#1a9e5c' : '#9a9a9a' }};">
-                        {{ $academy->is_shared ? __('Po') : __('Jo') }}
+                        {{ $academy->is_shared ? 'Po' : 'Jo' }}
                     </span>
                 </div>
             </div>
@@ -107,7 +107,7 @@ $lv = $levelMap[$academy->level] ?? ['label' => $academy->level, 'color' => '#6b
                     {{ $academy->level === 'beginner' ? '🌱' : ($academy->level === 'intermediate' ? '⚡' : '🔥') }}
                 </div>
                 <div style="font-size:13px;font-weight:600;color:{{ $lv['color'] }};">{{ $lv['label'] }}</div>
-                <div style="font-size:10px;color:{{ $lv['color'] }};opacity:.7;margin-top:2px;">{{ __('Nivel i materialit') }}</div>
+                <div style="font-size:10px;color:{{ $lv['color'] }};opacity:.7;margin-top:2px;">Nivel i materialit</div>
             </div>
         </div>
 

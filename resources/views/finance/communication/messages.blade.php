@@ -5,9 +5,9 @@
 
 @php
 $roleLabels = [
-    'administrator' => ['label' => __('Administrator'), 'color' => '#1a9e5c'],
-    'trainer'       => ['label' => __('Trajner'),        'color' => '#1a9e5c'],
-    'player'        => ['label' => __('Lojtar'),         'color' => '#f5a623'],
+    'administrator' => ['label' => 'Administrator', 'color' => '#1a9e5c'],
+    'trainer'       => ['label' => 'Trajner',        'color' => '#1a9e5c'],
+    'player'        => ['label' => 'Lojtar',         'color' => '#f5a623'],
 ];
 $groupOrder     = ['administrator', 'trainer', 'player'];
 $contactGroups  = $contacts->groupBy('role');
@@ -16,8 +16,8 @@ $totalUnread    = $contacts->sum('unread_count');
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Mesazhet') }}</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Komunikimet me administratorin dhe trajnerët') }}</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komunikimet me administratorin dhe trajnerët</div>
     </div>
 </div>
 
@@ -33,13 +33,13 @@ $totalUnread    = $contacts->sum('unread_count');
     <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
-                <span class="card-title">{{ __('Kontaktet') }}</span>
+                <span class="card-title">Kontaktet</span>
                 @if($totalUnread > 0)
                 <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;">{{ $totalUnread }}</span>
                 @endif
             </div>
             <div style="padding:0 10px 8px;">
-                <input type="text" id="contact-search" placeholder="{{ __('Kërko...') }}" oninput="filterContacts()"
+                <input type="text" id="contact-search" placeholder="Kërko..." oninput="filterContacts()"
                        style="width:100%;box-sizing:border-box;padding:6px 10px;font-size:11px;border:1px solid #e5e7eb;border-radius:7px;outline:none;color:#1a1a1a;">
             </div>
         </div>
@@ -116,7 +116,7 @@ $totalUnread    = $contacts->sum('unread_count');
             @empty
             <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
                 <div style="font-size:28px;">💬</div>
-                <div style="font-size:12px;">{{ __('Filloni bisedën me :name', ['name' => $user->name]) }}</div>
+                <div style="font-size:12px;">Filloni bisedën me {{ $user->name }}</div>
             </div>
             @endforelse
         </div>
@@ -125,15 +125,15 @@ $totalUnread    = $contacts->sum('unread_count');
               class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $user->id }}">
-            <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin për :name...', ['name' => $user->name]) }}" class="input" style="flex:1;">
-            <button type="submit" class="btn-b" style="flex-shrink:0;">{{ __('Dërgo') }}</button>
+            <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $user->name }}..." class="input" style="flex:1;">
+            <button type="submit" class="btn-b" style="flex-shrink:0;">Dërgo</button>
         </form>
 
         @else
         <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
-            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">{{ __('Zgjedh një kontakt') }}</div>
-            <div style="font-size:12px;color:#9a9a9a;">{{ __('Kliko mbi një emër në të majtë për të hapur bisedën') }}</div>
+            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një kontakt</div>
+            <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një emër në të majtë për të hapur bisedën</div>
         </div>
         @endif
 

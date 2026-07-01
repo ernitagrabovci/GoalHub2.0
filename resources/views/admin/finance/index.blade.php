@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', __('Pasqyra financiare'))
-@section('module-label', __('Pagesat'))
+@section('title', 'Pasqyra financiare')
+@section('module-label', 'Pagesat')
 
 @section('sidebar-nav')
 @include('admin.finance._sidebar')
@@ -8,10 +8,10 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Pasqyra financiare') }}</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Pasqyra financiare</div>
         <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">FC Prishtina · {{ now()->format('F Y') }}</div>
     </div>
 </div>
@@ -19,27 +19,27 @@
 {{-- 4 kryekartela --}}
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
     <div class="stat-card">
-        <div class="stat-label">{{ __('Të ardhura') }} ({{ now()->format('M') }})</div>
+        <div class="stat-label">Të ardhura ({{ now()->format('M') }})</div>
         <div class="stat-val" style="color:#1a9e5c;">€{{ number_format($incomeMonth,0) }}</div>
-        <div class="stat-sub" style="color:#1a9e5c;">{{ __('kuota të mbledhura') }}</div>
+        <div class="stat-sub" style="color:#1a9e5c;">kuota të mbledhura</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">{{ __('Shpenzime') }} ({{ now()->format('M') }})</div>
+        <div class="stat-label">Shpenzime ({{ now()->format('M') }})</div>
         <div class="stat-val" style="color:#e24b4a;">€{{ number_format($expenseMonth,0) }}</div>
-        <div class="stat-sub" style="color:#9a9a9a;">{{ __('muaji aktual') }}</div>
+        <div class="stat-sub" style="color:#9a9a9a;">muaji aktual</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">{{ __('Bilanci') }}</div>
+        <div class="stat-label">Bilanci</div>
         @php $balance = $incomeMonth - $expenseMonth; @endphp
         <div class="stat-val" style="color:{{ $balance >= 0 ? '#1a9e5c' : '#e24b4a' }};">
             {{ $balance >= 0 ? '+' : '' }}€{{ number_format($balance,0) }}
         </div>
-        <div class="stat-sub" style="color:{{ $balance >= 0 ? '#1a9e5c' : '#e24b4a' }};">{{ $balance >= 0 ? __('Fitim') : __('Humbje') }}</div>
+        <div class="stat-sub" style="color:{{ $balance >= 0 ? '#1a9e5c' : '#e24b4a' }};">{{ $balance >= 0 ? 'Fitim' : 'Humbje' }}</div>
     </div>
     <div class="stat-card">
-        <div class="stat-label">{{ __('Kuota të vonuara') }}</div>
+        <div class="stat-label">Kuota të vonuara</div>
         <div class="stat-val" style="color:#e24b4a;">{{ $overdueCount }}</div>
-        <div class="stat-sub" style="color:#e24b4a;">{{ __('lojtarë') }}</div>
+        <div class="stat-sub" style="color:#e24b4a;">lojtarë</div>
     </div>
 </div>
 
@@ -47,15 +47,15 @@
 
     {{-- Statuset e kuotave --}}
     <div class="card">
-        <div class="card-head"><span class="card-title">{{ __('Statuset e kuotave') }}</span>
-            <a href="{{ route('admin.finance.fees') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Shiko të gjitha') }}</a>
+        <div class="card-head"><span class="card-title">Statuset e kuotave</span>
+            <a href="{{ route('admin.finance.fees') }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko të gjitha</a>
         </div>
         <div style="padding:14px;">
             @foreach([
-                ['paid',     __('Paguar'),    '#1a9e5c', $feeStats['paid']],
-                ['unpaid',   __('Papaguar'),  '#6b6b6b', $feeStats['unpaid']],
-                ['delayed',  __('Vonuar'),    '#f5a623', $feeStats['delayed']],
-                ['critical', __('Kritike'),   '#e24b4a', $feeStats['critical']],
+                ['paid',     'Paguar',    '#1a9e5c', $feeStats['paid']],
+                ['unpaid',   'Papaguar',  '#6b6b6b', $feeStats['unpaid']],
+                ['delayed',  'Vonuar',    '#f5a623', $feeStats['delayed']],
+                ['critical', 'Kritike',   '#e24b4a', $feeStats['critical']],
             ] as [$s, $lbl, $col, $cnt])
             @php $total = array_sum($feeStats); $pct = $total > 0 ? round($cnt/$total*100) : 0; @endphp
             <div style="margin-bottom:10px;">
@@ -73,10 +73,10 @@
 
     {{-- Trendi 6-mujor --}}
     <div class="card">
-        <div class="card-head"><span class="card-title">{{ __('Trendi 6-mujor') }}</span>
+        <div class="card-head"><span class="card-title">Trendi 6-mujor</span>
             <div style="display:flex;gap:10px;font-size:10px;">
-                <span style="display:flex;align-items:center;gap:4px;color:#6b6b6b;"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>{{ __('Të ardhura') }}</span>
-                <span style="display:flex;align-items:center;gap:4px;color:#6b6b6b;"><span style="width:8px;height:8px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>{{ __('Shpenzime') }}</span>
+                <span style="display:flex;align-items:center;gap:4px;color:#6b6b6b;"><span style="width:8px;height:8px;border-radius:2px;background:#1a9e5c;display:inline-block;"></span>Të ardhura</span>
+                <span style="display:flex;align-items:center;gap:4px;color:#6b6b6b;"><span style="width:8px;height:8px;border-radius:2px;background:#e24b4a;display:inline-block;"></span>Shpenzime</span>
             </div>
         </div>
         <div style="padding:14px;">
@@ -103,14 +103,14 @@
 @if($overdueFees->isNotEmpty())
 <div class="card">
     <div class="card-head">
-        <span class="card-title" style="color:#a32d2d;">{{ __('Kuotat e vonuara') }}</span>
-        <a href="{{ route('admin.finance.fees') }}?status=delayed" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Shiko të gjitha') }}</a>
+        <span class="card-title" style="color:#a32d2d;">Kuotat e vonuara</span>
+        <a href="{{ route('admin.finance.fees') }}?status=delayed" class="btn-o" style="font-size:11px;padding:3px 9px;">Shiko të gjitha</a>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">{{ __('Lojtari') }}</th>
-                <th>{{ __('Ekipi') }}</th><th>{{ __('Shuma') }}</th><th>{{ __('Afati') }}</th><th>{{ __('Statusi') }}</th>
+                <th style="padding-left:14px;">Lojtari</th>
+                <th>Ekipi</th><th>Shuma</th><th>Afati</th><th>Statusi</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
@@ -122,11 +122,11 @@
                     <td style="font-size:11px;color:#e24b4a;">{{ $fee->due_date->format('d/m/Y') }}</td>
                     <td>
                         <span class="pill {{ $fee->status === 'critical' ? 'pill-r' : 'pill-y' }}">
-                            {{ $fee->status === 'critical' ? __('Kritike') : __('Vonuar') }}
+                            {{ $fee->status === 'critical' ? 'Kritike' : 'Vonuar' }}
                         </span>
                     </td>
                     <td style="padding-right:14px;">
-                        <a href="{{ route('admin.finance.show', $fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">{{ __('Detajet') }}</a>
+                        <a href="{{ route('admin.finance.show', $fee) }}" class="btn-o" style="font-size:11px;padding:3px 9px;">Detajet</a>
                     </td>
                 </tr>
                 @endforeach

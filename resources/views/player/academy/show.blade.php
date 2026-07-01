@@ -4,14 +4,14 @@
 
 @php
 $levelMap = [
-    'beginner'     => ['label' => __('Fillestar'), 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
-    'intermediate' => ['label' => __('Mesëm'),      'color' => '#f5a623', 'bg' => '#fff8ee'],
-    'advanced'     => ['label' => __('I avancuar'), 'color' => '#e24b4a', 'bg' => '#fdf0f0'],
+    'beginner'     => ['label' => 'Fillestar', 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
+    'intermediate' => ['label' => 'Mesëm',      'color' => '#f5a623', 'bg' => '#fff8ee'],
+    'advanced'     => ['label' => 'I avancuar', 'color' => '#e24b4a', 'bg' => '#fdf0f0'],
 ];
 $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#6b6b6b', 'bg' => '#f5f5f5'];
 @endphp
 
-<a href="javascript:history.back()" class="btn-back" style="margin-bottom:12px;">← {{ __('Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
 
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
     <div style="width:44px;height:44px;border-radius:10px;background:{{ $lv['bg'] }};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">
@@ -65,7 +65,7 @@ $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#
                 <div style="font-size:40px;margin-bottom:12px;">📄</div>
                 <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:12px;">{{ $material->title }}.pdf</div>
                 <a href="{{ asset('storage/'.$material->file_path) }}" target="_blank"
-                   class="btn" style="display:inline-block;">{{ __('Shiko PDF-in') }}</a>
+                   class="btn" style="display:inline-block;">Shiko PDF-in</a>
             </div>
             @endif
         </div>
@@ -73,7 +73,7 @@ $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#
 
         @if($material->description)
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">{{ __('Përshkrimi') }}</span></div>
+            <div class="card-head"><span class="card-title">Përshkrimi</span></div>
             <div style="padding:14px;font-size:12px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">{{ $material->description }}</div>
         </div>
         @endif
@@ -81,18 +81,18 @@ $lv = $levelMap[$material->level] ?? ['label' => $material->level, 'color' => '#
 
     {{-- Detajet --}}
     <div class="card" style="border:1.5px solid #1a9e5c;">
-        <div class="card-head"><span class="card-title">{{ __('Detajet') }}</span></div>
+        <div class="card-head"><span class="card-title">Detajet</span></div>
         <div style="padding:12px 14px;display:flex;flex-direction:column;gap:0;">
             @php
                 $row = fn($l,$v) => "<div style='display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;'>
                     <span style='font-size:11px;color:#9a9a9a;'>$l</span>
                     <span style='font-size:11px;font-weight:500;color:#1a1a1a;'>$v</span></div>";
             @endphp
-            {!! $row(__('Niveli'), $lv['label']) !!}
-            {!! $row(__('Kategoria'), $material->category ?? '—') !!}
-            {!! $row(__('Lloji'), $material->file_type ? strtoupper($material->file_type) : '—') !!}
+            {!! $row('Niveli', $lv['label']) !!}
+            {!! $row('Kategoria', $material->category ?? '—') !!}
+            {!! $row('Lloji', $material->file_type ? strtoupper($material->file_type) : '—') !!}
             <div style="display:flex;justify-content:space-between;padding:6px 0;">
-                <span style="font-size:11px;color:#9a9a9a;">{{ __('Trajneri') }}</span>
+                <span style="font-size:11px;color:#9a9a9a;">Trajneri</span>
                 <span style="font-size:11px;font-weight:500;color:#1a1a1a;">{{ $material->trainer->name }}</span>
             </div>
         </div>

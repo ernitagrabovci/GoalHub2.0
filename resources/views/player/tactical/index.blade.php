@@ -1,19 +1,19 @@
 @extends('layouts.player')
-@section('title', __('Tavola Taktike'))
+@section('title', 'Tavola Taktike')
 @section('content')
 
 <div class="flex justify-between items-center mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Tavola Taktike') }}</h1>
-        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ __('Skena taktike të ndara nga trajneri') }}</p>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Tavola Taktike</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">Skena taktike të ndara nga trajneri</p>
     </div>
 </div>
 
 @if($scenes->isEmpty())
 <div class="bg-white rounded-xl p-12 shadow-sm text-center" style="border:1.5px solid #1a9e5c;">
     <div class="text-5xl mb-4">🎬</div>
-    <p class="font-semibold text-sm" style="color:#1a1a1a">{{ __('Nuk ka skena taktike.') }}</p>
-    <p class="text-xs mt-1" style="color:#9b9b9b">{{ __('Trajneri nuk ka ndarë asnjë skenë taktike ende.') }}</p>
+    <p class="font-semibold text-sm" style="color:#1a1a1a">Nuk ka skena taktike.</p>
+    <p class="text-xs mt-1" style="color:#9b9b9b">Trajneri nuk ka ndarë asnjë skenë taktike ende.</p>
 </div>
 @else
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -30,7 +30,7 @@
             <div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,.4);font-size:42px">⚽</div>
             @endif
             <span style="position:absolute;top:8px;right:8px;background:rgba(26,158,92,.9);color:#fff;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600">
-                {{ __('Ndarë') }}
+                Ndarë
             </span>
         </a>
 
@@ -45,7 +45,7 @@
         <div class="px-4 py-3 flex items-center gap-2" style="background:#f8f8f8;border-top:1px solid #f0f0f0">
             <a href="{{ route('player.tactical.show', $scene) }}"
                class="text-xs px-3 py-1.5 rounded-lg font-medium"
-               style="background:#e8f7f0;color:#1a9e5c">▶ {{ __('Shiko') }}</a>
+               style="background:#e8f7f0;color:#1a9e5c">▶ Shiko</a>
         </div>
     </div>
     @endforeach

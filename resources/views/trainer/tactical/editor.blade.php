@@ -1,5 +1,5 @@
 @extends('layouts.trainer')
-@section('title', $scene ? __('Edito Skenën') : __('Skenë e Re'))
+@section('title', $scene ? 'Edito Skenën' : 'Skenë e Re')
 
 @push('styles')
 <script>if(localStorage.getItem('tac_fullscreen')){document.documentElement.style.visibility='hidden';}</script>
@@ -131,23 +131,23 @@
 
         {{-- Title — e shkurtër --}}
         <input type="text" class="t-title" id="scene-title"
-               value="{{ $scene?->title ?? __('Skenë e re') }}" placeholder="{{ __('Titulli...') }}" maxlength="100"
+               value="{{ $scene?->title ?? 'Skenë e re' }}" placeholder="Titulli..." maxlength="100"
                style="max-width:140px;min-width:80px;flex-shrink:1;">
         <div class="t-sep"></div>
 
         {{-- Edit --}}
-        <button class="t-btn" id="btn-undo" title="{{ __('Mbrapa (Ctrl+Z)') }}" style="flex-shrink:0;">↩</button>
-        <button class="t-btn" id="btn-redo" title="{{ __('Para (Ctrl+Y)') }}" style="flex-shrink:0;">↪</button>
-        <button class="t-btn" id="btn-del" title="{{ __('Fshi të zgjedhurën') }}" style="color:#e24b4a;flex-shrink:0;">🗑</button>
+        <button class="t-btn" id="btn-undo" title="Mbrapa (Ctrl+Z)" style="flex-shrink:0;">↩</button>
+        <button class="t-btn" id="btn-redo" title="Para (Ctrl+Y)" style="flex-shrink:0;">↪</button>
+        <button class="t-btn" id="btn-del" title="Fshi të zgjedhurën" style="color:#e24b4a;flex-shrink:0;">🗑</button>
         <div class="t-sep"></div>
 
         {{-- Playback --}}
-        <button class="t-btn" id="btn-step-back" title="{{ __('Hapi i mëparshëm') }}" style="flex-shrink:0;">⏮</button>
-        <button class="t-btn active" id="btn-play" title="{{ __('Ludo animacionin') }}" style="flex-shrink:0;">▶</button>
-        <button class="t-btn" id="btn-step-fwd" title="{{ __('Hapi tjetër') }}" style="flex-shrink:0;">⏭</button>
-        <button class="t-btn" id="btn-stop" title="{{ __('Ndalo') }}" style="flex-shrink:0;">⏹</button>
-        <button class="t-btn" id="btn-loop" title="{{ __('Cikël') }}" style="flex-shrink:0;">🔁</button>
-        <select class="speed-select" id="speed-select" title="{{ __('Shpejtësia') }}" style="flex-shrink:0;">
+        <button class="t-btn" id="btn-step-back" title="Hapi i mëparshëm" style="flex-shrink:0;">⏮</button>
+        <button class="t-btn active" id="btn-play" title="Ludo animacionin" style="flex-shrink:0;">▶</button>
+        <button class="t-btn" id="btn-step-fwd" title="Hapi tjetër" style="flex-shrink:0;">⏭</button>
+        <button class="t-btn" id="btn-stop" title="Ndalo" style="flex-shrink:0;">⏹</button>
+        <button class="t-btn" id="btn-loop" title="Cikël" style="flex-shrink:0;">🔁</button>
+        <select class="speed-select" id="speed-select" title="Shpejtësia" style="flex-shrink:0;">
             <option value="0.5">0.5×</option>
             <option value="1" selected>1×</option>
             <option value="1.5">1.5×</option>
@@ -157,7 +157,7 @@
 
         {{-- Tools & AI --}}
         <div class="ai-wrap" style="flex-shrink:0;">
-            <button class="t-btn" id="btn-ai" title="{{ __('Gjenero taktikë me AI') }}" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#1a9e5c;flex-shrink:0;">🤖 AI ▾</button>
+            <button class="t-btn" id="btn-ai" title="Gjenero taktikë me AI" style="background:linear-gradient(135deg,#1a9e5c22,#185fa522);border-color:#1a9e5c;flex-shrink:0;">🤖 AI ▾</button>
             <div class="ai-panel" id="ai-panel">
                 @if(!$scene)
                 {{-- Skenë e re: gjenero + analizo --}}
@@ -224,7 +224,7 @@
                 </button>
                 @if($scene->ai_analysis)
                 <button id="btn-show-analysis" style="width:100%;margin-top:5px;padding:6px;border-radius:6px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:600;cursor:pointer;transition:opacity .15s;">
-                    📊 {{ __('Shiko Analizën e Ruajtur') }}
+                    📊 Shiko Analizën e Ruajtur
                 </button>
                 @endif
                 <div id="ai-analyze-status" style="font-size:10px;color:#718096;margin-top:5px;text-align:center;min-height:12px;"></div>
@@ -232,20 +232,20 @@
             </div>
         </div>
         @if($scene)
-        <button class="t-btn" id="btn-vuln-scan" title="{{ __('Skano dobësitë taktike') }}" style="background:linear-gradient(135deg,#e24b4a18,#f5a62318);border-color:#e24b4a55;color:#f5a623;flex-shrink:0;">🛡</button>
+        <button class="t-btn" id="btn-vuln-scan" title="Skano dobësitë taktike" style="background:linear-gradient(135deg,#e24b4a18,#f5a62318);border-color:#e24b4a55;color:#f5a623;flex-shrink:0;">🛡</button>
         @endif
         <div class="t-sep"></div>
 
         {{-- Save / Export / View / Fullscreen --}}
-        <button class="t-btn primary" id="btn-save" title="{{ __('Ruaj (Ctrl+S)') }}" style="flex-shrink:0;">💾 {{ __('Ruaj') }}</button>
+        <button class="t-btn primary" id="btn-save" title="Ruaj (Ctrl+S)" style="flex-shrink:0;">💾 Ruaj</button>
         <span id="save-status" style="font-size:10px;color:#1a9e5c;display:none;flex-shrink:0;">✓</span>
-        <button class="t-btn" id="btn-export" title="{{ __('Eksporto') }}" style="flex-shrink:0;">⬇</button>
+        <button class="t-btn" id="btn-export" title="Eksporto" style="flex-shrink:0;">⬇</button>
         @if($scene)
-        <a href="{{ route('trainer.tactical.show', $scene) }}" id="btn-view" class="t-btn" title="{{ __('Shiko skenën') }}" style="text-decoration:none;flex-shrink:0;">👁</a>
+        <a href="{{ route('trainer.tactical.show', $scene) }}" id="btn-view" class="t-btn" title="Shiko skenën" style="text-decoration:none;flex-shrink:0;">👁</a>
         @else
-        <a href="#" id="btn-view" class="t-btn" style="display:none;text-decoration:none;flex-shrink:0;" title="{{ __('Shiko skenën') }}">👁</a>
+        <a href="#" id="btn-view" class="t-btn" style="display:none;text-decoration:none;flex-shrink:0;" title="Shiko skenën">👁</a>
         @endif
-        <button class="t-btn" id="btn-fullscreen" title="{{ __('Ekran i plotë') }}" style="flex-shrink:0;">⛶</button>
+        <button class="t-btn" id="btn-fullscreen" title="Ekran i plotë" style="flex-shrink:0;">⛶</button>
     </div>
 
     {{-- ══ MAIN ══ --}}
@@ -254,72 +254,72 @@
         {{-- ── Left Tools ── --}}
         <div class="tac-tools">
             <div class="tool-group">KURSORIN</div>
-            <button class="tool-btn active" data-tool="select" title="{{ __('Zgjidh / lëviz') }}">
-                <span class="icon">↖</span>{{ __('Select') }}
+            <button class="tool-btn active" data-tool="select" title="Zgjidh / lëviz">
+                <span class="icon">↖</span>Select
             </button>
 
-            <div class="tool-group">{{ __('LOJTARËT') }}</div>
-            <button class="tool-btn" data-tool="player-red" title="{{ __('Lojtar (të kuqtë)') }}">
+            <div class="tool-group">LOJTARËT</div>
+            <button class="tool-btn" data-tool="player-red" title="Lojtar (të kuqtë)">
                 <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
                     <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#8b1a1a" stroke="#c0392b" stroke-width="1"/>
                     <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#e24b4a" stroke="#c0392b" stroke-width="1.5"/>
                     <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
                 </svg>
-                {{ __('Shtëpi') }}
+                Shtëpi
             </button>
-            <button class="tool-btn" data-tool="player-blue" title="{{ __('Lojtar (kundërshtarët)') }}">
+            <button class="tool-btn" data-tool="player-blue" title="Lojtar (kundërshtarët)">
                 <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
                     <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#0d3d7a" stroke="#0d3d7a" stroke-width="1"/>
                     <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#185fa5" stroke="#0d3d7a" stroke-width="1.5"/>
                     <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
                 </svg>
-                {{ __('Mysafir') }}
+                Mysafir
             </button>
-            <button class="tool-btn" data-tool="player-yellow" title="{{ __('Portier') }}">
+            <button class="tool-btn" data-tool="player-yellow" title="Portier">
                 <svg width="22" height="30" viewBox="-14 -24 28 42" xmlns="http://www.w3.org/2000/svg">
                     <path d="M -8 13 L -9 23 L -2 23 L -2 17 L 2 17 L 2 23 L 9 23 L 8 13 Z" fill="#5a3e00" stroke="#b7860b" stroke-width="1"/>
                     <path d="M -6 -5 L -12 -1 L -13 8 L -9 9 L -6 13 L 6 13 L 9 9 L 13 8 L 12 -1 L 6 -5 Q 4 -7 2.5 -9 A 3 3 0 0 0 -2.5 -9 Q -4 -7 -6 -5 Z" fill="#f5a623" stroke="#b7860b" stroke-width="1.5"/>
                     <circle cx="0" cy="-17" r="6" fill="#f0c8a0" stroke="#c8a070" stroke-width="1"/>
                 </svg>
-                {{ __('Portier') }}
+                Portier
             </button>
 
-            <div class="tool-group">{{ __('VIZATIMI') }}</div>
-            <button class="tool-btn" data-tool="arrow-solid" title="{{ __('Shigjetë e plotë') }}">
-                <span class="icon">➡</span>{{ __('Lëvizje') }}
+            <div class="tool-group">VIZATIMI</div>
+            <button class="tool-btn" data-tool="arrow-solid" title="Shigjetë e plotë">
+                <span class="icon">➡</span>Lëvizje
             </button>
-            <button class="tool-btn" data-tool="arrow-dashed" title="{{ __('Shigjetë e ndërprerë') }}">
-                <span class="icon">⤑</span>{{ __('Pasim') }}
+            <button class="tool-btn" data-tool="arrow-dashed" title="Shigjetë e ndërprerë">
+                <span class="icon">⤑</span>Pasim
             </button>
-            <button class="tool-btn" data-tool="arrow-curved" title="{{ __('Shigjetë e lakuar') }}">
+            <button class="tool-btn" data-tool="arrow-curved" title="Shigjetë e lakuar">
                 <span class="icon">
                     <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M 2 6 Q 11 14 20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
                         <polyline points="17,4 20,6 17,9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </svg>
-                </span>{{ __('Kthesë ↓') }}
+                </span>Kthesë ↓
             </button>
-            <button class="tool-btn" data-tool="arrow-curved-up" title="{{ __('Shigjetë e lakuar lart') }}">
+            <button class="tool-btn" data-tool="arrow-curved-up" title="Shigjetë e lakuar lart">
                 <span class="icon">
                     <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M 2 10 Q 11 2 20 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
                         <polyline points="17,7 20,10 17,13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </svg>
-                </span>{{ __('Kthesë ↑') }}
+                </span>Kthesë ↑
             </button>
-            <button class="tool-btn" data-tool="zone-rect" title="{{ __('Zonë drejtkëndore') }}">
-                <span class="icon">▭</span>{{ __('Zonë') }}
+            <button class="tool-btn" data-tool="zone-rect" title="Zonë drejtkëndore">
+                <span class="icon">▭</span>Zonë
             </button>
-            <button class="tool-btn" data-tool="zone-circle" title="{{ __('Zonë rrethore') }}">
-                <span class="icon">⭕</span>{{ __('Rreth') }}
+            <button class="tool-btn" data-tool="zone-circle" title="Zonë rrethore">
+                <span class="icon">⭕</span>Rreth
             </button>
-            <button class="tool-btn" data-tool="text" title="{{ __('Tekst') }}">
-                <span class="icon">T</span>{{ __('Tekst') }}
+            <button class="tool-btn" data-tool="text" title="Tekst">
+                <span class="icon">T</span>Tekst
             </button>
 
-            <div class="tool-group">{{ __('TAKTIKE') }}</div>
-            <button class="tool-btn" data-tool="defense-line" title="{{ __('Linja e mbrojtjes — klik për të vendosur') }}">
-                <span class="icon">⚊</span>{{ __('Mbrojtja') }}
+            <div class="tool-group">TAKTIKE</div>
+            <button class="tool-btn" data-tool="defense-line" title="Linja e mbrojtjes — klik për të vendosur">
+                <span class="icon">⚊</span>Mbrojtja
             </button>
         </div>
 
@@ -330,21 +330,21 @@
             {{-- Vulnerability Panel --}}
             <div class="vuln-panel" id="vuln-panel">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                    <span style="color:#e2e8f0;font-size:10px;font-weight:700;letter-spacing:.06em;">🛡 {{ __('DOBËSITË TAKTIKE') }}</span>
-                    <button id="btn-vuln-close" style="border:none;background:transparent;color:#4a5568;font-size:12px;cursor:pointer;padding:2px 5px;border-radius:4px;" title="{{ __('Mbyll') }}">✕</button>
+                    <span style="color:#e2e8f0;font-size:10px;font-weight:700;letter-spacing:.06em;">🛡 DOBËSITË TAKTIKE</span>
+                    <button id="btn-vuln-close" style="border:none;background:transparent;color:#4a5568;font-size:12px;cursor:pointer;padding:2px 5px;border-radius:4px;" title="Mbyll">✕</button>
                 </div>
 
                 {{-- Setup state --}}
                 <div id="vuln-setup">
-                    <div style="font-size:10px;color:#718096;margin-bottom:5px;">{{ __('Lloji i skanimit') }}</div>
+                    <div style="font-size:10px;color:#718096;margin-bottom:5px;">Lloji i skanimit</div>
                     <select id="vuln-scan-type" style="width:100%;background:#0d1117;border:1px solid #0f3460;color:#a0aec0;font-size:11px;padding:5px 7px;border-radius:6px;outline:none;margin-bottom:9px;">
-                        <option value="all">🔍 {{ __('Të gjitha dobësitë') }}</option>
-                        <option value="gap">🔵 {{ __('Boshllëqet mbrojtëse') }}</option>
-                        <option value="space_behind">⬆ {{ __('Hapësirat pas vijës') }}</option>
-                        <option value="exposed_flank">↔ {{ __('Krahët e ekspozuar') }}</option>
-                        <option value="pressing">🎯 {{ __('Zonat e presimit') }}</option>
+                        <option value="all">🔍 Të gjitha dobësitë</option>
+                        <option value="gap">🔵 Boshllëqet mbrojtëse</option>
+                        <option value="space_behind">⬆ Hapësirat pas vijës</option>
+                        <option value="exposed_flank">↔ Krahët e ekspozuar</option>
+                        <option value="pressing">🎯 Zonat e presimit</option>
                     </select>
-                    <button id="btn-vuln-run" style="width:100%;padding:7px;border-radius:6px;border:none;background:linear-gradient(135deg,#e24b4a,#f5a623);color:#fff;font-size:11px;font-weight:700;cursor:pointer;">🛡 {{ __('Skanon Tani') }}</button>
+                    <button id="btn-vuln-run" style="width:100%;padding:7px;border-radius:6px;border:none;background:linear-gradient(135deg,#e24b4a,#f5a623);color:#fff;font-size:11px;font-weight:700;cursor:pointer;">🛡 Skanon Tani</button>
                     @if($scene)
                     <div id="vuln-saved-indicator" style="display:none;margin-top:8px;font-size:10px;color:#1a9e5c;text-align:center;">✓ Ka skanim të ruajtur</div>
                     @endif
@@ -357,10 +357,10 @@
                     <div id="vuln-fix-status" style="font-size:10px;min-height:14px;margin-bottom:6px;"></div>
                     <div style="display:flex;gap:5px;">
                         @if($scene)
-                        <button id="btn-vuln-save" style="flex:1;padding:5px 8px;border-radius:5px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:700;cursor:pointer;">💾 {{ __('Ruaj') }}</button>
+                        <button id="btn-vuln-save" style="flex:1;padding:5px 8px;border-radius:5px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:700;cursor:pointer;">💾 Ruaj</button>
                         @endif
                         <button id="btn-vuln-fix" style="flex:1;padding:5px 8px;border-radius:5px;border:1px solid #534ab755;background:#534ab718;color:#a78bfa;font-size:10px;font-weight:700;cursor:pointer;">🔧 Permisoje</button>
-                        <button id="btn-vuln-rescan" style="padding:5px 8px;border-radius:5px;border:1px solid #0f3460;background:transparent;color:#718096;font-size:10px;cursor:pointer;" title="{{ __('Skanon sërish') }}">↺</button>
+                        <button id="btn-vuln-rescan" style="padding:5px 8px;border-radius:5px;border:1px solid #0f3460;background:transparent;color:#718096;font-size:10px;cursor:pointer;" title="Skanon sërish">↺</button>
                     </div>
                 </div>
             </div>
@@ -368,29 +368,29 @@
 
         {{-- ── Properties ── --}}
         <div class="tac-props" id="props-panel">
-            <div class="prop-title">{{ __('VETITË') }}</div>
+            <div class="prop-title">VETITË</div>
 
             <div id="prop-no-sel" style="font-size:11px;color:#4a5568;text-align:center;margin-top:20px">
-                {{ __('Zgjidh një objekt') }}
+                Zgjidh një objekt
             </div>
 
             <div id="prop-selected" style="display:none">
                 <div class="prop-row" id="prop-number-row" style="display:none">
-                    <div class="prop-label">{{ __('Numri') }}</div>
+                    <div class="prop-label">Numri</div>
                     <input type="number" class="prop-input" id="prop-number" min="1" max="99" value="1">
                 </div>
                 <div class="prop-row" id="prop-jersey-color-row" style="display:none">
-                    <div class="prop-label">{{ __('Fanellja') }}</div>
+                    <div class="prop-label">Fanellja</div>
                     <div class="color-palette" id="prop-jersey-palette"></div>
                     <input type="color" id="prop-jersey-color" style="display:none">
                 </div>
                 <div class="prop-row" id="prop-shorts-color-row" style="display:none">
-                    <div class="prop-label">{{ __('Pantallona') }}</div>
+                    <div class="prop-label">Pantallona</div>
                     <div class="color-palette" id="prop-shorts-palette"></div>
                     <input type="color" id="prop-shorts-color" style="display:none">
                 </div>
                 <div class="prop-row" id="prop-color-row">
-                    <div class="prop-label">{{ __('Ngjyra') }}</div>
+                    <div class="prop-label">Ngjyra</div>
                     <div class="color-row" id="color-swatches">
                         <div class="color-swatch" data-color="#e24b4a" style="background:#e24b4a"></div>
                         <div class="color-swatch" data-color="#185fa5" style="background:#185fa5"></div>
@@ -403,35 +403,35 @@
                     </div>
                 </div>
                 <div class="prop-row" id="prop-opacity-row">
-                    <div class="prop-label">{{ __('Transparenca') }}</div>
+                    <div class="prop-label">Transparenca</div>
                     <input type="range" class="prop-input" id="prop-opacity" min="10" max="100" value="100" style="padding:0">
                 </div>
                 <div class="prop-row" id="prop-size-row">
                     <div class="prop-label" style="display:flex;justify-content:space-between;align-items:center">
-                        <span>{{ __('Madhësia') }}</span>
+                        <span>Madhësia</span>
                         <span id="prop-size-val" style="font-size:10px;font-weight:600;color:#1a9e5c;background:#1a9e5c18;padding:1px 5px;border-radius:3px">100%</span>
                     </div>
                     <input type="range" class="prop-input" id="prop-size" min="50" max="200" value="100" style="padding:0">
                 </div>
                 <div class="prop-row" id="prop-stroke-row">
-                    <div class="prop-label">{{ __('Trashësia vijës') }}</div>
+                    <div class="prop-label">Trashësia vijës</div>
                     <input type="range" class="prop-input" id="prop-stroke" min="1" max="8" value="2" style="padding:0">
                 </div>
                 <div class="prop-row" style="margin-top:16px">
                     <button id="btn-del-sel" style="width:100%;padding:6px;background:#e24b4a20;border:1px solid #e24b4a;color:#e24b4a;border-radius:6px;font-size:11px;cursor:pointer">
-                        🗑 {{ __('Fshi objektin') }}
+                        🗑 Fshi objektin
                     </button>
                 </div>
                 <div class="prop-row">
                     <button id="btn-duplicate" style="width:100%;padding:6px;background:#185fa520;border:1px solid #185fa5;color:#185fa5;border-radius:6px;font-size:11px;cursor:pointer;margin-top:4px">
-                        ⧉ {{ __('Dyfisho') }}
+                        ⧉ Dyfisho
                     </button>
                 </div>
             </div>
 
-            <div style="margin-top:20px;padding-top:16px;border-top:1px solid #0f3460;">
-                <div class="prop-label">{{ __('Skena') }}</div>
-                <textarea id="scene-desc" rows="3" class="prop-input" placeholder="{{ __('Përshkrim i skenës...') }}"
+            <div style="margin-top:auto;padding-top:16px;border-top:1px solid #0f3460;margin-top:20px">
+                <div class="prop-label">Skena</div>
+                <textarea id="scene-desc" rows="3" class="prop-input" placeholder="Përshkrim i skenës..."
                           style="resize:none;font-size:10px">{{ $scene?->description ?? '' }}</textarea>
             </div>
         </div>
@@ -440,7 +440,7 @@
     {{-- ══ TIMELINE ══ --}}
     <div class="tac-timeline" id="timeline">
         <div id="kf-list" style="display:flex;align-items:center;gap:8px"></div>
-        <button class="kf-add" id="btn-add-kf" title="{{ __('Shto hap të ri') }}">+</button>
+        <button class="kf-add" id="btn-add-kf" title="Shto hap të ri">+</button>
         <div class="t-sep"></div>
         <div class="kf-duration">
             <div class="prop-label" style="color:#4a5568">ms/hap</div>
@@ -451,21 +451,21 @@
 {{-- Name Scene Modal --}}
 <div class="export-modal" id="name-scene-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="export-box">
-        <h3>💾 {{ __('Emërto Skenën') }}</h3>
-        <p style="font-size:11px;color:#718096;margin:-6px 0 14px;">{{ __('Jepi një emër skenës para se ta ruash.') }}</p>
+        <h3>💾 Emërto Skenën</h3>
+        <p style="font-size:11px;color:#718096;margin:-6px 0 14px;">Jepi një emër skenës para se ta ruash.</p>
         <div style="margin-bottom:14px;">
-            <label style="font-size:11px;color:#a0aec0;display:block;margin-bottom:4px;">{{ __('Emri i skenës') }}</label>
-            <input id="scene-name-input" type="text" maxlength="100" placeholder="{{ __('p.sh. Kundërsulm me krahë të djathtë') }}"
+            <label style="font-size:11px;color:#a0aec0;display:block;margin-bottom:4px;">Emri i skenës</label>
+            <input id="scene-name-input" type="text" maxlength="100" placeholder="p.sh. Kundërsulm me krahë të djathtë"
                    style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #0f3460;background:#0d1b2e;color:#e2e8f0;font-size:13px;outline:none;box-sizing:border-box;">
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
             <button onclick="document.getElementById('name-scene-modal').style.display='none'"
                     style="padding:7px 14px;border-radius:6px;border:1px solid #0f3460;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;">
-                {{ __('Anulo') }}
+                Anulo
             </button>
             <button id="btn-name-scene-confirm"
                     style="padding:7px 14px;border-radius:6px;border:none;background:#1a9e5c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">
-                {{ __('Ruaj') }}
+                Ruaj
             </button>
         </div>
     </div>
@@ -474,9 +474,9 @@
 {{-- Analyze Scene Modal --}}
 <div class="export-modal" id="analyze-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="export-box" style="width:420px;max-height:80vh;overflow-y:auto;">
-        <h3 style="color:#a78bfa;">🔍 {{ __('Analizë Taktike AI') }}</h3>
+        <h3 style="color:#a78bfa;">🔍 Analizë Taktike AI</h3>
         <div id="analyze-loading" style="text-align:center;padding:20px;color:#718096;font-size:13px;">
-            ⏳ {{ __('Duke analizuar skenën...') }}
+            ⏳ Duke analizuar skenën...
         </div>
         <div id="analyze-result" style="display:none;">
             <div id="analyze-overall" style="background:#1a1a2e;border-radius:8px;padding:12px;margin-bottom:12px;font-size:12px;color:#e2e8f0;line-height:1.6;"></div>
@@ -488,11 +488,11 @@
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
             <button id="btn-delete-analysis"
                     style="padding:7px 14px;border-radius:6px;border:1px solid #e24b4a55;background:#e24b4a18;color:#e24b4a;font-size:11px;cursor:pointer;display:none;">
-                🗑 {{ __('Fshi Analizën') }}
+                🗑 Fshi Analizën
             </button>
             <button onclick="document.getElementById('analyze-modal').style.display='none'"
                     style="padding:7px 16px;border-radius:6px;border:1px solid #0f3460;background:transparent;color:#a0aec0;font-size:12px;cursor:pointer;margin-left:auto;">
-                {{ __('Mbyll') }}
+                Mbyll
             </button>
         </div>
     </div>
@@ -501,20 +501,20 @@
 {{-- Export Modal --}}
 <div class="export-modal" id="export-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="export-box">
-        <h3>⬇ {{ __('Eksporto skenën') }}</h3>
+        <h3>⬇ Eksporto skenën</h3>
         <div class="export-opt">
-            <label><input type="radio" name="exp" value="gif" checked> 🎞 {{ __('GIF Animacion') }}</label>
-            <label><input type="radio" name="exp" value="video"> 🎬 {{ __('Video (WebM)') }}</label>
-            <label><input type="radio" name="exp" value="png"> 🖼 {{ __('PNG (korniza aktuale)') }}</label>
+            <label><input type="radio" name="exp" value="gif" checked> 🎞 GIF Animacion</label>
+            <label><input type="radio" name="exp" value="video"> 🎬 Video (WebM)</label>
+            <label><input type="radio" name="exp" value="png"> 🖼 PNG (korniza aktuale)</label>
         </div>
         <div class="prog-wrap" id="exp-progress">
             <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
-            <div class="prog-label" id="prog-label">{{ __('Duke eksportuar...') }}</div>
+            <div class="prog-label" id="prog-label">Duke eksportuar...</div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
             <button onclick="document.getElementById('export-modal').style.display='none'"
-                    class="t-btn">{{ __('Anulo') }}</button>
-            <button id="btn-do-export" class="t-btn primary">{{ __('Eksporto') }}</button>
+                    class="t-btn">Anulo</button>
+            <button id="btn-do-export" class="t-btn primary">Eksporto</button>
         </div>
     </div>
 </div>
@@ -523,11 +523,11 @@
 <div id="modal-unsaved" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;">
     <div style="background:#1e2a3a;border:1px solid #0f3460;border-radius:12px;padding:28px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.5);">
         <div style="font-size:28px;margin-bottom:12px;">⚠️</div>
-        <h3 style="color:#e2e8f0;font-size:16px;margin:0 0 8px">{{ __('Ndryshime të paruajtura') }}</h3>
-        <p style="color:#718096;font-size:13px;margin:0 0 24px;line-height:1.5">{{ __('Keni ndryshime që nuk janë ruajtur.') }}<br>{{ __('Dëshironi të largoheni pa i ruajtur?') }}</p>
+        <h3 style="color:#e2e8f0;font-size:16px;margin:0 0 8px">Ndryshime të paruajtura</h3>
+        <p style="color:#718096;font-size:13px;margin:0 0 24px;line-height:1.5">Keni ndryshime që nuk janë ruajtur.<br>Dëshironi të largoheni pa i ruajtur?</p>
         <div style="display:flex;gap:10px;justify-content:center;">
-            <button id="modal-stay" style="padding:8px 20px;border-radius:7px;border:1px solid #4a5568;background:transparent;color:#a0aec0;font-size:13px;cursor:pointer;">{{ __('Mbetem këtu') }}</button>
-            <button id="modal-leave" style="padding:8px 20px;border-radius:7px;border:none;background:#e24b4a;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">{{ __('Largohem pa ruajtur') }}</button>
+            <button id="modal-stay" style="padding:8px 20px;border-radius:7px;border:1px solid #4a5568;background:transparent;color:#a0aec0;font-size:13px;cursor:pointer;">Mbetem këtu</button>
+            <button id="modal-leave" style="padding:8px 20px;border-radius:7px;border:none;background:#e24b4a;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Largohem pa ruajtur</button>
         </div>
     </div>
 </div>
@@ -2737,7 +2737,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const div = document.createElement('button');
                 div.id = 'btn-show-analysis';
                 div.style.cssText = 'width:100%;margin-top:5px;padding:6px;border-radius:6px;border:1px solid #1a9e5c55;background:#1a9e5c18;color:#6ee7b7;font-size:10px;font-weight:600;cursor:pointer;';
-                div.textContent = '📊 {{ __('Shiko Analizën e Ruajtur') }}';
+                div.textContent = '📊 Shiko Analizën e Ruajtur';
                 analyzeBtn.insertAdjacentElement('afterend', div);
                 div.addEventListener('click', showSavedAnalysis);
             }
@@ -2751,7 +2751,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Butoni "Shiko Analizën e {{ __('Ruaj') }}tur" — hap modalin me analizën e ruajtur
+    // Butoni "Shiko Analizën e Ruajtur" — hap modalin me analizën e ruajtur
     const showBtn = document.getElementById('btn-show-analysis');
     if (showBtn) showBtn.addEventListener('click', showSavedAnalysis);
 
@@ -3188,7 +3188,7 @@ function runVulnerabilityScan() {
 }
 
 function saveVulnerabilityScan() {
-    if (!SCENE_ID) { alert('{{ __('Ruaj') }} skenën fillimisht.'); return; }
+    if (!SCENE_ID) { alert('Ruaj skenën fillimisht.'); return; }
     const saveBtn = document.getElementById('btn-vuln-save');
     if (!saveBtn) return;
     saveBtn.disabled    = true;
@@ -3203,17 +3203,17 @@ function saveVulnerabilityScan() {
     .then(resp => {
         saveBtn.disabled = false;
         if (resp.success) {
-            saveBtn.textContent = '✓ {{ __('Ruaj') }}tur';
+            saveBtn.textContent = '✓ Ruajtur';
             saveBtn.style.color = '#1a9e5c';
             const ind = document.getElementById('vuln-saved-indicator');
             if (ind) ind.style.display = 'block';
-            setTimeout(() => { saveBtn.textContent = '💾 {{ __('Ruaj') }}'; saveBtn.style.color = ''; }, 2500);
+            setTimeout(() => { saveBtn.textContent = '💾 Ruaj'; saveBtn.style.color = ''; }, 2500);
         } else {
-            saveBtn.textContent = '💾 {{ __('Ruaj') }}';
+            saveBtn.textContent = '💾 Ruaj';
             alert('Gabim gjatë ruajtjes: ' + resp.error);
         }
     })
-    .catch(() => { saveBtn.disabled = false; saveBtn.textContent = '💾 {{ __('Ruaj') }}'; });
+    .catch(() => { saveBtn.disabled = false; saveBtn.textContent = '💾 Ruaj'; });
 }
 
 function applyVulnerabilityFix(adjustments) {

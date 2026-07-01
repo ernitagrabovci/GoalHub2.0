@@ -1,16 +1,16 @@
 @extends('layouts.trainer')
-@section('title', __('Prezenca në Stërvitje'))
+@section('title', 'Prezenca në Stërvitje')
 @section('content')
-<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 @php
-    $typeLabels = ['tactical' => __('Taktikë'), 'physical' => __('Fizike'), 'recovery' => __('Rikuperim'), 'regular' => __('Rregullt')];
+    $typeLabels = ['tactical' => 'Taktikë', 'physical' => 'Fizike', 'recovery' => 'Rikuperim', 'regular' => 'Rregullt'];
 @endphp
 
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Prezenca në stërvitje') }}</h1>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Prezenca në stërvitje</h1>
         @if($selected)
         <p class="text-xs mt-0.5" style="color:#9b9b9b">
             {{ $selected->scheduled_at->format('d M Y') }}
@@ -23,7 +23,7 @@
     <a href="{{ route('trainer.team.attendance.history') }}"
        class="text-xs px-4 py-2 rounded-lg font-medium border"
        style="border-color:#e5e5e5;color:#6b6b6b;background:#fff">
-        {{ __('Historia e prezencës') }}
+        Historia e prezencës
     </a>
 </div>
 
@@ -34,12 +34,12 @@
 @if($trainings->isEmpty())
     <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
         <div class="text-3xl mb-2">✅</div>
-        <p class="text-sm font-medium" style="color:#1a1a1a">{{ __('Të gjitha stërvitjet kanë prezencë të regjistruar.') }}</p>
-        <p class="text-xs mt-1" style="color:#9b9b9b">{{ __('Shiko historikun për prezencën e stërvitjeve të kaluara.') }}</p>
+        <p class="text-sm font-medium" style="color:#1a1a1a">Të gjitha stërvitjet kanë prezencë të regjistruar.</p>
+        <p class="text-xs mt-1" style="color:#9b9b9b">Shiko historikun për prezencën e stërvitjeve të kaluara.</p>
         <a href="{{ route('trainer.team.attendance.history') }}"
            class="inline-block mt-3 text-xs px-4 py-2 rounded-lg font-medium"
            style="background:#1a9e5c;color:#fff">
-            {{ __('Historia e prezencës') }}
+            Historia e prezencës
         </a>
     </div>
 @else
@@ -80,7 +80,7 @@
     <button type="submit"
             class="px-5 py-2 rounded-lg text-white text-sm font-medium flex-shrink-0"
             style="background:#1a9e5c">
-        {{ __('Ruaj prezencën') }}
+        Ruaj prezencën
     </button>
 </div>
 
@@ -88,32 +88,32 @@
 <div class="grid grid-cols-3 gap-3 mb-5">
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c" x-text="prezent"></div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('PREZENT') }}</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PREZENT</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#f5a623" x-text="mungues"></div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('MUNGUES') }}</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MUNGUES</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#9b9b9b" x-text="paStatus"></div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('PA STATUS') }}</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PA STATUS</div>
     </div>
 </div>
 
 {{-- Lista lojtarëve --}}
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
-        <span class="text-sm font-medium" style="color:#1a1a1a">{{ __('Lista e lojtarëve') }}</span>
+        <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
         <div class="flex gap-2">
             <button type="button" @click="setAll('present')"
                     class="text-xs px-3 py-1.5 rounded-lg font-medium border"
                     style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
-                {{ __('Të gjithë prezent') }}
+                Të gjithë prezent
             </button>
             <button type="button" @click="setAll('unconfirmed')"
                     class="text-xs px-3 py-1.5 rounded-lg font-medium border"
                     style="border-color:#e5e5e5;color:#6b6b6b;background:#fff">
-                {{ __('Pastro të gjitha') }}
+                Pastro të gjitha
             </button>
         </div>
     </div>
@@ -145,7 +145,7 @@
                         ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
                         : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
                     class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                {{ __('Prezent') }}
+                Prezent
             </button>
             <button type="button"
                     @click="statuses[{{ $att->player_id }}] = 'absent'"
@@ -153,7 +153,7 @@
                         ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
                         : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
                     class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                {{ __('Mungues') }}
+                Mungues
             </button>
         </div>
     </div>
@@ -162,7 +162,7 @@
 
 <div class="mt-4 flex justify-end">
     <button type="submit" class="px-6 py-2.5 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-        {{ __('Ruaj prezencën') }}
+        Ruaj prezencën
     </button>
 </div>
 
@@ -172,7 +172,7 @@
 @else
 <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
     <div class="text-3xl mb-2">📋</div>
-    <p class="text-sm">{{ __('Zgjidh një stërvitje nga lista.') }}</p>
+    <p class="text-sm">Zgjidh një stërvitje nga lista.</p>
 </div>
 @endif
 

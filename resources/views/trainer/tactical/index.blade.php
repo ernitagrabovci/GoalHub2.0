@@ -1,16 +1,16 @@
 @extends('layouts.trainer')
-@section('title', __('Tavola Taktike'))
+@section('title', 'Tavola Taktike')
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
+<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
 
 <div class="flex justify-between items-center mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Tavola Taktike') }}</h1>
-        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ __('Krijo dhe animo skenat taktike të ekipit') }}</p>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">Tavola Taktike</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">Krijo dhe animo skenat taktike të ekipit</p>
     </div>
     <a href="{{ route('trainer.tactical.create') }}"
        class="px-4 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-        + {{ __('Skenë e re') }}
+        + Skenë e re
     </a>
 </div>
 
@@ -21,11 +21,11 @@
 @if($scenes->isEmpty())
 <div class="bg-white rounded-xl p-12 shadow-sm text-center">
     <div class="text-5xl mb-4">🎬</div>
-    <p class="font-semibold text-sm" style="color:#1a1a1a">{{ __('Nuk ka skena taktike.') }}</p>
-    <p class="text-xs mt-1 mb-5" style="color:#9b9b9b">{{ __('Krijo skenën e parë dhe animo lëvizjet e lojtarëve.') }}</p>
+    <p class="font-semibold text-sm" style="color:#1a1a1a">Nuk ka skena taktike.</p>
+    <p class="text-xs mt-1 mb-5" style="color:#9b9b9b">Krijo skenën e parë dhe animo lëvizjet e lojtarëve.</p>
     <a href="{{ route('trainer.tactical.create') }}"
        class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-        + {{ __('Krijo skenën e parë') }}
+        + Krijo skenën e parë
     </a>
 </div>
 @else
@@ -42,7 +42,7 @@
                 <span style="font-size:17px;opacity:.4;">⚽</span>
             @endif
             @if($scene->is_shared)
-                <span style="position:absolute;top:3px;right:3px;background:rgba(26,158,92,.9);color:#fff;font-size:8px;padding:1px 5px;border-radius:20px;font-weight:600;">{{ __('Ndarë') }}</span>
+                <span style="position:absolute;top:3px;right:3px;background:rgba(26,158,92,.9);color:#fff;font-size:8px;padding:1px 5px;border-radius:20px;font-weight:600;">Ndarë</span>
             @endif
         </a>
 
@@ -64,11 +64,11 @@
                 @csrf @method('PATCH')
                 <button type="submit"
                         style="font-size:9px;padding:2px 6px;border-radius:4px;border:none;cursor:pointer;font-weight:600;background:{{ $scene->is_shared ? '#fff8e6' : '#f0f0f0' }};color:{{ $scene->is_shared ? '#f5a623' : '#6b6b6b' }};">
-                    {{ $scene->is_shared ? __('👁') : __('↗') }}
+                    {{ $scene->is_shared ? '👁' : '↗' }}
                 </button>
             </form>
             <form method="POST" action="{{ route('trainer.tactical.destroy', $scene) }}" style="margin-left:auto;" class="inline"
-                  onsubmit="return confirm('{{ __('Fshi skenën') }} \'{{ $scene->title }}\'? {{ __('Ky veprim është i pakthyeshëm.') }}')">
+                  onsubmit="return confirm('Fshi skenën \'{{ $scene->title }}\'? Ky veprim është i pakthyeshëm.')">
                 @csrf @method('DELETE')
                 <button type="submit"
                         style="font-size:9px;padding:2px 5px;border-radius:4px;border:none;cursor:pointer;background:#fff0f0;color:#e24b4a;">🗑</button>

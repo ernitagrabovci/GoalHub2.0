@@ -1,12 +1,12 @@
 @extends('layouts.finance')
-@section('title', __('Njoftimet'))
+@section('title', 'Njoftimet')
 
 @section('content')
 
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Njoftimet') }}</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Të gjitha njoftimet e marra') }}</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Njoftimet</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Të gjitha njoftimet e marra</div>
     </div>
 </div>
 
@@ -14,12 +14,12 @@
     @if($notifications->isEmpty())
     <div style="padding:40px;text-align:center;">
         <div style="font-size:32px;margin-bottom:10px;">🔔</div>
-        <div style="font-size:13px;color:#9a9a9a;">{{ __('Nuk ka njoftime.') }}</div>
+        <div style="font-size:13px;color:#9a9a9a;">Nuk ka njoftime.</div>
     </div>
     @else
     @foreach($notifications as $n)
     @php
-        $srcLabel = ['admin'=>__('Admin'),'trainer'=>__('Trajner'),'platform'=>__('Sistem')][$n->source] ?? $n->source;
+        $srcLabel = ['admin'=>'Admin','trainer'=>'Trajner','platform'=>'Sistem'][$n->source] ?? $n->source;
         $srcColor = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#6b6b6b'][$n->source] ?? '#6b6b6b';
     @endphp
     @if($n->link)
