@@ -665,6 +665,7 @@ function addPhase() {
     phases.push({ id: uid(), label: 'Faza ' + (phases.length+1), duration: 1500, state: newState });
     currentPhase = phases.length - 1;
     renderTimeline();
+    showPhasePaths(currentPhase);
 }
 function deletePhase(idx) {
     if(phases.length<=1)return;
