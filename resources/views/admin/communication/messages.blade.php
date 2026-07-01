@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Mesazhet direkte')
-@section('module-label', 'Komunikimet')
+@section('title', __('Mesazhet direkte'))
+@section('module-label', __('Komunikimet'))
 
 @section('sidebar-nav')
 @include('admin.communication._sidebar')
@@ -10,10 +10,10 @@
 
 @php
 $roleLabels = [
-    'trainer'          => ['label' => 'Trajner',      'color' => '#1a9e5c'],
-    'assistant_trainer'=> ['label' => 'Asistent',     'color' => '#185fa5'],
-    'technical_staff'  => ['label' => 'Staf Teknik',  'color' => '#534ab7'],
-    'financier'        => ['label' => 'Financier',    'color' => '#185fa5'],
+    'trainer'          => ['label' => __('Trajner'),      'color' => '#1a9e5c'],
+    'assistant_trainer'=> ['label' => __('Asistent'),     'color' => '#185fa5'],
+    'technical_staff'  => ['label' => __('Staf Teknik'),  'color' => '#534ab7'],
+    'financier'        => ['label' => __('Financier'),    'color' => '#185fa5'],
 ];
 $groupOrder = ['trainer', 'assistant_trainer', 'technical_staff', 'financier'];
 $contactGroups = $contacts->groupBy('role');
@@ -22,8 +22,8 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet direkte</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komunikimet me stafin e klubit</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Mesazhet direkte') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Komunikimet me stafin e klubit') }}</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
         @if($totalUnread > 0)
@@ -31,11 +31,11 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             @csrf
             <button type="submit" class="btn-o" style="font-size:11px;padding:6px 12px;">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Shëno të gjitha si të lexuara
+                {{ __('Shëno të gjitha si të lexuara') }}
             </button>
         </form>
         @endif
-        <button class="btn" onclick="document.getElementById('modal-group').style.display='flex'">+ Grup i ri</button>
+        <button class="btn" onclick="document.getElementById('modal-group').style.display='flex'">{{ __('+ Grup i ri') }}</button>
     </div>
 </div>
 
@@ -47,25 +47,25 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
 
 <div style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start;height:calc(100vh - 160px);">
 
-    {{-- Kolona e majtë --}}
+    {{-- Left column --}}
     <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
-                <span class="card-title">Bisedat</span>
+                <span class="card-title">{{ __('Bisedat') }}</span>
                 @if($totalUnread > 0)
                 <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;">{{ $totalUnread }}</span>
                 @endif
             </div>
             <div style="padding:0 10px 8px;">
-                <input type="text" id="contact-search" placeholder="Kërko..." oninput="filterContacts()"
+                <input type="text" id="contact-search" placeholder="{{ __('Kërko...') }}" oninput="filterContacts()"
                        style="width:100%;box-sizing:border-box;padding:6px 10px;font-size:11px;border:1px solid #e5e7eb;border-radius:7px;outline:none;color:#1a1a1a;">
             </div>
         </div>
 
-        {{-- Grupet --}}
+        {{-- Groups --}}
         @if($groups->isNotEmpty())
         <div style="padding:6px 14px 2px;font-size:10px;font-weight:600;color:#9a9a9a;text-transform:uppercase;letter-spacing:.5px;border-top:1px solid #f5f5f5;">
-            Grupet
+            {{ __('Grupet') }}
         </div>
         @foreach($groups as $grp)
         <a href="{{ route('admin.communication.messages', ['group' => $grp->id]) }}"
@@ -82,7 +82,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
                 <div style="font-size:12px;font-weight:{{ $grp->unread_count > 0 ? '700' : '500' }};color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                     {{ $grp->name }}
                 </div>
-                <div style="font-size:10px;color:#9a9a9a;">{{ $grp->members->count() }} anëtarë</div>
+                <div style="font-size:10px;color:#9a9a9a;">{{ $grp->members->count() }} {{ __('anëtarë') }}</div>
             </div>
             @if($grp->unread_count > 0)
             <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:600;flex-shrink:0;">{{ $grp->unread_count }}</span>
@@ -91,7 +91,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         @endforeach
         @endif
 
-        {{-- Kontaktet individuale --}}
+        {{-- Individual contacts --}}
         @foreach($groupOrder as $role)
         @if($contactGroups->has($role))
         @php $info = $roleLabels[$role] ?? ['label'=>$role,'color'=>'#6b6b6b']; @endphp
@@ -134,11 +134,11 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         @endforeach
     </div>
 
-    {{-- Kolona e djathtë: biseda --}}
+    {{-- Right column: conversation --}}
     <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
 
         @if(isset($activeGroup))
-        {{-- Header grupit --}}
+        {{-- Group header --}}
         <div class="card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border:1.5px solid #1a9e5c;">
             <div style="display:flex;align-items:center;gap:10px;">
                 <div style="width:38px;height:38px;border-radius:50%;background:#1a9e5c22;border:1px solid #1a9e5c44;display:flex;align-items:center;justify-content:center;color:#1a9e5c;font-size:15px;">
@@ -153,7 +153,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             </div>
         </div>
 
-        {{-- Thread grupit --}}
+        {{-- Group thread --}}
         <div class="card" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;border:1.5px solid #1a9e5c;" id="msg-thread">
             @forelse($thread as $msg)
             @php $mine = $msg->sender_id === auth()->id(); @endphp
@@ -178,7 +178,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             @empty
             <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
                 <div style="font-size:28px;">💬</div>
-                <div style="font-size:12px;">Filloni bisedën në grup</div>
+                <div style="font-size:12px;">{{ __('Filloni bisedën në grup') }}</div>
             </div>
             @endforelse
         </div>
@@ -186,8 +186,8 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
         <form method="POST" action="{{ route('admin.communication.group.send', $activeGroup) }}"
               class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
-            <input type="text" name="body" required placeholder="Shkruaj mesazhin..." class="input" style="flex:1;">
-            <button type="submit" class="btn" style="flex-shrink:0;">Dërgo</button>
+            <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin...') }}" class="input" style="flex:1;">
+            <button type="submit" class="btn" style="flex-shrink:0;">{{ __('Dërgo') }}</button>
         </form>
 
         @elseif(isset($activeUser))
@@ -217,7 +217,7 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             @empty
             <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
                 <div style="font-size:28px;">💬</div>
-                <div style="font-size:12px;">Filloni bisedën me {{ $activeUser->name }}</div>
+                <div style="font-size:12px;">{{ __('Filloni bisedën me') }} {{ $activeUser->name }}</div>
             </div>
             @endforelse
         </div>
@@ -227,34 +227,34 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $activeUser->id }}">
             <input type="hidden" name="redirect_to" value="{{ route('admin.communication.messages', ['with' => $activeUser->id]) }}">
-            <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $activeUser->name }}..." class="input" style="flex:1;">
-            <button type="submit" class="btn" style="flex-shrink:0;">Dërgo</button>
+            <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin për') }} {{ $activeUser->name }}..." class="input" style="flex:1;">
+            <button type="submit" class="btn" style="flex-shrink:0;">{{ __('Dërgo') }}</button>
         </form>
 
         @else
         <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
-            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një bisedë</div>
-            <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një kontakt ose grup në të majtë</div>
+            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">{{ __('Zgjedh një bisedë') }}</div>
+            <div style="font-size:12px;color:#9a9a9a;">{{ __('Kliko mbi një kontakt ose grup në të majtë') }}</div>
         </div>
         @endif
 
     </div>
 </div>
 
-{{-- Modal: Grup i ri --}}
+{{-- Modal: New group --}}
 <div id="modal-group" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:999;">
     <div style="background:#fff;border-radius:12px;padding:20px;width:440px;max-height:90vh;overflow-y:auto;">
-        <div style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px;">Grup i ri</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">Zgjidh anëtarët dhe vendos emrin e grupit</div>
+        <div style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px;">{{ __('Grup i ri') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">{{ __('Zgjidh anëtarët dhe vendos emrin e grupit') }}</div>
         <form method="POST" action="{{ route('admin.communication.group.create') }}">
         @csrf
         <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i grupit *</label>
-            <input type="text" name="name" class="input" style="width:100%;" placeholder="p.sh. Stafi teknik" required maxlength="100">
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri i grupit *') }}</label>
+            <input type="text" name="name" class="input" style="width:100%;" placeholder="{{ __('p.sh. Stafi teknik') }}" required maxlength="100">
         </div>
         <div style="margin-bottom:14px;">
-            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Anëtarët *</label>
+            <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">{{ __('Anëtarët *') }}</label>
             <div style="display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto;border:1px solid #e5e7eb;border-radius:8px;padding:8px;">
                 @foreach($contacts as $u)
                 @php $uInfo = $roleLabels[$u->role] ?? ['label'=>$u->role,'color'=>'#6b6b6b']; @endphp
@@ -273,8 +273,8 @@ $totalUnread = $contacts->sum('unread_count') + $groups->sum('unread_count');
             </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" class="btn-o" onclick="document.getElementById('modal-group').style.display='none'">Anulo</button>
-            <button type="submit" class="btn">Krijo grupin</button>
+            <button type="button" class="btn-o" onclick="document.getElementById('modal-group').style.display='none'">{{ __('Anulo') }}</button>
+            <button type="submit" class="btn">{{ __('Krijo grupin') }}</button>
         </div>
         </form>
     </div>

@@ -1,31 +1,31 @@
 @extends('layouts.trainer')
-@section('title', 'Planet e Sesioneve')
-@section('module-label', 'Akademia')
+@section('title', __('Planet e Sesioneve'))
+@section('module-label', __('Akademia'))
 
 @section('sidebar-nav')
 @include('trainer.academy._sidebar')
 @endsection
 
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 {{-- Header --}}
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Planet e Sesioneve</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Plane stërvitore të gatshme dhe personale</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Planet e Sesioneve') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Plane stërvitore të gatshme dhe personale') }}</div>
     </div>
-    <a href="{{ route('trainer.academy.create') }}" class="btn">+ Shto plan</a>
+    <a href="{{ route('trainer.academy.create') }}" class="btn">+ {{ __('Shto plan') }}</a>
 </div>
 
 {{-- Template cards --}}
 <div style="margin-bottom:16px;">
-    <div style="font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:10px;">Shabllone të gatshme</div>
+    <div style="font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:10px;">{{ __('Shabllone të gatshme') }}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
         @foreach([
-            ['Ngrohje 15 min', '🌡', '#f5a623', 'Ngrohje', '45 min total · Fillestar · 15 lojtarë'],
-            ['Stërvitje teknike', '⚽', '#1a9e5c', 'Teknikë',    '90 min total · Mesëm · 20 lojtarë'],
-            ['Lojë e lirë 11v11', '🏟',  '#185fa5', 'Ndeshje', '90 min total · Avancuar · 22 lojtarë'],
+            [__('Ngrohje 15 min'), '🌡', '#f5a623', __('Ngrohje'), '45 min total · ' . __('Fillestar') . ' · 15 ' . __('lojtarë')],
+            [__('Stërvitje teknike'), '⚽', '#1a9e5c', __('Teknikë'),    '90 min total · ' . __('Mesëm') . ' · 20 ' . __('lojtarë')],
+            [__('Lojë e lirë 11v11'), '🏟',  '#185fa5', __('Ndeshje'), '90 min total · ' . __('Avancuar') . ' · 22 ' . __('lojtarë')],
         ] as [$title, $icon, $col, $tag, $meta])
         <div class="card" style="border:1.5px solid #1a9e5c;">
             <div style="padding:12px 14px;display:flex;align-items:flex-start;gap:10px;">
@@ -39,9 +39,9 @@
                 </div>
             </div>
             <div style="border-top:1px solid #f5f5f5;padding:8px 14px;display:flex;gap:10px;">
-                <button onclick="alert('Shablloni do të implementohet së shpejti.')"
+                <button onclick="alert('{{ __('Shablloni do të implementohet së shpejti.') }}')"
                         style="font-size:10px;color:#185fa5;background:none;border:none;cursor:pointer;font-weight:500;padding:0;">
-                    Përdor shabllon
+                    {{ __('Përdor shabllon') }}
                 </button>
             </div>
         </div>
@@ -60,35 +60,35 @@ $plans = \App\Models\TrainingLibrary::with('trainer')
 
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">Materialet e sesioneve</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $plans->count() }} plan</span>
+        <span class="card-title">{{ __('Materialet e sesioneve') }}</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $plans->count() }} {{ __('plan') }}</span>
     </div>
 
     @if($plans->isEmpty())
     <div style="padding:40px 24px;text-align:center;">
         <div style="font-size:28px;margin-bottom:8px;">📋</div>
-        <div style="font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Asnjë plan sesioni</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">Shto PDF ose material pa skedar si plan sesioni.</div>
-        <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ Shto plan</a>
+        <div style="font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">{{ __('Asnjë plan sesioni') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">{{ __('Shto PDF ose material pa skedar si plan sesioni.') }}</div>
+        <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ {{ __('Shto plan') }}</a>
     </div>
     @else
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">Titulli</th>
-                <th>Niveli</th>
-                <th>Kategoria</th>
-                <th>Trajneri</th>
-                <th>Lloji</th>
+                <th style="padding-left:14px;">{{ __('Titulli') }}</th>
+                <th>{{ __('Niveli') }}</th>
+                <th>{{ __('Kategoria') }}</th>
+                <th>{{ __('Trajneri') }}</th>
+                <th>{{ __('Lloji') }}</th>
                 <th style="padding-right:14px;"></th>
             </tr></thead>
             <tbody>
                 @foreach($plans as $plan)
                 @php
                     $lv = match($plan->level) {
-                        'beginner'     => ['label'=>'Fillestar','color'=>'#1a9e5c','bg'=>'#e8f7f0'],
-                        'intermediate' => ['label'=>'Mesëm','color'=>'#185fa5','bg'=>'#e8f0fb'],
-                        'advanced'     => ['label'=>'Avancuar','color'=>'#534ab7','bg'=>'#eeedfb'],
+                        'beginner'     => ['label'=>__('Fillestar'),'color'=>'#1a9e5c','bg'=>'#e8f7f0'],
+                        'intermediate' => ['label'=>__('Mesëm'),'color'=>'#185fa5','bg'=>'#e8f0fb'],
+                        'advanced'     => ['label'=>__('Avancuar'),'color'=>'#534ab7','bg'=>'#eeedfb'],
                         default        => ['label'=>$plan->level,'color'=>'#6b6b6b','bg'=>'#f5f5f5'],
                     };
                 @endphp
@@ -115,7 +115,7 @@ $plans = \App\Models\TrainingLibrary::with('trainer')
                     </td>
                     <td style="padding-right:14px;text-align:right;">
                         <a href="{{ route('trainer.academy.show', $plan) }}"
-                           style="font-size:11px;color:#185fa5;text-decoration:none;font-weight:500;">Shiko</a>
+                           style="font-size:11px;color:#185fa5;text-decoration:none;font-weight:500;">{{ __('Shiko') }}</a>
                     </td>
                 </tr>
                 @endforeach

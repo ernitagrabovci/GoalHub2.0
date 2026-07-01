@@ -1,9 +1,9 @@
 @extends('layouts.trainer')
-@section('title', 'Shto Stërvitje')
+@section('title', __('Shto Stërvitje'))
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.trainings.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Shto Stërvitje të Re</h1>
+    <a href="{{ route('trainer.trainings.index') }}" class="btn-back" style="margin-bottom:12px;">{{ __('← Kthehu') }}</a>
+    <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ __('Shto Stërvitje të Re') }}</h1>
 </div>
 
 @if($errors->any())
@@ -15,23 +15,23 @@
     <div class="space-y-4">
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Lloji *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Lloji') }} *</label>
                 <select name="type" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
-                    <option value="regular" @selected(old('type')=='regular')>Rregullt</option>
-                    <option value="tactical" @selected(old('type')=='tactical')>Taktike</option>
-                    <option value="physical" @selected(old('type')=='physical')>Fizike</option>
-                    <option value="recovery" @selected(old('type')=='recovery')>Rikuperim</option>
+                    <option value="regular" @selected(old('type')=='regular')>{{ __('Rregullt') }}</option>
+                    <option value="tactical" @selected(old('type')=='tactical')>{{ __('Taktike') }}</option>
+                    <option value="physical" @selected(old('type')=='physical')>{{ __('Fizike') }}</option>
+                    <option value="recovery" @selected(old('type')=='recovery')>{{ __('Rikuperim') }}</option>
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Kohëzgjatja (min) *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Kohëzgjatja (min)') }} *</label>
                 <input type="number" name="duration_minutes" value="{{ old('duration_minutes', 90) }}" required min="15" max="300"
                        class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
             </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Data *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Data') }} *</label>
                 @php $schD = old('scheduled_date') ? \Carbon\Carbon::parse(old('scheduled_date')) : null; @endphp
                 <input type="hidden" name="scheduled_date" id="sd-val" value="{{ old('scheduled_date') }}" required>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -48,7 +48,7 @@
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Ora *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Ora') }} *</label>
                 <div style="display:flex;align-items:center;gap:4px;">
                     <input type="text" inputmode="numeric" name="scheduled_hour" id="st_h" maxlength="2" placeholder="HH" value="{{ old('scheduled_hour') }}" required class="px-2 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none text-center" style="width:42px;">
                     <span style="color:#9a9a9a;">:</span>
@@ -57,27 +57,27 @@
             </div>
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Fusha</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Fusha') }}</label>
             <input type="hidden" name="field" id="selected-field-name">
             <input type="hidden" name="training_field_id" id="selected-field-id">
 
             @if($fields->isEmpty())
-                <p class="text-sm" style="color:#9a9a9a">Nuk ka fusha aktive të regjistruara.</p>
+                <p class="text-sm" style="color:#9a9a9a">{{ __('Nuk ka fusha aktive të regjistruara.') }}</p>
             @else
                 <div id="field-hint" style="font-size:11.5px;color:#9a9a9a;padding:8px 0;">
-                    Zgjedh datën, orën dhe kohëzgjatjen për të parë disponibilitetin.
+                    {{ __('Zgjedh datën, orën dhe kohëzgjatjen për të parë disponibilitetin.') }}
                 </div>
                 <div id="field-list" style="display:none;display:flex;flex-direction:column;gap:6px;"></div>
             @endif
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Shënime</label>
-            <textarea name="notes" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none" placeholder="Objektivat e stërvitjes...">{{ old('notes') }}</textarea>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Shënime') }}</label>
+            <textarea name="notes" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none" placeholder="{{ __('Objektivat e stërvitjes...') }}">{{ old('notes') }}</textarea>
         </div>
     </div>
     <div class="mt-6 flex gap-3 justify-end">
-        <a href="{{ route('trainer.trainings.index') }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Shto Stërvitjen</button>
+        <a href="{{ route('trainer.trainings.index') }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">{{ __('Anulo') }}</a>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">{{ __('Shto Stërvitjen') }}</button>
     </div>
 </form>
 @push('scripts')

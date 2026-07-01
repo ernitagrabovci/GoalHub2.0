@@ -5,7 +5,7 @@
 @php
     $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
     $statusColors = ['present'=>'#1a9e5c','absent'=>'#e24b4a','unconfirmed'=>'#9b9b9b'];
-    $statusLabels = ['present'=>'Prezent','absent'=>'Mungues','unconfirmed'=>'Pa status'];
+    $statusLabels = ['present'=>__('Prezent'),'absent'=>__('Mungues'),'unconfirmed'=>__('Pa status')];
     $presentCount = $training->attendances->where('status','present')->count();
     $absentCount  = $training->attendances->where('status','absent')->count();
     $total        = $training->attendances->count();
@@ -14,7 +14,7 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.team.attendance.history') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te historia</a>
+        <a href="{{ route('trainer.team.attendance.history') }}" class="btn-back" style="margin-bottom:12px;">{{ __('← Kthehu te historia') }}</a>
         <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">
             {{ $training->scheduled_at->format('d M Y') }} — {{ $typeLabels[$training->type] ?? $training->type }}
         </h1>
@@ -27,7 +27,7 @@
     <a href="{{ route('trainer.team.attendance.history.show', $training) }}?edit=1"
        class="text-xs px-4 py-2 rounded-lg font-medium border"
        style="border-color:#1a9e5c;color:#1a9e5c;background:#fff">
-        ✎ Edito
+        ✎ {{ __('Edito') }}
     </a>
     @endif
 </div>
@@ -40,15 +40,15 @@
 <div class="grid grid-cols-3 gap-3 mb-5">
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $presentCount }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PREZENT</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('PREZENT') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #e24b4a">
         <div class="text-2xl font-bold" style="color:#e24b4a">{{ $absentCount }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MUNGUES</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('MUNGUES') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#9b9b9b">{{ $total }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">GJITHSEJ</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('GJITHSEJ') }}</div>
     </div>
 </div>
 
@@ -66,17 +66,17 @@
 @csrf
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color:#f0f0f0">
-        <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
+        <span class="text-sm font-medium" style="color:#1a1a1a">{{ __('Lista e lojtarëve') }}</span>
         <div class="flex gap-2">
             <a href="{{ route('trainer.team.attendance.history.show', $training) }}"
                class="text-xs px-3 py-1.5 rounded-lg font-medium border"
                style="border-color:#e5e5e5;color:#6b6b6b;background:#fff">
-                Anulo
+                {{ __('Anulo') }}
             </a>
             <button type="submit"
                     class="text-xs px-4 py-1.5 rounded-lg font-medium text-white"
                     style="background:#1a9e5c">
-                Ruaj ndryshimet
+                {{ __('Ruaj ndryshimet') }}
             </button>
         </div>
     </div>
@@ -102,7 +102,7 @@
                         ? 'background:#1a9e5c;color:#fff;border-color:#1a9e5c'
                         : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
                     class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Prezent
+                {{ __('Prezent') }}
             </button>
             <button type="button"
                     @click="statuses[{{ $att->player_id }}] = 'absent'"
@@ -110,7 +110,7 @@
                         ? 'background:#e24b4a;color:#fff;border-color:#e24b4a'
                         : 'background:#fff;color:#1a1a1a;border-color:#e5e5e5'"
                     class="text-xs px-4 py-1.5 rounded-lg font-medium border transition-colors">
-                Mungues
+                {{ __('Mungues') }}
             </button>
         </div>
     </div>
@@ -119,7 +119,7 @@
 
 <div class="mt-4 flex justify-end">
     <button type="submit" class="px-6 py-2.5 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">
-        Ruaj ndryshimet
+        {{ __('Ruaj ndryshimet') }}
     </button>
 </div>
 </form>
@@ -129,7 +129,7 @@
 {{-- MODALITETI I LEXIMIT --}}
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="px-5 py-3 border-b" style="border-color:#f0f0f0">
-        <span class="text-sm font-medium" style="color:#1a1a1a">Lista e lojtarëve</span>
+        <span class="text-sm font-medium" style="color:#1a1a1a">{{ __('Lista e lojtarëve') }}</span>
     </div>
 
     @foreach($training->attendances->sortBy('player.jersey_number') as $att)

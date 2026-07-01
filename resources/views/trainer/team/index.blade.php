@@ -1,7 +1,7 @@
 @extends('layouts.trainer')
-@section('title', 'Lista e Lojtarëve')
+@section('title', __('Lista e Lojtarëve'))
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 
 <style>
 .filter-select {
@@ -37,8 +37,8 @@
 
 {{-- Header --}}
 <div class="mb-1">
-    <h1 class="text-xl font-bold" style="color:#1a1a1a">Lista e lojtarëve</h1>
-    <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ $team->name }} · {{ $team->players->count() }} lojtarë · Sezoni 2024/25</p>
+    <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Lista e lojtarëve') }}</h1>
+    <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ $team->name }} · {{ __(':count lojtarë', ['count' => $team->players->count()]) }} · {{ __('Sezoni 2024/25') }}</p>
 </div>
 
 {{-- Stat cards --}}
@@ -51,19 +51,19 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5">
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $totalPlayers }}</div>
-        <div class="text-xs mt-1" style="color:#9b9b9b">GJITHSEJ</div>
+        <div class="text-xs mt-1" style="color:#9b9b9b">{{ __('GJITHSEJ') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $activePlayers }}</div>
-        <div class="text-xs mt-1" style="color:#9b9b9b">AKTIVË</div>
+        <div class="text-xs mt-1" style="color:#9b9b9b">{{ __('AKTIVË') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #e24b4a">
         <div class="text-2xl font-bold" style="color:#e24b4a">{{ $injuredPlayers }}</div>
-        <div class="text-xs mt-1" style="color:#9b9b9b">LËNDUAR</div>
+        <div class="text-xs mt-1" style="color:#9b9b9b">{{ __('LËNDUAR') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#f5a623">{{ $suspendedPlayers }}</div>
-        <div class="text-xs mt-1" style="color:#9b9b9b">PEZULLUAR</div>
+        <div class="text-xs mt-1" style="color:#9b9b9b">{{ __('PEZULLUAR') }}</div>
     </div>
 </div>
 
@@ -74,24 +74,24 @@
             <circle cx="6" cy="6" r="4.5" stroke="#9b9b9b" stroke-width="1.3"/>
             <path d="M9.5 9.5l2.5 2.5" stroke="#9b9b9b" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
-        <input id="search-input" type="text" placeholder="Kërko emër ose nr. fanelle..."
+        <input id="search-input" type="text" placeholder="{{ __('Kërko emër ose nr. fanelle...') }}"
                class="search-input">
     </div>
 
     <select id="filter-pos" class="filter-select">
-        <option value="">Të gjitha pozicionet</option>
-        <option value="PO">Portier (PO)</option>
-        <option value="MB">Mbrojtës (MB)</option>
-        <option value="ML">Mesfushor (ML)</option>
-        <option value="SU">Sulmues (SU)</option>
+        <option value="">{{ __('Të gjitha pozicionet') }}</option>
+        <option value="PO">{{ __('Portier') }} (PO)</option>
+        <option value="MB">{{ __('Mbrojtës') }} (MB)</option>
+        <option value="ML">{{ __('Mesfushor') }} (ML)</option>
+        <option value="SU">{{ __('Sulmues') }} (SU)</option>
     </select>
 
     <select id="filter-status" class="filter-select">
-        <option value="">Të gjitha statuset</option>
-        <option value="active">Aktiv</option>
-        <option value="injured">I Lënduar</option>
-        <option value="suspended">I Pezulluar</option>
-        <option value="rehabilitation">Rehabilitim</option>
+        <option value="">{{ __('Të gjitha statuset') }}</option>
+        <option value="active">{{ __('Aktiv') }}</option>
+        <option value="injured">{{ __('I Lënduar') }}</option>
+        <option value="suspended">{{ __('I Pezulluar') }}</option>
+        <option value="rehabilitation">{{ __('Rehabilitim') }}</option>
     </select>
 </div>
 
@@ -101,12 +101,12 @@
     <table class="w-full text-sm" style="min-width:560px;">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:2px solid #f0f0f0">
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">NR</th>
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">EMRI</th>
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">POZICIONI</th>
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">PRANIA NË STËRVITJE</th>
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">VLERËSIMI</th>
-                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">STATUSI</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('NR') }}</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('EMRI') }}</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('POZICIONI') }}</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('PRANIA NË STËRVITJE') }}</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('VLERËSIMI') }}</th>
+                <th class="px-4 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('STATUSI') }}</th>
             </tr>
         </thead>
         <tbody id="players-tbody">
@@ -118,7 +118,7 @@
             $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
             $posColor     = $posColors[$p->position] ?? '#6b6b6b';
             $statusColors = ['active'=>'#1a9e5c','injured'=>'#e24b4a','rehabilitation'=>'#185fa5','suspended'=>'#f5a623'];
-            $statusLabels = ['active'=>'Aktiv','injured'=>'Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
+            $statusLabels = ['active'=>__('Aktiv'),'injured'=>__('Lënduar'),'rehabilitation'=>__('Rehabilitim'),'suspended'=>__('Pezulluar')];
             $praniaColor  = $praniaRate >= 75 ? '#1a9e5c' : ($praniaRate >= 50 ? '#f5a623' : '#e24b4a');
         @endphp
         <tr class="player-row"
@@ -194,7 +194,7 @@
 
     <div id="no-results" style="display:none" class="text-center py-10">
         <div class="text-2xl mb-2">🔍</div>
-        <p class="text-sm" style="color:#9b9b9b">Nuk u gjet asnjë lojtar.</p>
+        <p class="text-sm" style="color:#9b9b9b">{{ __('Nuk u gjet asnjë lojtar.') }}</p>
     </div>
 </div>
 

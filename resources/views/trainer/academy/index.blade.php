@@ -1,19 +1,19 @@
 @extends('layouts.trainer')
-@section('title', 'Akademia e Trajnimeve')
-@section('module-label', 'Akademia')
+@section('title', __('Akademia e Trajnimeve'))
+@section('module-label', __('Akademia'))
 
 @section('sidebar-nav')
 @include('trainer.academy._sidebar')
 @endsection
 
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 @php
 $levelMap = [
-    'beginner'     => ['label' => 'Fillestar', 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
-    'intermediate' => ['label' => 'Mesëm',      'color' => '#185fa5', 'bg' => '#e8f0fb'],
-    'advanced'     => ['label' => 'Avancuar',   'color' => '#534ab7', 'bg' => '#eeedfb'],
+    'beginner'     => ['label' => __('Fillestar'), 'color' => '#1a9e5c', 'bg' => '#e8f7f0'],
+    'intermediate' => ['label' => __('Mesëm'),      'color' => '#185fa5', 'bg' => '#e8f0fb'],
+    'advanced'     => ['label' => __('Avancuar'),   'color' => '#534ab7', 'bg' => '#eeedfb'],
 ];
 $typeIcons = ['mp4' => '▶', 'gif' => '🎞', 'pdf' => '📄'];
 $activeLevel    = request('level', '');
@@ -24,11 +24,11 @@ $search         = request('search', '');
 {{-- Header --}}
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Libraria e Trajnimeve</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Ushtrime, video dhe materiale pedagogjike</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Libraria e Trajnimeve') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Ushtrime, video dhe materiale pedagogjike') }}</div>
     </div>
     @if(auth()->user()->role !== 'assistant_trainer')
-    <a href="{{ route('trainer.academy.create') }}" class="btn">+ Shto material</a>
+    <a href="{{ route('trainer.academy.create') }}" class="btn">+ {{ __('Shto material') }}</a>
     @endif
 </div>
 
@@ -39,10 +39,10 @@ $search         = request('search', '');
 {{-- Stat cards --}}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">
     @foreach([
-        ['Fillestar',  $counts['beginner'],     '#1a9e5c', 'beginner'],
-        ['Mesëm',      $counts['intermediate'],  '#185fa5', 'intermediate'],
-        ['Avancuar',   $counts['advanced'],      '#534ab7', 'advanced'],
-        ['Ngarkuara',  $counts['mine'],          '#f5a623', ''],
+        [__('Fillestar'),  $counts['beginner'],     '#1a9e5c', 'beginner'],
+        [__('Mesëm'),      $counts['intermediate'],  '#185fa5', 'intermediate'],
+        [__('Avancuar'),   $counts['advanced'],      '#534ab7', 'advanced'],
+        [__('Ngarkuara'),  $counts['mine'],          '#f5a623', ''],
     ] as [$lbl, $val, $col, $lvl])
     <a href="{{ $lvl ? route('trainer.academy.index', ['level'=>$lvl]) : route('trainer.academy.index') }}"
        style="text-decoration:none;">
@@ -62,7 +62,7 @@ $search         = request('search', '');
 
             {{-- Level pills --}}
             <div style="display:flex;gap:4px;flex-shrink:0;">
-                @foreach(['' => 'Të gjitha', 'beginner' => 'Fillestar', 'intermediate' => 'Mesëm', 'advanced' => 'Avancuar'] as $val => $lbl)
+                @foreach(['' => __('Të gjitha'), 'beginner' => __('Fillestar'), 'intermediate' => __('Mesëm'), 'advanced' => __('Avancuar')] as $val => $lbl)
                 <button type="submit" name="level" value="{{ $val }}"
                     style="padding:4px 11px;border-radius:20px;border:1px solid {{ $activeLevel===$val ? '#1a9e5c' : '#e8e8e8' }};
                            background:{{ $activeLevel===$val ? '#e8f7f0' : '#fff' }};
@@ -76,7 +76,7 @@ $search         = request('search', '');
             {{-- Category --}}
             <select name="category" onchange="this.form.submit()"
                     class="select" style="height:30px;font-size:11px;padding:0 8px;">
-                <option value="">Të gjitha kategoritë</option>
+                <option value="">{{ __('Të gjitha kategoritë') }}</option>
                 @foreach($categories as $cat)
                 <option value="{{ $cat }}" {{ $activeCategory===$cat?'selected':'' }}>{{ $cat }}</option>
                 @endforeach
@@ -84,13 +84,13 @@ $search         = request('search', '');
 
             {{-- Search --}}
             <div style="flex:1;min-width:140px;position:relative;">
-                <input name="search" value="{{ $search }}" placeholder="Kërko material…"
+                <input name="search" value="{{ $search }}" placeholder="{{ __('Kërko material…') }}"
                        style="width:100%;height:30px;border:1px solid #e8e8e8;border-radius:6px;font-size:11px;padding:0 10px;color:#1a1a1a;box-sizing:border-box;">
             </div>
 
             @if($search || $activeLevel || $activeCategory)
             <a href="{{ route('trainer.academy.index') }}"
-               style="font-size:11px;color:#9a9a9a;text-decoration:none;white-space:nowrap;">✕ Pastro</a>
+               style="font-size:11px;color:#9a9a9a;text-decoration:none;white-space:nowrap;">✕ {{ __('Pastro') }}</a>
             @endif
         </form>
     </div>
@@ -100,10 +100,10 @@ $search         = request('search', '');
 @if($items->isEmpty())
 <div class="card" style="padding:48px 24px;text-align:center;border:1.5px solid #1a9e5c;">
     <div style="font-size:32px;margin-bottom:8px;">📚</div>
-    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Asnjë material</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">Shto materialin e parë të trajnimit.</div>
+    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">{{ __('Asnjë material') }}</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-bottom:16px;">{{ __('Shto materialin e parë të trajnimit.') }}</div>
     @if(auth()->user()->role !== 'assistant_trainer')
-    <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ Shto material</a>
+    <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ {{ __('Shto material') }}</a>
     @endif
 </div>
 @else
@@ -111,12 +111,12 @@ $search         = request('search', '');
     <table class="tbl">
         <thead>
             <tr>
-                <th>Materiali</th>
-                <th>Kategoria</th>
-                <th>Niveli</th>
-                <th>Lloji</th>
-                <th>Trajneri</th>
-                <th>Data</th>
+                <th>{{ __('Materiali') }}</th>
+                <th>{{ __('Kategoria') }}</th>
+                <th>{{ __('Niveli') }}</th>
+                <th>{{ __('Lloji') }}</th>
+                <th>{{ __('Trajneri') }}</th>
+                <th>{{ __('Data') }}</th>
                 <th></th>
             </tr>
         </thead>
@@ -153,12 +153,12 @@ $search         = request('search', '');
             <td style="text-align:right;white-space:nowrap;">
                 @if($item->trainer_id === auth()->id())
                 <a href="{{ route('trainer.academy.edit', $item) }}"
-                   style="font-size:11px;color:#185fa5;text-decoration:none;font-weight:500;margin-right:10px;">Edito</a>
+                   style="font-size:11px;color:#185fa5;text-decoration:none;font-weight:500;margin-right:10px;">{{ __('Edito') }}</a>
                 <form method="POST" action="{{ route('trainer.academy.destroy', $item) }}"
-                      onsubmit="return confirm('Fshi materialin?')" style="display:inline;">
+                      onsubmit="return confirm('{{ __('Fshi materialin?') }}')" style="display:inline;">
                     @csrf @method('DELETE')
                     <button type="submit"
-                            style="font-size:11px;color:#e24b4a;background:none;border:none;cursor:pointer;padding:0;font-weight:500;">Fshi</button>
+                            style="font-size:11px;color:#e24b4a;background:none;border:none;cursor:pointer;padding:0;font-weight:500;">{{ __('Fshi') }}</button>
                 </form>
                 @endif
             </td>

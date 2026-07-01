@@ -5,7 +5,7 @@
 @php
     $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
     $statusColors = ['present'=>'#1a9e5c','absent'=>'#e24b4a','unconfirmed'=>'#9b9b9b'];
-    $statusLabels = ['present'=>'Prezent','absent'=>'Mungues','unconfirmed'=>'Pa status'];
+    $statusLabels = ['present'=>__('Prezent'),'absent'=>__('Mungues'),'unconfirmed'=>__('Pa status')];
     $presentCount = $training->attendances->where('status','present')->count();
     $absentCount  = $training->attendances->where('status','absent')->count();
     $total        = $training->attendances->count();

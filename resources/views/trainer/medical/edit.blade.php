@@ -1,43 +1,43 @@
 @extends('layouts.trainer')
-@section('title', 'Edito Lëndimin')
+@section('title', __('Edito Lëndimin'))
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.medical.show', $injury) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Edito Lëndimin</h1>
+    <a href="{{ route('trainer.medical.show', $injury) }}" class="btn-back" style="margin-bottom:12px;">← {{ __('Kthehu') }}</a>
+    <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ __('Edito Lëndimin') }}</h1>
 </div>
 
 <form method="POST" action="{{ route('trainer.medical.update', $injury) }}" class="bg-white rounded-xl p-6 shadow-sm max-w-xl" style="border:1.5px solid #1a9e5c">
     @csrf @method('PUT')
     <div class="space-y-4">
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Lojtari</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Lojtari') }}</label>
             <input type="text" value="{{ $injury->player->user->name }}" disabled class="w-full px-3 py-2 border border-gray-100 rounded-lg text-sm bg-gray-50" style="color:#6b6b6b">
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Lloji i Lëndimit *</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Lloji i Lëndimit') }} *</label>
             <input type="text" name="injury_type" value="{{ old('injury_type', $injury->injury_type) }}" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
         </div>
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Ndodhi gjatë *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Ndodhi gjatë') }} *</label>
                 <select name="occurred_during" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
-                    <option value="training" @selected(old('occurred_during',$injury->occurred_during)=='training')>Stërvitje</option>
-                    <option value="match" @selected(old('occurred_during',$injury->occurred_during)=='match')>Ndeshje</option>
-                    <option value="other" @selected(old('occurred_during',$injury->occurred_during)=='other')>Tjetër</option>
+                    <option value="training" @selected(old('occurred_during',$injury->occurred_during)=='training')>{{ __('Stërvitje') }}</option>
+                    <option value="match" @selected(old('occurred_during',$injury->occurred_during)=='match')>{{ __('Ndeshje') }}</option>
+                    <option value="other" @selected(old('occurred_during',$injury->occurred_during)=='other')>{{ __('Tjetër') }}</option>
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Statusi *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Statusi') }} *</label>
                 <select name="status" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none">
-                    <option value="injured" @selected(old('status',$injury->status)=='injured')>I Lënduar</option>
-                    <option value="rehabilitation" @selected(old('status',$injury->status)=='rehabilitation')>Rehabilitim</option>
-                    <option value="recovered" @selected(old('status',$injury->status)=='recovered')>Shëruar</option>
+                    <option value="injured" @selected(old('status',$injury->status)=='injured')>{{ __('I Lënduar') }}</option>
+                    <option value="rehabilitation" @selected(old('status',$injury->status)=='rehabilitation')>{{ __('Rehabilitim') }}</option>
+                    <option value="recovered" @selected(old('status',$injury->status)=='recovered')>{{ __('Shëruar') }}</option>
                 </select>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Data e Lëndimit *</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Data e Lëndimit') }} *</label>
                 @php $injD = old('injury_date') ? \Carbon\Carbon::parse(old('injury_date')) : $injury->injury_date; @endphp
                 <input type="hidden" name="injury_date" id="inj-val" value="{{ old('injury_date', $injury->injury_date->format('Y-m-d')) }}" required>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -46,7 +46,7 @@
                     <input type="text" inputmode="numeric" id="inj_m" maxlength="2" placeholder="MM" value="{{ $injD->format('m') }}" class="px-2 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none text-center" style="width:36px;">
                     <span style="color:#9a9a9a;">/</span>
                     <input type="text" inputmode="numeric" id="inj_y" maxlength="4" placeholder="YYYY" value="{{ $injD->format('Y') }}" class="px-2 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none text-center" style="width:52px;">
-                    <button type="button" onclick="document.getElementById('inj-picker').showPicker()" title="Zgjedh nga kalendari"
+                    <button type="button" onclick="document.getElementById('inj-picker').showPicker()" title="{{ __('Zgjedh nga kalendari') }}"
                             style="padding:6px 7px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;cursor:pointer;display:flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     </button>
@@ -54,7 +54,7 @@
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Kthimi i Pritshëm</label>
+                <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Kthimi i Pritshëm') }}</label>
                 @php $expD = old('expected_return') ? \Carbon\Carbon::parse(old('expected_return')) : $injury->expected_return; @endphp
                 <input type="hidden" name="expected_return" id="exp-val" value="{{ old('expected_return', $injury->expected_return?->format('Y-m-d')) }}">
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -63,7 +63,7 @@
                     <input type="text" inputmode="numeric" id="exp_m" maxlength="2" placeholder="MM" value="{{ $expD?->format('m') }}" class="px-2 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none text-center" style="width:36px;">
                     <span style="color:#9a9a9a;">/</span>
                     <input type="text" inputmode="numeric" id="exp_y" maxlength="4" placeholder="YYYY" value="{{ $expD?->format('Y') }}" class="px-2 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none text-center" style="width:52px;">
-                    <button type="button" onclick="document.getElementById('exp-picker').showPicker()" title="Zgjedh nga kalendari"
+                    <button type="button" onclick="document.getElementById('exp-picker').showPicker()" title="{{ __('Zgjedh nga kalendari') }}"
                             style="padding:6px 7px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;cursor:pointer;display:flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     </button>
@@ -72,17 +72,17 @@
             </div>
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Përshkrimi</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Përshkrimi') }}</label>
             <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none">{{ old('description', $injury->description) }}</textarea>
         </div>
         <div>
-            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">Trajnimi</label>
+            <label class="block text-sm font-medium mb-1" style="color:#1a1a1a">{{ __('Trajnimi') }}</label>
             <textarea name="treatment" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none resize-none">{{ old('treatment', $injury->treatment) }}</textarea>
         </div>
     </div>
     <div class="mt-6 flex gap-3 justify-end">
-        <a href="{{ route('trainer.medical.show', $injury) }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">Anulo</a>
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj</button>
+        <a href="{{ route('trainer.medical.show', $injury) }}" class="px-5 py-2 rounded-lg border border-gray-200 text-sm" style="color:#6b6b6b">{{ __('Anulo') }}</a>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">{{ __('Ruaj') }}</button>
     </div>
 </form>
 @push('scripts')

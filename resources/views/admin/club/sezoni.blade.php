@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Sezoni')
-@section('module-label', 'Klubi')
+@section('title', __('Sezoni'))
+@section('module-label', __('Klubi'))
 
 @section('sidebar-nav')
 @include('admin.club._sidebar')
@@ -8,13 +8,13 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Sezoni</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Menaxhimi i sezoneve sportive</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Sezoni') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Menaxhimi i sezoneve sportive') }}</div>
     </div>
-    <button onclick="document.getElementById('modal-sezon').classList.add('open')" class="btn">+ Hap sezon të ri</button>
+    <button onclick="document.getElementById('modal-sezon').classList.add('open')" class="btn">{{ __('+ Hap sezon të ri') }}</button>
 </div>
 
 {{-- Sezoni aktiv --}}
@@ -30,7 +30,7 @@
 
     {{-- Dropdown zgjedhës --}}
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-        <label style="font-size:12px;font-weight:600;color:#6b6b6b;white-space:nowrap;">Kompeticion:</label>
+        <label style="font-size:12px;font-weight:600;color:#6b6b6b;white-space:nowrap;">{{ __('Kompeticion:') }}</label>
         <form method="GET" action="{{ route('admin.club.sezoni') }}" style="display:flex;align-items:center;gap:8px;flex:1;">
             <select name="comp" class="select" onchange="this.form.submit()" style="min-width:220px;">
                 @foreach($availableCompetitions as $c)
@@ -67,23 +67,23 @@
                 <span style="width:8px;height:8px;border-radius:50%;background:#1a9e5c;flex-shrink:0;display:inline-block;"></span>
                 <span class="card-title" style="font-size:13px;">{{ $comp }}</span>
             </div>
-            <span style="font-size:11px;color:#9a9a9a;">{{ $total }} ndeshje gjithsej</span>
+            <span style="font-size:11px;color:#9a9a9a;">{{ $total }} {{ __('ndeshje gjithsej') }}</span>
         </div>
 
         <div style="padding:14px;display:flex;flex-direction:column;gap:16px;">
 
             {{-- INFORMACIONI --}}
             <div>
-                <div style="font-size:10.5px;font-weight:700;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Informacioni</div>
+                <div style="font-size:10.5px;font-weight:700;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">{{ __('Informacioni') }}</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;">
                     @php
                         $infoRows = [
-                            ['Sezoni',      $season->name],
-                            ['Kompeticion', $comp],
-                            ['Filloi',      $season->start_date->format('d M Y')],
-                            ['Mbaron',      $season->end_date->format('d M Y')],
-                            ['Ndeshje luajtur', $played_count . ' / ' . $total],
-                            ['Golat',       $goalsF . ' shënuar · ' . $goalsA . ' pësuar'],
+                            [__('Sezoni'),      $season->name],
+                            [__('Kompeticion'), $comp],
+                            [__('Filloi'),      $season->start_date->format('d M Y')],
+                            [__('Mbaron'),      $season->end_date->format('d M Y')],
+                            [__('Ndeshje luajtur'), $played_count . ' / ' . $total],
+                            [__('Golat'),       $goalsF . ' ' . __('shënuar') . ' · ' . $goalsA . ' ' . __('pësuar')],
                         ];
                     @endphp
                     @foreach($infoRows as [$lbl, $val])
@@ -97,27 +97,27 @@
 
             {{-- STATISTIKAT --}}
             <div>
-                <div style="font-size:10.5px;font-weight:700;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Statistikat e sezonit</div>
+                <div style="font-size:10.5px;font-weight:700;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">{{ __('Statistikat e sezonit') }}</div>
                 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
                     <div style="background:#f5f5f5;border-radius:8px;padding:10px 6px;text-align:center;">
                         <div style="font-size:20px;font-weight:700;color:#1a1a1a;">{{ $total }}</div>
-                        <div style="font-size:9px;color:#9a9a9a;margin-top:2px;">Ndeshje</div>
+                        <div style="font-size:9px;color:#9a9a9a;margin-top:2px;">{{ __('Ndeshje') }}</div>
                     </div>
                     <div style="background:#e8f7f0;border-radius:8px;padding:10px 6px;text-align:center;">
                         <div style="font-size:20px;font-weight:700;color:#1a9e5c;">{{ $wins }}</div>
-                        <div style="font-size:9px;color:#1a9e5c;margin-top:2px;">Fitore</div>
+                        <div style="font-size:9px;color:#1a9e5c;margin-top:2px;">{{ __('Fitore') }}</div>
                     </div>
                     <div style="background:#fff8e6;border-radius:8px;padding:10px 6px;text-align:center;">
                         <div style="font-size:20px;font-weight:700;color:#f5a623;">{{ $draws }}</div>
-                        <div style="font-size:9px;color:#f5a623;margin-top:2px;">Barazime</div>
+                        <div style="font-size:9px;color:#f5a623;margin-top:2px;">{{ __('Barazime') }}</div>
                     </div>
                     <div style="background:#fce8e8;border-radius:8px;padding:10px 6px;text-align:center;">
                         <div style="font-size:20px;font-weight:700;color:#e24b4a;">{{ $losses }}</div>
-                        <div style="font-size:9px;color:#e24b4a;margin-top:2px;">Humbje</div>
+                        <div style="font-size:9px;color:#e24b4a;margin-top:2px;">{{ __('Humbje') }}</div>
                     </div>
                     <div style="background:#f5f5f5;border-radius:8px;padding:10px 6px;text-align:center;">
                         <div style="font-size:20px;font-weight:700;color:#185fa5;">{{ $goalsF }}</div>
-                        <div style="font-size:9px;color:#9a9a9a;margin-top:2px;">Gola</div>
+                        <div style="font-size:9px;color:#9a9a9a;margin-top:2px;">{{ __('Gola') }}</div>
                     </div>
                 </div>
                 @if($played_count > 0)
@@ -126,7 +126,7 @@
                 @endphp
                 <div style="margin-top:8px;">
                     <div style="display:flex;justify-content:space-between;font-size:10px;color:#9a9a9a;margin-bottom:3px;">
-                        <span>Shkalla e fitores</span>
+                        <span>{{ __('Shkalla e fitores') }}</span>
                         <span style="font-weight:600;color:#1a9e5c;">{{ $pct }}%</span>
                     </div>
                     <div style="height:5px;background:#f0f0f0;border-radius:10px;overflow:hidden;">
@@ -139,11 +139,11 @@
             {{-- HISTORIA --}}
             <div>
                 <div style="font-size:10.5px;font-weight:700;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">
-                    Historia — {{ $comp }}
+                    {{ __('Historia') }} — {{ $comp }}
                 </div>
                 @if($history->isEmpty())
                 <div style="font-size:11px;color:#9a9a9a;font-style:italic;padding:8px 0;">
-                    Ky kompeticion nuk është luajtur në sezoni e mëparshme.
+                    {{ __('Ky kompeticion nuk është luajtur në sezoni e mëparshme.') }}
                 </div>
                 @else
                 <div style="display:flex;flex-direction:column;gap:6px;">
@@ -164,11 +164,11 @@
                             <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">{{ $hs->start_date->format('d M Y') }} — {{ $hs->end_date->format('d M Y') }}</div>
                         </div>
                         <div style="display:flex;gap:10px;font-size:11px;">
-                            <span style="color:#1a1a1a;font-weight:600;">{{ $hN }} nd.</span>
-                            <span style="color:#1a9e5c;">{{ $hW }}F</span>
-                            <span style="color:#f5a623;">{{ $hD }}B</span>
-                            <span style="color:#e24b4a;">{{ $hL }}H</span>
-                            <span style="color:#185fa5;">{{ $hG }} gola</span>
+                            <span style="color:#1a1a1a;font-weight:600;">{{ $hN }} {{ __('nd.') }}</span>
+                            <span style="color:#1a9e5c;">{{ $hW }}{{ __('F') }}</span>
+                            <span style="color:#f5a623;">{{ $hD }}{{ __('B') }}</span>
+                            <span style="color:#e24b4a;">{{ $hL }}{{ __('H') }}</span>
+                            <span style="color:#185fa5;">{{ $hG }} {{ __('gola') }}</span>
                         </div>
                     </div>
                     @endforeach
@@ -181,19 +181,19 @@
 
 @else
 <div style="background:#f8f8f8;border:1px solid #f0f0f0;border-radius:10px;padding:14px;font-size:12px;color:#9a9a9a;margin-bottom:14px;">
-    Sezoni aktiv nuk ka kompeticioneve të regjistruara.
+    {{ __('Sezoni aktiv nuk ka kompeticioneve të regjistruara.') }}
 </div>
 @endif
 
 @else
 <div style="background:#fff8e6;border:1px solid #f5a62344;border-radius:10px;padding:12px 16px;font-size:12px;color:#633806;margin-bottom:14px;">
-    Nuk ka sezon aktiv. Krijo një sezon të ri duke klikuar butonin lartë.
+    {{ __('Nuk ka sezon aktiv. Krijo një sezon të ri duke klikuar butonin lartë.') }}
 </div>
 @endif
 
 {{-- Historia e sezoneve --}}
 <div class="card" style="border:1.5px solid #1a9e5c;">
-    <div class="card-head"><span class="card-title">Historia e sezoneve</span></div>
+    <div class="card-head"><span class="card-title">{{ __('Historia e sezoneve') }}</span></div>
     <div style="padding:14px;display:flex;flex-direction:column;gap:8px;">
         @forelse($club->seasons->where('is_active', false) as $s)
         <div style="background:#f8f8f8;border-radius:8px;border:1px solid #f0f0f0;overflow:hidden;">
@@ -203,15 +203,15 @@
                     <div style="font-size:10px;color:#9a9a9a;margin-top:2px;">{{ $s->start_date->format('d M Y') }} — {{ $s->end_date->format('d M Y') }}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="pill pill-gr">I mbyllur</span>
+                    <span class="pill pill-gr">{{ __('I mbyllur') }}</span>
                     <form method="POST" action="{{ route('admin.club.seasons.activate', $s) }}" style="display:inline;">
                         @csrf @method('PATCH')
-                        <button type="submit" class="btn-o" style="font-size:10px;padding:3px 9px;color:#1a9e5c;border-color:#1a9e5c44;">Aktivizo</button>
+                        <button type="submit" class="btn-o" style="font-size:10px;padding:3px 9px;color:#1a9e5c;border-color:#1a9e5c44;">{{ __('Aktivizo') }}</button>
                     </form>
                     <form method="POST" action="{{ route('admin.club.seasons.destroy', $s) }}" style="display:inline;"
-                          onsubmit="return confirm('Fshi sezonin {{ addslashes($s->name) }}?')">
+                          onsubmit="return confirm('{{ __('Fshi sezonin') }} {{ addslashes($s->name) }}?')">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn-o" style="font-size:10px;padding:3px 9px;color:#e24b4a;border-color:#e24b4a44;">Fshi</button>
+                        <button type="submit" class="btn-o" style="font-size:10px;padding:3px 9px;color:#e24b4a;border-color:#e24b4a44;">{{ __('Fshi') }}</button>
                     </form>
                 </div>
             </div>
@@ -224,7 +224,7 @@
             @endif
         </div>
         @empty
-        <div style="text-align:center;padding:24px;font-size:12px;color:#9a9a9a;">Nuk ka sezone të mëparshme.</div>
+        <div style="text-align:center;padding:24px;font-size:12px;color:#9a9a9a;">{{ __('Nuk ka sezone të mëparshme.') }}</div>
         @endforelse
     </div>
 </div>
@@ -233,19 +233,19 @@
 <div id="modal-sezon" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal">
         <button class="modal-close" onclick="document.getElementById('modal-sezon').classList.remove('open')">✕</button>
-        <h3>Hap sezon të ri</h3>
+        <h3>{{ __('Hap sezon të ri') }}</h3>
         <div style="background:#fff8e6;border:1px solid #f5a62344;border-radius:6px;padding:8px 10px;font-size:11px;color:#633806;margin-bottom:14px;">
-            Sezoni aktual do të mbetet aktiv derisa ta mbyllni manualisht.
+            {{ __('Sezoni aktual do të mbetet aktiv derisa ta mbyllni manualisht.') }}
         </div>
         <form method="POST" action="{{ route('admin.club.seasons.store') }}">
             @csrf
             <div style="margin-bottom:10px;">
-                <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Emri i sezonit *</label>
+                <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri i sezonit *') }}</label>
                 <input type="text" name="name" placeholder="p.sh. Sezoni 2025/26" required class="input" style="width:100%;box-sizing:border-box;">
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Data e fillimit</label>
+                    <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Data e fillimit') }}</label>
                     <input type="hidden" name="start_date" id="s-val">
                     <div style="display:flex;align-items:center;gap:3px;">
                         <input type="text" inputmode="numeric" id="s_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
@@ -260,7 +260,7 @@
                     </div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Data e mbarimit</label>
+                    <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Data e mbarimit') }}</label>
                     <input type="hidden" name="end_date" id="e-val">
                     <div style="display:flex;align-items:center;gap:3px;">
                         <input type="text" inputmode="numeric" id="e_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
@@ -276,10 +276,10 @@
                 </div>
             </div>
             <div style="margin-bottom:16px;">
-                <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">Kompeticionet</label>
+                <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">{{ __('Kompeticionet') }}</label>
                 @if($availableCompetitions->isEmpty())
                 <div style="font-size:11px;color:#9a9a9a;font-style:italic;padding:6px 0;">
-                    Nuk ka kompeticioneve aktive. Shto nga moduli <strong>Kompeticionet</strong>.
+                    {{ __('Nuk ka kompeticioneve aktive. Shto nga moduli') }} <strong>{{ __('Kompeticionet') }}</strong>.
                 </div>
                 @else
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;border:1px solid #f0f0f0;border-radius:8px;padding:8px 10px;">
@@ -288,15 +288,15 @@
                         <input type="checkbox" name="competitions[]" value="{{ $c->name }}"
                                style="accent-color:#1a9e5c;width:14px;height:14px;">
                         {{ $c->name }}
-                        <span style="font-size:10px;color:#9a9a9a;">({{ ['league'=>'Ligë','cup'=>'Kupë','friendly'=>'Miqësore'][$c->type] ?? $c->type }})</span>
+                        <span style="font-size:10px;color:#9a9a9a;">({{ [__('league')=>__('Ligë'),__('cup')=>__('Kupë'),__('friendly')=>__('Miqësore')][$c->type] ?? $c->type }})</span>
                     </label>
                     @endforeach
                 </div>
                 @endif
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;">
-                <button type="button" onclick="document.getElementById('modal-sezon').classList.remove('open')" class="btn-o">Anulo</button>
-                <button type="submit" class="btn">Krijo sezonin</button>
+                <button type="button" onclick="document.getElementById('modal-sezon').classList.remove('open')" class="btn-o">{{ __('Anulo') }}</button>
+                <button type="submit" class="btn">{{ __('Krijo sezonin') }}</button>
             </div>
         </form>
     </div>

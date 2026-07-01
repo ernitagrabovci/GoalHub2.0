@@ -1,15 +1,15 @@
 @extends('layouts.trainer')
-@section('title', 'Statistikat e Ndeshjes')
+@section('title', __('Statistikat e Ndeshjes'))
 @section('content')
 <div class="mb-6 flex items-center gap-3">
-    <a href="{{ route('trainer.matches.show', $match) }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
-    <h1 class="text-2xl font-bold" style="color:#1a1a1a">Statistikat — vs {{ $match->opponent }}</h1>
+    <a href="{{ route('trainer.matches.show', $match) }}" class="btn-back" style="margin-bottom:12px;">← {{ __('Kthehu') }}</a>
+    <h1 class="text-2xl font-bold" style="color:#1a1a1a">{{ __('Statistikat') }} — vs {{ $match->opponent }}</h1>
 </div>
 
 @if(!$match->scheduled_at->isPast())
 <div class="bg-white rounded-xl p-8 shadow-sm text-center" style="border:1.5px solid #1a9e5c">
-    <p class="text-sm font-medium" style="color:#9b9b9b">Statistikat nuk mund të regjistrohen para se ndeshja të luhet.</p>
-    <a href="{{ route('trainer.matches.show', $match) }}" class="inline-block mt-3 text-sm" style="color:#1a9e5c">← Kthehu te ndeshja</a>
+    <p class="text-sm font-medium" style="color:#9b9b9b">{{ __('Statistikat nuk mund të regjistrohen para se ndeshja të luhet.') }}</p>
+    <a href="{{ route('trainer.matches.show', $match) }}" class="inline-block mt-3 text-sm" style="color:#1a9e5c">← {{ __('Kthehu te ndeshja') }}</a>
 </div>
 @else
 
@@ -25,7 +25,7 @@
 
     {{-- Rezultati final --}}
     <div class="bg-white rounded-xl shadow-sm p-5" style="border:1.5px solid #1a9e5c">
-        <h2 class="text-sm font-semibold mb-4" style="color:#1a1a1a">Rezultati Final</h2>
+        <h2 class="text-sm font-semibold mb-4" style="color:#1a1a1a">{{ __('Rezultati Final') }}</h2>
         <div class="flex items-center justify-center gap-6">
             <div class="text-center">
                 <div class="text-xs mb-1 font-medium" style="color:#6b6b6b">{{ $club?->name ?? $match->team->name }}</div>
@@ -48,19 +48,19 @@
     {{-- Statistikat e lojtarëve --}}
     <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <div class="p-4 border-b flex justify-between items-center">
-        <span class="text-sm font-medium" style="color:#6b6b6b">Statistikat e lojtarëve</span>
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj</button>
+        <span class="text-sm font-medium" style="color:#6b6b6b">{{ __('Statistikat e lojtarëve') }}</span>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">{{ __('Ruaj') }}</button>
     </div>
     <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead><tr style="background:#f8f8f8">
-            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">Lojtari</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⚽ Gola</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🅰️ Asiste</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⏱ Minuta</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🟨 Karton</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🟥 Karton</th>
-            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⭐ Nota</th>
+            <th class="px-4 py-3 text-left font-medium" style="color:#6b6b6b">{{ __('Lojtari') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⚽ {{ __('Gola') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🅰️ {{ __('Asiste') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⏱ {{ __('Minuta') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🟨 {{ __('Karton') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">🟥 {{ __('Karton') }}</th>
+            <th class="px-4 py-3 text-center font-medium" style="color:#6b6b6b">⭐ {{ __('Nota') }}</th>
         </tr></thead>
         <tbody>
             @foreach($players as $p)
@@ -68,7 +68,7 @@
             <tr class="border-b">
                 <td class="px-4 py-3">
                     <div class="font-medium" style="color:#1a1a1a">{{ $p->user->name }}</div>
-                    <div class="text-xs" style="color:#6b6b6b">Nr.{{ $p->jersey_number }} · {{ $p->position }}</div>
+                    <div class="text-xs" style="color:#6b6b6b">{{ __('Nr.') }}{{ $p->jersey_number }} · {{ $p->position }}</div>
                 </td>
                 <td class="px-4 py-2 text-center">
                     <input type="number" name="stats[{{ $p->id }}][goals]" value="{{ $s?->goals ?? 0 }}" min="0" max="20"
@@ -100,7 +100,7 @@
     </table>
     </div>
     <div class="p-4 border-t flex justify-end">
-        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">Ruaj Statistikat</button>
+        <button type="submit" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#1a9e5c">{{ __('Ruaj Statistikat') }}</button>
     </div>
     </div>
 </form>

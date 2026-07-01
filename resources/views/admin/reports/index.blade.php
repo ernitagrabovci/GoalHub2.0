@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Raportet e lojtarëve')
-@section('module-label', 'Raportet')
+@section('title', __('Raportet e lojtarëve'))
+@section('module-label', __('Raportet'))
 
 @section('sidebar-nav')
 @include('admin.reports._sidebar')
@@ -8,23 +8,23 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="margin-bottom:14px;">
-    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Raportet e lojtarëve</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Statistikat individuale dhe prezenca</div>
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Raportet e lojtarëve') }}</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Statistikat individuale dhe prezenca') }}</div>
 </div>
 
 {{-- Filters --}}
 <form method="GET" action="{{ route('admin.reports.index') }}" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
     <select name="team_id" class="select" onchange="this.form.submit()">
-        <option value="">Të gjitha ekipet</option>
+        <option value="">{{ __('Të gjitha ekipet') }}</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
     </select>
     <select name="position" class="select" onchange="this.form.submit()">
-        <option value="">Të gjitha pozicionet</option>
-        @foreach(['PO'=>'Portier','MB'=>'Mbrojtës','ML'=>'Mesfushor','SU'=>'Sulmues'] as $v=>$l)
+        <option value="">{{ __('Të gjitha pozicionet') }}</option>
+        @foreach(['PO'=>__('Portier'),'MB'=>__('Mbrojtës'),'ML'=>__('Mesfushor'),'SU'=>__('Sulmues')] as $v=>$l)
         <option value="{{ $v }}" {{ request('position')===$v?'selected':'' }}>{{ $l }} ({{ $v }})</option>
         @endforeach
     </select>
@@ -33,19 +33,19 @@
 {{-- Players table --}}
 <div class="card" style="margin-bottom:12px;border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">Raporti individual i lojtarëve</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} lojtarë</span>
+        <span class="card-title">{{ __('Raporti individual i lojtarëve') }}</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $players->count() }} {{ __('lojtarë') }}</span>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl" style="min-width:760px;">
             <thead><tr>
-                <th style="padding-left:14px;">Lojtari</th>
-                <th>Ekipi</th><th>Poz</th>
-                <th>Nd</th><th style="color:#1a9e5c;">Gola</th>
-                <th style="color:#185fa5;">Asiste</th><th>Min</th>
-                <th style="color:#f5a623;">KV</th>
-                <th style="color:#e24b4a;">KK</th>
-                <th>Prani</th><th>Vlerësimi</th>
+                <th style="padding-left:14px;">{{ __('Lojtari') }}</th>
+                <th>{{ __('Ekipi') }}</th><th>{{ __('Poz') }}</th>
+                <th>{{ __('Nd') }}</th><th style="color:#1a9e5c;">{{ __('Gola') }}</th>
+                <th style="color:#185fa5;">{{ __('Asiste') }}</th><th>{{ __('Min') }}</th>
+                <th style="color:#f5a623;">{{ __('KV') }}</th>
+                <th style="color:#e24b4a;">{{ __('KK') }}</th>
+                <th>{{ __('Prani') }}</th><th>{{ __('Vlerësimi') }}</th>
             </tr></thead>
             <tbody>
                 @forelse($players as $p)
@@ -78,7 +78,7 @@
                 </tr>
                 @empty
                 <tr><td colspan="11" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
-                    Nuk ka lojtarë me statistika.
+                    {{ __('Nuk ka lojtarë me statistika.') }}
                 </td></tr>
                 @endforelse
             </tbody>
@@ -91,8 +91,8 @@
     {{-- Attendance by team --}}
     <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
-            <span class="card-title">Prezenca në stërvitje</span>
-            <span style="font-size:11px;color:#9a9a9a;">sipas ekipit</span>
+            <span class="card-title">{{ __('Prezenca në stërvitje') }}</span>
+            <span style="font-size:11px;color:#9a9a9a;">{{ __('sipas ekipit') }}</span>
         </div>
         <div style="padding:14px;">
             @forelse($attendanceByTeam as $at)
@@ -107,23 +107,23 @@
                     <div style="background:#e24b4a;width:{{ 100-$pct }}%;"></div>
                 </div>
                 <div style="display:flex;justify-content:space-between;margin-top:2px;">
-                    <span style="font-size:9px;color:#1a9e5c;">{{ $at['present'] }} prezent</span>
-                    <span style="font-size:9px;color:#e24b4a;">{{ $at['absent'] }} mungesë</span>
+                    <span style="font-size:9px;color:#1a9e5c;">{{ $at['present'] }} {{ __('prezent') }}</span>
+                    <span style="font-size:9px;color:#e24b4a;">{{ $at['absent'] }} {{ __('mungesë') }}</span>
                 </div>
             </div>
             @empty
-            <div style="padding:20px;text-align:center;font-size:12px;color:#9a9a9a;">Nuk ka të dhëna prezence.</div>
+            <div style="padding:20px;text-align:center;font-size:12px;color:#9a9a9a;">{{ __('Nuk ka të dhëna prezence.') }}</div>
             @endforelse
         </div>
     </div>
 
     {{-- Goals by position --}}
     <div class="card" style="border:1.5px solid #1a9e5c;">
-        <div class="card-head"><span class="card-title">Golat sipas pozicionit</span></div>
+        <div class="card-head"><span class="card-title">{{ __('Golat sipas pozicionit') }}</span></div>
         <div style="padding:14px;">
             @php
                 $posColors = ['SU'=>'#f5a623','ML'=>'#185fa5','MB'=>'#1a9e5c','PO'=>'#888780'];
-                $posLabels = ['SU'=>'Sulmues','ML'=>'Mesfushor','MB'=>'Mbrojtës','PO'=>'Portier'];
+                $posLabels = ['SU'=>__('Sulmues'),'ML'=>__('Mesfushor'),'MB'=>__('Mbrojtës'),'PO'=>__('Portier')];
                 $maxGoals  = $goalsByPosition->max() ?: 1;
             @endphp
             @foreach(['SU','ML','MB','PO'] as $pos)

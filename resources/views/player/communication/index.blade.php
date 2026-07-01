@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Mesazhet')
+@section('title', __('Mesazhet'))
 
 @push('styles')
 <style>
@@ -15,9 +15,9 @@
 
 @php
 $roleLabels = [
-    'trainer'           => ['label' => 'Trajner',     'color' => '#185fa5'],
-    'assistant_trainer' => ['label' => 'Asistent',    'color' => '#534ab7'],
-    'technical_staff'   => ['label' => 'Staf Teknik', 'color' => '#c97d0a'],
+    'trainer'           => ['label' => __('Trajner'),     'color' => '#185fa5'],
+    'assistant_trainer' => ['label' => __('Asistent'),    'color' => '#534ab7'],
+    'technical_staff'   => ['label' => __('Staf Teknik'), 'color' => '#c97d0a'],
 ];
 $groups     = $contacts->groupBy('role');
 $groupOrder = ['trainer','assistant_trainer','technical_staff'];
@@ -25,8 +25,8 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komuniko me trajnerin dhe administratorin</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Mesazhet') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Komuniko me trajnerin dhe administratorin') }}</div>
     </div>
 </div>
 
@@ -43,7 +43,7 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
 
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
-                <span class="card-title">Kontaktet</span>
+                <span class="card-title">{{ __('Kontaktet') }}</span>
                 @php $totalUnread = $contacts->sum('unread_count'); @endphp
                 @if($totalUnread > 0)
                 <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;">{{ $totalUnread }}</span>
@@ -51,7 +51,7 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
             </div>
             {{-- Kërkim --}}
             <div style="padding:0 10px 8px;">
-                <input type="text" id="contact-search" placeholder="Kërko..." oninput="filterContacts()"
+                <input type="text" id="contact-search" placeholder="{{ __('Kërko...') }}" oninput="filterContacts()"
                        style="width:100%;box-sizing:border-box;padding:6px 10px;font-size:11px;border:1px solid #e5e7eb;border-radius:7px;outline:none;color:#1a1a1a;">
             </div>
         </div>
@@ -86,7 +86,7 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
                     {{ Str::limit($c->last_message->body, 28) }}
                 </div>
                 @else
-                <div style="font-size:10px;color:#c0c0c0;">Asnjë mesazh akoma</div>
+                <div style="font-size:10px;color:#c0c0c0;">{{ __('Asnjë mesazh akoma') }}</div>
                 @endif
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;">
@@ -103,7 +103,7 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
         @endforeach
 
         @if($contacts->isEmpty())
-        <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">Asnjë kontakt i disponueshëm.</div>
+        <div style="padding:24px;text-align:center;font-size:12px;color:#9a9a9a;">{{ __('Asnjë kontakt i disponueshëm.') }}</div>
         @endif
     </div>
 
@@ -139,7 +139,7 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
             @empty
             <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
                 <div style="font-size:28px;">💬</div>
-                <div style="font-size:12px;">Filloni bisedën me {{ $contact->name }}</div>
+                <div style="font-size:12px;">{{ __('Filloni bisedën me') }} {{ $contact->name }}</div>
             </div>
             @endforelse
         </div>
@@ -148,15 +148,15 @@ $groupOrder = ['trainer','assistant_trainer','technical_staff'];
         <form method="POST" action="{{ route('player.communication.send', $contact) }}"
               class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
-            <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $contact->name }}..." class="input" style="flex:1;">
-            <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">Dërgo</button>
+            <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin për') }} {{ $contact->name }}..." class="input" style="flex:1;">
+            <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">{{ __('Dërgo') }}</button>
         </form>
 
         @else
         <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
-            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një kontakt</div>
-            <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një emër në të majtë për të hapur bisedën</div>
+            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">{{ __('Zgjedh një kontakt') }}</div>
+            <div style="font-size:12px;color:#9a9a9a;">{{ __('Kliko mbi një emër në të majtë për të hapur bisedën') }}</div>
         </div>
         @endif
 

@@ -1,38 +1,38 @@
 @extends('layouts.admin')
-@section('title', 'Krijo llogari')
-@section('module-label', 'Përdoruesit')
+@section('title', __('Krijo llogari'))
+@section('module-label', __('Përdoruesit'))
 
 @section('sidebar-nav')
-<div class="shead">Nënmodulet</div>
+<div class="shead">{{ __('Nënmodulet') }}</div>
 <a href="{{ route('admin.users.index') }}"
    class="sitem {{ request()->routeIs('admin.users.index') && !request()->hasAny(['status','role','team_id','search']) ? 'act' : '' }}">
     <svg viewBox="0 0 13 13" fill="none"><circle cx="5" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 11c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9.5 6.5c1 .4 1.8 1.4 1.8 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="9.5" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg>
-    Lista e përdoruesve
+    {{ __('Lista e përdoruesve') }}
 </a>
 <a href="{{ route('admin.users.create') }}"
    class="sitem {{ request()->routeIs('admin.users.create') ? 'act' : '' }}">
     <svg viewBox="0 0 13 13" fill="none"><circle cx="5" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 11c0-2.2 1.8-4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9 7v4M7 9h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Krijo llogarinë
+    {{ __('Krijo llogarinë') }}
 </a>
 <a href="{{ route('admin.users.roles') }}"
    class="sitem {{ request()->routeIs('admin.users.roles') ? 'act' : '' }}">
     <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 3V2M9 3V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Menaxhimi i roleve
+    {{ __('Menaxhimi i roleve') }}
 </a>
 <a href="{{ route('admin.users.activity') }}"
    class="sitem {{ request()->routeIs('admin.users.activity') ? 'act' : '' }}">
     <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1.5" width="11" height="10" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 5h6M3.5 7.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Loga e aktivitetit
+    {{ __('Loga e aktivitetit') }}
 </a>
 @endsection
 
 @section('content')
 
 {{-- Page header --}}
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 <div style="margin-bottom:14px;">
-    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Krijo llogari të re</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Shto një përdorues të ri në platformë</div>
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Krijo llogari të re') }}</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Shto një përdorues të ri në platformë') }}</div>
 </div>
 
 @if(session('success'))
@@ -54,34 +54,34 @@
 
     {{-- Left: personal data --}}
     <div class="card" style="border:1.5px solid #1a9e5c;">
-        <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
+        <div class="card-head"><span class="card-title">{{ __('Të dhënat personale') }}</span></div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i plotë *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri i plotë *') }}</label>
                     <input type="text" name="name" value="{{ old('name') }}" required
-                           class="input" placeholder="p.sh. Arben Gashi" style="width:100%;">
+                           class="input" placeholder="{{ __('p.sh. Arben Gashi') }}" style="width:100%;">
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Email adresa *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Email adresa *') }}</label>
                     <input type="email" name="email" value="{{ old('email') }}" required
                            class="input" placeholder="arben@email.com" style="width:100%;">
                 </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fjalëkalimi *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Fjalëkalimi *') }}</label>
                     <input type="password" name="password" required
-                           class="input" placeholder="Minimum 8 karaktere" style="width:100%;">
+                           class="input" placeholder="{{ __('Minimum 8 karaktere') }}" style="width:100%;">
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Konfirmo fjalëkalimin *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Konfirmo fjalëkalimin *') }}</label>
                     <input type="password" name="password_confirmation" required
-                           class="input" placeholder="Konfirmo fjalëkalimin" style="width:100%;">
+                           class="input" placeholder="{{ __('Konfirmo fjalëkalimin') }}" style="width:100%;">
                 </div>
             </div>
             <div style="background:#f8f8f8;border-radius:7px;padding:10px 12px;font-size:11px;color:#6b6b6b;">
-                Pas krijimit të llogarisë, përdoruesi mund të hyjë menjëherë me kredencialet e mësipërme.
+                {{ __('Pas krijimit të llogarisë, përdoruesi mund të hyjë menjëherë me kredencialet e mësipërme.') }}
             </div>
         </div>
     </div>
@@ -89,37 +89,37 @@
     {{-- Right: role + team + actions --}}
     <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">Roli dhe ekipi</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Roli dhe ekipi') }}</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Roli *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Roli *') }}</label>
                     <select name="role" required class="select" style="width:100%;" onchange="updateRoleFields(this.value)">
-                        <option value="">-- Zgjidh rolin --</option>
-                        <option value="administrator" {{ old('role')==='administrator' ? 'selected' : '' }}>Administrator</option>
-                        <option value="trainer"            {{ old('role')==='trainer'            ? 'selected' : '' }}>Trajner kryesor</option>
-                        <option value="assistant_trainer" {{ old('role')==='assistant_trainer' ? 'selected' : '' }}>Asistent Trajner</option>
-                        <option value="technical_staff"  {{ old('role')==='technical_staff'  ? 'selected' : '' }}>Staf Teknik</option>
-                        <option value="parent"            {{ old('role')==='parent'            ? 'selected' : '' }}>Prind / Kujdestar</option>
-                        <option value="financier"     {{ old('role')==='financier'     ? 'selected' : '' }}>Financier</option>
+                        <option value="">{{ __('-- Zgjidh rolin --') }}</option>
+                        <option value="administrator" {{ old('role')==='administrator' ? 'selected' : '' }}>{{ __('Administrator') }}</option>
+                        <option value="trainer"            {{ old('role')==='trainer'            ? 'selected' : '' }}>{{ __('Trajner kryesor') }}</option>
+                        <option value="assistant_trainer" {{ old('role')==='assistant_trainer' ? 'selected' : '' }}>{{ __('Asistent Trajner') }}</option>
+                        <option value="technical_staff"  {{ old('role')==='technical_staff'  ? 'selected' : '' }}>{{ __('Staf Teknik') }}</option>
+                        <option value="parent"            {{ old('role')==='parent'            ? 'selected' : '' }}>{{ __('Prind / Kujdestar') }}</option>
+                        <option value="financier"     {{ old('role')==='financier'     ? 'selected' : '' }}>{{ __('Financier') }}</option>
                     </select>
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Për të shtuar lojtar, përdor modulin <a href="{{ route('admin.players.create') }}" style="color:#1a9e5c;font-weight:600;">Lojtarët → Shto lojtar</a></div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('Për të shtuar lojtar, përdor modulin') }} <a href="{{ route('admin.players.create') }}" style="color:#1a9e5c;font-weight:600;">{{ __('Lojtarët') }} → {{ __('Shto lojtar') }}</a></div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Titulli i personalizuar <span style="font-weight:400;color:#b0b0b0;">(opsional)</span></label>
-                    <input type="text" name="role_label" value="{{ old('role_label') }}" class="input" style="width:100%;" placeholder="p.sh. Asistent Trajner, Drejtori Sportiv...">
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Nëse lihet bosh, shfaqet emri standard i rolit.</div>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Titulli i personalizuar') }} <span style="font-weight:400;color:#b0b0b0;">{{ __('(opsional)') }}</span></label>
+                    <input type="text" name="role_label" value="{{ old('role_label') }}" class="input" style="width:100%;" placeholder="{{ __('p.sh. Asistent Trajner, Drejtori Sportiv...') }}">
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('Nëse lihet bosh, shfaqet emri standard i rolit.') }}</div>
                 </div>
                 <div id="field-team" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ekipi i lidhur</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Ekipi i lidhur') }}</label>
                     <select name="team_id" class="select" style="width:100%;">
-                        <option value="">-- Asnjë ekip --</option>
+                        <option value="">{{ __('-- Asnjë ekip --') }}</option>
                         @foreach($teams as $team)
                         <option value="{{ $team->id }}" {{ old('team_id')==$team->id ? 'selected' : '' }}>{{ $team->name }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div id="field-player" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Fëmijët (lojtarët) *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">{{ __('Fëmijët (lojtarët) *') }}</label>
                     <div style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto;padding:4px 0;">
                         @php $oldIds = old('player_ids', []); @endphp
                         @foreach($players as $p)
@@ -135,14 +135,14 @@
                         </label>
                         @endforeach
                     </div>
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Zgjidh një ose më shumë fëmijë për këtë prind.</div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('Zgjidh një ose më shumë fëmijë për këtë prind.') }}</div>
                 </div>
             </div>
         </div>
 
         <div style="display:flex;gap:8px;">
-            <a href="{{ route('admin.users.roles') }}" class="btn-o" style="flex:1;text-align:center;">Anulo</a>
-            <button type="submit" class="btn" style="flex:2;">Krijo llogarinë</button>
+            <a href="{{ route('admin.users.roles') }}" class="btn-o" style="flex:1;text-align:center;">{{ __('Anulo') }}</a>
+            <button type="submit" class="btn" style="flex:2;">{{ __('Krijo llogarinë') }}</button>
         </div>
     </div>
 

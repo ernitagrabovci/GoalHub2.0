@@ -1,11 +1,11 @@
 @extends('layouts.trainer')
-@section('title', 'Vlerësimet e Lojtarëve')
+@section('title', __('Vlerësimet e Lojtarëve'))
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 
 @php
     $posColors = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
-    $criteria  = ['technique'=>'Teknika','physical'=>'Fiziku','tactics'=>'Taktikat','consistency'=>'Qëndrueshmëria','teamwork'=>'Puna ekipore'];
+    $criteria  = ['technique'=>__('Teknika'),'physical'=>__('Fiziku'),'tactics'=>__('Taktikat'),'consistency'=>__('Qëndrueshmëria'),'teamwork'=>__('Puna ekipore')];
     $rated     = $players->filter(fn($p) => $p->ratings->isNotEmpty())->count();
     $unrated   = $players->count() - $rated;
     $teamAvg   = $players->filter(fn($p) => $p->ratings->isNotEmpty())
@@ -15,8 +15,8 @@
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">Vlerësimet e Lojtarëve</h1>
-        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ $team->name }} · {{ $players->count() }} lojtarë</p>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Vlerësimet e Lojtarëve') }}</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ $team->name }} · {{ __(':count lojtarë', ['count' => $players->count()]) }}</p>
     </div>
 </div>
 
@@ -28,15 +28,15 @@
 <div class="grid grid-cols-3 gap-3 mb-6">
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #1a9e5c">
         <div class="text-2xl font-bold" style="color:#1a9e5c">{{ $teamAvg ? number_format($teamAvg, 1) : '—' }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">MESATARJA E EKIPIT</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('MESATARJA E EKIPIT') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #185fa5">
         <div class="text-2xl font-bold" style="color:#1a1a1a">{{ $rated }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">TË VLERËSUAR</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('TË VLERËSUAR') }}</div>
     </div>
     <div class="bg-white rounded-xl p-4 shadow-sm text-center" style="border-left:2px solid #f5a623">
         <div class="text-2xl font-bold" style="color:#9b9b9b">{{ $unrated }}</div>
-        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">PA VLERËSIM</div>
+        <div class="text-xs mt-1 tracking-wide" style="color:#9b9b9b">{{ __('PA VLERËSIM') }}</div>
     </div>
 </div>
 

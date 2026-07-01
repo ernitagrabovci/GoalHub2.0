@@ -1,11 +1,11 @@
 @extends('layouts.parent')
-@section('title', 'Njoftimet')
+@section('title', __('Njoftimet'))
 
 @section('content')
 <div class="mb-5 flex items-center justify-between">
     <div>
-        <h1 class="text-xl font-bold" style="color:#1a1a1a">Njoftimet</h1>
-        <p class="text-xs mt-0.5" style="color:#9b9b9b">Të gjitha njoftimet e marra</p>
+        <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Njoftimet') }}</h1>
+        <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ __('Të gjitha njoftimet e marra') }}</p>
     </div>
 </div>
 
@@ -13,13 +13,13 @@
     @if($notifications->isEmpty())
     <div class="p-10 text-center">
         <div style="font-size:32px;margin-bottom:10px;">🔔</div>
-        <p class="text-sm" style="color:#9b9b9b">Nuk ka njoftime.</p>
+        <p class="text-sm" style="color:#9b9b9b">{{ __('Nuk ka njoftime.') }}</p>
     </div>
     @else
     <div>
         @foreach($notifications as $n)
         @php
-            $srcLabel = ['admin'=>'Admin','trainer'=>'Trajner','platform'=>'Sistem'][$n->source] ?? $n->source;
+            $srcLabel = ['admin'=>__('Admin'),'trainer'=>__('Trajner'),'platform'=>__('Sistem')][$n->source] ?? $n->source;
             $srcColor = ['admin'=>'#185fa5','trainer'=>'#1a9e5c','platform'=>'#6b6b6b'][$n->source] ?? '#6b6b6b';
         @endphp
         @if($n->link)

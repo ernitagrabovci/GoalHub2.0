@@ -34,6 +34,9 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        <x-dropdown-link :href="route('lang.switch', app()->getLocale() === 'sq' ? 'en' : 'sq')">
+                            {{ app()->getLocale() === 'sq' ? 'EN - English' : 'SQ - Shqip' }}
+                        </x-dropdown-link>
                         <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
                         </x-dropdown-link>

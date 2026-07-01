@@ -1,6 +1,6 @@
 @extends('layouts.player')
 
-@section('title', 'Ndeshja vs ' . $match->opponent)
+@section('title', __('Ndeshja vs') . ' ' . $match->opponent)
 
 @php
     $allPos     = \App\Models\Position::orderBy('id')->get();
@@ -14,7 +14,7 @@
 
 @section('content')
 <div class="mb-6">
-    <a href="{{ route('player.matches.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
+    <a href="{{ route('player.matches.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← {{ __('Kthehu') }}</a>
     <h1 class="text-2xl font-bold text-gray-800 mt-2">vs {{ $match->opponent }}</h1>
     <p class="text-gray-500 text-sm">{{ $match->scheduled_at->format('d M Y, H:i') }}</p>
 </div>
@@ -24,7 +24,7 @@
     {{-- Match details --}}
     <div class="lg:col-span-2 space-y-6">
         <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
-            <h2 class="font-semibold text-gray-700 mb-4">Rezultati</h2>
+            <h2 class="font-semibold text-gray-700 mb-4">{{ __('Rezultati') }}</h2>
             <div class="flex items-center justify-center gap-8 py-6">
                 <div class="text-center">
                     <div class="text-sm text-gray-500 mb-1">FC Prishtina</div>
@@ -38,11 +38,11 @@
             </div>
             <dl class="grid grid-cols-2 gap-3 text-sm mt-4">
                 <div>
-                    <dt class="text-gray-400 text-xs uppercase">Vendndodhja</dt>
+                    <dt class="text-gray-400 text-xs uppercase">{{ __('Vendndodhja') }}</dt>
                     <dd class="font-medium text-gray-800 mt-0.5">{{ $match->venue ?? '—' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-gray-400 text-xs uppercase">Kompeticion</dt>
+                    <dt class="text-gray-400 text-xs uppercase">{{ __('Kompeticion') }}</dt>
                     <dd class="font-medium text-gray-800 mt-0.5">{{ $match->competition ?? '—' }}</dd>
                 </div>
             </dl>
@@ -54,17 +54,17 @@
         {{-- Team stats --}}
         @if($match->playerStats->count())
         <div class="bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
-            <h2 class="font-semibold text-gray-700 mb-4">Statistikat e lojtarëve</h2>
+            <h2 class="font-semibold text-gray-700 mb-4">{{ __('Statistikat e lojtarëve') }}</h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b">
-                            <th class="text-left py-2 text-gray-500 font-medium">Lojtari</th>
-                            <th class="text-center py-2 text-gray-500 font-medium">Gola</th>
-                            <th class="text-center py-2 text-gray-500 font-medium">Asiste</th>
-                            <th class="text-center py-2 text-gray-500 font-medium">Min.</th>
-                            <th class="text-center py-2 text-gray-500 font-medium">K.verdhë</th>
-                            <th class="text-center py-2 text-gray-500 font-medium">K.kuqe</th>
+                            <th class="text-left py-2 text-gray-500 font-medium">{{ __('Lojtari') }}</th>
+                            <th class="text-center py-2 text-gray-500 font-medium">{{ __('Gola') }}</th>
+                            <th class="text-center py-2 text-gray-500 font-medium">{{ __('Asiste') }}</th>
+                            <th class="text-center py-2 text-gray-500 font-medium">{{ __('Min.') }}</th>
+                            <th class="text-center py-2 text-gray-500 font-medium">{{ __('K.verdhë') }}</th>
+                            <th class="text-center py-2 text-gray-500 font-medium">{{ __('K.kuqe') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -88,16 +88,16 @@
 
     {{-- My stats --}}
     <div class="bg-white rounded-xl shadow-sm p-6 h-fit" style="border:1.5px solid #1a9e5c;">
-        <h2 class="font-semibold text-gray-700 mb-4">Statistikat e mia</h2>
+        <h2 class="font-semibold text-gray-700 mb-4">{{ __('Statistikat e mia') }}</h2>
         @if($stat)
             <div class="space-y-3">
                 @php
                     $items = [
-                        ['label'=>'Minuta të luajtura', 'value'=>$stat->minutes_played ?? '—', 'color'=>'#185fa5'],
-                        ['label'=>'Gola',               'value'=>$stat->goals,               'color'=>'#1a9e5c'],
-                        ['label'=>'Asiste',             'value'=>$stat->assists,              'color'=>'#f5a623'],
-                        ['label'=>'Kartonë të verdhë',  'value'=>$stat->yellow_cards ?? 0,    'color'=>'#f5a623'],
-                        ['label'=>'Kartonë të kuq',     'value'=>$stat->red_cards ?? 0,       'color'=>'#e24b4a'],
+                        ['label'=>__('Minuta të luajtura'), 'value'=>$stat->minutes_played ?? '—', 'color'=>'#185fa5'],
+                        ['label'=>__('Gola'),               'value'=>$stat->goals,               'color'=>'#1a9e5c'],
+                        ['label'=>__('Asiste'),             'value'=>$stat->assists,              'color'=>'#f5a623'],
+                        ['label'=>__('Kartonë të verdhë'),  'value'=>$stat->yellow_cards ?? 0,    'color'=>'#f5a623'],
+                        ['label'=>__('Kartonë të kuq'),     'value'=>$stat->red_cards ?? 0,       'color'=>'#e24b4a'],
                     ];
                 @endphp
                 @foreach($items as $item)
@@ -108,7 +108,7 @@
                 @endforeach
             </div>
         @else
-            <p class="text-gray-400 text-sm">Nuk keni statistika për këtë ndeshje.</p>
+            <p class="text-gray-400 text-sm">{{ __('Nuk keni statistika për këtë ndeshje.') }}</p>
         @endif
     </div>
 
@@ -118,17 +118,17 @@
 @if($match->lineup->isNotEmpty())
 <div class="mt-6 bg-white rounded-xl shadow-sm p-6" style="border:1.5px solid #1a9e5c;">
     <div class="flex items-center gap-3 mb-4 flex-wrap">
-        <h2 class="font-semibold text-gray-700">Formacioni</h2>
+        <h2 class="font-semibold text-gray-700">{{ __('Formacioni') }}</h2>
         @if($myEntry)
         <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:{{ $myEntry->type === 'starter' ? '#f0fdf4' : '#eff6ff' }};color:{{ $myEntry->type === 'starter' ? '#1a9e5c' : '#185fa5' }};">
-            {{ $myEntry->type === 'starter' ? 'Ti je startues' : 'Ti je rezervë' }}
+            {{ $myEntry->type === 'starter' ? __('Ti je startues') : __('Ti je rezervë') }}
         </span>
         @endif
     </div>
 
     @if($starters->isNotEmpty())
     <div class="mb-4">
-        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">Startuesit ({{ $starters->count() }})</div>
+        <div class="text-xs font-semibold uppercase mb-3" style="color:#6b7280;">{{ __('Startuesit') }} ({{ $starters->count() }})</div>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             @foreach($starters as $entry)
             @php $isMe = $entry->player_id === $myPlayerId; @endphp
@@ -139,7 +139,7 @@
                 </div>
                 <div style="min-width:0;">
                     <div class="text-sm font-medium truncate" style="color:{{ $isMe ? '#0d5c36' : '#1a1a1a' }};">
-                        {{ $isMe ? 'Unë' : $entry->player->user->name }}
+                        {{ $isMe ? __('Unë') : $entry->player->user->name }}
                     </div>
                     @if($entry->position)
                     <div class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</div>
@@ -153,7 +153,7 @@
 
     @if($subs->isNotEmpty())
     <div>
-        <div class="text-xs font-semibold uppercase mb-2" style="color:#6b7280;">Rezervat ({{ $subs->count() }})</div>
+        <div class="text-xs font-semibold uppercase mb-2" style="color:#6b7280;">{{ __('Rezervat') }} ({{ $subs->count() }})</div>
         <div class="flex flex-wrap gap-2">
             @foreach($subs as $entry)
             @php $isMe = $entry->player_id === $myPlayerId; @endphp
@@ -163,7 +163,7 @@
                     {{ $entry->player->jersey_number }}
                 </div>
                 <span class="text-sm" style="color:{{ $isMe ? '#1e3a5f' : '#1a1a1a' }};font-weight:{{ $isMe ? '600' : '400' }};">
-                    {{ $isMe ? 'Unë' : $entry->player->user->name }}
+                    {{ $isMe ? __('Unë') : $entry->player->user->name }}
                 </span>
                 @if($entry->position)
                 <span class="text-xs" style="color:{{ $posColors[$entry->position] ?? '#6b7280' }};">{{ $posLabels[$entry->position] ?? $entry->position }}</span>
@@ -176,7 +176,7 @@
 </div>
 @elseif($match->status === 'upcoming')
 <div class="mt-6 bg-white rounded-xl shadow-sm p-5 text-center text-sm" style="border:1px solid #f0f0f0;color:#9b9b9b;">
-    Formacioni nuk është caktuar ende nga trajneri.
+    {{ __('Formacioni nuk është caktuar ende nga trajneri.') }}
 </div>
 @endif
 @endsection

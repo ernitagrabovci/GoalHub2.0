@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Kanali i ekipit')
+@section('title', __('Kanali i ekipit'))
 @section('content')
 
 @php
@@ -11,24 +11,24 @@ $roleColor = fn($role) => match($role) {
     default             => '#f5a623',
 };
 $roleLabel = fn($role) => match($role) {
-    'administrator'     => 'Admin',
-    'trainer'           => 'Trajner',
-    'assistant_trainer' => 'Asistent',
-    'technical_staff'   => 'Staf',
-    default             => 'Lojtar',
+    'administrator'     => __('Admin'),
+    'trainer'           => __('Trajner'),
+    'assistant_trainer' => __('Asistent'),
+    'technical_staff'   => __('Staf'),
+    default             => __('Lojtar'),
 };
 @endphp
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Kanali i ekipit</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $team?->name ?? 'Nuk je i caktuar në asnjë ekip' }}</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Kanali i ekipit') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $team?->name ?? __('Nuk je i caktuar në asnjë ekip') }}</div>
     </div>
 </div>
 
 @if(!$team)
 <div class="card" style="padding:48px;text-align:center;color:#9a9a9a;font-size:13px;border:1.5px solid #1a9e5c;">
-    Nuk je i caktuar në asnjë ekip ende.
+    {{ __('Nuk je i caktuar në asnjë ekip ende.') }}
 </div>
 @else
 <div style="display:flex;flex-direction:column;gap:10px;height:calc(100vh - 160px);">
@@ -40,7 +40,7 @@ $roleLabel = fn($role) => match($role) {
         </div>
         <div style="flex:1;">
             <div style="font-size:13px;font-weight:600;color:#1a1a1a;">{{ $team->name }}</div>
-            <div style="font-size:10px;color:#9a9a9a;">{{ $posts->count() }} mesazhe në kanal</div>
+            <div style="font-size:10px;color:#9a9a9a;">{{ $posts->count() }} {{ __('mesazhe në kanal') }}</div>
         </div>
     </div>
 
@@ -77,7 +77,7 @@ $roleLabel = fn($role) => match($role) {
             </div>
             <div style="max-width:68%;">
                 <div style="font-size:10px;color:#9a9a9a;margin-bottom:3px;display:flex;align-items:center;gap:5px;">
-                    <span style="font-weight:600;color:#1a1a1a;">{{ $post->sender?->name ?? 'I panjohur' }}</span>
+                    <span style="font-weight:600;color:#1a1a1a;">{{ $post->sender?->name ?? __('I panjohur') }}</span>
                     <span style="background:{{ $color }}22;color:{{ $color }};padding:1px 5px;border-radius:4px;font-size:9px;font-weight:600;">{{ $label }}</span>
                     <span>{{ $post->created_at->format('d/m H:i') }}</span>
                 </div>
@@ -91,7 +91,7 @@ $roleLabel = fn($role) => match($role) {
         @empty
         <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
             <div style="font-size:28px;">📢</div>
-            <div style="font-size:12px;">Asnjë mesazh në kanal akoma.</div>
+            <div style="font-size:12px;">{{ __('Asnjë mesazh në kanal akoma.') }}</div>
         </div>
         @endforelse
     </div>
@@ -100,8 +100,8 @@ $roleLabel = fn($role) => match($role) {
     <form method="POST" action="{{ route('player.communication.channel.send') }}"
           class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
         @csrf
-        <input type="text" name="body" required placeholder="Shkruaj në kanal..." class="input" style="flex:1;">
-        <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">Dërgo</button>
+        <input type="text" name="body" required placeholder="{{ __('Shkruaj në kanal...') }}" class="input" style="flex:1;">
+        <button type="submit" class="btn" style="flex-shrink:0;background:#f5a623;border-color:#f5a623;">{{ __('Dërgo') }}</button>
     </form>
 
 </div>

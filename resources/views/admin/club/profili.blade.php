@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Profili i klubit')
-@section('module-label', 'Klubi')
+@section('title', __('Profili i klubit'))
+@section('module-label', __('Klubi'))
 
 @section('sidebar-nav')
 @include('admin.club._sidebar')
@@ -8,11 +8,11 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Profili i klubit</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $club?->name ?? 'FC Prishtina' }} · Informacioni zyrtar</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Profili i klubit') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ $club?->name ?? 'FC Prishtina' }} · {{ __('Informacioni zyrtar') }}</div>
     </div>
 </div>
 
@@ -25,10 +25,10 @@
         <div style="display:flex;flex-direction:column;gap:12px;">
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
-                <div class="card-head"><span class="card-title">Identiteti vizual</span></div>
+                <div class="card-head"><span class="card-title">{{ __('Identiteti vizual') }}</span></div>
                 <div style="padding:14px;">
                     <div style="margin-bottom:14px;">
-                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:8px;">Logo e klubit</label>
+                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:8px;">{{ __('Logo e klubit') }}</label>
 
                         {{-- Preview i madh --}}
                         <div id="logo-big-wrap" style="display:flex;align-items:center;justify-content:center;background:#f0f0f0;border-radius:10px;padding:18px;margin-bottom:10px;min-height:120px;">
@@ -38,7 +38,7 @@
                             @else
                                 <div id="logo-big-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#aaa;">
                                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="5" stroke="#ccc" stroke-width="1.5"/><circle cx="11" cy="12" r="3" stroke="#ccc" stroke-width="1.5"/><path d="M2 22l8-6 5 4 4-3 11 7" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                    <span style="font-size:11px;">Asnjë logo e zgjedhur</span>
+                                    <span style="font-size:11px;">{{ __('Asnjë logo e zgjedhur') }}</span>
                                 </div>
                                 <img id="logo-big" src="" style="max-height:100px;max-width:100%;object-fit:contain;border-radius:6px;display:none;">
                             @endif
@@ -50,10 +50,10 @@
                              onmouseenter="this.style.borderColor='#1a9e5c'" onmouseleave="this.style.borderColor='#e0e0e0'">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;opacity:.5"><path d="M8 2v8M5 4.5L8 2l3 2.5" stroke="#1a9e5c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11v1.5A1.5 1.5 0 003.5 14h9a1.5 1.5 0 001.5-1.5V11" stroke="#6b7280" stroke-width="1.3" stroke-linecap="round"/></svg>
                             <div style="flex:1;min-width:0;">
-                                <div id="logo-label" style="font-size:12px;font-weight:500;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ $club?->logo ? 'Ndrysho logon' : 'Zgjidh logon' }}</div>
-                                <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">PNG, JPG · max 2MB</div>
+                                <div id="logo-label" style="font-size:12px;font-weight:500;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ $club?->logo ? __('Ndrysho logon') : __('Zgjidh logon') }}</div>
+                                <div style="font-size:10px;color:#9a9a9a;margin-top:1px;">{{ __('PNG, JPG · max 2MB') }}</div>
                             </div>
-                            <span style="font-size:10px;font-weight:600;color:#1a9e5c;background:#e8f7f0;padding:3px 9px;border-radius:20px;flex-shrink:0;">Shfleto</span>
+                            <span style="font-size:10px;font-weight:600;color:#1a9e5c;background:#e8f7f0;padding:3px 9px;border-radius:20px;flex-shrink:0;">{{ __('Shfleto') }}</span>
                         </div>
 
                         <input type="file" id="logo-input" name="logo" accept="image/*" style="display:none;"
@@ -77,9 +77,9 @@
                     </div>
 
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">Ngjyrat zyrtare</label>
+                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:6px;">{{ __('Ngjyrat zyrtare') }}</label>
                         <div style="display:flex;gap:10px;">
-                            @foreach(['color_primary'=>'Kryesore','color_secondary'=>'Dytësore','color_accent'=>'Aksent'] as $field=>$lbl)
+                            @foreach(['color_primary'=>__('Kryesore'),'color_secondary'=>__('Dytësore'),'color_accent'=>__('Aksent')] as $field=>$lbl)
                             @php $colorVal = $club?->$field ?? ($field==='color_primary'?'#1a9e5c':'#ffffff'); @endphp
                             <div style="flex:1;position:relative;" class="cpick-wrap">
                                 <div style="font-size:9px;color:#9a9a9a;margin-bottom:4px;text-align:center;">{{ $lbl }}</div>
@@ -142,9 +142,9 @@
             </div>
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
-                <div class="card-head"><span class="card-title">Rrjetet sociale</span></div>
+                <div class="card-head"><span class="card-title">{{ __('Rrjetet sociale') }}</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
-                    @foreach(['facebook'=>'Facebook','instagram'=>'Instagram','youtube'=>'YouTube','twitter'=>'Twitter / X'] as $field=>$label)
+                    @foreach(['facebook'=>__('Facebook'),'instagram'=>__('Instagram'),'youtube'=>__('YouTube'),'twitter'=>__('Twitter / X')] as $field=>$label)
                     <div>
                         <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ $label }}</label>
                         <input type="url" name="{{ $field }}" value="{{ old($field, $club?->$field) }}"
@@ -161,56 +161,56 @@
         <div style="display:flex;flex-direction:column;gap:12px;">
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
-                <div class="card-head"><span class="card-title">Informacioni bazë</span></div>
+                <div class="card-head"><span class="card-title">{{ __('Informacioni bazë') }}</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                     <div style="display:grid;grid-template-columns:1fr 90px;gap:10px;">
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Emri zyrtar *</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri zyrtar *') }}</label>
                             <input type="text" name="name" value="{{ old('name', $club?->name) }}" required class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Shkurtesa</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Shkurtesa') }}</label>
                             <input type="text" name="abbreviation" value="{{ old('abbreviation', $club?->abbreviation) }}" maxlength="10" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Viti i themelimit</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Viti i themelimit') }}</label>
                             <input type="number" name="founded_year" value="{{ old('founded_year', $club?->founded_year) }}" min="1850" max="2100" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Nr. i licencës</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Nr. i licencës') }}</label>
                             <input type="text" name="license_number" value="{{ old('license_number', $club?->license_number) }}" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Qyteti</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Qyteti') }}</label>
                             <input type="text" name="city" value="{{ old('city', $club?->city) }}" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Shteti</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Shteti') }}</label>
                             <input type="text" name="country" value="{{ old('country', $club?->country ?? 'Kosovë') }}" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Adresa e selisë</label>
+                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Adresa e selisë') }}</label>
                         <input type="text" name="address" value="{{ old('address', $club?->address) }}" class="input" style="width:100%;box-sizing:border-box;">
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Federata</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Federata') }}</label>
                             <select name="federation" class="select" style="width:100%;">
-                                <option value="">— Zgjidh —</option>
+                                <option value="">{{ __('— Zgjidh —') }}</option>
                                 @foreach(['FFK — Federata e Futbollit të Kosovës','FSHF — Federata Shqiptare','UEFA','Tjetër'] as $fed)
                                 <option value="{{ $fed }}" {{ old('federation', $club?->federation)===$fed?'selected':'' }}>{{ $fed }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Kategoria</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Kategoria') }}</label>
                             <select name="category" class="select" style="width:100%;">
-                                <option value="">— Zgjidh —</option>
+                                <option value="">{{ __('— Zgjidh —') }}</option>
                                 @foreach(['Superliga','Liga e parë','Liga e dytë','Amatore'] as $cat)
                                 <option value="{{ $cat }}" {{ old('category', $club?->category)===$cat?'selected':'' }}>{{ $cat }}</option>
                                 @endforeach
@@ -221,37 +221,37 @@
             </div>
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
-                <div class="card-head"><span class="card-title">Kontaktet zyrtare</span></div>
+                <div class="card-head"><span class="card-title">{{ __('Kontaktet zyrtare') }}</span></div>
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Email zyrtar</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Email zyrtar') }}</label>
                             <input type="email" name="email" value="{{ old('email', $club?->email) }}" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                         <div>
-                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Telefon</label>
+                            <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Telefon') }}</label>
                             <input type="tel" name="phone" value="{{ old('phone', $club?->phone) }}" class="input" style="width:100%;box-sizing:border-box;">
                         </div>
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">Faqja e internetit</label>
+                        <label style="display:block;font-size:11px;font-weight:600;color:#6b6b6b;margin-bottom:4px;">{{ __('Faqja e internetit') }}</label>
                         <input type="url" name="website" value="{{ old('website', $club?->website) }}" placeholder="https://" class="input" style="width:100%;box-sizing:border-box;">
                     </div>
                 </div>
             </div>
 
             <div class="card" style="border:1.5px solid #1a9e5c;">
-                <div class="card-head"><span class="card-title">Historia e klubit</span></div>
+                <div class="card-head"><span class="card-title">{{ __('Historia e klubit') }}</span></div>
                 <div style="padding:14px;">
                     <textarea name="description" rows="4" class="input" style="resize:vertical;width:100%;box-sizing:border-box;"
-                              placeholder="Përshkrimi / Historia…">{{ old('description', $club?->description) }}</textarea>
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">Shfaqet në profilin publik të klubit</div>
+                              placeholder="{{ __('Përshkrimi / Historia…') }}">{{ old('description', $club?->description) }}</textarea>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">{{ __('Shfaqet në profilin publik të klubit') }}</div>
                 </div>
             </div>
 
             <div style="display:flex;justify-content:flex-end;gap:8px;">
-                <button type="reset" class="btn-o">Anullo ndryshimet</button>
-                <button type="submit" class="btn">Ruaj ndryshimet</button>
+                <button type="reset" class="btn-o">{{ __('Anullo ndryshimet') }}</button>
+                <button type="submit" class="btn">{{ __('Ruaj ndryshimet') }}</button>
             </div>
 
         </div>

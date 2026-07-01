@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Cilësimet e sezonit')
-@section('module-label', 'Cilësimet')
+@section('title', __('Cilësimet e sezonit'))
+@section('module-label', __('Cilësimet'))
 
 @section('sidebar-nav')
 @include('admin.settings._sidebar')
@@ -8,13 +8,13 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Cilësimet e sezonit</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Menaxhimi i sezoneve dhe viteve sportive</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Cilësimet e sezonit') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Menaxhimi i sezoneve dhe viteve sportive') }}</div>
     </div>
-    <button onclick="document.getElementById('modalSeason').style.display='flex'" class="btn">+ Sezon i ri</button>
+    <button onclick="document.getElementById('modalSeason').style.display='flex'" class="btn">{{ __('+ Sezon i ri') }}</button>
 </div>
 
 @if(session('success'))
@@ -33,35 +33,35 @@
 <div style="background:#e8f7f0;border:1px solid #1a9e5c33;border-radius:10px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;">
     <div style="width:8px;height:8px;border-radius:50%;background:#1a9e5c;flex-shrink:0;"></div>
     <div style="flex:1;">
-        <div style="font-size:13px;font-weight:600;color:#0d5c36;">Sezoni aktiv: {{ $active->name }}</div>
+        <div style="font-size:13px;font-weight:600;color:#0d5c36;">{{ __('Sezoni aktiv:') }} {{ $active->name }}</div>
         <div style="font-size:11px;color:#1a9e5c;margin-top:1px;">
             {{ \Carbon\Carbon::parse($active->start_date)->format('d/m/Y') }} —
             {{ \Carbon\Carbon::parse($active->end_date)->format('d/m/Y') }}
         </div>
     </div>
-    <span class="pill pill-g">Aktiv</span>
+    <span class="pill pill-g">{{ __('Aktiv') }}</span>
 </div>
 @else
 <div style="background:#fff8ec;border:1px solid #f5a62333;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:#ba7517;">
-    Nuk ka sezon aktiv. Krijoni një sezon të ri dhe aktivizojeni.
+    {{ __('Nuk ka sezon aktiv. Krijoni një sezon të ri dhe aktivizojeni.') }}
 </div>
 @endif
 
 {{-- Seasons table --}}
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">Të gjitha sezontë</span>
+        <span class="card-title">{{ __('Të gjitha sezontë') }}</span>
         <span style="font-size:11px;color:#9a9a9a;">{{ $seasons->count() }} gjithsej</span>
     </div>
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">Emri</th>
-                <th>Data e fillimit</th>
-                <th>Data e mbarimit</th>
-                <th>Kohëzgjatja</th>
-                <th>Statusi</th>
-                <th>Veprimet</th>
+                <th style="padding-left:14px;">{{ __('Emri') }}</th>
+                <th>{{ __('Data e fillimit') }}</th>
+                <th>{{ __('Data e mbarimit') }}</th>
+                <th>{{ __('Kohëzgjatja') }}</th>
+                <th>{{ __('Statusi') }}</th>
+                <th>{{ __('Veprimet') }}</th>
             </tr></thead>
             <tbody>
                 @forelse($seasons as $s)
@@ -74,14 +74,14 @@
                     <td style="padding-left:14px;" class="name">{{ $s->name }}</td>
                     <td style="font-size:12px;">{{ $start->format('d/m/Y') }}</td>
                     <td style="font-size:12px;">{{ $end->format('d/m/Y') }}</td>
-                    <td style="font-size:11px;color:#6b6b6b;">{{ $days }} ditë</td>
+                    <td style="font-size:11px;color:#6b6b6b;">{{ $days }} {{ __('ditë') }}</td>
                     <td>
                         @if($s->is_active)
-                            <span class="pill pill-g">Aktiv</span>
+                            <span class="pill pill-g">{{ __('{{ __('Aktiv') }}') }}</span>
                         @elseif($end->isPast())
-                            <span class="pill pill-gr">Mbyllur</span>
+                            <span class="pill pill-gr">{{ __('Mbyllur') }}</span>
                         @else
-                            <span class="pill pill-y">Planifikuar</span>
+                            <span class="pill pill-y">{{ __('Planifikuar') }}</span>
                         @endif
                     </td>
                     <td>
@@ -89,7 +89,7 @@
                             @if(!$s->is_active)
                             <form method="POST" action="{{ route('admin.club.seasons.activate', $s) }}" style="display:inline;">
                                 @csrf @method('PATCH')
-                                <button type="submit" class="btn-o" style="font-size:10px;padding:3px 8px;">Aktivizo</button>
+                                <button type="submit" class="btn-o" style="font-size:10px;padding:3px 8px;">{{ __('Aktiv') }}izo</button>
                             </form>
                             @endif
                             @if(!$s->is_active)
@@ -97,7 +97,7 @@
                                   style="display:inline;"
                                   onsubmit="return confirm('Fshi sezonin \'{{ $s->name }}\'?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" style="background:none;border:none;cursor:pointer;font-size:10px;color:#e24b4a;padding:3px 6px;">Fshi</button>
+                                <button type="submit" style="background:none;border:none;cursor:pointer;font-size:10px;color:#e24b4a;padding:3px 6px;">{{ __('Fshi') }}</button>
                             </form>
                             @endif
                         </div>
@@ -105,7 +105,7 @@
                 </tr>
                 @empty
                 <tr><td colspan="6" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
-                    Nuk ka sezone të krijuara.
+                    {{ __('Nuk ka sezone të krijuara.') }}
                 </td></tr>
                 @endforelse
             </tbody>
@@ -118,19 +118,19 @@
      onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#fff;border-radius:12px;border:1.5px solid #1a9e5c;padding:20px;width:420px;max-width:95vw;" onclick="event.stopPropagation()">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <div style="font-size:14px;font-weight:600;color:#1a1a1a;">Sezon i ri</div>
+            <div style="font-size:14px;font-weight:600;color:#1a1a1a;">{{ __('Sezon i ri') }}</div>
             <button onclick="document.getElementById('modalSeason').style.display='none'"
                     style="background:none;border:none;cursor:pointer;font-size:18px;color:#9a9a9a;line-height:1;">&times;</button>
         </div>
         <form method="POST" action="{{ route('admin.club.seasons.store') }}">
             @csrf
             <div style="margin-bottom:10px;">
-                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">Emri i sezonit *</label>
+                <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">{{ __('Emri i sezonit') }} *</label>
                 <input name="name" type="text" class="input" placeholder="p.sh. Sezoni 2025/26" required>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">Data e fillimit *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">{{ __('Data e fillimit') }} *</label>
                     <input type="hidden" name="start_date" id="s-val">
                     <div style="display:flex;align-items:center;gap:3px;">
                         <input type="text" inputmode="numeric" id="s_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
@@ -145,7 +145,7 @@
                     </div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">Data e mbarimit *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:3px;">{{ __('Data e mbarimit') }} *</label>
                     <input type="hidden" name="end_date" id="e-val">
                     <div style="display:flex;align-items:center;gap:3px;">
                         <input type="text" inputmode="numeric" id="e_d" maxlength="2" placeholder="DD" style="width:34px;padding:6px 4px;border-radius:8px;border:1px solid #e5e5e5;background:#f9f9f9;font-size:12px;text-align:center;outline:none;">
@@ -161,8 +161,8 @@
                 </div>
             </div>
             <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
-                <button type="button" onclick="document.getElementById('modalSeason').style.display='none'" class="btn-o">Anulo</button>
-                <button type="submit" class="btn">Krijo sezonin</button>
+                <button type="button" onclick="document.getElementById('modalSeason').style.display='none'" class="btn-o">{{ __('Anulo') }}</button>
+                <button type="submit" class="btn">{{ __('Krijo sezonin') }}</button>
             </div>
         </form>
     </div>

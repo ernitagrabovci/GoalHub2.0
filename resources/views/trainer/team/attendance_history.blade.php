@@ -1,12 +1,12 @@
 @extends('layouts.trainer')
-@section('title', 'Historia e Prezencës')
+@section('title', __('Historia e Prezencës'))
 @section('content')
 
 {{-- Header --}}
 <div class="flex items-center justify-between mb-5">
     <div>
-        <a href="{{ route('trainer.team.attendance') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu</a>
-        <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">Historia e prezencës</h1>
+        <a href="{{ route('trainer.team.attendance') }}" class="btn-back" style="margin-bottom:12px;">{{ __('← Kthehu') }}</a>
+        <h1 class="text-xl font-bold mt-1" style="color:#1a1a1a">{{ __('Historia e prezencës') }}</h1>
     </div>
 </div>
 
@@ -17,19 +17,19 @@
 @if($trainings->isEmpty())
 <div class="bg-white rounded-xl p-10 shadow-sm text-center" style="border:1.5px solid #1a9e5c;color:#9b9b9b">
     <div class="text-3xl mb-2">📋</div>
-    <p class="text-sm">Nuk ka prezencë të regjistruar ende.</p>
+    <p class="text-sm">{{ __('Nuk ka prezencë të regjistruar ende.') }}</p>
 </div>
 @else
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c">
     <table class="w-full text-sm">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:2px solid #f0f0f0">
-                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">DATA</th>
-                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">TIPI</th>
-                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">FUSHA</th>
-                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">PREZENT</th>
-                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">MUNGUES</th>
-                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">GJITHSEJ</th>
+                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">{{ __('DATA') }}</th>
+                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">{{ __('TIPI') }}</th>
+                <th class="px-5 py-3 text-left text-xs font-medium" style="color:#9b9b9b">{{ __('FUSHA') }}</th>
+                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">{{ __('PREZENT') }}</th>
+                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">{{ __('MUNGUES') }}</th>
+                <th class="px-5 py-3 text-center text-xs font-medium" style="color:#9b9b9b">{{ __('GJITHSEJ') }}</th>
                 <th class="px-5 py-3"></th>
             </tr>
         </thead>
@@ -61,7 +61,7 @@
                 <a href="{{ route('trainer.team.attendance.history.show', $t) }}"
                    class="text-xs px-3 py-1.5 rounded-lg font-medium border"
                    style="border-color:#e5e5e5;color:#1a9e5c;background:#fff">
-                    Shiko
+                    {{ __('Shiko') }}
                 </a>
             </td>
         </tr>

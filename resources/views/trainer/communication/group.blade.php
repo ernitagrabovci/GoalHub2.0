@@ -1,16 +1,16 @@
 @extends('layouts.trainer')
 @section('title', $group->name)
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 <div class="flex gap-5" style="height:calc(100vh - 120px)">
 
     {{-- Sidebar: lista e grupeve --}}
     <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col flex-shrink-0" style="width:240px;border:1.5px solid #1a9e5c">
         <div class="px-4 py-3 flex items-center justify-between" style="border-bottom:1px solid #f0f0f0">
-            <span class="text-sm font-semibold" style="color:#1a1a1a">Grupet</span>
+            <span class="text-sm font-semibold" style="color:#1a1a1a">{{ __('Grupet') }}</span>
             <a href="{{ route('trainer.groups.index') }}"
-               class="text-xs px-2 py-1 rounded" style="background:#e8f7f0;color:#1a9e5c">+ Grup</a>
+               class="text-xs px-2 py-1 rounded" style="background:#e8f7f0;color:#1a9e5c">+ {{ __('Grup') }}</a>
         </div>
         <div class="flex-1 overflow-y-auto">
             @foreach($groups as $g)
@@ -23,7 +23,7 @@
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="text-xs font-medium truncate" style="color:{{ $g->id === $group->id ? '#1a9e5c' : '#1a1a1a' }}">{{ $g->name }}</div>
-                    <div class="text-xs truncate" style="color:#9b9b9b">{{ $g->members->count() }} anëtarë</div>
+                    <div class="text-xs truncate" style="color:#9b9b9b">{{ $g->members->count() }} {{ __('anëtarë') }}</div>
                 </div>
             </a>
             @endforeach
@@ -44,10 +44,10 @@
             </div>
             @if($group->trainer_id === auth()->id())
             <form method="POST" action="{{ route('trainer.groups.destroy', $group) }}"
-                  onsubmit="return confirm('A je i sigurt që dëshiron ta fshish këtë grup?')">
+                  onsubmit="return confirm('{{ __('A je i sigurt që dëshiron ta fshish këtë grup?') }}')">
                 @csrf @method('DELETE')
                 <button type="submit" class="text-xs px-3 py-1 rounded-lg" style="background:#fff0f0;color:#e24b4a">
-                    Fshi grupin
+                    {{ __('Fshi grupin') }}
                 </button>
             </form>
             @endif
@@ -80,7 +80,7 @@
             @empty
             <div class="text-center py-12">
                 <div class="text-3xl mb-2">👥</div>
-                <p class="text-sm" style="color:#9b9b9b">Filloni bisedën me grupin.</p>
+                <p class="text-sm" style="color:#9b9b9b">{{ __('Filloni bisedën me grupin.') }}</p>
             </div>
             @endforelse
         </div>
@@ -89,11 +89,11 @@
         <div class="px-5 py-3" style="border-top:1px solid #f0f0f0">
             <form method="POST" action="{{ route('trainer.groups.message', $group) }}" class="flex gap-3">
                 @csrf
-                <input type="text" name="body" required placeholder="Shkruaj mesazhin..."
+                <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin...') }}"
                        class="flex-1 px-4 py-2 rounded-full border text-sm focus:outline-none"
                        style="border-color:#e0e0e0">
                 <button type="submit" class="px-4 py-2 rounded-full text-white text-sm font-medium" style="background:#1a9e5c">
-                    Dërgo
+                    {{ __('Dërgo') }}
                 </button>
             </form>
         </div>

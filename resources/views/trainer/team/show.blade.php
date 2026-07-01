@@ -1,12 +1,12 @@
 @extends('layouts.trainer')
-@section('title', 'Profili i Lojtarit')
+@section('title', __('Profili i Lojtarit'))
 @section('content')
 
 @php
     $posColors    = ['PO'=>'#e24b4a','MB'=>'#1a9e5c','ML'=>'#185fa5','SU'=>'#f5a623'];
     $posColor     = $posColors[$player->position] ?? '#6b6b6b';
     $statusColors = ['active'=>'#1a9e5c','injured'=>'#e24b4a','rehabilitation'=>'#185fa5','suspended'=>'#f5a623'];
-    $statusLabels = ['active'=>'Aktiv','injured'=>'I Lënduar','rehabilitation'=>'Rehabilitim','suspended'=>'Pezulluar'];
+    $statusLabels = ['active'=>__('Aktiv'),'injured'=>__('I Lënduar'),'rehabilitation'=>__('Rehabilitim'),'suspended'=>__('Pezulluar')];
     $praniaColor  = $stats['prani'] >= 75 ? '#1a9e5c' : ($stats['prani'] >= 50 ? '#f5a623' : '#e24b4a');
 @endphp
 
@@ -27,7 +27,7 @@
 
 {{-- Kthehu --}}
 <div class="mb-4">
-    <a href="{{ route('trainer.team.index') }}" class="btn-back" style="margin-bottom:12px;">← Kthehu te lista</a>
+    <a href="{{ route('trainer.team.index') }}" class="btn-back" style="margin-bottom:12px;">{{ __('← Kthehu te lista') }}</a>
 </div>
 
 {{-- Dropdown lojtar --}}
@@ -98,32 +98,32 @@
         <div class="grid grid-cols-2 gap-2">
             <div class="scard" style="border-left:2px solid #185fa5">
                 <div class="val" style="color:#1a1a1a">{{ $stats['matches'] }}</div>
-                <div class="lbl">Ndeshjet</div>
+                <div class="lbl">{{ __('Ndeshjet') }}</div>
             </div>
             <div class="scard" style="border-left:2px solid #1a9e5c">
                 <div class="val" style="color:#1a9e5c">{{ $stats['goals'] }}</div>
-                <div class="lbl">Golat</div>
+                <div class="lbl">{{ __('Golat') }}</div>
             </div>
             <div class="scard" style="border-left:2px solid #185fa5">
                 <div class="val" style="color:#185fa5">{{ $stats['assists'] }}</div>
-                <div class="lbl">Asiste</div>
+                <div class="lbl">{{ __('Asiste') }}</div>
             </div>
             <div class="scard" style="border-left:2px solid {{ $praniaColor }}">
                 <div class="val" style="color:{{ $praniaColor }}">{{ $stats['prani'] }}%</div>
-                <div class="lbl">Prani</div>
+                <div class="lbl">{{ __('Prani') }}</div>
             </div>
             <div class="scard" style="border-left:2px solid #f5a623">
                 <div class="val" style="color:#f5a623">{{ $stats['yellow_cards'] }}</div>
-                <div class="lbl">Kartona të verdha</div>
+                <div class="lbl">{{ __('Kartona të verdha') }}</div>
             </div>
             <div class="scard" style="border-left:2px solid #e24b4a">
                 <div class="val" style="color:#e24b4a">{{ $stats['red_cards'] }}</div>
-                <div class="lbl">Kartona të kuq</div>
+                <div class="lbl">{{ __('Kartona të kuq') }}</div>
             </div>
         </div>
 
         <div class="scard" style="text-align:left;border-left:2px solid #185fa5">
-            <div class="lbl">Minutat e luajtura</div>
+            <div class="lbl">{{ __('Minutat e luajtura') }}</div>
             <div class="val mt-1" style="color:#1a1a1a">{{ number_format($stats['minutes']) }}'</div>
         </div>
 
@@ -136,7 +136,7 @@
         @endphp
         <div class="bg-white rounded-xl p-4 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex justify-between items-center mb-3">
-                <span class="text-xs font-semibold tracking-wide" style="color:#6b6b6b">PREZENCA</span>
+                <span class="text-xs font-semibold tracking-wide" style="color:#6b6b6b">{{ __('PREZENCA') }}</span>
                 <span class="text-lg font-bold" style="color:{{ $praniaColor2 }}">{{ $stats['prani'] }}%</span>
             </div>
             {{-- Progress bar --}}
@@ -148,26 +148,26 @@
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#1a9e5c;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b6b6b">Prezent</span>
+                        <span class="text-xs" style="color:#6b6b6b">{{ __('Prezent') }}</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#1a1a1a">{{ $attPresent }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#e24b4a;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b6b6b">Mungues</span>
+                        <span class="text-xs" style="color:#6b6b6b">{{ __('Mungues') }}</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#1a1a1a">{{ $attAbsent }}</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-1.5">
                         <span style="width:7px;height:7px;border-radius:50%;background:#d0d0d0;display:inline-block;"></span>
-                        <span class="text-xs" style="color:#6b6b6b">Pa status</span>
+                        <span class="text-xs" style="color:#6b6b6b">{{ __('Pa status') }}</span>
                     </div>
                     <span class="text-xs font-semibold" style="color:#1a1a1a">{{ $attUnconfirmed }}</span>
                 </div>
                 <div class="flex justify-between items-center pt-2" style="border-top:1px solid #f0f0f0;">
-                    <span class="text-xs" style="color:#9b9b9b">Total stërvitje</span>
+                    <span class="text-xs" style="color:#9b9b9b">{{ __('Total stërvitje') }}</span>
                     <span class="text-xs font-semibold" style="color:#1a1a1a">{{ $totalTrainings }}</span>
                 </div>
             </div>
@@ -177,25 +177,25 @@
         <div class="bg-white rounded-xl p-4 shadow-sm text-sm space-y-2" style="border:1.5px solid #1a9e5c">
             @if($player->date_of_birth)
             <div class="flex justify-between">
-                <span style="color:#9b9b9b">Mosha</span>
-                <span class="font-medium" style="color:#1a1a1a">{{ $player->date_of_birth->age }} vjeç</span>
+                <span style="color:#9b9b9b">{{ __('Mosha') }}</span>
+                <span class="font-medium" style="color:#1a1a1a">{{ __(':age vjeç', ['age' => $player->date_of_birth->age]) }}</span>
             </div>
             @endif
             @if($player->nationality)
             <div class="flex justify-between">
-                <span style="color:#9b9b9b">Kombësia</span>
+                <span style="color:#9b9b9b">{{ __('Kombësia') }}</span>
                 <span class="font-medium" style="color:#1a1a1a">{{ $player->nationality }}</span>
             </div>
             @endif
             @if($player->ffk_license)
             <div class="flex justify-between">
-                <span style="color:#9b9b9b">Licenca FFK</span>
+                <span style="color:#9b9b9b">{{ __('Licenca FFK') }}</span>
                 <span class="font-medium" style="color:#1a1a1a">{{ $player->ffk_license }}</span>
             </div>
             @endif
             @if($player->contract_end)
             <div class="flex justify-between">
-                <span style="color:#9b9b9b">Kontrata deri</span>
+                <span style="color:#9b9b9b">{{ __('Kontrata deri') }}</span>
                 <span class="font-medium" style="color:#1a1a1a">{{ \Carbon\Carbon::parse($player->contract_end)->format('d M Y') }}</span>
             </div>
             @endif
@@ -208,7 +208,7 @@
         {{-- Vlerësimet e fundit --}}
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex items-center justify-between mb-5">
-                <h3 class="font-semibold" style="color:#1a1a1a">Vlerësimet e fundit</h3>
+                <h3 class="font-semibold" style="color:#1a1a1a">{{ __('Vlerësimet e fundit') }}</h3>
                 @if($lastRating)
                 <span class="text-3xl font-bold" style="color:#1a9e5c">{{ number_format($lastRating->average, 1) }}</span>
                 @endif
@@ -217,11 +217,11 @@
             @if($lastRating)
             @php
                 $criteria = [
-                    'technique'   => 'Teknika',
-                    'physical'    => 'Fiziku',
-                    'tactics'     => 'Taktika',
-                    'consistency' => 'Qëndrueshmëria',
-                    'teamwork'    => 'Puna ekipore',
+                    'technique'   => __('Teknika'),
+                    'physical'    => __('Fiziku'),
+                    'tactics'     => __('Taktika'),
+                    'consistency' => __('Qëndrueshmëria'),
+                    'teamwork'    => __('Puna ekipore'),
                 ];
             @endphp
             <div class="space-y-4">
@@ -239,12 +239,12 @@
                 @endforeach
             </div>
             <div class="mt-4 pt-3 border-t text-xs" style="border-color:#f0f0f0;color:#9b9b9b">
-                {{ $player->ratings->count() }} vlerësime gjithsej · I fundit: {{ $lastRating->rated_at->format('d M Y') }}
+                {{ __(':count vlerësime gjithsej', ['count' => $player->ratings->count()]) }} · {{ __('I fundit:') }} {{ $lastRating->rated_at->format('d M Y') }}
             </div>
             @else
             <div class="text-center py-8" style="color:#9b9b9b">
                 <div class="text-3xl mb-2">⭐</div>
-                <p class="text-sm">Nuk ka vlerësime akoma.</p>
+                <p class="text-sm">{{ __('Nuk ka vlerësime akoma.') }}</p>
             </div>
             @endif
         </div>
@@ -256,9 +256,9 @@
         @endphp
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-semibold" style="color:#1a1a1a">Progresi i vlerësimeve</h3>
+                <h3 class="font-semibold" style="color:#1a1a1a">{{ __('Progresi i vlerësimeve') }}</h3>
                 <span class="text-xs px-2 py-1 rounded-full" style="background:#e8f7f0;color:#1a9e5c">
-                    {{ $ratingsChart->count() }} vlerësime
+                    {{ __(':count vlerësime', ['count' => $ratingsChart->count()]) }}
                 </span>
             </div>
             <canvas id="ratingsChart" height="120"></canvas>
@@ -267,27 +267,27 @@
 
         {{-- Historiku i lëndimeve --}}
         <div class="bg-white rounded-xl p-6 shadow-sm" style="border:1.5px solid #1a9e5c">
-            <h3 class="font-semibold mb-4" style="color:#1a1a1a">Historiku i Lëndimeve</h3>
+            <h3 class="font-semibold mb-4" style="color:#1a1a1a">{{ __('Historiku i Lëndimeve') }}</h3>
             @forelse($player->injuries->sortByDesc('injury_date') as $inj)
             <div class="flex items-center justify-between py-2.5 border-b last:border-0 text-sm" style="border-color:#f5f5f5">
                 <div>
                     <div class="font-medium" style="color:#1a1a1a">{{ $inj->injury_type }}</div>
                     <div class="text-xs mt-0.5" style="color:#9b9b9b">
-                        Lënduar: {{ $inj->injury_date->format('d M Y') }}
+                        {{ __('Lënduar:') }} {{ $inj->injury_date->format('d M Y') }}
                         @if($inj->recovered_at)
-                            · <span style="color:#1a9e5c">Shëruar: {{ $inj->recovered_at->format('d M Y') }}</span>
+                            · <span style="color:#1a9e5c">{{ __('Shëruar:') }} {{ $inj->recovered_at->format('d M Y') }}</span>
                         @elseif($inj->expected_return)
-                            · Kthim i pritshëm: {{ $inj->expected_return->format('d M Y') }}
+                            · {{ __('Kthim i pritshëm:') }} {{ $inj->expected_return->format('d M Y') }}
                         @endif
                     </div>
                 </div>
                 <span class="text-xs px-2 py-1 rounded-full"
                       style="background:{{ $inj->status==='recovered'?'#e8f7f0':'#fff0f0' }};color:{{ $inj->status==='recovered'?'#1a9e5c':'#e24b4a' }}">
-                    {{ $inj->status === 'recovered' ? 'I shëruar' : ($inj->status === 'injured' ? 'I lënduar' : 'Rehabilitim') }}
+                    {{ $inj->status === 'recovered' ? __('I shëruar') : ($inj->status === 'injured' ? __('I lënduar') : __('Rehabilitim')) }}
                 </span>
             </div>
             @empty
-            <p class="text-sm text-center py-4" style="color:#9b9b9b">Nuk ka lëndime të regjistruara.</p>
+            <p class="text-sm text-center py-4" style="color:#9b9b9b">{{ __('Nuk ka lëndime të regjistruara.') }}</p>
             @endforelse
         </div>
 
@@ -317,7 +317,7 @@ new Chart(document.getElementById('ratingsChart'), {
         labels: {!! $labels !!},
         datasets: [
             {
-                label: 'Mesatarja',
+                label: '{{ __('Mesatarja') }}',
                 data: {!! $averages !!},
                 borderColor: '#1a9e5c',
                 backgroundColor: 'rgba(26,158,92,0.08)',
@@ -329,7 +329,7 @@ new Chart(document.getElementById('ratingsChart'), {
                 fill: true,
             },
             {
-                label: 'Teknika',
+                label: '{{ __('Teknika') }}',
                 data: {!! $technique !!},
                 borderColor: '#185fa5',
                 borderWidth: 1.5,
@@ -339,7 +339,7 @@ new Chart(document.getElementById('ratingsChart'), {
                 fill: false,
             },
             {
-                label: 'Fiziku',
+                label: '{{ __('Fiziku') }}',
                 data: {!! $physical !!},
                 borderColor: '#f5a623',
                 borderWidth: 1.5,
@@ -349,7 +349,7 @@ new Chart(document.getElementById('ratingsChart'), {
                 fill: false,
             },
             {
-                label: 'Taktika',
+                label: '{{ __('Taktika') }}',
                 data: {!! $tactics !!},
                 borderColor: '#534ab7',
                 borderWidth: 1.5,
@@ -359,7 +359,7 @@ new Chart(document.getElementById('ratingsChart'), {
                 fill: false,
             },
             {
-                label: 'Qëndrueshmëria',
+                label: '{{ __('Qëndrueshmëria') }}',
                 data: {!! $consistency !!},
                 borderColor: '#e24b4a',
                 borderWidth: 1.5,
@@ -369,7 +369,7 @@ new Chart(document.getElementById('ratingsChart'), {
                 fill: false,
             },
             {
-                label: 'Puna ekipore',
+                label: '{{ __('Puna ekipore') }}',
                 data: {!! $teamwork !!},
                 borderColor: '#9b9b9b',
                 borderWidth: 1.5,

@@ -1,17 +1,17 @@
 @extends('layouts.trainer')
-@section('title', 'Mesazhet')
+@section('title', __('Mesazhet'))
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 @php
 $roleLabels = [
-    'administrator'    => ['label' => 'Administrator', 'color' => '#1a9e5c'],
-    'trainer'          => ['label' => 'Trajner',       'color' => '#1a9e5c'],
-    'assistant_trainer'=> ['label' => 'Asistent',      'color' => '#185fa5'],
-    'technical_staff'  => ['label' => 'Staf Teknik',   'color' => '#534ab7'],
-    'financier'        => ['label' => 'Financier',     'color' => '#185fa5'],
-    'player'           => ['label' => 'Lojtar',        'color' => '#f5a623'],
-    'parent'           => ['label' => 'Prind',         'color' => '#993556'],
+    'administrator'    => ['label' => __('Administrator'), 'color' => '#1a9e5c'],
+    'trainer'          => ['label' => __('Trajner'),       'color' => '#1a9e5c'],
+    'assistant_trainer'=> ['label' => __('Asistent'),      'color' => '#185fa5'],
+    'technical_staff'  => ['label' => __('Staf Teknik'),   'color' => '#534ab7'],
+    'financier'        => ['label' => __('Financier'),     'color' => '#185fa5'],
+    'player'           => ['label' => __('Lojtar'),        'color' => '#f5a623'],
+    'parent'           => ['label' => __('Prind'),         'color' => '#993556'],
 ];
 $groups = $contacts->groupBy('role');
 $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','financier','player','parent'];
@@ -19,8 +19,8 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
 
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Mesazhet</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Komunikimet direkte</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Mesazhet') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Komunikimet direkte') }}</div>
     </div>
 </div>
 
@@ -36,7 +36,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
     <div class="card" style="height:100%;overflow-y:auto;display:flex;flex-direction:column;border:1.5px solid #1a9e5c;">
         <div style="position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #f0f0f0;">
             <div class="card-head" style="border-bottom:none;">
-                <span class="card-title">Kontaktet</span>
+                <span class="card-title">{{ __('Kontaktet') }}</span>
                 @php $totalUnread = $contacts->sum('unread_count'); @endphp
                 @if($totalUnread > 0)
                 <span style="background:#e24b4a;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;">{{ $totalUnread }}</span>
@@ -44,23 +44,23 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
             </div>
             {{-- Kërkim --}}
             <div style="padding:0 10px 8px;">
-                <input type="text" id="contact-search" placeholder="Kërko..." oninput="filterContacts()"
+                <input type="text" id="contact-search" placeholder="{{ __('Kërko...') }}" oninput="filterContacts()"
                        style="width:100%;box-sizing:border-box;padding:6px 10px;font-size:11px;border:1px solid #e5e7eb;border-radius:7px;outline:none;color:#1a1a1a;">
             </div>
             {{-- Filtra të shpejtë --}}
             <div style="padding:0 10px 8px;display:flex;gap:4px;flex-wrap:wrap;">
                 <button onclick="setFilter('all')" id="filter-all" class="filter-btn active-filter"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #1a9e5c;background:#1a9e5c;color:#fff;cursor:pointer;">Të gjithë</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #1a9e5c;background:#1a9e5c;color:#fff;cursor:pointer;">{{ __('Të gjithë') }}</button>
                 <button onclick="setFilter('administrator')" id="filter-administrator" class="filter-btn"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Admin</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">{{ __('Admin') }}</button>
                 <button onclick="setFilter('trainer')" id="filter-trainer" class="filter-btn"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Trajner</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">{{ __('Trajner') }}</button>
                 <button onclick="setFilter('financier')" id="filter-financier" class="filter-btn"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Financier</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">{{ __('Financier') }}</button>
                 <button onclick="setFilter('player')" id="filter-player" class="filter-btn"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Lojtar</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">{{ __('Lojtar') }}</button>
                 <button onclick="setFilter('parent')" id="filter-parent" class="filter-btn"
-                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">Prind</button>
+                        style="padding:3px 9px;font-size:10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#6b6b6b;cursor:pointer;">{{ __('Prind') }}</button>
             </div>
         </div>
 
@@ -137,7 +137,7 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
             @empty
             <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9a9a9a;">
                 <div style="font-size:28px;">💬</div>
-                <div style="font-size:12px;">Filloni bisedën me {{ $user->name }}</div>
+                <div style="font-size:12px;">{{ __('Filloni bisedën me') }} {{ $user->name }}</div>
             </div>
             @endforelse
         </div>
@@ -147,16 +147,16 @@ $groupOrder = ['administrator','trainer','assistant_trainer','technical_staff','
               class="card" style="padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0;border:1.5px solid #1a9e5c;">
             @csrf
             <input type="hidden" name="receiver_id" value="{{ $user->id }}">
-            <input type="text" name="body" required placeholder="Shkruaj mesazhin për {{ $user->name }}..." class="input" style="flex:1;">
-            <button type="submit" class="btn" style="flex-shrink:0;">Dërgo</button>
+            <input type="text" name="body" required placeholder="{{ __('Shkruaj mesazhin për') }} {{ $user->name }}..." class="input" style="flex:1;">
+            <button type="submit" class="btn" style="flex-shrink:0;">{{ __('Dërgo') }}</button>
         </form>
 
         @else
         {{-- Placeholder --}}
         <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1.5px solid #1a9e5c;">
             <div style="font-size:40px;">💬</div>
-            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">Zgjedh një kontakt</div>
-            <div style="font-size:12px;color:#9a9a9a;">Kliko mbi një emër në të majtë për të hapur bisedën</div>
+            <div style="font-size:14px;font-weight:500;color:#1a1a1a;">{{ __('Zgjedh një kontakt') }}</div>
+            <div style="font-size:12px;color:#9a9a9a;">{{ __('Kliko mbi një emër në të majtë për të hapur bisedën') }}</div>
         </div>
         @endif
 

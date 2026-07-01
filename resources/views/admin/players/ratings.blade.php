@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Vlerësimet')
-@section('module-label', 'Lojtarët')
+@section('title', __('Vlerësimet'))
+@section('module-label', __('Lojtarët'))
 
 @section('sidebar-nav')
 @include('admin.players._sidebar')
@@ -8,10 +8,10 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="margin-bottom:14px;">
-    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Vlerësimet e trajnerit</div>
-    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Performanca individuale sipas kategorive</div>
+    <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Vlerësimet e trajnerit') }}</div>
+    <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Performanca individuale sipas kategorive') }}</div>
 </div>
 
 @if(session('success'))
@@ -23,7 +23,7 @@
 {{-- Filter --}}
 <form method="GET" action="{{ route('admin.players.ratings') }}" style="display:flex;gap:8px;margin-bottom:14px;">
     <select name="team_id" class="select" onchange="this.form.submit()">
-        <option value="">Të gjitha ekipet</option>
+        <option value="">{{ __('Të gjitha ekipet') }}</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
         @endforeach
@@ -42,7 +42,7 @@
                 </div>
                 <div>
                     <div style="font-size:12px;font-weight:500;color:#1a1a1a;">{{ $p->user->name }}</div>
-                    <div style="font-size:10px;color:#9a9a9a;">{{ $p->team?->name }} · Nr.{{ $p->jersey_number }}</div>
+                    <div style="font-size:10px;color:#9a9a9a;">{{ $p->team?->name }} · {{ __('Nr.') }}{{ $p->jersey_number }}</div>
                 </div>
             </div>
             @if($r)
@@ -51,17 +51,17 @@
                 <div style="font-size:9px;color:#9a9a9a;">{{ $r->rated_at->format('d/m/Y') }}</div>
             </div>
             @else
-            <span class="pill pill-gr" style="font-size:10px;">Pa vlerësim</span>
+            <span class="pill pill-gr" style="font-size:10px;">{{ __('Pa vlerësim') }}</span>
             @endif
         </div>
         @if($r)
         <div style="padding:12px 14px;">
             @foreach([
-                ['Teknika',        $r->technique],
-                ['Fiziku',         $r->physical],
-                ['Taktikat',       $r->tactics],
-                ['Qëndrueshmëria', $r->consistency],
-                ['Puna ekipore',   $r->teamwork],
+                [__('Teknika'),        $r->technique],
+                [__('Fiziku'),         $r->physical],
+                [__('Taktikat'),       $r->tactics],
+                [__('Qëndrueshmëria'), $r->consistency],
+                [__('Puna ekipore'),   $r->teamwork],
             ] as [$lbl, $val])
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
                 <span style="font-size:10px;color:#9a9a9a;min-width:96px;">{{ $lbl }}</span>
@@ -79,13 +79,13 @@
         </div>
         @else
         <div style="padding:16px 14px;text-align:center;font-size:11px;color:#9a9a9a;">
-            Asnjë vlerësim i shtuar ende.
+            {{ __('Asnjë vlerësim i shtuar ende.') }}
         </div>
         @endif
     </div>
     @empty
     <div style="grid-column:1/-1;text-align:center;padding:40px;color:#9a9a9a;font-size:13px;">
-        Nuk ka lojtarë.
+        {{ __('Nuk ka lojtarë.') }}
     </div>
     @endforelse
 </div>

@@ -1,30 +1,30 @@
 @extends('layouts.admin')
 @section('title', $team->name)
-@section('module-label', 'Ekipet')
+@section('module-label', __('Ekipet'))
 
 @php $currentTeam = $team; @endphp
 
 @section('sidebar-nav')
-<div class="shead">Nënmodulet</div>
+<div class="shead">{{ __('Nënmodulet') }}</div>
 <a href="{{ route('admin.teams.index') }}" class="sitem">
     <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5h5M4 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Lista e ekipeve
+    {{ __('Lista e ekipeve') }}
 </a>
 <a href="{{ route('admin.teams.create') }}" class="sitem">
     <svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4v5M4 6.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Krijo ekip të ri
+    {{ __('Krijo ekip të ri') }}
 </a>
 <a href="{{ route('admin.teams.show', $team) }}" class="sitem act">
     <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 11.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Menaxhimi i ekipit
+    {{ __('Menaxhimi i ekipit') }}
 </a>
 <a href="{{ route('admin.teams.transfers') }}" class="sitem">
     <svg viewBox="0 0 13 13" fill="none"><path d="M2 4.5h9M8 2l3 2.5-3 2.5M11 8.5H2M5 6l-3 2.5 3 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Transferimet
+    {{ __('Transferimet') }}
 </a>
 <a href="{{ route('admin.teams.statistics') }}" class="sitem">
     <svg viewBox="0 0 13 13" fill="none"><path d="M2 11V7M5 11V4M8 11V6M11 11V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Statistikat
+    {{ __('Statistikat') }}
 </a>
 @endsection
 
@@ -32,7 +32,7 @@
 
 @php $color = $team->color_hex ?: '#1a9e5c'; @endphp
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 {{-- Team selector tabs --}}
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
@@ -63,20 +63,20 @@
                     </div>
                     <span class="card-title">{{ $team->name }}</span>
                 </div>
-                <span class="pill pill-g">Aktiv</span>
+                <span class="pill pill-g">{{ __('Aktiv') }}</span>
             </div>
             <div style="padding:12px 14px;">
                 <div style="display:flex;flex-direction:column;gap:6px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f5f5f5;">
-                        <span style="font-size:11px;color:#9a9a9a;">Sezoni</span>
+                        <span style="font-size:11px;color:#9a9a9a;">{{ __('Sezoni') }}</span>
                         <span style="font-size:11px;font-weight:500;color:#1a1a1a;">{{ $team->season }}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f5f5f5;">
-                        <span style="font-size:11px;color:#9a9a9a;">Trajneri</span>
+                        <span style="font-size:11px;color:#9a9a9a;">{{ __('Trajneri') }}</span>
                         <span style="font-size:11px;font-weight:500;color:#1a1a1a;">{{ $team->trainer?->name ?? '—' }}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;">
-                        <span style="font-size:11px;color:#9a9a9a;">Lojtarët</span>
+                        <span style="font-size:11px;color:#9a9a9a;">{{ __('Lojtarët') }}</span>
                         <span style="font-size:13px;font-weight:600;color:{{ $color }};">{{ $team->players->count() }}</span>
                     </div>
                 </div>
@@ -85,24 +85,24 @@
 
         {{-- Season stats mini --}}
         <div class="card">
-            <div class="card-head"><span class="card-title">Statistikat e sezonit</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Statistikat e sezonit') }}</span></div>
             <div style="padding:12px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
                 <div style="text-align:center;">
-                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">Ndeshje</div>
+                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">{{ __('Ndeshje') }}</div>
                     <div style="font-size:20px;font-weight:500;color:#1a1a1a;">{{ $matchStats['total'] }}</div>
                 </div>
                 <div style="text-align:center;">
-                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">Fitore</div>
+                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">{{ __('Fitore') }}</div>
                     <div style="font-size:20px;font-weight:500;color:#1a9e5c;">{{ $matchStats['wins'] }}</div>
                 </div>
                 <div style="text-align:center;">
-                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">Gola +</div>
+                    <div style="font-size:9px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">{{ __('Gola +') }}</div>
                     <div style="font-size:20px;font-weight:500;color:#185fa5;">{{ $matchStats['goalsFor'] }}</div>
                 </div>
             </div>
             @if($matchStats['total'] > 0)
             <div style="padding:0 14px 12px;font-size:10px;color:#9a9a9a;text-align:center;">
-                {{ $matchStats['losses'] }} humbje · {{ $matchStats['draws'] }} barazime · {{ $matchStats['goalsAgainst'] }} gola kundër
+                {{ $matchStats['losses'] }} {{ __('humbje') }} · {{ $matchStats['draws'] }} {{ __('barazime') }} · {{ $matchStats['goalsAgainst'] }} {{ __('gola kundër') }}
             </div>
             @endif
         </div>
@@ -111,17 +111,17 @@
     {{-- Right: player list --}}
     <div class="card">
         <div class="card-head">
-            <span class="card-title">Lojtarët ({{ $team->players->count() }})</span>
+            <span class="card-title">{{ __('Lojtarët') }} ({{ $team->players->count() }})</span>
         </div>
         <div style="overflow-x:auto;">
             <table class="tbl">
                 <thead>
                     <tr>
                         <th style="padding-left:14px;"></th>
-                        <th>Emri</th>
-                        <th>Nr.</th>
-                        <th>Pozicioni</th>
-                        <th>Statusi</th>
+                        <th>{{ __('Emri') }}</th>
+                        <th>{{ __('Nr.') }}</th>
+                        <th>{{ __('Pozicioni') }}</th>
+                        <th>{{ __('Statusi') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -129,10 +129,10 @@
                     @php
                         $posPills = ['PO'=>'pill-gr','MB'=>'pill-g','ML'=>'pill-b','SU'=>'pill-y'];
                         $healthColors = [
-                            'active'         => ['pill-g','Aktiv'],
-                            'injured'        => ['pill-r','Lënduar'],
-                            'rehabilitation' => ['pill-y','Rehab'],
-                            'suspended'      => ['pill-r','Pezulluar'],
+                            'active'         => ['pill-g', __('Aktiv')],
+                            'injured'        => ['pill-r', __('Lënduar')],
+                            'rehabilitation' => ['pill-y', __('Rehab')],
+                            'suspended'      => ['pill-r', __('Pezulluar')],
                         ];
                         [$hPill,$hLabel] = $healthColors[$p->health_status] ?? ['pill-gr','—'];
                     @endphp
@@ -150,8 +150,8 @@
                     @empty
                     <tr>
                         <td colspan="5" style="text-align:center;padding:24px;color:#9a9a9a;font-size:12px;">
-                            Nuk ka lojtarë në këtë ekip.
-                            <a href="{{ route('admin.players.create') }}" style="color:#1a9e5c;">Shto tani →</a>
+                            {{ __('Nuk ka lojtarë në këtë ekip.') }}
+                            <a href="{{ route('admin.players.create') }}" style="color:#1a9e5c;">{{ __('Shto tani') }} →</a>
                         </td>
                     </tr>
                     @endforelse

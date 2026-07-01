@@ -1,26 +1,26 @@
 @extends('layouts.player')
-@section('title', 'Ndeshjet')
+@section('title', __('Ndeshjet'))
 @section('content')
 
 <div class="mb-5">
-    <h1 class="text-xl font-bold" style="color:#1a1a1a">Ndeshjet e ekipit</h1>
-    <p class="text-xs mt-0.5" style="color:#9b9b9b">Orari dhe rezultatet e sezonit</p>
+    <h1 class="text-xl font-bold" style="color:#1a1a1a">{{ __('Ndeshjet e ekipit') }}</h1>
+    <p class="text-xs mt-0.5" style="color:#9b9b9b">{{ __('Orari dhe rezultatet e sezonit') }}</p>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($matches->isEmpty())
     <div class="p-10 text-center">
-        <p class="text-sm" style="color:#9b9b9b">Asnjë ndeshje e regjistruar.</p>
+        <p class="text-sm" style="color:#9b9b9b">{{ __('Asnjë ndeshje e regjistruar.') }}</p>
     </div>
     @else
     <div style="overflow-x:auto;">
     <table class="w-full text-sm" style="min-width:540px;">
         <thead>
             <tr style="background:#f8f8f8;border-bottom:1px solid #f0f0f0">
-                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">NDESHJA</th>
-                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">DATA</th>
-                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">VENDNDODHJA</th>
-                <th class="px-5 py-3 text-center font-medium text-xs" style="color:#9b9b9b">REZULTATI</th>
+                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('NDESHJA') }}</th>
+                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('DATA') }}</th>
+                <th class="px-5 py-3 text-left font-medium text-xs" style="color:#9b9b9b">{{ __('VENDNDODHJA') }}</th>
+                <th class="px-5 py-3 text-center font-medium text-xs" style="color:#9b9b9b">{{ __('REZULTATI') }}</th>
                 <th class="px-5 py-3"></th>
             </tr>
         </thead>
@@ -44,19 +44,19 @@
                 <td class="px-5 py-3" style="white-space:nowrap">
                     <span class="text-xs px-2 py-0.5 rounded-full font-medium"
                           style="background:{{ $match->venue === 'home' ? '#e8f7f0' : '#fff8e6' }};color:{{ $match->venue === 'home' ? '#1a9e5c' : '#f5a623' }}">
-                        {{ $match->venue === 'home' ? 'Shtëpi' : 'Mysafir' }}
+                        {{ $match->venue === 'home' ? __('Shtëpi') : __('Mysafir') }}
                     </span>
                 </td>
                 <td class="px-5 py-3 text-center" style="white-space:nowrap">
                     @if($isUpcoming)
-                    <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#e6f0ff;color:#185fa5">E ardhshme</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#e6f0ff;color:#185fa5">{{ __('E ardhshme') }}</span>
                     @elseif($match->goals_for !== null && $match->goals_against !== null)
                     @php
                         $isWin  = $match->goals_for > $match->goals_against;
                         $isDraw = $match->goals_for == $match->goals_against;
                         $rc = $isWin ? '#1a9e5c' : ($isDraw ? '#f5a623' : '#e24b4a');
                         $rb = $isWin ? '#e8f7f0' : ($isDraw ? '#fff8e6' : '#fef2f2');
-                        $rl = $isWin ? 'F' : ($isDraw ? 'B' : 'H');
+                        $rl = $isWin ? __('F') : ($isDraw ? __('B') : __('H'));
                     @endphp
                     <div class="inline-flex items-center gap-1.5">
                         <span class="font-bold" style="color:#1a1a1a">{{ $match->goals_for }} — {{ $match->goals_against }}</span>
@@ -69,7 +69,7 @@
                 <td class="px-5 py-3 text-right" style="white-space:nowrap">
                     <a href="{{ route('player.matches.show', $match) }}"
                        class="text-xs font-medium px-3 py-1.5 rounded-lg text-white"
-                       style="background:#185fa5;">Detajet</a>
+                       style="background:#185fa5;">{{ __('Detajet') }}</a>
                 </td>
             </tr>
             @endforeach

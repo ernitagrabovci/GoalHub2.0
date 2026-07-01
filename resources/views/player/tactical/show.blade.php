@@ -40,7 +40,7 @@
 
     {{-- Toolbar --}}
     <div class="show-toolbar">
-        <a href="{{ route('player.tactical.index') }}" class="t-btn" style="padding:5px 8px">← Kthehu</a>
+        <a href="{{ route('player.tactical.index') }}" class="t-btn" style="padding:5px 8px">← {{ __('Kthehu') }}</a>
         <div class="t-sep"></div>
 
         <span class="t-title">{{ $scene->title }}</span>
@@ -48,7 +48,7 @@
         <div class="t-sep"></div>
 
         <button class="t-btn" id="btn-step-back">⏮</button>
-        <button class="t-btn active" id="btn-play">▶ Ludo</button>
+        <button class="t-btn active" id="btn-play">▶ {{ __('Ludo') }}</button>
         <button class="t-btn" id="btn-step-fwd">⏭</button>
         <button class="t-btn" id="btn-stop">⏹</button>
         <select class="speed-select" id="speed-select">
@@ -58,7 +58,7 @@
             <option value="2">2×</option>
         </select>
         <div class="t-sep"></div>
-        <button class="t-btn" id="btn-loop">🔁 Cikël</button>
+        <button class="t-btn" id="btn-loop">🔁 {{ __('Cikël') }}</button>
     </div>
 
     {{-- Info bar --}}
@@ -67,7 +67,7 @@
         <span>{{ $scene->description }}</span>
         <span>•</span>
         @endif
-        <span>Trajneri: <strong>{{ $scene->trainer->name ?? '—' }}</strong></span>
+        <span>{{ __('Trajneri:') }} <strong>{{ $scene->trainer->name ?? '—' }}</strong></span>
         <span>•</span>
         <span>{{ $scene->created_at->format('d M Y') }}</span>
     </div>

@@ -1,29 +1,29 @@
 @extends('layouts.trainer')
-@section('title', 'Video Strategjia')
-@section('module-label', 'Akademia')
+@section('title', __('Video Strategjia'))
+@section('module-label', __('Akademia'))
 
 @section('sidebar-nav')
 @include('trainer.academy._sidebar')
 @endsection
 
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">← {{ __('Kthehu') }}</a>
 
 {{-- Header --}}
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Video Strategjia</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Analiza video dhe skenarë taktikë</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Video Strategjia') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Analiza video dhe skenarë taktikë') }}</div>
     </div>
-    <a href="{{ route('trainer.academy.create') }}" class="btn">+ Ngarko video</a>
+    <a href="{{ route('trainer.academy.create') }}" class="btn">+ {{ __('Ngarko video') }}</a>
 </div>
 
 {{-- Scenario boards --}}
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
     @foreach([
-        ['Sulmi i shpejtë', '⚡', '#1a9e5c', 'Kontratakë 4v2 · Formacioni 4-3-3'],
-        ['Presioni i lartë', '🔥', '#e24b4a', 'Presing zonal · Rikuperim i shpejtë'],
-        ['Mbrojtja me zonë', '🛡', '#185fa5', 'Bllokim 4-4-2 · Pozicionim statik'],
+        [__('Sulmi i shpejtë'), '⚡', '#1a9e5c', __('Kontratakë 4v2 · Formacioni 4-3-3')],
+        [__('Presioni i lartë'), '🔥', '#e24b4a', __('Presing zonal · Rikuperim i shpejtë')],
+        [__('Mbrojtja me zonë'), '🛡', '#185fa5', __('Bllokim 4-4-2 · Pozicionim statik')],
     ] as [$title, $icon, $col, $desc])
     <div class="card" style="border:1.5px solid #1a9e5c;cursor:pointer;"
          onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
@@ -49,25 +49,25 @@ $videos = \App\Models\TrainingLibrary::with('trainer')
 
 <div class="card" style="border:1.5px solid #1a9e5c;">
     <div class="card-head">
-        <span class="card-title">Videot e ngarkuara</span>
-        <span style="font-size:11px;color:#9a9a9a;">{{ $videos->count() }} video</span>
+        <span class="card-title">{{ __('Videot e ngarkuara') }}</span>
+        <span style="font-size:11px;color:#9a9a9a;">{{ $videos->count() }} {{ __('video') }}</span>
     </div>
 
     @if($videos->isEmpty())
     <div style="padding:40px 24px;text-align:center;">
         <div style="font-size:28px;margin-bottom:8px;">🎬</div>
-        <div style="font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">Asnjë video ende</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">Ngarko videon e parë taktike.</div>
-        <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ Ngarko video</a>
+        <div style="font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:4px;">{{ __('Asnjë video ende') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-bottom:14px;">{{ __('Ngarko videon e parë taktike.') }}</div>
+        <a href="{{ route('trainer.academy.create') }}" class="btn" style="display:inline-block;">+ {{ __('Ngarko video') }}</a>
     </div>
     @else
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #f5f5f5;">
         @foreach($videos as $vid)
         @php
             $lv = match($vid->level) {
-                'beginner'     => ['label'=>'Fillestar','color'=>'#1a9e5c','bg'=>'#e8f7f0'],
-                'intermediate' => ['label'=>'Mesëm','color'=>'#185fa5','bg'=>'#e8f0fb'],
-                'advanced'     => ['label'=>'Avancuar','color'=>'#534ab7','bg'=>'#eeedfb'],
+                'beginner'     => ['label'=>__('Fillestar'),'color'=>'#1a9e5c','bg'=>'#e8f7f0'],
+                'intermediate' => ['label'=>__('Mesëm'),'color'=>'#185fa5','bg'=>'#e8f0fb'],
+                'advanced'     => ['label'=>__('Avancuar'),'color'=>'#534ab7','bg'=>'#eeedfb'],
                 default        => ['label'=>$vid->level,'color'=>'#6b6b6b','bg'=>'#f5f5f5'],
             };
         @endphp

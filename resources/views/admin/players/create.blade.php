@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Regjistro lojtar')
-@section('module-label', 'Lojtarët')
+@section('title', __('Regjistro lojtar'))
+@section('module-label', __('Lojtarët'))
 
 @section('sidebar-nav')
 @include('admin.players._sidebar')
@@ -8,11 +8,11 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Regjistro lojtar të ri</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;" id="step-sub">Hapi 1 nga 2 — Të dhënat personale & sportive</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Regjistro lojtar të ri') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;" id="step-sub">{{ __('Hapi 1 nga 2 — Të dhënat personale & sportive') }}</div>
     </div>
 </div>
 
@@ -31,7 +31,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
 
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">Të dhënat personale</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Të dhënat personale') }}</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
 
                 {{-- Avatar upload --}}
@@ -43,26 +43,26 @@
                     </div>
                     <div>
                         <label style="display:inline-block;padding:5px 12px;border-radius:7px;font-size:11px;font-weight:500;border:1px solid #d0d0d0;color:#6b6b6b;cursor:pointer;background:#fff;">
-                            Ngarko foto
+                            {{ __('Ngarko foto') }}
                             <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="previewAvCreate(this)">
                         </label>
-                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">JPG, PNG ose WEBP · max 2 MB · Opsionale</div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">{{ __('JPG, PNG ose WEBP · max 2 MB · Opsionale') }}</div>
                     </div>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i plotë *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri i plotë *') }}</label>
                         <input type="text" name="name" value="{{ old('name') }}" required class="input" placeholder="Ardit Berisha" style="width:100%;">
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Email *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Email *') }}</label>
                         <input type="email" name="email" value="{{ old('email') }}" required class="input" placeholder="ardit@email.com" style="width:100%;">
                     </div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Data e lindjes</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Data e lindjes') }}</label>
                         @php $dp = old('date_of_birth') ? \Carbon\Carbon::parse(old('date_of_birth')) : null; @endphp
                         <input type="hidden" name="date_of_birth" id="dob-val" value="{{ old('date_of_birth') }}">
                         <div style="display:flex;align-items:center;gap:4px;">
@@ -74,24 +74,24 @@
                             <span style="color:#9a9a9a;">/</span>
                             <input type="text" inputmode="numeric" id="dob_y" maxlength="4" placeholder="YYYY"
                                    value="{{ $dp?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
-                            <button type="button" onclick="document.getElementById('dob-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                            <button type="button" onclick="document.getElementById('dob-picker').showPicker()" title="{{ __('Kalendar') }}" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </button>
                             <input type="date" id="dob-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
                         </div>
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nacionaliteti</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Nacionaliteti') }}</label>
                         <input type="text" name="nationality" value="{{ old('nationality','Kosovar') }}" class="input" style="width:100%;">
                     </div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fjalëkalimi *</label>
-                        <input type="password" name="password" required class="input" placeholder="Min. 8 karaktere" style="width:100%;">
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Fjalëkalimi *') }}</label>
+                        <input type="password" name="password" required class="input" placeholder="{{ __('Min. 8 karaktere') }}" style="width:100%;">
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Konfirmo *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Konfirmo *') }}</label>
                         <input type="password" name="password_confirmation" required class="input" style="width:100%;">
                     </div>
                 </div>
@@ -99,40 +99,40 @@
         </div>
 
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">Të dhënat sportive</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Të dhënat sportive') }}</span></div>
             <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div style="display:grid;grid-template-columns:80px 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Nr. fanellës</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Nr. fanellës') }}</label>
                         <input type="number" name="jersey_number" value="{{ old('jersey_number') }}" min="1" max="99" class="input" placeholder="10" style="width:100%;">
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Pozicioni *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Pozicioni *') }}</label>
                         <input type="hidden" name="position" id="pos-hidden" value="{{ old('position') }}">
                         <div style="display:flex;gap:6px;">
                             <select id="pos-select" class="select" style="flex:1;" onchange="onPosSelect(this)">
-                                <option value="">— Zgjidh —</option>
+                                <option value="">{{ __('— Zgjidh —') }}</option>
                                 @foreach($positions as $p)
                                 <option value="{{ $p->code }}" {{ old('position')===$p->code ? 'selected' : '' }}>{{ $p->name }} ({{ $p->code }})</option>
                                 @endforeach
                             </select>
-                            <button type="button" onclick="openPosModal()" title="Shto pozicion të ri"
+                            <button type="button" onclick="openPosModal()" title="{{ __('Shto pozicion të ri') }}"
                                     style="padding:6px 10px;border:1px solid #1a9e5c;border-radius:8px;background:#e8f7f0;color:#1a9e5c;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
                                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                                E re
+                                {{ __('E re') }}
                             </button>
                         </div>
                         <div id="pos-actions" style="display:none;margin-top:6px;padding:6px 10px;background:#f8f8f8;border-radius:7px;align-items:center;gap:8px;">
                             <span id="pos-badge" style="font-size:11px;font-weight:600;color:#1a1a1a;"></span>
-                            <button type="button" id="pos-edit-btn" onclick="editSelectedPos()" style="background:none;border:none;cursor:pointer;color:#185fa5;font-size:11px;padding:2px 6px;text-decoration:underline;">Edito</button>
-                            <button type="button" id="pos-delete-btn" onclick="deleteSelectedPos()" style="background:none;border:none;cursor:pointer;color:#e24b4a;font-size:11px;padding:2px 6px;text-decoration:underline;">Fshi</button>
+                            <button type="button" id="pos-edit-btn" onclick="editSelectedPos()" style="background:none;border:none;cursor:pointer;color:#185fa5;font-size:11px;padding:2px 6px;text-decoration:underline;">{{ __('Edito') }}</button>
+                            <button type="button" id="pos-delete-btn" onclick="deleteSelectedPos()" style="background:none;border:none;cursor:pointer;color:#e24b4a;font-size:11px;padding:2px 6px;text-decoration:underline;">{{ __('Fshi') }}</button>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Ekipi *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Ekipi *') }}</label>
                     <select name="team_id" required class="select" style="width:100%;">
-                        <option value="">— Zgjidh ekipin —</option>
+                        <option value="">{{ __('— Zgjidh ekipin —') }}</option>
                         @foreach($teams as $t)
                         <option value="{{ $t->id }}" {{ old('team_id')==$t->id?'selected':'' }}>{{ $t->name }}</option>
                         @endforeach
@@ -140,7 +140,7 @@
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Fillimi kontratës *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Fillimi kontratës *') }}</label>
                         @php $cs = old('contract_start') ? \Carbon\Carbon::parse(old('contract_start')) : null; @endphp
                         <input type="hidden" name="contract_start" id="cs-val" value="{{ old('contract_start') }}">
                         <div style="display:flex;align-items:center;gap:4px;" class="{{ $errors->has('contract_start') ? 'has-error' : '' }}">
@@ -152,7 +152,7 @@
                             <span style="color:#9a9a9a;">/</span>
                             <input type="text" inputmode="numeric" id="cs_y" maxlength="4" placeholder="YYYY"
                                    value="{{ $cs?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;{{ $errors->has('contract_start') ? 'border-color:#e24b4a;' : '' }}">
-                            <button type="button" onclick="document.getElementById('cs-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                            <button type="button" onclick="document.getElementById('cs-picker').showPicker()" title="{{ __('Kalendar') }}" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </button>
                             <input type="date" id="cs-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
@@ -162,7 +162,7 @@
                         @enderror
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Mbarimi kontratës</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Mbarimi kontratës') }}</label>
                         @php $ce = old('contract_end') ? \Carbon\Carbon::parse(old('contract_end')) : null; @endphp
                         <input type="hidden" name="contract_end" id="ce-val" value="{{ old('contract_end') }}">
                         <div style="display:flex;align-items:center;gap:4px;">
@@ -174,7 +174,7 @@
                             <span style="color:#9a9a9a;">/</span>
                             <input type="text" inputmode="numeric" id="ce_y" maxlength="4" placeholder="YYYY"
                                    value="{{ $ce?->format('Y') }}" class="input" style="width:66px;text-align:center;padding:8px 4px;">
-                            <button type="button" onclick="document.getElementById('ce-picker').showPicker()" title="Kalendar" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
+                            <button type="button" onclick="document.getElementById('ce-picker').showPicker()" title="{{ __('Kalendar') }}" style="padding:5px 6px;border:1px solid #e5e5e5;border-radius:7px;background:#f9f9f9;cursor:pointer;display:inline-flex;align-items:center;color:#6b6b6b;flex-shrink:0;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </button>
                             <input type="date" id="ce-picker" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;">
@@ -182,56 +182,56 @@
                     </div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Licenca FFK</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Licenca FFK') }}</label>
                     <input type="text" name="ffk_license" value="{{ old('ffk_license') }}" class="input" placeholder="p.sh. FFK-2024-0234" style="width:100%;">
-                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Lëhet bosh nëse nuk është licencuar ende</div>
+                    <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('Lëhet bosh nëse nuk është licencuar ende') }}</div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Lloji i anëtarësimit *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">{{ __('Lloji i anëtarësimit *') }}</label>
                     <div style="display:flex;gap:8px;">
                         <label style="flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-anetare">
                             <input type="radio" name="contract_type" value="anetare" {{ old('contract_type','anetare')==='anetare'?'checked':'' }} onchange="updateContractType()" style="accent-color:#1a9e5c;">
                             <div>
-                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Nxënës / Anëtar</div>
-                                <div style="font-size:10px;color:#9a9a9a;">Paguan kuotë mujore</div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ __('Nxënës / Anëtar') }}</div>
+                                <div style="font-size:10px;color:#9a9a9a;">{{ __('Paguan kuotë mujore') }}</div>
                             </div>
                         </label>
                         <label style="flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-kontraktual">
                             <input type="radio" name="contract_type" value="kontraktual" {{ old('contract_type')==='kontraktual'?'checked':'' }} onchange="updateContractType()" style="accent-color:#1a9e5c;">
                             <div>
-                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Kontraktual</div>
-                                <div style="font-size:10px;color:#9a9a9a;">Merr pagë mujore</div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ __('Kontraktual') }}</div>
+                                <div style="font-size:10px;color:#9a9a9a;">{{ __('Merr pagë mujore') }}</div>
                             </div>
                         </label>
                     </div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;" id="lbl-amount">Kuota mujore (€) *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;" id="lbl-amount">{{ __('Kuota mujore (€) *') }}</label>
                         <input type="number" name="monthly_amount" id="monthly_amount" value="{{ old('monthly_amount','30') }}" step="0.01" min="0" class="input" placeholder="30.00" style="width:100%;" required>
-                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;" id="amount-hint">Krijohet kuotë automatikisht pas regjistrimit.</div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;" id="amount-hint">{{ __('Krijohet kuotë automatikisht pas regjistrimit.') }}</div>
                     </div>
                     <div>
-                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Afati i pagesës (ditë) *</label>
+                        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Afati i pagesës (ditë) *') }}</label>
                         <input type="number" name="payment_deadline_days" value="{{ old('payment_deadline_days', 7) }}" min="1" max="90" class="input" placeholder="7" style="width:100%;" required>
-                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">Ditë nga fillimi i periudhës deri në afat</div>
+                        <div style="font-size:10px;color:#9a9a9a;margin-top:3px;">{{ __('Ditë nga fillimi i periudhës deri në afat') }}</div>
                     </div>
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">Cikli i faturimit *</label>
+                    <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:6px;">{{ __('Cikli i faturimit *') }}</label>
                     <div style="display:flex;gap:8px;">
                         <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-anniversary">
                             <input type="radio" name="billing_cycle" value="anniversary" {{ old('billing_cycle','anniversary')==='anniversary'?'checked':'' }} style="accent-color:#1a9e5c;margin-top:2px;">
                             <div>
-                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Nga data e fillimit</div>
-                                <div style="font-size:10px;color:#9a9a9a;">P.sh. 13 Feb→13 Mar, 13 Mar→13 Apr</div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ __('Nga data e fillimit') }}</div>
+                                <div style="font-size:10px;color:#9a9a9a;">{{ __('P.sh. 13 Feb→13 Mar, 13 Mar→13 Apr') }}</div>
                             </div>
                         </label>
                         <label style="flex:1;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;" id="lbl-calendar">
                             <input type="radio" name="billing_cycle" value="calendar_month" {{ old('billing_cycle')==='calendar_month'?'checked':'' }} style="accent-color:#1a9e5c;margin-top:2px;">
                             <div>
-                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">Fillimi i muajit</div>
-                                <div style="font-size:10px;color:#9a9a9a;">P.sh. 13→28 Feb (proporcional), 1→31 Mar</div>
+                                <div style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ __('Fillimi i muajit') }}</div>
+                                <div style="font-size:10px;color:#9a9a9a;">{{ __('P.sh. 13→28 Feb (proporcional), 1→31 Mar') }}</div>
                             </div>
                         </label>
                     </div>
@@ -254,28 +254,28 @@ function previewAvCreate(input) {
 }
 function updateContractType() {
     var isKontraktual = document.querySelector('[name="contract_type"]:checked').value === 'kontraktual';
-    document.getElementById('lbl-amount').textContent = isKontraktual ? 'Paga mujore (€) *' : 'Kuota mujore (€) *';
+    document.getElementById('lbl-amount').textContent = isKontraktual ? '{{ __('Paga mujore (€) *') }}' : '{{ __('Kuota mujore (€) *') }}';
     document.getElementById('amount-hint').textContent = isKontraktual
-        ? 'Do të regjistrohet si shpenzim mujor automatikisht.'
-        : 'Do të krijohet kuota mujore automatikisht pas regjistrimit.';
+        ? '{{ __('Do të regjistrohet si shpenzim mujor automatikisht.') }}'
+        : '{{ __('Do të krijohet kuota mujore automatikisht pas regjistrimit.') }}';
 }
 updateContractType();
 </script>
 
     <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <a href="{{ route('admin.players.index') }}" class="btn-o">Anulo</a>
-        <button type="button" class="btn" onclick="goStep2()">Vazhdo → Konfirmimi</button>
+        <a href="{{ route('admin.players.index') }}" class="btn-o">{{ __('Anulo') }}</a>
+        <button type="button" class="btn" onclick="goStep2()">{{ __('Vazhdo → Konfirmimi') }}</button>
     </div>
 </div>
 
 {{-- STEP 2: Confirm --}}
 <div id="step2" style="display:none;">
     <div class="card" style="margin-bottom:12px;">
-        <div class="card-head"><span class="card-title">Konfirmo regjistrimin</span></div>
+        <div class="card-head"><span class="card-title">{{ __('Konfirmo regjistrimin') }}</span></div>
         <div style="padding:14px;" id="confirm-content"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="submit" class="btn" style="min-width:140px;">Konfirmo</button>
+        <button type="submit" class="btn" style="min-width:140px;">{{ __('Konfirmo') }}</button>
     </div>
 </div>
 
@@ -293,11 +293,11 @@ function goStep2() {
     var cpwd  = document.querySelector('[name="password_confirmation"]').value;
 
     if (!name || !email || !pos || !team.value) {
-        alert('Plotëso fushat e detyrueshme: Emri, Email, Pozicioni, Ekipi.');
+        alert('{{ __('Plotëso fushat e detyrueshme: Emri, Email, Pozicioni, Ekipi.') }}');
         return;
     }
-    if (pwd.length < 8) { alert('Fjalëkalimi duhet të ketë minimum 8 karaktere.'); return; }
-    if (pwd !== cpwd)   { alert('Fjalëkalimet nuk përputhen.'); return; }
+    if (pwd.length < 8) { alert('{{ __('Fjalëkalimi duhet të ketë minimum 8 karaktere.') }}'); return; }
+    if (pwd !== cpwd)   { alert('{{ __('Fjalëkalimet nuk përputhen.') }}'); return; }
 
     // Sigurohu që datat të jenë ndërtuar në fushat e fshehura
     syncDateField('dob', 'dob-val');
@@ -308,34 +308,34 @@ function goStep2() {
     var cs  = document.querySelector('[name="contract_start"]').value;
     var ce  = document.querySelector('[name="contract_end"]').value;
 
-    if (!cs) { alert('Plotëso datën e fillimit të kontratës.'); return; }
+    if (!cs) { alert('{{ __('Plotëso datën e fillimit të kontratës.') }}'); return; }
 
     document.getElementById('step1').style.display = 'none';
     document.getElementById('step2').style.display = 'block';
-    document.getElementById('step-sub').textContent = 'Hapi 2 nga 2 — Konfirmimi';
+    document.getElementById('step-sub').textContent = '{{ __('Hapi 2 nga 2 — Konfirmimi') }}';
 
     var lic = document.querySelector('[name="ffk_license"]').value || '—';
     var ct  = document.querySelector('[name="contract_type"]:checked').value;
     var amt = document.querySelector('[name="monthly_amount"]').value || '—';
-    var ctLabel  = ct === 'kontraktual' ? 'Kontraktual' : 'Nxënës / Anëtar';
-    var amtLabel = ct === 'kontraktual' ? 'Paga mujore' : 'Kuota mujore';
+    var ctLabel  = ct === 'kontraktual' ? '{{ __('Kontraktual') }}' : '{{ __('Nxënës / Anëtar') }}';
+    var amtLabel = ct === 'kontraktual' ? '{{ __('Paga mujore') }}' : '{{ __('Kuota mujore') }}';
     var deadline  = document.querySelector('[name="payment_deadline_days"]').value || '7';
     var cycleVal  = document.querySelector('[name="billing_cycle"]:checked')?.value || 'anniversary';
-    var cycleLabel = cycleVal === 'calendar_month' ? 'Fillimi i muajit' : 'Nga data e fillimit';
+    var cycleLabel = cycleVal === 'calendar_month' ? '{{ __('Fillimi i muajit') }}' : '{{ __('Nga data e fillimit') }}';
 
     var avHtml = _avDataUrl
-        ? '<img src="'+_avDataUrl+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;">foto e ngarkuar'
+        ? '<img src="'+_avDataUrl+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;">{{ __('foto e ngarkuar') }}'
         : '<span style="color:#9a9a9a;">—</span>';
 
     document.getElementById('confirm-content').innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;"><span style="font-size:11px;color:#6b6b6b;">Foto profili</span><span style="font-size:12px;font-weight:500;color:#1a1a1a;">'+avHtml+'</span></div>' +
-        row('Emri i plotë', name) + row('Email', email) +
-        row('Nr. fanellës', nr) + row('Pozicioni', pos) +
-        row('Ekipi', teamName) + row('Data e lindjes', dob || '—') +
-        row('Kontr. skadon', ce || '—') + row('Licenca FFK', lic) +
-        row('Lloji', ctLabel) + row(amtLabel, '€' + parseFloat(amt).toFixed(2)) +
-        row('Afati i pagesës', deadline + ' ditë') +
-        row('Cikli i faturimit', cycleLabel);
+        '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;"><span style="font-size:11px;color:#6b6b6b;">{{ __('Foto profili') }}</span><span style="font-size:12px;font-weight:500;color:#1a1a1a;">'+avHtml+'</span></div>' +
+        row('{{ __('Emri i plotë') }}', name) + row('{{ __('Email') }}', email) +
+        row('{{ __('Nr. fanellës') }}', nr) + row('{{ __('Pozicioni') }}', pos) +
+        row('{{ __('Ekipi') }}', teamName) + row('{{ __('Data e lindjes') }}', dob || '—') +
+        row('{{ __('Kontr. skadon') }}', ce || '—') + row('{{ __('Licenca FFK') }}', lic) +
+        row('{{ __('Lloji') }}', ctLabel) + row(amtLabel, '€' + parseFloat(amt).toFixed(2)) +
+        row('{{ __('Afati i pagesës') }}', deadline + ' {{ __('ditë') }}') +
+        row('{{ __('Cikli i faturimit') }}', cycleLabel);
 }
 function row(label, val) {
     return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f5f5f5;">' +
@@ -345,7 +345,7 @@ function row(label, val) {
 function backStep1() {
     document.getElementById('step2').style.display = 'none';
     document.getElementById('step1').style.display = 'block';
-    document.getElementById('step-sub').textContent = 'Hapi 1 nga 2 — Të dhënat personale & sportive';
+    document.getElementById('step-sub').textContent = '{{ __('Hapi 1 nga 2 — Të dhënat personale & sportive') }}';
 }
 
 // ── Siguron që fusha e fshehur e datës të ketë vlerën e saktë ──
@@ -405,16 +405,16 @@ document.getElementById('ce-picker').addEventListener('change',function(){if(!th
 {{-- Modal për shtimin/editimin e pozicionit --}}
 <div id="posModalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;" onclick="closePosModal(event)"></div>
 <div id="posModal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:#fff;border-radius:12px;padding:20px;width:340px;max-width:90vw;box-shadow:0 8px 40px rgba(0,0,0,.18);">
-    <div style="font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:14px;" id="pos-modal-title">Shto pozicion të ri</div>
+    <div style="font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:14px;" id="pos-modal-title">{{ __('Shto pozicion të ri') }}</div>
     <div>
-        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">Emri i pozicionit *</label>
-        <input type="text" id="pos-name" class="input" style="width:100%;" placeholder="p.sh. Sulmues i Majtë" maxlength="100" onkeydown="if(event.key==='Enter'){event.preventDefault();savePosition();}">
-        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">Kodi dhe ngjyra caktohen automatikisht.</div>
+        <label style="display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:4px;">{{ __('Emri i pozicionit *') }}</label>
+        <input type="text" id="pos-name" class="input" style="width:100%;" placeholder="{{ __('p.sh. Sulmues i Majtë') }}" maxlength="100" onkeydown="if(event.key==='Enter'){event.preventDefault();savePosition();}">
+        <div style="font-size:10px;color:#9a9a9a;margin-top:4px;">{{ __('Kodi dhe ngjyra caktohen automatikisht.') }}</div>
         <div id="pos-error" style="display:none;font-size:11px;color:#e24b4a;background:#fff0f0;border-radius:6px;padding:8px 10px;margin-top:8px;"></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
-        <button type="button" class="btn-o" onclick="closePosModal()">Anulo</button>
-        <button type="button" class="btn" onclick="savePosition()" id="pos-save-btn">Shto</button>
+        <button type="button" class="btn-o" onclick="closePosModal()">{{ __('Anulo') }}</button>
+        <button type="button" class="btn" onclick="savePosition()" id="pos-save-btn">{{ __('Shto') }}</button>
     </div>
 </div>
 
@@ -446,8 +446,8 @@ function editSelectedPos() {
     var opt = sel.options[sel.selectedIndex];
     var name = opt.textContent.split(' (')[0];
     posEditCode = code;
-    document.getElementById('pos-modal-title').textContent = 'Edito pozicionin';
-    document.getElementById('pos-save-btn').textContent = 'Ruaj';
+    document.getElementById('pos-modal-title').textContent = '{{ __('Edito pozicionin') }}';
+    document.getElementById('pos-save-btn').textContent = '{{ __('Ruaj') }}';
     document.getElementById('pos-name').value = name;
     document.getElementById('pos-error').style.display = 'none';
     document.getElementById('posModalOverlay').style.display = 'block';
@@ -461,7 +461,7 @@ function deleteSelectedPos() {
     var code = sel.value;
     var opt = sel.options[sel.selectedIndex];
     var name = opt.textContent.split(' (')[0];
-    if (!confirm('Fshi pozicionin "' + name + '" (' + code + ')?\n\nLojtarët ekzistues do ta mbajnë pozicionin, por nuk do të shfaqet më në listë.')) return;
+    if (!confirm('{{ __('Fshi pozicionin') }} "' + name + '" (' + code + ')?\n\n{{ __('Lojtarët ekzistues do ta mbajnë pozicionin, por nuk do të shfaqet më në listë.') }}')) return;
 
     var btn = document.getElementById('pos-delete-btn');
     btn.disabled = true;
@@ -473,27 +473,27 @@ function deleteSelectedPos() {
     })
     .then(function(r) { return r.json(); })
     .then(function(d) {
-        if (!d.success) throw new Error('Gabim gjatë fshirjes.');
+        if (!d.success) throw new Error('{{ __('Gabim gjatë fshirjes.') }}');
         // Hiq opsionin nga dropdown
         sel.remove(sel.selectedIndex);
         sel.value = '';
         document.getElementById('pos-hidden').value = '';
         document.getElementById('pos-actions').style.display = 'none';
         btn.disabled = false;
-        btn.textContent = 'Fshi';
+        btn.textContent = '{{ __('Fshi') }}';
     })
     .catch(function(err) {
-        alert(err.message || 'Gabim gjatë fshirjes.');
+        alert(err.message || '{{ __('Gabim gjatë fshirjes.') }}');
         btn.disabled = false;
-        btn.textContent = 'Fshi';
+        btn.textContent = '{{ __('Fshi') }}';
     });
 }
 
 function openPosModal() {
     posEditCode = null;
     posModalOpen = true;
-    document.getElementById('pos-modal-title').textContent = 'Shto pozicion të ri';
-    document.getElementById('pos-save-btn').textContent = 'Shto';
+    document.getElementById('pos-modal-title').textContent = '{{ __('Shto pozicion të ri') }}';
+    document.getElementById('pos-save-btn').textContent = '{{ __('Shto') }}';
     document.getElementById('posModalOverlay').style.display = 'block';
     document.getElementById('posModal').style.display = 'block';
     document.getElementById('pos-name').value = '';
@@ -515,10 +515,10 @@ function savePosition() {
     var errEl = document.getElementById('pos-error');
     var btn   = document.getElementById('pos-save-btn');
 
-    if (!name) { errEl.textContent = 'Shkruaj emrin e pozicionit.'; errEl.style.display = 'block'; return; }
+    if (!name) { errEl.textContent = '{{ __('Shkruaj emrin e pozicionit.') }}'; errEl.style.display = 'block'; return; }
 
     btn.disabled = true;
-    btn.textContent = 'Duke u ruajtur...';
+    btn.textContent = '{{ __('Duke u ruajtur...') }}';
     errEl.style.display = 'none';
 
     var url, method;
@@ -542,7 +542,7 @@ function savePosition() {
     .then(function(r) { return r.json().then(function(d) { return { status: r.status, data: d }; }); })
     .then(function(resp) {
         if (!resp.data.success) {
-            var msg = resp.data.errors ? Object.values(resp.data.errors).flat().join(', ') : 'Gabim gjatë ruajtjes.';
+            var msg = resp.data.errors ? Object.values(resp.data.errors).flat().join(', ') : '{{ __('Gabim gjatë ruajtjes.') }}';
             throw new Error(msg);
         }
         var p = resp.data.position;
@@ -573,10 +573,10 @@ function savePosition() {
         closePosModal();
     })
     .catch(function(err) {
-        errEl.textContent = err.message || 'Gabim gjatë ruajtjes.';
+        errEl.textContent = err.message || '{{ __('Gabim gjatë ruajtjes.') }}';
         errEl.style.display = 'block';
         btn.disabled = false;
-        btn.textContent = posEditCode ? 'Ruaj' : 'Shto';
+        btn.textContent = posEditCode ? '{{ __('Ruaj') }}' : '{{ __('Shto') }}';
     });
 }
 

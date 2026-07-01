@@ -4,13 +4,13 @@
 
 @section('content')
 <div class="mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">Mesazhet</h1>
-    <p class="text-gray-500 text-sm">Komuniko me trajnerin dhe administratorin</p>
+    <h1 class="text-2xl font-bold text-gray-800">{{ __('Mesazhet') }}</h1>
+    <p class="text-gray-500 text-sm">{{ __('Komuniko me trajnerin dhe administratorin') }}</p>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($contacts->isEmpty())
-        <div class="p-8 text-center text-gray-400">Asnjë kontakt i disponueshëm.</div>
+        <div class="p-8 text-center text-gray-400">{{ __('Asnjë kontakt i disponueshëm.') }}</div>
     @else
         @foreach($contacts as $contact)
         <a href="{{ route('parent.communication.show', $contact) }}"
@@ -24,13 +24,13 @@
                     <span class="font-medium text-gray-800">{{ $contact->name }}</span>
                     <span class="text-xs px-2 py-0.5 rounded-full text-white"
                           style="background:{{ $contact->role === 'administrator' ? '#1a9e5c' : '#185fa5' }};">
-                        {{ $contact->role === 'administrator' ? 'Admin' : 'Trajner' }}
+                        {{ $contact->role === 'administrator' ? __('Admin') : __('Trajner') }}
                     </span>
                 </div>
                 @if($contact->last_message)
                     <div class="text-sm text-gray-500 truncate mt-0.5">{{ $contact->last_message->body }}</div>
                 @else
-                    <div class="text-sm text-gray-400 mt-0.5">Asnjë mesazh akoma</div>
+                    <div class="text-sm text-gray-400 mt-0.5">{{ __('Asnjë mesazh akoma') }}</div>
                 @endif
             </div>
             <div class="flex flex-col items-end gap-1 flex-shrink-0">

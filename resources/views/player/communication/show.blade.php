@@ -1,10 +1,10 @@
 @extends('layouts.player')
 
-@section('title', 'Biseda me ' . $contact->name)
+@section('title', __('Biseda me') . ' ' . $contact->name)
 
 @section('content')
 <div class="mb-4">
-    <a href="{{ route('player.communication.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
+    <a href="{{ route('player.communication.index') }}" class="text-sm text-gray-500 hover:text-gray-700">← {{ __('Kthehu') }}</a>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm flex flex-col" style="height: calc(100vh - 200px);border:1.5px solid #1a9e5c;">
@@ -16,7 +16,7 @@
         </div>
         <div>
             <div class="font-semibold text-gray-800">{{ $contact->name }}</div>
-            <div class="text-xs text-gray-500">{{ $contact->role === 'administrator' ? 'Administrator' : 'Trajner' }}</div>
+            <div class="text-xs text-gray-500">{{ $contact->role === 'administrator' ? __('Administrator') : __('Trajner') }}</div>
         </div>
     </div>
 
@@ -34,7 +34,7 @@
             </div>
         </div>
         @empty
-            <div class="text-center text-gray-400 py-10">Filloni bisedën.</div>
+            <div class="text-center text-gray-400 py-10">{{ __('Filloni bisedën.') }}</div>
         @endforelse
     </div>
 
@@ -42,13 +42,13 @@
     <div class="border-t p-4">
         <form method="POST" action="{{ route('player.communication.send', $contact) }}" class="flex gap-3">
             @csrf
-            <input type="text" name="body" placeholder="Shkruaj mesazhin..." required
+            <input type="text" name="body" placeholder="{{ __('Shkruaj mesazhin...') }}" required
                    class="flex-1 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none"
                    style="focus:border:#f5a623;">
             <button type="submit"
                     class="px-5 py-2.5 rounded-xl text-white text-sm font-semibold"
                     style="background:#f5a623;">
-                Dërgo ↗
+                {{ __('Dërgo') }} ↗
             </button>
         </form>
         @error('body')

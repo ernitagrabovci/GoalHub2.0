@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Siguria')
-@section('module-label', 'Cilësimet')
+@section('title', __('Siguria'))
+@section('module-label', __('Cilësimet'))
 
 @section('sidebar-nav')
 @include('admin.settings._sidebar')
@@ -8,11 +8,11 @@
 
 @section('content')
 
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Siguria</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Kontrolli i aksesit dhe veprimeve të sigurisë</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Siguria') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Kontrolli i aksesit dhe veprimeve të sigurisë') }}</div>
     </div>
 </div>
 
@@ -22,14 +22,14 @@
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">Niveli i sigurisë</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Niveli i sigurisë') }}</span></div>
             <div style="padding:14px;">
                 @php
                     $checks = [
-                        ['Fjalëkalim i fuqishëm', true,  'Fjalëkalimi juaj i plotëson kërkesat'],
-                        ['Email i konfirmuar',     true,  auth()->user()->email],
-                        ['Hyrje e dyfishtë (2FA)', false, 'Jo e aktivizuar'],
-                        ['Sesion i sigurt (HTTPS)', true, 'Aktiv'],
+                        [__('Fjalëkalim i fuqishëm'), true,  __('Fjalëkalimi juaj i plotëson kërkesat')],
+                        [__('Email i konfirmuar'),     true,  auth()->user()->email],
+                        [__('Hyrje e dyfishtë (2FA)'), false, __('Jo e aktivizuar')],
+                        [__('Sesion i sigurt (HTTPS)'), true, __('Aktiv')],
                     ];
                     $score = collect($checks)->where(1, true)->count();
                 @endphp
@@ -37,10 +37,10 @@
                 {{-- Score bar --}}
                 <div style="margin-bottom:14px;">
                     <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-                        <span style="font-size:11px;color:#6b6b6b;">Niveli i sigurisë</span>
+                        <span style="font-size:11px;color:#6b6b6b;">{{ __('Niveli i sigurisë') }}</span>
                         <span style="font-size:11px;font-weight:600;color:{{ $score >= 3 ? '#1a9e5c' : ($score >= 2 ? '#f5a623' : '#e24b4a') }};">
                             {{ $score }}/{{ count($checks) }} —
-                            {{ $score >= 3 ? 'Mirë' : ($score >= 2 ? 'Mesatar' : 'I ulët') }}
+                            {{ $score >= 3 ? __('Mirë') : ($score >= 2 ? __('Mesatar') : __('I ulët')) }}
                         </span>
                     </div>
                     <div style="height:8px;border-radius:4px;background:#f0f0f0;">
@@ -59,7 +59,7 @@
                     </div>
                     @if(!$ok)
                     <div style="margin-left:auto;">
-                        <span style="font-size:10px;color:#e24b4a;">Aktivizo</span>
+                        <span style="font-size:10px;color:#e24b4a;">{{ __('Aktivizo') }}</span>
                     </div>
                     @endif
                 </div>
@@ -69,15 +69,15 @@
 
         {{-- Session info --}}
         <div class="card" style="border:1.5px solid #1a9e5c;">
-            <div class="card-head"><span class="card-title">Sesioni aktual</span></div>
+            <div class="card-head"><span class="card-title">{{ __('Sesioni aktual') }}</span></div>
             <div style="padding:14px;">
                 @php
                     $rows = [
-                        ['Roli', ucfirst(auth()->user()->role)],
-                        ['Email', auth()->user()->email],
-                        ['Hyrja e fundit', auth()->user()->last_login_at?->format('d/m/Y H:i') ?? '—'],
-                        ['IP adresa', request()->ip()],
-                        ['Browser', substr(request()->userAgent() ?? '—', 0, 50)],
+                        [__('Roli'), ucfirst(auth()->user()->role)],
+                        [__('Email'), auth()->user()->email],
+                        [__('Hyrja e fundit'), auth()->user()->last_login_at?->format('d/m/Y H:i') ?? '—'],
+                        [__('IP adresa'), request()->ip()],
+                        [__('Browser'), substr(request()->userAgent() ?? '—', 0, 50)],
                     ];
                 @endphp
                 @foreach($rows as [$lbl, $val])
@@ -91,7 +91,7 @@
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" style="width:100%;padding:8px;border-radius:7px;border:1px solid #e24b4a;background:transparent;color:#e24b4a;font-size:12px;font-weight:500;cursor:pointer;">
-                            Dilni nga llogaria
+                            {{ __('Dilni nga llogaria') }}
                         </button>
                     </form>
                 </div>
@@ -103,7 +103,7 @@
     {{-- Activity log --}}
     <div class="card" style="border:1.5px solid #1a9e5c;">
         <div class="card-head">
-            <span class="card-title">Historia e hyrjeve</span>
+            <span class="card-title">{{ __('Historia e hyrjeve') }}</span>
             <span style="font-size:11px;color:#9a9a9a;">{{ $loginHistory->count() }} rekorde</span>
         </div>
 
@@ -111,17 +111,17 @@
         @if($loginHistory->isEmpty())
         <div style="padding:14px;">
             <div style="font-size:12px;color:#9a9a9a;text-align:center;padding:20px 0;">
-                Nuk ka regjistrime të hyrjeve.
+                {{ __('Nuk ka regjistrime të hyrjeve.') }}
             </div>
 
             {{-- Quick account actions --}}
             <div style="margin-top:8px;padding-top:12px;border-top:1px solid #f5f5f5;">
-                <div style="font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:10px;">Veprimet e shpejta</div>
+                <div style="font-size:11px;font-weight:500;color:#6b6b6b;margin-bottom:10px;">{{ __('Veprimet e shpejta') }}</div>
                 @foreach([
-                    ['Ndrysho fjalëkalimin', route('admin.settings.llogaria'), '#1a9e5c'],
-                    ['Ndrysho email adresën', route('admin.settings.llogaria'), '#185fa5'],
-                    ['Menaxho lojtarët', route('admin.players.index'), '#6b6b6b'],
-                    ['Menaxho përdoruesit', route('admin.users.index'), '#6b6b6b'],
+                    [__('Ndrysho fjalëkalimin'), route('admin.settings.llogaria'), '#1a9e5c'],
+                    [__('Ndrysho email adresën'), route('admin.settings.llogaria'), '#185fa5'],
+                    [__('Menaxho lojtarët'), route('admin.players.index'), '#6b6b6b'],
+                    [__('Menaxho përdoruesit'), route('admin.users.index'), '#6b6b6b'],
                 ] as [$lbl, $url, $col])
                 <a href="{{ $url }}" style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f8f8f8;text-decoration:none;">
                     <span style="font-size:12px;color:{{ $col }};">{{ $lbl }}</span>
@@ -153,16 +153,16 @@
 
         {{-- Danger zone --}}
         <div style="padding:12px 14px;border-top:1px solid #fdecea;background:#fffafa;border-radius:0 0 10px 10px;">
-            <div style="font-size:11px;font-weight:500;color:#e24b4a;margin-bottom:8px;">Zona e rrezikut</div>
-            <div style="font-size:11px;color:#6b6b6b;margin-bottom:8px;">Veprimet e mëposhtme janë të pakthyeshme. Veproni me kujdes.</div>
+            <div style="font-size:11px;font-weight:500;color:#e24b4a;margin-bottom:8px;">{{ __('Zona e rrezikut') }}</div>
+            <div style="font-size:11px;color:#6b6b6b;margin-bottom:8px;">{{ __('Veprimet e mëposhtme janë të pakthyeshme. Veproni me kujdes.') }}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button onclick="alert('Funksionalitet i ardhshëm.')"
                         style="padding:6px 12px;border-radius:6px;border:1px solid #e24b4a;background:transparent;color:#e24b4a;font-size:11px;cursor:pointer;">
-                    Çaktivizo llogarinë
+                    {{ __('Çaktivizo llogarinë') }}
                 </button>
                 <button onclick="alert('Funksionalitet i ardhshëm.')"
                         style="padding:6px 12px;border-radius:6px;border:1px solid #e24b4a;background:#e24b4a;color:#fff;font-size:11px;cursor:pointer;">
-                    Fshi të gjitha të dhënat
+                    {{ __('Fshi të gjitha të dhënat') }}
                 </button>
             </div>
         </div>

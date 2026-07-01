@@ -1,15 +1,15 @@
 @extends('layouts.admin')
-@section('title', 'Ndeshjet')
-@section('module-label', 'Ndeshjet')
+@section('title', __('Ndeshjet'))
+@section('module-label', __('Ndeshjet'))
 
 @section('content')
-<a href="javascript:history.back()" class="btn-back">← Kthehu</a>
+<a href="javascript:history.back()" class="btn-back">{{ __('← Kthehu') }}</a>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
     <div>
-        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">Ndeshjet</div>
-        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">Orari dhe rezultatet e të gjitha ekipeve</div>
+        <div style="font-size:17px;font-weight:600;color:#1a1a1a;">{{ __('Ndeshjet') }}</div>
+        <div style="font-size:11px;color:#9a9a9a;margin-top:2px;">{{ __('Orari dhe rezultatet e të gjitha ekipeve') }}</div>
     </div>
-    <a href="{{ route('admin.matches.create') }}" class="btn">+ Shto Ndeshje</a>
+    <a href="{{ route('admin.matches.create') }}" class="btn">{{ __('+ Shto Ndeshje') }}</a>
 </div>
 
 @if(session('success'))
@@ -19,7 +19,7 @@
 {{-- Filter --}}
 <form method="GET" style="display:flex;gap:8px;margin-bottom:14px;">
     <select name="team_id" class="select" style="min-width:160px;" onchange="this.form.submit()">
-        <option value="">Të gjitha ekipet</option>
+        <option value="">{{ __('Të gjitha ekipet') }}</option>
         @foreach($teams as $t)
         <option value="{{ $t->id }}" {{ request('team_id') == $t->id ? 'selected' : '' }}>{{ $t->name }}</option>
         @endforeach
@@ -28,12 +28,12 @@
 
 {{-- Upcoming --}}
 <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
-    <div style="font-size:11px;font-weight:600;color:#1a1a1a;letter-spacing:.06em;">NDESHJET E ARDHSHME</div>
+    <div style="font-size:11px;font-weight:600;color:#1a1a1a;letter-spacing:.06em;">{{ __('NDESHJET E ARDHSHME') }}</div>
     <span style="font-size:11px;background:#e6f0ff;color:#185fa5;padding:2px 8px;border-radius:20px;font-weight:500;">{{ $upcoming->count() }}</span>
 </div>
 
 @if($upcoming->isEmpty())
-<div class="card" style="text-align:center;padding:20px;font-size:12px;color:#9a9a9a;margin-bottom:16px;">Nuk ka ndeshje të planifikuara.</div>
+<div class="card" style="text-align:center;padding:20px;font-size:12px;color:#9a9a9a;margin-bottom:16px;">{{ __('Nuk ka ndeshje të planifikuara.') }}</div>
 @else
 <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
     @foreach($upcoming as $m)
@@ -53,7 +53,7 @@
                 <div style="font-size:13px;font-weight:600;color:#1a1a1a;">{{ $homeTeam }} — {{ $awayTeam }}</div>
                 <div style="font-size:11px;color:#9b9b9b;margin-top:1px;">
                     {{ $m->scheduled_at->format('H:i') }} ·
-                    <span style="color:{{ $m->venue === 'home' ? '#1a9e5c' : '#f5a623' }}">{{ $m->venue === 'home' ? 'Shtëpi' : 'Mysafir' }}</span>
+                    <span style="color:{{ $m->venue === 'home' ? '#1a9e5c' : '#f5a623' }}">{{ $m->venue === 'home' ? __('Shtëpi') : __('Mysafir') }}</span>
                     · <span style="color:#6b6b6b">{{ $m->team->name }}</span>
                     @if($m->competition) · {{ $m->competition }} @endif
                 </div>
@@ -62,11 +62,11 @@
         <div style="display:flex;align-items:center;gap:8px;">
             @if($daysLeft >= 0)
             <span style="font-size:11px;background:#e6f0ff;color:#185fa5;padding:3px 8px;border-radius:20px;font-weight:500;">
-                {{ $daysLeft === 0 ? 'Sot' : ($daysLeft === 1 ? 'Nesër' : 'Pas '.$daysLeft.' ditëve') }}
+                {{ $daysLeft === 0 ? __('Sot') : ($daysLeft === 1 ? __('Nesër') : __('Pas :days ditëve', ['days' => $daysLeft])) }}
             </span>
             @endif
-            <a href="{{ route('admin.matches.show', $m) }}" class="pill pill-g">Shiko</a>
-            <a href="{{ route('admin.matches.edit', $m) }}" class="pill" style="background:#f0f0f0;color:#6b6b6b;">Edito</a>
+            <a href="{{ route('admin.matches.show', $m) }}" class="pill pill-g">{{ __('Shiko') }}</a>
+            <a href="{{ route('admin.matches.edit', $m) }}" class="pill" style="background:#f0f0f0;color:#6b6b6b;">{{ __('Edito') }}</a>
         </div>
     </div>
     @endforeach
@@ -75,22 +75,22 @@
 
 {{-- Played --}}
 <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
-    <div style="font-size:11px;font-weight:600;color:#1a1a1a;letter-spacing:.06em;">NDESHJET E LUAJTURA</div>
+    <div style="font-size:11px;font-weight:600;color:#1a1a1a;letter-spacing:.06em;">{{ __('NDESHJET E LUAJTURA') }}</div>
     <span style="font-size:11px;background:#e8f7f0;color:#1a9e5c;padding:2px 8px;border-radius:20px;font-weight:500;">{{ $played->total() }}</span>
 </div>
 
 @if($played->isEmpty())
-<div class="card" style="text-align:center;padding:20px;font-size:12px;color:#9a9a9a;">Nuk ka ndeshje të luajtura.</div>
+<div class="card" style="text-align:center;padding:20px;font-size:12px;color:#9a9a9a;">{{ __('Nuk ka ndeshje të luajtura.') }}</div>
 @else
 <div class="card" style="padding:0;border:1.5px solid #1a9e5c;">
     <div style="overflow-x:auto;">
         <table class="tbl">
             <thead><tr>
-                <th style="padding-left:14px;">Ndeshja</th>
-                <th>Ekipi</th>
-                <th>Data</th>
-                <th style="text-align:center;">Rezultati</th>
-                <th>Veprimet</th>
+                <th style="padding-left:14px;">{{ __('Ndeshja') }}</th>
+                <th>{{ __('Ekipi') }}</th>
+                <th>{{ __('Data') }}</th>
+                <th style="text-align:center;">{{ __('Rezultati') }}</th>
+                <th>{{ __('Veprimet') }}</th>
             </tr></thead>
             <tbody>
             @foreach($played as $m)
@@ -118,8 +118,8 @@
                 </td>
                 <td>
                     <div style="display:flex;gap:6px;">
-                        <a href="{{ route('admin.matches.show', $m) }}" class="pill pill-g">Shiko</a>
-                        <span style="font-size:10px;color:#9a9a9a;font-style:italic;">Rezultati nga trajneri</span>
+                        <a href="{{ route('admin.matches.show', $m) }}" class="pill pill-g">{{ __('Shiko') }}</a>
+                        <span style="font-size:10px;color:#9a9a9a;font-style:italic;">{{ __('Rezultati nga trajneri') }}</span>
                     </div>
                 </td>
             </tr>

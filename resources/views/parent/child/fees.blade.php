@@ -4,23 +4,23 @@
 
 @section('content')
 <div class="mb-6">
-    <a href="{{ route('parent.child.show', $child->id) }}" class="text-sm text-gray-500 hover:text-gray-700">← Kthehu</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">Kuotat e {{ $child->user->name ?? '—' }}</h1>
-    <p class="text-gray-500 text-sm">Pagesa kryhet në zyrën e klubit.</p>
+    <a href="{{ route('parent.child.show', $child->id) }}" class="text-sm text-gray-500 hover:text-gray-700">{{ __('← Kthehu') }}</a>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">{{ __('Kuotat e :name', ['name' => $child->user->name ?? '—']) }}</h1>
+    <p class="text-gray-500 text-sm">{{ __('Pagesa kryhet në zyrën e klubit.') }}</p>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm overflow-hidden" style="border:1.5px solid #1a9e5c;">
     @if($fees->isEmpty())
-        <div class="p-8 text-center text-gray-400">Asnjë kuotë e regjistruar.</div>
+        <div class="p-8 text-center text-gray-400">{{ __('Asnjë kuotë e regjistruar.') }}</div>
     @else
         <table class="w-full text-sm">
             <thead style="background:#f5f3ff;">
                 <tr>
-                    <th class="text-left px-5 py-3 font-semibold text-gray-600">Periudha</th>
-                    <th class="text-right px-5 py-3 font-semibold text-gray-600">Shuma</th>
-                    <th class="text-center px-5 py-3 font-semibold text-gray-600">Afati</th>
-                    <th class="text-center px-5 py-3 font-semibold text-gray-600">Statusi</th>
-                    <th class="text-center px-5 py-3 font-semibold text-gray-600">Data e pagesës</th>
+                    <th class="text-left px-5 py-3 font-semibold text-gray-600">{{ __('Periudha') }}</th>
+                    <th class="text-right px-5 py-3 font-semibold text-gray-600">{{ __('Shuma') }}</th>
+                    <th class="text-center px-5 py-3 font-semibold text-gray-600">{{ __('Afati') }}</th>
+                    <th class="text-center px-5 py-3 font-semibold text-gray-600">{{ __('Statusi') }}</th>
+                    <th class="text-center px-5 py-3 font-semibold text-gray-600">{{ __('Data e pagesës') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -33,9 +33,9 @@
                         default   => '#6b6b6b',
                     };
                     $statusLabel = match($fee->status) {
-                        'paid'    => 'Paguar',
-                        'unpaid'  => 'Pa paguar',
-                        'overdue' => 'Skaduar',
+                        'paid'    => __('Paguar'),
+                        'unpaid'  => __('Pa paguar'),
+                        'overdue' => __('Skaduar'),
                         default   => $fee->status,
                     };
                 @endphp
