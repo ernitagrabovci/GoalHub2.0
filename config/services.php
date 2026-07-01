@@ -42,4 +42,8 @@ return [
         'timeout' => env('DEEPSEEK_TIMEOUT', 120),
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+    ],
+
 ];
