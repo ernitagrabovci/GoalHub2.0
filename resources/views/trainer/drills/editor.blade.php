@@ -230,9 +230,7 @@ function initCanvas() {
     let _gT=null,_gS=null,_gE=null,_gK=null,_gSh=false,_gL=null,_c1=null,_c2=null;
     canvas.on('mouse:down',function(o){
         if(currentTool==='animate'&&o&&o.target&&o.target._type==='player'){
-            canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===o.target._kfId;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();
-            var _gh=canvas.getObjects().find(function(x){return x._type==='ghost'&&x._parentKfId===o.target._kfId;});
-            _gT=o.target;_gS=_gh?{x:_gh.left,y:_gh.top}:{x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
+            _gT=o.target;_gS={x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;
         }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;}
     });
     function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
@@ -263,11 +261,11 @@ function initCanvas() {
         var movingObj=e?e.target||e:null;if(movingObj&&movingObj._type==='ctrl-point')return;
         if(!_gS||!_gK)return;var tgt=canvas.getObjects().find(function(o){return o._kfId===_gK;});if(!tgt)return;
         if(!_gSh){_gSh=true;var gx=_gS.x,gy=_gS.y;_gE={x:tgt.left,y:tgt.top};
-            tgt.clone(function(c){if(!c)return;c.set({opacity:0.30,selectable:false,evented:false,hasControls:false,hasBorders:false,left:gx,top:gy,_type:'ghost',_parentKfId:_gK});canvas.add(c);canvas.renderAll();});
-            var dx=_gE.x-gx,dy=_gE.y-gy;_gL=new fabric.Path('M '+gx+' '+gy+' L '+_gE.x+' '+_gE.y,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:_gK});
+            tgt.clone(function(c){if(!c)return;c.set({opacity:0.30,selectable:false,evented:false,hasControls:false,hasBorders:false,left:gx,top:gy,_type:'ghost',_parentKfId:_gK,_phase:currentPhase});canvas.add(c);canvas.renderAll();});
+            var dx=_gE.x-gx,dy=_gE.y-gy;_gL=new fabric.Path('M '+gx+' '+gy+' L '+_gE.x+' '+_gE.y,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:_gK,_phase:currentPhase});
             canvas.add(_gL);
-            _c1=new fabric.Circle({left:gx+dx*0.33,top:gy+dy*0.33,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
-            _c2=new fabric.Circle({left:gx+dx*0.66,top:gy+dy*0.66,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK});
+            _c1=new fabric.Circle({left:gx+dx*0.33,top:gy+dy*0.33,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK,_phase:currentPhase});
+            _c2=new fabric.Circle({left:gx+dx*0.66,top:gy+dy*0.66,radius:6,fill:'#1a9e5c',stroke:'#fff',strokeWidth:2,originX:'center',originY:'center',hasControls:false,hasBorders:false,selectable:true,evented:true,_type:'ctrl-point',_parentKfId:_gK,_phase:currentPhase});
             _c1.on('moving',function(){_rebC();_rebP();});_c2.on('moving',function(){_rebC();_rebP();});
             canvas.add(_c1,_c2);canvas.renderAll();
         }else{_gE={x:tgt.left,y:tgt.top};var dx=_gE.x-_gS.x,dy=_gE.y-_gS.y;_c1.left=_gS.x+dx*0.33;_c1.top=_gS.y+dy*0.33;_c1.setCoords();_c2.left=_gS.x+dx*0.66;_c2.top=_gS.y+dy*0.66;_c2.setCoords();_rebC();}
@@ -597,7 +595,7 @@ function deleteSelected() {
 function onSelection() {
     document.getElementById('prop-no-sel').style.display = 'none';
     document.getElementById('prop-selected').style.display = 'block';
-    var sel=canvas.getActiveObject();if(sel&&sel._kfId){canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===sel._kfId;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();}
+    var sel=canvas.getActiveObject();if(sel&&sel._kfId){canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===sel._kfId&&x._phase===currentPhase;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();}
 }
 
 // ── Undo/Redo ──
@@ -700,8 +698,7 @@ function renderTimeline() {
 
 function showPhasePaths(idx) {
     canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});
-    var mvs=phaseMovements[idx];if(!mvs)return;
-    Object.keys(mvs).forEach(function(k){canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===k;}).forEach(function(x){x.set({visible:true});});});
+    canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._phase===idx;}).forEach(function(x){x.set({visible:true});});
     canvas.renderAll();
 }
 // ── Playback ──
