@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 168 40% 4%;
+    --foreground: 153 35% 80%;
+    --card: 168 40% 4%;
+    --card-foreground: 153 35% 80%;
+    --popover: 168 40% 4%;
+    --popover-foreground: 153 35% 80%;
+    --primary: 153 35% 80%;
+    --primary-foreground: 168 40% 4%;
+    --secondary: 156 36% 25%;
+    --secondary-foreground: 153 35% 80%;
+    --muted: 156 36% 25%;
+    --muted-foreground: 153 35% 45%;
+    --accent: 156 36% 25%;
+    --accent-foreground: 153 35% 80%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 156 36% 25%;
+    --input: 156 36% 25%;
+    --ring: 153 35% 80%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-[#285A48];
+  }
+
+  body {
+    @apply bg-[#091413] text-[#408A71] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply lowercase font-bold tracking-tight text-[#B0E4CC];
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(176, 228, 204, 0.2);
+    color: #B0E4CC;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: image-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes image-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091413;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #285A48;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #408A71;
+}

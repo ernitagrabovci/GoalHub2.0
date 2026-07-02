@@ -19,6 +19,8 @@
 /storage/*.key
 /storage/pail
 /vendor
+/frontend/dist
+/frontend/node_modules
 Homestead.json
 Homestead.yaml
 Thumbs.db
