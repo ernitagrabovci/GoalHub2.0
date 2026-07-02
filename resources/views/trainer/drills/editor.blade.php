@@ -597,6 +597,7 @@ function deleteSelected() {
 function onSelection() {
     document.getElementById('prop-no-sel').style.display = 'none';
     document.getElementById('prop-selected').style.display = 'block';
+    var sel=canvas.getActiveObject();if(sel&&sel._kfId){canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===sel._kfId;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();}
 }
 
 // ── Undo/Redo ──
@@ -698,20 +699,9 @@ function renderTimeline() {
 }
 
 function showPhasePaths(idx) {
-    ['drag-line','ctrl-point','ghost'].forEach(function(t){canvas.getObjects().filter(function(x){return x._type===t;}).forEach(function(x){canvas.remove(x);});});
+    canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});
     var mvs=phaseMovements[idx];if(!mvs)return;
-    Object.keys(mvs).forEach(function(k){
-        var raw=mvs[k];if(!raw)return;
-        var fr=raw.frames||raw;if(!fr||fr.length<2)return;
-        var po=canvas.getObjects().find(function(o){return o._kfId===k;});if(!po)return;
-        po.clone(function(c){if(!c)return;c.set({opacity:0.30,selectable:false,evented:false,hasControls:false,hasBorders:false,left:fr[0].left,top:fr[0].top,_type:'ghost',_parentKfId:k});canvas.add(c);});
-        var ex=fr[fr.length-1].left,ey=fr[fr.length-1].top;
-        var pts=[{x:fr[0].left,y:fr[0].top},{x:fr[0].left+(ex-fr[0].left)*0.33,y:fr[0].top+(ey-fr[0].top)*0.33},{x:fr[0].left+(ex-fr[0].left)*0.66,y:fr[0].top+(ey-fr[0].top)*0.66},{x:ex,y:ey}];
-        var d='M '+pts[0].x+' '+pts[0].y;for(var i=0;i<3;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
-        d+=' C '+(p1.x+(p2.x-p0.x)/6)+' '+(p1.y+(p2.y-p0.y)/6)+', '+(p2.x-(p3.x-p1.x)/6)+' '+(p2.y-(p3.y-p1.y)/6)+', '+p2.x+' '+p2.y;}
-        var gl=new fabric.Path(d,{stroke:'#ffffff66',strokeWidth:2,strokeDashArray:[6,4],fill:'transparent',selectable:false,evented:false,_type:'drag-line',_parentKfId:k});
-        canvas.add(gl);
-    });
+    Object.keys(mvs).forEach(function(k){canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===k;}).forEach(function(x){x.set({visible:true});});});
     canvas.renderAll();
 }
 // ── Playback ──
