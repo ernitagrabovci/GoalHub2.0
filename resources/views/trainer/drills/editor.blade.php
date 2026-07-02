@@ -703,7 +703,6 @@ function renderTimeline() {
 
 function showPhasePaths(idx) {
     canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});
-    canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._phase===idx;}).forEach(function(x){x.set({visible:true});});
     canvas.renderAll();
 }
 // ── Playback ──
