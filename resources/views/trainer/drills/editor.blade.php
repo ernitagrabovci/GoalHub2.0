@@ -230,12 +230,14 @@ function initCanvas() {
     let _gT=null,_gS=null,_gE=null,_gK=null,_gSh=false,_gL=null,_c1=null,_c2=null;
     canvas.on('mouse:down',function(o){
         if(currentTool==='animate'&&o&&o.target&&o.target._type==='player'){
+            if(_gK&&_gK!==o.target._kfId)canvas.getObjects().filter(function(x){return x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost';}).forEach(function(x){x.set({visible:false});});
             _gL=canvas.getObjects().find(function(x){return x._type==='drag-line'&&x._parentKfId===o.target._kfId&&x._phase===currentPhase;});
             _c1=canvas.getObjects().find(function(x){return x._type==='ctrl-point'&&x._parentKfId===o.target._kfId&&x._phase===currentPhase;});
             _c2=_c1?canvas.getObjects().find(function(x){return x._type==='ctrl-point'&&x._parentKfId===o.target._kfId&&x._phase===currentPhase&&x!==_c1;}):null;
             var _rd=phaseMovements[currentPhase]?phaseMovements[currentPhase][o.target._kfId]:null,_fa=_rd?(_rd.frames||_rd):null;
             var _gh=canvas.getObjects().find(function(x){return x._type==='ghost'&&x._parentKfId===o.target._kfId&&x._phase===currentPhase;});
             _gT=o.target;_gS=_gh?{x:_gh.left,y:_gh.top}:{x:o.target.left,y:o.target.top};_gK=o.target._kfId;_gSh=false;if(_fa&&_fa.length>1)_gE={x:_fa[_fa.length-1].left,y:_fa[_fa.length-1].top};
+            canvas.getObjects().filter(function(x){return (x._type==='drag-line'||x._type==='ctrl-point'||x._type==='ghost')&&x._parentKfId===o.target._kfId&&x._phase===currentPhase;}).forEach(function(x){x.set({visible:true});});canvas.renderAll();
         }else if(!o||!o.target||o.target._type!=='ctrl-point'){_gT=null;_gS=null;_gK=null;_gSh=false;}
     });
     function _rebC(){if(!_gL||!_c1||!_c2||!_gS||!_gE)return;
